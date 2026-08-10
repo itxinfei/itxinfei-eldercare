@@ -8,9 +8,11 @@ import com.zzyl.service.ElderService;
 import com.zzyl.vo.retreat.ElderVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 import java.util.List;
 
 /**
@@ -19,6 +21,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/elder")
 @Api(tags = "老人")
+@Validated
 public class ElderController {
 
     @Resource
@@ -54,7 +57,7 @@ public class ElderController {
      */
     @PutMapping("/setNursing")
     @ApiOperation(value = "设置护理员", notes = "设置护理员")
-    public ResponseResult setNursing(@RequestBody List<NursingElderDto> nursingElders) {
+    public ResponseResult setNursing(@Valid @RequestBody List<NursingElderDto> nursingElders) {
         elderService.setNursing(nursingElders);
         return ResponseResult.success();
     }

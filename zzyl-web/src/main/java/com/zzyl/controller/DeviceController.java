@@ -10,13 +10,16 @@ import com.zzyl.vo.DeviceVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/iot")
 @Api(tags = "智能监控管理相关接口")
+@Validated
 public class DeviceController extends BaseController {
 
     @Resource

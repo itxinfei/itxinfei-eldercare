@@ -4,6 +4,8 @@ import com.zzyl.base.BaseEntity;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 /**
@@ -42,11 +44,15 @@ public class RetreatReqDto extends BaseEntity {
      * 当前页
      */
     @ApiModelProperty(value = "当前页")
+    @NotNull(message = "当前页不能为空")
+    @Min(value = 1, message = "当前页不能小于1")
     private Integer pageNum;
 
     /**
      * 每页条数
      */
     @ApiModelProperty(value = "每页条数")
+    @NotNull(message = "每页条数不能为空")
+    @Min(value = 1, message = "每页条数不能小于1")
     private Integer pageSize;
 }

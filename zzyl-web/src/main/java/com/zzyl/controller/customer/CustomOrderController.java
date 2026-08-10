@@ -25,7 +25,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 import java.util.concurrent.TimeUnit;
 
@@ -53,14 +56,14 @@ public class CustomOrderController {
 
     @ApiOperation("下单")
     @PostMapping
-    public ResponseResult<OrderVo> createOrder(@RequestBody OrderDto orderDto) {
+    public ResponseResult<OrderVo> createOrder(@Valid @RequestBody OrderDto orderDto) {
         OrderVo orderVo = orderService.createOrder(orderDto);
         return ResponseResult.success(orderVo);
     }
 
     @ApiOperation("下单参数检查")
     @PostMapping("check")
-    public ResponseResult<OrderVo> createOrderCheck(@RequestBody OrderDto orderDto) {
+    public ResponseResult<OrderVo> createOrderCheck(@Valid @RequestBody OrderDto orderDto) {
         OrderVo orderVo = orderService.createOrderCheck(orderDto);
         return ResponseResult.success(orderVo);
     }

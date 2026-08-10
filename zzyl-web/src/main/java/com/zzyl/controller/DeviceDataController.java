@@ -10,13 +10,16 @@ import com.zzyl.vo.DeviceDataVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/device-data")
 @Api(tags = "设备数据管理接口")
+@Validated
 public class DeviceDataController {
 
     @Resource

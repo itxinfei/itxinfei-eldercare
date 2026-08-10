@@ -12,7 +12,10 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 /**
  * 合同 Controller
@@ -20,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/contract")
 @Api(tags = "合同管理")
+@Validated
 public class ContractController {
 
     @Autowired
@@ -44,7 +48,7 @@ public class ContractController {
      */
     @PutMapping
     @ApiOperation(value = "更新合同信息")
-    public ResponseResult update(@RequestBody ContractDto contractDto) {
+    public ResponseResult update(@Valid @RequestBody ContractDto contractDto) {
         contractService.update(contractDto);
         return ResponseResult.success();
     }

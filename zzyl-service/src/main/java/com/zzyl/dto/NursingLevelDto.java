@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 
 @Data
@@ -15,6 +17,7 @@ public class NursingLevelDto extends BaseDto {
      * 等级名称
      */
     @ApiModelProperty(value = "等级名称")
+    @NotBlank(message = "等级名称不能为空")
     private String name;
 
     /**
@@ -27,12 +30,14 @@ public class NursingLevelDto extends BaseDto {
      * 护理计划ID
      */
     @ApiModelProperty(value = "护理计划ID")
+    @NotNull(message = "护理计划ID不能为空")
     private Long planId;
 
     /**
      * 护理费用
      */
     @ApiModelProperty(value = "护理费用")
+    @NotNull(message = "护理费用不能为空")
     private BigDecimal fee;
 
     /**

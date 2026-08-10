@@ -5,6 +5,8 @@ import com.zzyl.base.BaseDto;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 @Data
@@ -14,12 +16,14 @@ public class ReservationDto extends BaseDto {
      * 预约人
      */
     @ApiModelProperty("预约人")
+    @NotBlank(message = "预约人不能为空")
     private String name;
 
     /**
      * 预约人手机号
      */
     @ApiModelProperty("预约人手机号")
+    @NotBlank(message = "预约人手机号不能为空")
     private String mobile;
 
     /**
@@ -27,6 +31,7 @@ public class ReservationDto extends BaseDto {
      */
     @ApiModelProperty("时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @NotNull(message = "预约时间不能为空")
     private LocalDateTime time;
 
     /**
@@ -48,5 +53,6 @@ public class ReservationDto extends BaseDto {
     private Integer status;
 
 
+    @NotNull(message = "关联老人id不能为空")
     private Long elderId;
 }

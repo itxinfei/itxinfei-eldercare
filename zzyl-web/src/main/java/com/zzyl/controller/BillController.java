@@ -16,13 +16,17 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 /**
  * Bill控制器
  */
 @Api(tags = "账单管理")
 @RestController
+@Validated
 @RequestMapping("/bill")
 public class BillController {
 
@@ -36,7 +40,7 @@ public class BillController {
      */
     @ApiOperation("创建账单")
     @PostMapping
-    public ResponseResult create(@RequestBody BillDto bill) {
+    public ResponseResult create(@Valid @RequestBody BillDto bill) {
         billService.createMonthBill(bill);
         return ResponseResult.success();
     }
@@ -46,7 +50,7 @@ public class BillController {
      */
     @ApiOperation("创建账单线下支付记录")
     @PostMapping("payRecord")
-    public ResponseResult payRecord(@RequestBody TradingVo tradingVo) {
+    public ResponseResult payRecord(@Valid @RequestBody TradingVo tradingVo) {
         this.billService.payRecord(tradingVo);
         return ResponseResult.success();
     }
@@ -56,7 +60,7 @@ public class BillController {
      */
     @ApiOperation("取消账单")
     @PutMapping("cancel/{id}")
-    public ResponseResult cancelById(@RequestBody BillDto billDto, @PathVariable("id") Long id) {
+    public ResponseResult cancelById(@Valid @RequestBody BillDto billDto, @PathVariable("id") Long id) {
         billDto.setId(id);
         return ResponseResult.success(billService.cancelById(billDto));
     }
@@ -119,7 +123,7 @@ public class BillController {
      */
     @ApiOperation("创建预付费充值记录")
     @PostMapping("prepaidRechargeRecord")
-    public ResponseResult createPrepaidRechargeRecord(@RequestBody PrepaidRechargeRecordDto dto) {
+    public ResponseResult createPrepaidRechargeRecord(@Valid @RequestBody PrepaidRechargeRecordDto dto) {
         billService.savePrepaidRechargeRecord(dto);
         return ResponseResult.success();
     }

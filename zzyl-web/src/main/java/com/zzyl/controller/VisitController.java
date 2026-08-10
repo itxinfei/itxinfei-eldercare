@@ -12,13 +12,16 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
 @RequestMapping("/visit")
 @Api(tags = "来访管理")
+@Validated
 public class VisitController extends BaseController {
 
     @Autowired
@@ -26,14 +29,14 @@ public class VisitController extends BaseController {
 
     @PostMapping
     @ApiOperation("新增来访")
-    public ResponseResult add(@RequestBody VisitDto dto) {
+    public ResponseResult add(@Valid @RequestBody VisitDto dto) {
         visitService.add(dto);
         return success();
     }
 
     @PutMapping("/{id}")
     @ApiOperation("更新来访")
-    public ResponseResult update(@PathVariable Long id, @RequestBody VisitDto dto) {
+    public ResponseResult update(@PathVariable Long id, @Valid @RequestBody VisitDto dto) {
         visitService.update(id, dto);
         return success();
     }

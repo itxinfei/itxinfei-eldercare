@@ -8,20 +8,23 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
 @RequestMapping("/roomTypes")
 @Api(tags = "房型管理")
+@Validated
 public class RoomTypeController extends BaseController {
     @Autowired
     private RoomTypeService roomTypeService;
 
     @PostMapping
     @ApiOperation("添加房型")
-    public ResponseResult addRoomType(@RequestBody RoomTypeDto roomTypeDTO) {
+    public ResponseResult addRoomType(@Valid @RequestBody RoomTypeDto roomTypeDTO) {
         roomTypeService.addRoomType(roomTypeDTO);
         return success();
     }
@@ -38,7 +41,7 @@ public class RoomTypeController extends BaseController {
     @ApiOperation("修改房型")
     public ResponseResult modifyRoomType(
             @ApiParam(value = "房型ID", required = true) @PathVariable Long id,
-            @RequestBody RoomTypeDto roomTypeDTO) {
+            @Valid @RequestBody RoomTypeDto roomTypeDTO) {
         roomTypeService.modifyRoomType(id, roomTypeDTO);
         return success();
     }

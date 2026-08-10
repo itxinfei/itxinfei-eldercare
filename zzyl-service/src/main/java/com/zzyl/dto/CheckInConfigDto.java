@@ -6,6 +6,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -14,6 +15,7 @@ import java.time.LocalDateTime;
 public class CheckInConfigDto extends BaseDto {
 
     @ApiModelProperty(value = "老人ID")
+    @NotNull(message = "老人ID不能为空")
     private Long elderId;
 
     @ApiModelProperty(value = "入住开始时间")
@@ -28,9 +30,11 @@ public class CheckInConfigDto extends BaseDto {
     private Long nursingLevelId;
 
     @ApiModelProperty(value = "入住申请id")
+    @NotNull(message = "入住申请id不能为空")
     private Long checkInId;
 
     @ApiModelProperty(value = "床位Id")
+    @NotNull(message = "床位Id不能为空")
     private Long bedId;
 
     @ApiModelProperty(value = "费用开始时间")
@@ -65,9 +69,11 @@ public class CheckInConfigDto extends BaseDto {
     private String taskId;
 
     @ApiModelProperty("房间ID")
+    @NotNull(message = "房间ID不能为空")
     private Long roomId; // 房间ID
 
     @ApiModelProperty(value = "楼层id")
+    @NotNull(message = "楼层id不能为空")
     private Long floorId;
 
     @ApiModelProperty(value = "楼层名称")

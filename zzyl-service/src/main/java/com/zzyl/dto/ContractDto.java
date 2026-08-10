@@ -7,6 +7,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 @Data
@@ -16,6 +18,7 @@ public class ContractDto extends BaseDto {
      * 合同名称
      */
     @ApiModelProperty(value = "合同名称")
+    @NotBlank(message = "合同名称不能为空")
     private String name;
 
     /**
@@ -53,12 +56,14 @@ public class ContractDto extends BaseDto {
      * 会员id
      */
     @ApiModelProperty(value = "会员id")
+    @NotNull(message = "会员id不能为空")
     private Long memberId;
 
     /**
      * 老人id
      */
     @ApiModelProperty(value = "老人id")
+    @NotNull(message = "老人id不能为空")
     private Long elderId;
 
     /**

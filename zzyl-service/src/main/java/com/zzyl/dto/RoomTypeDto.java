@@ -5,6 +5,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 
 @Data
@@ -15,18 +17,21 @@ public class RoomTypeDto extends BaseDto {
      * 房型名称
      */
     @ApiModelProperty(value = "房型名称", example = "豪华大床房")
+    @NotBlank(message = "房型名称不能为空")
     private String name;
 
     /**
      * 床位数量
      */
     @ApiModelProperty(value = "床位数量", example = "2")
+    @NotNull(message = "床位数量不能为空")
     private Integer bedCount;
 
     /**
      * 床位费用
      */
     @ApiModelProperty(value = "床位费用", example = "399.99")
+    @NotNull(message = "床位费用不能为空")
     private BigDecimal price;
 
     /**
@@ -45,6 +50,7 @@ public class RoomTypeDto extends BaseDto {
      * 类型名称
      */
     @ApiModelProperty(value = "类型名称", example = "豪华型")
+    @NotBlank(message = "类型名称不能为空")
     private String typeName;
 
     /**

@@ -7,20 +7,23 @@ import com.zzyl.vo.RoomVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
 @RequestMapping("/room")
 @Api(tags = "房间管理")
+@Validated
 public class RoomController extends BaseController {
     @Autowired
     private RoomService roomService;
 
     @PostMapping("/add")
     @ApiOperation("添加房间")
-    public ResponseResult addRoom(@RequestBody RoomDto roomDto) {
+    public ResponseResult addRoom(@Valid @RequestBody RoomDto roomDto) {
         return toAjax(roomService.addRoom(roomDto));
     }
 
@@ -32,7 +35,7 @@ public class RoomController extends BaseController {
 
     @PutMapping("/update")
     @ApiOperation("更新房间")
-    public ResponseResult updateRoom(@RequestBody RoomDto roomDto) {
+    public ResponseResult updateRoom(@Valid @RequestBody RoomDto roomDto) {
         return toAjax(roomService.updateRoom(roomDto));
     }
 

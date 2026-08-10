@@ -6,6 +6,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -17,18 +18,22 @@ public class BillDto extends BaseDto {
     private String billNo;
 
     @ApiModelProperty(value = "账单类型")
+    @NotNull(message = "账单类型不能为空")
     private Integer billType;
 
     @ApiModelProperty(value = "账单月份 yyyy-mm-dd")
     private String billMonth;
 
     @ApiModelProperty(value = "老人ID")
+    @NotNull(message = "老人ID不能为空")
     private Long elderId;
 
     @ApiModelProperty(value = "账单金额")
+    @NotNull(message = "账单金额不能为空")
     private BigDecimal billAmount;
 
     @ApiModelProperty(value = "应付金额")
+    @NotNull(message = "应付金额不能为空")
     private BigDecimal payableAmount;
 
     @ApiModelProperty(value = "缴费截止日期")

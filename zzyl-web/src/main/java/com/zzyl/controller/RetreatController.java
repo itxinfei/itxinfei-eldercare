@@ -11,11 +11,14 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 @RestController
 @RequestMapping("/elder")
 @Api(tags = "退住")
+@Validated
 public class RetreatController {
 
     @Autowired
@@ -24,7 +27,7 @@ public class RetreatController {
     @PostMapping("/create")
     @ApiOperation(value = "申请退住", notes = "传入退住对象")
     public ResponseResult createRetreat(
-            @RequestBody @ApiParam(value = "退住对象", required = true) Retreat retreatDto) {
+            @Valid @RequestBody @ApiParam(value = "退住对象", required = true) Retreat retreatDto) {
         return retreatService.createRetreat(retreatDto);
     }
 
@@ -41,7 +44,7 @@ public class RetreatController {
     @PostMapping("/submit")
     @ApiOperation(value = "提交")
     public ResponseResult submitRetreat(
-            @RequestBody @ApiParam(value = "退住对象", required = true) RetreatDto retreatDto) {
+            @Valid @RequestBody @ApiParam(value = "退住对象", required = true) RetreatDto retreatDto) {
         return retreatService.submitRetreat(retreatDto);
     }
 
@@ -85,7 +88,7 @@ public class RetreatController {
 
     @ApiOperation(value = "退住管理", notes = "退住管理列表页")
     @PostMapping("/selectByPage")
-    public ResponseResult selectByPage(@RequestBody RetreatReqDto retreatReqDto) {
+    public ResponseResult selectByPage(@Valid @RequestBody RetreatReqDto retreatReqDto) {
         return retreatService.selectByPage(retreatReqDto);
     }
 }

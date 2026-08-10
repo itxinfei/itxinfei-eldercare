@@ -4,12 +4,17 @@ import com.zzyl.base.BaseDto;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+
 @Data
 public class AlertRuleDto extends BaseDto {
     /**
      * 产品ID
      */
     @ApiModelProperty(value = "产品ID")
+    @NotBlank(message = "产品ID不能为空")
     private String productKey;
 
     /**

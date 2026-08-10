@@ -12,13 +12,17 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 /**
  * Bill控制器
  */
 @Api(tags = "客户账单")
 @RestController
+@Validated
 @RequestMapping("/customer/bill")
 public class CustomerBillController {
 

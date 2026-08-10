@@ -15,8 +15,10 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -44,7 +46,7 @@ public class CustomerReservationController extends BaseController {
 
     @PostMapping
     @ApiOperation("新增预约")
-    public ResponseResult add(@RequestBody ReservationDto dto) {
+    public ResponseResult add(@Valid @RequestBody ReservationDto dto) {
         reservationService.add(dto);
         return success();
     }

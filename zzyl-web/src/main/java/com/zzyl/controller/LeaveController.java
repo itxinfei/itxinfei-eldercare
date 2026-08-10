@@ -10,11 +10,15 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/leave")
 @Api(tags = "请假")
+@Validated
 public class LeaveController {
 
     @Autowired
@@ -23,7 +27,7 @@ public class LeaveController {
     @PostMapping("/create")
     @ApiOperation(value = "申请请假", notes = "传入请假对象")
     public ResponseResult createLeave(
-            @RequestBody @ApiParam(value = "请假对象", required = true) Leave leave) {
+            @Valid @RequestBody @ApiParam(value = "请假对象", required = true) Leave leave) {
         return leaveService.createLeave(leave);
     }
 
@@ -40,7 +44,7 @@ public class LeaveController {
     @PostMapping("/submit")
     @ApiOperation(value = "提交")
     public ResponseResult submitLeave(
-            @RequestBody @ApiParam(value = "请假对象", required = true) LeaveDto leaveDto) {
+            @Valid @RequestBody @ApiParam(value = "请假对象", required = true) LeaveDto leaveDto) {
         return leaveService.submitLeave(leaveDto);
     }
 

@@ -17,12 +17,15 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.time.LocalDateTime;
 
 @RestController
 @RequestMapping("/checkIn")
+@Validated
 @Api(tags = "入住")
 public class CheckInController {
 
@@ -136,7 +139,7 @@ public class CheckInController {
      */
     @PostMapping
     @ApiOperation(value = "入住配置")
-    public ResponseResult checkIn(@RequestBody CheckInConfigDto checkInConfigDto) {
+    public ResponseResult checkIn(@Valid @RequestBody CheckInConfigDto checkInConfigDto) {
         checkInConfigService.checkIn(checkInConfigDto);
         return ResponseResult.success();
     }
@@ -148,7 +151,7 @@ public class CheckInController {
      */
     @PostMapping("/sign")
     @ApiOperation(value = "签约办理")
-    public ResponseResult sign(@RequestBody ContractDto contractDto) {
+    public ResponseResult sign(@Valid @RequestBody ContractDto contractDto) {
         contractService.sign(contractDto);
         return ResponseResult.success();
     }

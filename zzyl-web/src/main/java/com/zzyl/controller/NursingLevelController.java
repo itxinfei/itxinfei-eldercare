@@ -9,13 +9,16 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
 @RequestMapping("/nursingLevel")
 @Api(tags = "护理等级管理")
+@Validated
 public class NursingLevelController {
     @Autowired
     private NursingLevelService nursingLevelService;
@@ -31,7 +34,7 @@ public class NursingLevelController {
     @ApiOperation(value = "批量插入护理等级信息")
     public ResponseResult insertBatch(
             @ApiParam(value = "护理等级数据列表", required = true)
-            @RequestBody List<NursingLevelDto> nursingLevelDtos) {
+            @Valid @RequestBody List<NursingLevelDto> nursingLevelDtos) {
         nursingLevelService.insertBatch(nursingLevelDtos);
         return ResponseResult.success();
     }
@@ -40,7 +43,7 @@ public class NursingLevelController {
     @ApiOperation(value = "插入护理等级信息")
     public ResponseResult insert(
             @ApiParam(value = "护理等级数据", required = true)
-            @RequestBody NursingLevelDto nursingLevel) {
+            @Valid @RequestBody NursingLevelDto nursingLevel) {
         nursingLevelService.insert(nursingLevel);
         return ResponseResult.success();
     }
@@ -49,7 +52,7 @@ public class NursingLevelController {
     @ApiOperation(value = "更新护理等级信息")
     public ResponseResult update(
             @ApiParam(value = "护理等级数据", required = true)
-            @RequestBody NursingLevelDto nursingLevel) {
+            @Valid @RequestBody NursingLevelDto nursingLevel) {
         nursingLevelService.update(nursingLevel);
         return ResponseResult.success();
     }
