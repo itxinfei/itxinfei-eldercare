@@ -20,6 +20,7 @@ import com.zzyl.exception.BaseException;
 import com.zzyl.handler.CommonPayHandler;
 import com.zzyl.mapper.*;
 import com.zzyl.service.*;
+import com.zzyl.utils.BillAmountCalc;
 import com.zzyl.utils.CodeUtil;
 import com.zzyl.utils.ObjectUtil;
 import com.zzyl.utils.StringUtils;
@@ -76,6 +77,18 @@ public class RetreatServiceImpl implements RetreatService {
 
     @Autowired
     private AccraditationRecordService accraditationRecordService;
+
+    @Autowired
+    private DeptMapper deptMapper;
+
+    @Autowired
+    private BillService billService;
+
+    @Autowired
+    private UserMapper userMapper;
+
+    @Autowired
+    private RetreatBillMapper retreatBillMapper;
 
     /**
      * 退住申请
@@ -184,8 +197,8 @@ public class RetreatServiceImpl implements RetreatService {
         if (ObjectUtil.isNotEmpty(retreat.getTaskId())) {
             actFlowCommService.completeProcess(retreat.getTitle(), retreat.getTaskId(), user.getId().toString(), 1, retreat.getStatus());
         }else {
-            Map<String, Object> setvariables = setvariables(retreat.getRetreatCode());
-            actFlowCommService.start(retreat.getId(), "retreat", user, setvariables, true);
+            Map<String, Object> variables = setVariables(retreat.getRetreatCode());
+            actFlowCommService.start(retreat.getId(), "retreat", user, variables, true);
         }
         //保存审核（操作）记录
         Long nextAssignee = actFlowCommService.getNextAssignee("retreat", "retreat:" + retreat.getId());
@@ -231,19 +244,7 @@ public class RetreatServiceImpl implements RetreatService {
     }
 
 
-    @Autowired
-    private DeptMapper deptMapper;
-
-    @Autowired
-    private BillService billService;
-
-    @Autowired
-    private UserMapper userMapper;
-
-    @Autowired
-    private RetreatBillMapper retreatBillMapper;
-
-    public Map<String, Object> setvariables(String id) {
+    public Map<String, Object> setVariables(String id) {
         //设置流程变量
         Map<String,Object> variables = new HashMap<>();
 
@@ -358,7 +359,7 @@ public class RetreatServiceImpl implements RetreatService {
         }
 
         //默认不显示撤回按钮
-        vo.setIsRevocation(isShow == 2 && flowStatus.equals(retreat.getFlowStatus() - 1) && retreat.getStatus().equals(1));
+        vo.setIsRevocation(isShow == 2 && flowStatus.equals(retreat.getFlowStatus() - 1) && retreat.getStatus().equals(Retreat.Status.APPLICATION.getCode()));
 
         if (isShow.equals(2)) {
             isShow = 1;
@@ -605,11 +606,10 @@ public class RetreatServiceImpl implements RetreatService {
                     //押金备注
                     retreatClearingBillDto.setDepositRemark(balanceVo.getRemark());
                 }
-                //余额扣减金额
-                BigDecimal depositDeductions = depositAmount.subtract(arrearsAmount);
-                //押金扣减金额
+                //余额扣减金额：押金余额 - 欠费，负数记为 0（不反向补差）
+                // 修改点：复用 BillAmountCalc.depositDeductions 固化金额公式，避免内联重复与回归
                 retreatClearingBillDto.setDepositDeductions(
-                        depositDeductions.compareTo(BigDecimal.ZERO) > 0 ? depositDeductions : BigDecimal.ZERO);
+                        BillAmountCalc.depositDeductions(depositAmount, arrearsAmount));
 
                 //关闭账户，清空数据
                 billService.retreatClearingBill(retreatClearingBillDto);
