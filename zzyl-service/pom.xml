@@ -96,6 +96,13 @@
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
 
+        <!-- 单元测试：仅 test 作用域，使用 JUnit5 编写纯逻辑单测（枚举/工具），不加载 Spring 上下文 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <!--如果activiti依赖下载不了，可以配置如下地址进行下载-->
