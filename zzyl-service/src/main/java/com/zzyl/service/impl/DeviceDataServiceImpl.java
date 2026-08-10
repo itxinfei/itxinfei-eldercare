@@ -25,12 +25,20 @@ public class DeviceDataServiceImpl implements DeviceDataService {
 
     @Override
     public void createDeviceData(DeviceDataDto deviceDataDto) {
+        // 修改点：防御 null 入参，避免 BeanUtil.toBean(null) 产生的空实体直接落库
+        if (deviceDataDto == null) {
+            throw new com.zzyl.exception.BaseException("设备数据不能为空");
+        }
         deviceDataMapper.insert(BeanUtil.toBean(deviceDataDto, DeviceData.class));
     }
 
     @Override
     public DeviceDataVo readDeviceData(Long id) {
-        return BeanUtil.toBean(deviceDataMapper.selectByPrimaryKey(id), com.zzyl.vo.DeviceDataVo.class);
+        DeviceData deviceData = deviceDataMapper.selectByPrimaryKey(id);
+        if (deviceData == null) {
+            return null;
+        }
+        return BeanUtil.toBean(deviceData, com.zzyl.vo.DeviceDataVo.class);
     }
 
     @Override
@@ -38,8 +46,13 @@ public class DeviceDataServiceImpl implements DeviceDataService {
         DeviceData deviceData = BeanUtil.toBean(deviceDataDto, DeviceData.class);
         //从当前线程中获取用户数据
         String subject = UserThreadLocal.getSubject();
-        User user = JSON.parseObject(subject, User.class);
-        deviceData.setProcessor(user.getRealName());
+        // 修改点：未登录/上下文缺失时 subject 为空，直接 JSON.parseObject 会 NPE，做防空处理
+        if (cn.hutool.core.util.StrUtil.isNotBlank(subject)) {
+            User user = JSON.parseObject(subject, User.class);
+            if (user != null) {
+                deviceData.setProcessor(user.getRealName());
+            }
+        }
         deviceData.setStatus("3");
         deviceData.setId(id);
         deviceDataMapper.updateByPrimaryKeySelective(deviceData);

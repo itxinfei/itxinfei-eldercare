@@ -219,11 +219,15 @@
     </update>
 
     <!-- 修改点：原子增减预交款余额，避免并发充值/扣减时的丢失更新（读-改-写非原子问题）。
-         amount 为正充值、为负扣减；同时刷新 update_time。 -->
+         amount 为正充值、为负扣减；同时刷新 update_time。
+         注意：where 条件仅按 elder_id，若 balance 表存在同一 elder_id 多条记录（save 查-插竞态下可能出现），
+         不加 LIMIT 1 会导致一次更新影响多行、余额计算被放大。此处加 LIMIT 1 兜底，
+         根本治理需在 balance.elder_id 上建唯一索引（DDL），使 save 的"查-插"转为 INSERT ... ON DUPLICATE KEY UPDATE。 -->
     <update id="incrementPrepaid">
         update balance
         set prepaid_balance = prepaid_balance + #{amount,jdbcType=DECIMAL},
             update_time     = NOW()
         where elder_id = #{elderId,jdbcType=BIGINT}
+        LIMIT 1
     </update>
 </mapper>
