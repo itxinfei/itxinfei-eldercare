@@ -127,8 +127,12 @@
                 and data_state=#{postDto.dataState}
             </if>
             <!-- 修改点：数据权限过滤占位符，由 @DataScope 切面将部门隔离 SQL 注入到 postDto.params.dataScope。
-                 sys_post 表含 dept_no 列，注入的裸列 dept_no 可直接生效。1=1 保证无其它条件时 SQL 仍合法。 -->
-            and ${postDto.params.dataScope}
+                 sys_post 表含 dept_no 列，注入的裸列 dept_no 可直接生效。1=1 保证无其它条件时 SQL 仍合法。
+                 修复点：必须包裹 <if>，否则 admin/ALL 角色查询时 dataScope 为 null 渲染成 "and null"，
+                 导致整条 SQL 条件恒假、岗位列表返回空。 -->
+            <if test="postDto.params != null and postDto.params.dataScope != null and postDto.params.dataScope != ''">
+                and ${postDto.params.dataScope}
+            </if>
         </where>
         order by create_time desc
     </select>

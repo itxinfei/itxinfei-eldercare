@@ -377,7 +377,14 @@ public class AmqpClient implements ApplicationRunner {
             redisTemplate.opsForValue().set(aggCountkey, count + "", alertRule.getDataAggregationPeriod() * alertRule.getDuration(), TimeUnit.MINUTES);
 
             // 异常次数是否满足持续周期
-            if (count != alertRule.getDuration()) {
+            // 修改点：① getDuration() 为 null 时拆箱会 NPE，中断告警链；先判空给默认 1 次。
+            // ② 原用 count != duration 精确相等判断，若因并发/重启跳过恰好等于 duration 的那一次，
+            //    告警将永远不触发；改为 count < duration（持续中）才返回，达到阈值即告警。
+            Integer duration = alertRule.getDuration();
+            if (duration == null) {
+                duration = 1;
+            }
+            if (count < duration) {
                 // 异常 但不满足告警条件持续周期次数 则新增采样时间
                 redisTemplate.opsForValue().set(aggTimeKey, value.getTime() + "");
                 return;

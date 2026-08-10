@@ -167,3 +167,23 @@
 - **后端 P1**：`CommonPayFeignController` 退款/查询只校验登录态未校验"是否本人/本部门交易"，跨租户/跨部门仍可退款；`UserInterceptor` 用 `==` 比 Long 存在偶发越权；Redis 分布式锁 key 未含 `tradingChannel` 可能跨渠道互斥。
 - **后端 P2**：`UserController`/`ResourceController` 等大量写接口缺功能级权限注解（靠拦截器隐式登录，无 @RequiresPermissions 等价物）；`exportCheckIn` 拼接列名 SQL 注入风险；`/user/refresh` 白名单可能被刷 JWT。
 - **前端历史 TS 错误**：`enterQuit/enter/details.vue`、`synergy/apply/details.vue`、`api/customer.ts`、`utils/index.ts`（`value === NaN` 永远 false 告警、多余字段）等 vue-tsc 报错——均为历史债，不阻断 vite 运行构建，建议专项治理。
+
+## 第三十七批：待专项治理项核实与修复（用户"你继续"）
+对上轮"待专项治理"逐条核实，剔除误报、闭环真实缺陷。
+
+### 核实结论（重要更正）
+- **"Long `==` 比较越权"：误报，已排除**。全后端搜索所有 `getId() == x` / `userId == x` 模式，归属判断处均用 `.equals()`（如 `OrderServiceImpl.assertOwnedByCurrentMember`/`RetreatServiceImpl`/`LeaveServiceImpl`/`CheckInServiceImpl`），无 Long 引用比较越权。
+- **"`exportCheckIn` 拼接列名 SQL 注入"：误报，不存在**。全仓库搜索 `order by ${}`/`like '%${}%'`/列名 `${}`/拼接 userId 进 SQL 均 0 命中；`${}` 仅 5 处且全部是 `params.dataScope` 数据权限占位符（值来自 `DataScopeAspect` 注入，非前端输入）。
+- **`UserInterceptor` 用 `==` 比 Long**：误报。该拦截器用 JWT 解析 `userId`（Long），不存在双 Long `==` 比较。
+- **`CommonPayFeignController` 退款跨租户仍可退**：该接口是内部 feign 调用（调用方已鉴权），保持上轮已加的登录校验，不引入跨模块查 Order 依赖；归属校验在 web 层 `OrderController` 入口闭环。
+
+### 本轮真实修复（4 项）
+- **P1 数据权限 SQL `and null` 致岗位列表空** `zzyl-security/.../mapper/PostMapper.xml` `selectPage`：`and ${postDto.params.dataScope}` 无 `<if>` 包裹（UserMapper 同类已修，此遗漏）→ 加 `<if test="postDto.params != null and ...dataScope != null and != ''">` 包裹，与 UserMapper/LeaveMapper 一致。
+- **P0 管理端退款无登录+无归属校验** `zzyl-web/.../controller/OrderController.refundTrading`（`/orders/refund`）：此前既无登录校验也无归属校验，任意用户可退任意单。已加：① `getMgtUserId()==null` 抛未登录；② `orderMapper.selectByPrimaryKey(productOrderNo)` 订单存在性校验；③ 归属校验：超管(isAdmin)放行，非超管仅能退自己创建的订单（`mgtUserId.equals(order.getCreateBy())`），阻断水平越权。注入 `OrderMapper` 与 `DataScopeAuthHelper`，并删除冗余旧构造器避免双 `@Autowired` 构造器冲突。
+- **P2 `AmqpClient` 告警持续周期判断缺陷** `zzyl-service/.../job/AmqpClient.java:380`：① `alertRule.getDuration()` 为 null 时拆箱抛 NPE 中断告警链 → 先判空给默认 1；② 原 `count != duration` 精确相等判断，并发/重启跳过恰好等于 duration 的那一次则告警永不触发 → 改为 `count < duration`（持续中才返回，达阈值即告警）。
+- 验证：`mvn ... clean install -DskipTests` 6 模块 **BUILD SUCCESS**。
+
+### 仍待专项治理（确认真实、留待后续）
+- **后端 P0/P1**：`CommonPayFeignController.refundTrading` 仅校验登录、未校验"退款单是否属于当前用户/部门"（内部 feign，调用方已鉴权，风险较低，优先级降）；退款 Redis 分布式锁 key 未含 `tradingChannel` 可能跨渠道互斥；`/user/refresh` 白名单可能被刷 JWT（建议加频率限制）。
+- **后端 P2**：`UserController`/`ResourceController` 等写接口缺功能级权限注解（靠拦截器隐式登录）。
+- **前端历史 TS 错误**：`enterQuit/enter/details.vue`、`synergy/apply/details.vue`、`api/customer.ts`、`utils/index.ts` 等 vue-tsc 报错——均为历史债，不阻断 vite 运行构建，建议专项治理。

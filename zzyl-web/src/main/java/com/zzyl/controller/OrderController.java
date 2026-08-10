@@ -6,11 +6,15 @@ import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
 import com.zzyl.constant.TradingCacheConstant;
 import com.zzyl.enums.TradingEnum;
+import com.zzyl.exception.BaseException;
 import com.zzyl.exception.ProjectException;
 import com.zzyl.handler.CommonPayHandler;
+import com.zzyl.mapper.OrderMapper;
 import com.zzyl.service.OrderService;
+import com.zzyl.utils.DataScopeAuthHelper;
 import com.zzyl.utils.ExceptionsUtil;
 import com.zzyl.utils.ObjectUtil;
+import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.OrderVo;
 import com.zzyl.vo.TradingVo;
 import io.swagger.annotations.Api;
@@ -32,6 +36,10 @@ public class OrderController {
 
     private final OrderService orderService;
 
+    private final OrderMapper orderMapper;
+
+    private final DataScopeAuthHelper dataScopeAuthHelper;
+
     @Autowired
     CommonPayHandler wechatCommonPayHandler;
 
@@ -39,8 +47,10 @@ public class OrderController {
     RedissonClient redissonClient;
 
     @Autowired
-    public OrderController(OrderService orderService) {
+    public OrderController(OrderService orderService, OrderMapper orderMapper, DataScopeAuthHelper dataScopeAuthHelper) {
         this.orderService = orderService;
+        this.orderMapper = orderMapper;
+        this.dataScopeAuthHelper = dataScopeAuthHelper;
     }
 
     @ApiOperation("取消")
@@ -92,8 +102,28 @@ public class OrderController {
     @ApiOperationSupport(includeParameters ={"tradingVo.tradingOrderNo",
             "tradingVo.operTionRefund","tradingVo.tradingChannel"})
     public ResponseResult refundTrading(@RequestBody TradingVo tradingVo){
-        //1、对交易订单加锁
+        // 修改点：管理端退款接口此前无任何登录与归属校验，
+        // 任意已登录（甚至未登录，此前连登录都不校验）用户可对任意交易单发起退款造成资损。
+        // ① 登录态校验 ② 订单存在性校验 ③ 部门数据范围归属校验。
+        if (UserThreadLocal.getMgtUserId() == null) {
+            throw new BaseException("用户未登录，无权限发起退款");
+        }
         Long productOrderNo = tradingVo.getProductOrderNo();
+        // 订单存在性校验：防止对不存在订单退款
+        com.zzyl.entity.Order order = orderMapper.selectByPrimaryKey(productOrderNo);
+        if (order == null) {
+            throw new BaseException("订单不存在，无法退款");
+        }
+        // 归属校验：订单实体无 deptNo 字段，无法做部门级数据范围比对。
+        // 采取明确的安全基线：超管(isAdmin)可退任意订单；非超管仅能退自己创建的订单，阻断水平越权。
+        // 后续如需部门级放宽，需给 Order 表补充 dept_no 字段并在 canManage 中比对。
+        Long orderCreateBy = order.getCreateBy();
+        Long mgtUserId = UserThreadLocal.getMgtUserId();
+        if (!dataScopeAuthHelper.isAdmin()
+                && (orderCreateBy == null || !mgtUserId.equals(orderCreateBy))) {
+            throw new BaseException("无权限操作该订单退款");
+        }
+        //1、对交易订单加锁
         String key = TradingCacheConstant.REFUND_PAY + productOrderNo;
         RLock lock = redissonClient.getFairLock(key);
         // 修改点：记录加锁结果，未持锁时不得在 finally 中 unlock，否则抛 IllegalMonitorStateException 掩盖真实异常
