@@ -74,7 +74,8 @@
 	// 切换事件
 	const changeTab = (item, index) => {
 		let routes = getCurrentPages(); // 获取当前打开过的页面路由数组
-		let curRoute = routes[routes.length - 1].route //获取当前页面路由
+		// 修改点：getCurrentPages() 可能返回空数组（页面栈未就绪），加判空避免 routes[-1] 为 undefined 抛异常
+		let curRoute = (routes && routes.length > 0) ? routes[routes.length - 1].route : '' //获取当前页面路由
 		if (item.text !== '') {
 			currentPage.value = index;
 			

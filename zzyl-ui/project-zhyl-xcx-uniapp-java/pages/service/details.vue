@@ -106,7 +106,9 @@
 	const users = store.state.user; //获取存储数据
 	const token = uni.getStorageSync('token')
 	const routes = getCurrentPages(); // 获取当前打开过的页面路由数组
-	const curRoute = routes[routes.length - 1].route //获取当前页面路由
+	// 修改点：页面初始化阶段当前页可能尚未压入页面栈，getCurrentPages() 可能返回空数组，
+	// 直接 routes[-1].route 会抛异常导致整页白屏；加可选链+兜底。
+	const curRoute = (routes && routes.length > 0) ? routes[routes.length - 1].route : '' //获取当前页面路由
 	const baseData = ref({}); //列表数据
 	const formData = ref({}); //表单数据
 	const netStatus = ref(true) //判断有无网

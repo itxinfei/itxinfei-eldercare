@@ -17,6 +17,9 @@ import { AxiosCanceler } from './AxiosCancel'
 import { AxiosRequestConfigRetry, RequestOptions, Result } from '@/types/axios'
 import { getUrlParams, uuid } from '@/utils/index'
 import { TOKEN_NAME } from '@/config/global'
+
+// 修改点：并发 401 去重标志，避免同一时刻多个接口同时 401 时重复弹窗、重复跳登录
+let redirectingToLogin = false
 // Axios模块
 export class VAxios {
   // axios句柄
@@ -240,6 +243,22 @@ export class VAxios {
             })
             try {
               const { data, status }: any = res
+              if (status === 401) {
+                // 修改点：原实现未处理 401，token 失效后仅弹 toast、页面卡死且每个接口弹一次。
+                // 现清理本地登录态并跳转登录页；用模块级标志对并发 401 去重，只弹一次提示。
+                localStorage.removeItem(TOKEN_NAME)
+                if (!redirectingToLogin) {
+                  redirectingToLogin = true
+                  MessagePlugin.error('登录已失效，请重新登录')
+                  router.push('/login')
+                  setTimeout(() => {
+                    redirectingToLogin = false
+                  }, 1500)
+                }
+                // 401 视为鉴权失败，reject 而非 resolve，避免业务回调拿到错误响应继续运行
+                reject(new Error(data?.msg || '未授权'))
+                return
+              }
               if (status === 403) {
                 localStorage.removeItem(TOKEN_NAME)
                 const confirmDialog = DialogPlugin.confirm({

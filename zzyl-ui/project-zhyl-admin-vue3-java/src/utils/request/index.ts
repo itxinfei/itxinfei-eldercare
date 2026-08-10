@@ -11,6 +11,9 @@ const env = import.meta.env.MODE || 'development'
 // 如果是mock模式 或 没启用直连代理 就不配置host 会走本地Mock拦截 或 Vite 代理
 const host = env === 'mock' || !proxy.isRequestProxy ? '' : proxy[env].host
 
+// 修改点：并发跳转登录去重标志（与 Axios.ts 中的 redirectingToLogin 同职责，避免重复导航告警）
+let requestRedirecting = false
+
 // 数据处理，方便区分多种处理方式
 const transform: AxiosTransform = {
   // 处理请求数据。如果数据不是预期格式，可直接抛出错误
@@ -123,16 +126,30 @@ const transform: AxiosTransform = {
   // 请求拦截器处理
   requestInterceptors: (config, options) => {
     const user = JSON.parse(localStorage.getItem('user') || '{}')
-    // 修改点：前端 token 过期兜底校验。后端 JWT/Redis TTL 为 3 天，
-    // 前端在登录时记录 tokenExpireAt，过期则清理本地登录态并跳转登录页，避免携带失效 token 请求。
+    // 修改点：前端 token 过期/缺失兜底校验。原实现只 push('/login') 但仍 return config 让请求照常发出
+    // （带空 Authorization 头），后端返回 401 后无人处理。现改为直接中断请求（Promise.reject），
+    // 并由模块级标志对并发跳转去重，避免大量 NavigationDuplicated 告警。
     if (user && user.tokenExpireAt && Date.now() > user.tokenExpireAt) {
       localStorage.removeItem('user')
-      router.push('/login')
-      return config
+      if (!requestRedirecting) {
+        requestRedirecting = true
+        router.push('/login')
+        setTimeout(() => {
+          requestRedirecting = false
+        }, 1500)
+      }
+      return Promise.reject(new Error('token expired'))
     }
-    // 若没有token则返回登录页面
+    // 若没有token则返回登录页面并中断请求
     if (!user || !user.token) {
-      router.push('/login')
+      if (!requestRedirecting) {
+        requestRedirecting = true
+        router.push('/login')
+        setTimeout(() => {
+          requestRedirecting = false
+        }, 1500)
+      }
+      return Promise.reject(new Error('no token'))
     }
     let token = ''
     if (user) token = user.token

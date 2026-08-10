@@ -4,8 +4,10 @@ const whiteList = [
 	'/pages/index/index',
 	'/pages/my/index'
 ]
-let token = uni.getStorageSync('token')//在这可以使用token,isLogin是登录成功后在本地存储登录标识
 function hasPermission (url) {
+    // 修改点：原实现在模块顶层读取一次 token 快照，登录后变量不更新、退出后仍是旧值，
+    // 导致页面级鉴权拦截完全失效。现改为每次调用时实时读取，保证登录态变化即时生效。
+    const token = uni.getStorageSync('token')
     if(whiteList.indexOf(url) !== -1 || token!=='') {
         return true
     }

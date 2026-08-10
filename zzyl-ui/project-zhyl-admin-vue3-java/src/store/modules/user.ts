@@ -52,9 +52,9 @@ export const useUserStore = defineStore('user', {
       this.userAvatar = data
     },
     async logout() {
+      // 修改点：TOKEN_NAME 已统一为 persist key 'user'，此处真正清除含 token 的本地登录态
       localStorage.removeItem(TOKEN_NAME)
-      this.token = ''
-      this.userInfo = { ...InitUserInfo }
+      this.$reset()
     },
     async removeToken() {
       this.token = ''
@@ -101,6 +101,12 @@ export const useUserStore = defineStore('user', {
   },
   persist: {
     afterRestore: (ctx) => {
+      // 修改点：恢复持久化状态时校验 token 前端过期时间，过期则重置（清除磁盘上的 token），
+      // 避免用户直接篡改 localStorage 中的 tokenExpireAt 绕过软过期、或 token 已过期仍被自动加载。
+      const expireAt = ctx.store.tokenExpireAt
+      if (expireAt && Date.now() > expireAt) {
+        ctx.store.$reset()
+      }
       if (ctx.store.roles && ctx.store.roles.length > 0) {
         const permissionStore = usePermissionStore()
         permissionStore.initRoutes(ctx.store.roles)

@@ -74,11 +74,11 @@ const permissionStore = usePermissionStore()
 // 登录loadding
 const loadSt = ref(false)
 // 登录基础设置
+// 修改点：移除硬编码的管理员账号与明文密码（原 password 为真实可用凭据，会打进 JS 生产包，任何人可登录）。
+// 默认值清空，账号密码由用户自行输入；演示账号如需保留，应通过 import.meta.env.VITE_DEMO_USER 仅 development 注入。
 const formData = ref({
-  // asdasdsa@qq.com
-  // fyz@qq.com
-  username: 'admin@qq.com',
-  password: '<REDACTED>...'
+  username: '',
+  password: ''
 })
 // 表单校验
 const formRules: Record<string, FormRule[]> = {
@@ -156,13 +156,16 @@ const onSubmit = async ({ validateResult }) => {
   }
 }
 // 触发自动登录
+// 修改点：原实现在「取消」勾选自动登录时反而把 ...formData.value（含明文密码）写入 localStorage，
+// 既逻辑相反又泄露凭据。现改为：勾选时仅缓存用户名+勾选状态（无密码）；取消时直接删除缓存。
 const handleChange = (e) => {
-  if (!e) {
-    const data = {
-      ...formData.value,
-      checkbox: e
-    }
-    localStorage.setItem('userdata', JSON.stringify(data))
+  if (e) {
+    localStorage.setItem(
+      'userdata',
+      JSON.stringify({ username: formData.value.username, checkbox: true })
+    )
+  } else {
+    localStorage.removeItem('userdata')
   }
 }
 const formataccount = (val: string) => {

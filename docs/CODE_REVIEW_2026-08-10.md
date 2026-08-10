@@ -196,3 +196,28 @@
 - ~~P2 性能项（护理任务批量生成未分页）~~ → **本轮已做**：`BillJob.createMothBillAndTaskJob` 原 `elderService.selectList()` 一次性全表载入所有在住老人再串行处理，老人数千时内存峰值高且单线程阻塞执行器；新增 `ElderService.selectListForJob(pageNum,pageSize)`（PageHelper 分页游标，复用 `selectList` 在住过滤 `status!=0 and 5>status`），`BillJob` 改为每批 200 游标循环，降低内存占用。账单月结无并发上限项：当前为单任务串行，暂以分页游标缓解，未引入多线程并发（避免护理任务重复派发的事务边界风险），标记为可接受。
 - 退款对账后余额回滚链路已闭环。
 
+### 6.8 续审查补强七（第三十五批 · 2026-08-10 第七轮 · 用户指令"先修 Java 和页面代码"）
+
+聚焦此前两轮子代理深挖出的、确定性强的高危缺陷（Java 业务 + 前端工程），修复 7 处（P0×3 / P1×4），全量 `clean install` BUILD SUCCESS，前端改动经人工静态复核（TS/Vue 局部逻辑替换，无新类型引入）。
+
+**Java（P0×2 / P1×1）**
+| 序 | 严重度 | 文件:行 | 问题 | 修复 |
+|----|--------|---------|------|------|
+| 1 | P0 | `ReservationServiceImpl.assertOwnedByCurrentMember` | 后台预约管理（deleteById/cancelReservation/findById）走 UserTokenIntercept 只填充 mgtUserId，getUserId() 恒 null，调用 `.equals()` 必 NPE，三个后台接口全 500 | 优先取 C 端 userId，null 时回退 mgtUserId；管理端（mgtUserId≠null）跳过 create_by 归属校验（管理员可管全部） |
+| 2 | P0 | `AlertRuleServiceImpl.updateAlertRule` | 完全忽略路径参数 `id`，用请求体 DTO.id 写入，攻击者可 PUT /alert-rule/update/1 + body{id:999} 越权改他人规则；body 不带 id 时 where id=null 静默失败 | 以路径参数 id 覆盖 body.id，URL 即权限边界（Controller 已正确传路径 id） |
+| 3 | P1 | `BillServiceImpl.cancelById` | 无账单状态校验、入参 id 查不到 NPE、直接用前端 DTO 全字段覆盖（可篡改金额/老人）；已支付账单被取消会资损+护理服务误作废 | 先查库，仅 UN_PAY 可取消；更新仅携带 id+目标状态，杜绝前端透传字段改写 |
+
+**前端（P1×3）**
+| 序 | 严重度 | 文件 | 问题 | 修复 |
+|----|--------|------|------|------|
+| 4 | P1 | `src/config/global.ts` | `TOKEN_NAME='czri'` 与 pinia 持久化 key（store id 'user' → localStorage['user']）不符，logout()/403 处理 removeItem('czri') 实际啥也没删，Token 永不失效 | 改为 `'user'`，与各清除逻辑一致 |
+| 5 | P1 | `src/pages/login/components/Login.vue` | 默认账号密码硬编码真实管理员凭据（打进生产包）；handleChange 在「取消」勾选时反而把含明文密码的 formData 写入 localStorage | 清空默认值（演示账号改由 VITE_DEMO_USER 仅 dev 注入）；handleChange 勾选只存用户名，取消时 removeItem |
+| 6 | P1 | `src/store/modules/user.ts` + `src/utils/request/Axios.ts` + `src/utils/request/index.ts` | 401 无处理、页面卡死；请求拦截器未登录/过期仍 return config 发请求（崩溃来源）；logout 仅清空字段未 $reset 清 token | user.ts logout 改 $reset 彻底清态 + afterRestore 校验 tokenExpireAt 过期则重置；Axios.ts 补 401（清态+跳登录+并发去重+reject）；request/index.ts 未登录/过期时 Promise.reject 中断请求 |
+
+**UniApp 小程序（P1×3）**
+| 序 | 严重度 | 文件 | 问题 | 修复 |
+|----|--------|------|------|------|
+| 7 | P1 | `utils/interceptor.js` `utils/request.js` `pages/service/details.vue` `components/Foot/index.vue` | ①token 模块顶层快照致鉴权失效；②401 先 resolve 后处理致白屏 + 500 提示被注释；③getCurrentPages() 未判空致白屏 | ①token 改函数内实时读取；②401 立即清态跳登录(reLaunch)+reject，恢复 500 统一 toast；③getCurrentPages 加判空兜底 |
+
+**仍待处理（非本次范围）**：DDL 两项唯一索引（用户已明确"先不管服务器"）、P2 其余性能项。
+

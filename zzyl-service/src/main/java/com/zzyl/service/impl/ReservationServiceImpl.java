@@ -138,10 +138,22 @@ public class ReservationServiceImpl implements ReservationService {
     /**
      * 校验指定预约是否由当前登录会员创建，不属于则抛出越权异常。
      * 预约通过 create_by 字段绑定创建会员 id。
+     * 修改点：原实现直接 UserThreadLocal.getUserId()，但后台路径（/reservation/**）走 UserTokenIntercept，
+     * 只填充 mgtUserId，getUserId() 恒为 null，导致后台 deleteById/cancelReservation/findById 必 NPE。
+     * 现改为：优先取 C 端会员 userId；为 null 时回退取管理端 mgtUserId；若处于管理端（mgtUserId != null）
+     * 则跳过 create_by 归属校验（管理员本应可管理全部预约，由后台权限体系管控）。
      * @param reservation 预约实体
      */
     private void assertOwnedByCurrentMember(Reservation reservation) {
         Long currentUserId = UserThreadLocal.getUserId();
+        Long mgtUserId = UserThreadLocal.getMgtUserId();
+        // 管理端调用：跳过会员归属校验（管理员可操作全部预约）
+        if (currentUserId == null && mgtUserId != null) {
+            return;
+        }
+        if (currentUserId == null) {
+            throw new BaseException("未获取到登录用户信息");
+        }
         if (!currentUserId.equals(reservation.getCreateBy())) {
             throw new BaseException("无权操作该预约");
         }

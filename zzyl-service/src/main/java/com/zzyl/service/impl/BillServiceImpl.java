@@ -404,11 +404,21 @@ public class BillServiceImpl implements BillService {
 
     @Override
     public int cancelById(BillDto billDto) {
-        Bill bill = BeanUtil.toBean(billDto, Bill.class);
-        bill.setTransactionStatus(2);
-        Bill bill1 = billMapper.selectByPrimaryKey(bill.getId());
-        nursingTaskMapper.updateByBillNoSelective(Lists.newArrayList(bill1.getBillNo()));
-        return billMapper.updateByPrimaryKey(bill);
+        // 修改点：原实现对账单状态无校验、入参 id 查不到时 NPE、且直接用前端 DTO 全字段覆盖（可被篡改金额/老人）。
+        // 修复：先查库，仅「未支付(UN_PAY)」账单可取消；已支付/已关闭的账单取消会造成资损与护理服务误作废；
+        // 更新仅携带 id 与目标状态，杜绝前端透传字段改写。
+        Bill exist = billMapper.selectByPrimaryKey(billDto.getId());
+        if (ObjectUtil.isEmpty(exist)) {
+            throw new BaseException("账单不存在");
+        }
+        if (!BillStatus.UN_PAY.getOrdinal().equals(exist.getTransactionStatus())) {
+            throw new BaseException("仅未支付账单可取消");
+        }
+        nursingTaskMapper.updateByBillNoSelective(Lists.newArrayList(exist.getBillNo()));
+        Bill cancelBill = new Bill();
+        cancelBill.setId(exist.getId());
+        cancelBill.setTransactionStatus(BillStatus.CLOSE.getOrdinal());
+        return billMapper.updateByPrimaryKey(cancelBill);
     }
 
     /**

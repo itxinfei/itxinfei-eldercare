@@ -42,9 +42,12 @@ export function request({
 				if (data.code == 0 || data.code == 200) {	
 					resolve(res.data)
 				} else {
-					
-					resolve(res.data)
-					handleError(res, resolve, url)
+					// 修改点：原实现先 resolve(res.data) 再 handleError，Promise 已 settle，
+					// 业务回调拿到错误响应继续跑导致小程序白屏；且 401 跳转延迟 1s、500 分支被注释无提示。
+					// 现改为：先 handleError（401 清 token 并立即跳登录、500/其他统一 toast），再 reject 错误响应，
+					// 让业务侧 .catch 捕获，避免用错误数据继续渲染。
+					handleError(res, reject, url)
+					reject(res.data)
 				}
 			},
 			fail: (err) => {
@@ -58,41 +61,30 @@ export function request({
 
 		})
 	})
-	const handleError = (error, resolve, url) => {
+	const handleError = (error, reject, url) => {
 		var errorCode = error.data.code;
 		if (errorCode == 401) {
+			// 修改点：401 立即清登录态并跳转登录页，去除原 1s 延迟（延迟期间业务回调已用错误响应渲染导致白屏）
 			uni.removeStorageSync('token');
 			uni.removeStorageSync('nickName')
 			if (!notToLoginApiUrl.includes(url)) {
-				setTimeout(() => {
-					uni.navigateTo({
-						url: '/pages/login/index'
-					});
-				}, 1000)
+				uni.reLaunch({
+					url: '/pages/login/index'
+				});
 			}
-
 		} else if (errorCode == 500) {
-			if (uni.getStorageSync("token") == "") {
-				// uni.showToast({
-				// 	title: "请先登录",
-				// 	icon: "none",
-				// 	duration: 2000,
-				// 	success: () => {
-
-				// 	},
-				// 	fail: () => {
-
-				// 	}
-				// });
-			} else {
-				// uni.showToast({
-				// 	title: error.data.error.message + "",
-				// 	icon: "none",
-				// 	duration: 3000
-				// });
-			}
+			// 修改点：恢复 500 统一错误提示（原分支被整段注释，服务器异常时用户无任何反馈）
+			uni.showToast({
+				title: (error.data && error.data.msg) ? error.data.msg : '服务器异常，请稍后重试',
+				icon: 'none',
+				duration: 3000
+			});
 		} else {
-			resolve(error)
+			uni.showToast({
+				title: (error.data && error.data.msg) ? error.data.msg : '请求失败',
+				icon: 'none',
+				duration: 2000
+			});
 		}
 	}
 	return requestRes

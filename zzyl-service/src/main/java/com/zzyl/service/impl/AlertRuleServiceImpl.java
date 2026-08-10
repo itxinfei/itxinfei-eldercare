@@ -38,7 +38,11 @@ public class AlertRuleServiceImpl implements AlertRuleService {
 
     @Override
     public void updateAlertRule(Long id, AlertRuleDto alertRuleDto) {
+        // 修改点：原实现完全未使用路径参数 id，实际写入的 id 来自请求体 AlertRuleDto.id（继承自 BaseDto），
+        // 导致攻击者可借 PUT /alert-rule/update/1 + body {"id":999} 越权改他人规则；body 不带 id 时则 where id=null 静默失败。
+        // 现以路径参数为准覆盖 body 的 id，保证"URL 即权限边界"。
         AlertRule alertRule = BeanUtil.toBean(alertRuleDto, AlertRule.class);
+        alertRule.setId(id);
         alertRule.setProductId(alertRuleDto.getProductKey());
         alertRule.setRelatedDevice(alertRuleDto.getDeviceId());
         alertRuleMapper.updateByPrimaryKeySelective(alertRule);
