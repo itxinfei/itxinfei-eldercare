@@ -157,3 +157,41 @@
 
 **仍需迭代项**：会员注册 openid 幂等（并发重复注册）、`refundJob` 分片键用 `getRefundNo()`（与 `tradingJob` 用 `tradingOrderNo` 不同，需确认 refundNo 为数值型且分布均匀）、P2 性能项仍未处理。
 
+### 6.5 续审查补强三（第三十批 · 2026-08-10 第四轮）
+
+聚焦余额资损并发与设备管理，发现并修复 2 处（P1×2），全量 `clean install` BUILD SUCCESS。
+
+| 序 | 严重度 | 文件:行 | 问题 | 修复 |
+|----|--------|---------|------|------|
+| 1 | P1 | `BalanceMapper.xml` incrementPrepaid | `WHERE elder_id=?` 无 `LIMIT 1`，配合 `BalanceServiceImpl.save` 的"查-插"非原子竞态，并发同一老人可能产生多条 `balance` 记录，一次充值/扣减会同时更新多行导致余额被放大 | 加 `LIMIT 1` 兜底（**根治需在 `balance.elder_id` 建唯一索引**，DDL 待用户授权） |
+| 2 | P1 | `DeviceDataServiceImpl.java` updateDeviceData/createDeviceData/readDeviceData | `updateDeviceData` 从 `UserThreadLocal.getSubject()` 直接 `JSON.parseObject` 未判空，未登录/上下文缺失时 NPE；`createDeviceData` 入参 null 未防御；`readDeviceData` 先转 Vo 再判空 | 统一加防空：`getSubject()` 非空才设 processor；`createDeviceData` 入参 null 早返回；`readDeviceData` 先 `selectByPrimaryKey` 判空再转 Vo |
+
+**根因归类**：余额并发放大是"读-改-写"非原子 + 无唯一约束的典型后果；设备接口 NPE 是 ThreadLocal 上下文缺失路径未防御。
+
+### 6.6 续审查补强四（第三十一批 · 2026-08-10 第五轮）
+
+聚焦 C 端设备属性越权，发现并修复 1 处（P1×1）。
+
+| 序 | 严重度 | 文件:行 | 问题 | 修复 |
+|----|--------|---------|------|------|
+| 1 | P1 | `CustomerUserController.java:QueryDevicePropertyStatus` | 原仅 `existByDeviceName` 校验"设备是否存在"，**不校验设备是否绑定当前会员家人**，任意登录会员可查询全机构任意设备的实时属性（在线状态/体征），属越权探测 | 复用 `assertDeviceAccessible(deviceName)` 统一做"设备必须绑定当前会员家人"的归属校验 |
+
+附：续审查确认 `ReservationServiceImpl.cancelReservation/deleteById/findById/findAll/findByPage` 与 `ContractServiceImpl.selectByPage` 均已加归属/会员过滤，C 端合同与预约的 IDOR 已闭环。
+
+### 6.7 续审查补强五（第三十二批 · 2026-08-10 第六轮）
+
+深挖"退款对账后余额回滚链路"与"IoT 设备上报消费端"，发现并修复 3 处（P0×1 / P1×2）。
+
+| 序 | 严重度 | 文件:行 | 问题 | 修复 |
+|----|--------|---------|------|------|
+| 1 | P0 | `BillServiceImpl.java:refundOrder` | 线上退款只把账单置 `CLOSE`，**不回滚预交款余额**。账单 `createMonthBill` 中若用预交款抵扣（`prepaidAmount>0`），用户退款后这部分钱既没退微信也没退回余额，直接被吞，造成资损与对账不一致 | 退款时对含预交款抵扣的 `PAY` 态账单原子 `balanceService.incrementPrepaid(elderId, prepaidAmount)` 加回余额；整方法加 `@Transactional(rollbackFor)` 保证"关账单+回滚余额"原子；回调重复推送时 `toRefund` 为空直接 return，天然幂等不重复加回 |
+| 2 | P1 | `AmqpClient.java:processMessage` | 设备不存在（`deviceMapper.selectByDeviceIds` 为空）时直接 `return` 未 `acknowledge()`，配合 `CLIENT_ACKNOWLEDGE` 模式消息永不被确认，Broker 无限重投，占用消费线程形成死循环 | `return` 前显式 `message.acknowledge()` 丢弃脏数据/已删除设备的消息 |
+| 3 | P1 | `AmqpClient.java:messageListener` | `executorService.submit(() -> processMessage(message))` 跨线程处理，但 `message.acknowledge()` 必须在与消费相同的 session 线程调用，跨线程 ack 会抛 `IllegalStateException` 或未定义行为，且无法可靠重投 | 去掉线程池 submit，改为同步 `processMessage(message)`（内部仅 DB/Redis 写入，耗时可控），保证 ack 语义正确 |
+
+**根因归类**：第 1 项是"付款路径扣减预交款、退款路径漏回滚"的对称性缺失（资损）；第 2/3 项是消息消费端 ack 语义错误（死循环重投 + 跨线程 ack 隐患）。
+
+**仍需迭代项**：
+- `balance.elder_id` 唯一索引 DDL（根治并发双记录放大，当前仅 `LIMIT 1` 兜底）。
+- 退款对账后余额回滚链路已闭环；P2 性能项（护理任务批量生成未分页、账单月结无并发上限）仍待第三批迭代。
+- 会员注册 openid 幂等（并发重复注册）仍未处理。
+

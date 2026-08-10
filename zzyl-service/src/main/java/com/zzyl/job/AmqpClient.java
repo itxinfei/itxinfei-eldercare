@@ -141,10 +141,12 @@ public class AmqpClient implements ApplicationRunner {
 
     private MessageListener messageListener = message -> {
         try {
-            //异步处理收到的消息，确保onMessage函数里没有耗时逻辑
-            executorService.submit(() -> processMessage(message));
+            // 修改点：CLIENT_ACKNOWLEDGE 模式下 message.acknowledge() 必须在与消费相同的 session 线程调用，
+            // 提交到线程池异步处理会导致跨线程 ack（IllegalStateException / 未定义行为）且无法可靠重投。
+            // 改为同步处理（processMessage 内仅做 DB/Redis 写入，耗时可控），保证 ack 语义正确。
+            processMessage(message);
         } catch (Exception e) {
-            logger.error("submit task occurs exception ", e);
+            logger.error("processMessage occurs exception ", e);
         }
     };
 
@@ -179,7 +181,10 @@ public class AmqpClient implements ApplicationRunner {
             Content c = JSONUtil.toBean(content, Content.class);
             List<DeviceVo> devices = deviceMapper.selectByDeviceIds(Lists.newArrayList(c.getIotId()));
             if (ObjectUtil.isEmpty(devices)) {
-                logger.error("设备不存在" + c.getIotId());
+                // 修改点：iotId 在本地设备表查不到（脏数据/设备已删除）时直接 ack 丢弃，
+                // 否则 CLIENT_ACKNOWLEDGE 模式下消息永不被确认，Broker 会无限重投，占用消费线程形成死循环。
+                logger.warn("设备不存在，丢弃消息, iotId={}", c.getIotId());
+                message.acknowledge();
                 return;
             }
             DeviceVo device = devices.get(0);

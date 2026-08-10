@@ -1140,6 +1140,9 @@ public class BillServiceImpl implements BillService {
      * 线上退款
      * @param tradingOrderNos 交易号
      */
+    // 修改点：补充事务，保证「账单置 CLOSE」与「预交款余额回滚」原子提交，避免只关账单不退余额造成资损，
+    // 或只回滚余额未关账单导致对账不一致。
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public void refundOrder(List<Long> tradingOrderNos) {
         // 修改点：微信退款回调会重复推送（同笔退款多次通知），原实现无脑将所有账单置 CLOSE，
@@ -1153,6 +1156,20 @@ public class BillServiceImpl implements BillService {
                 .collect(Collectors.toList());
         if (CollUtil.isEmpty(toRefund)) {
             return;
+        }
+        // 修改点：退款时若账单当初用预交款抵扣过（prepaidAmount > 0），需将这部分预交款原子加回余额，
+        // 否则用户退款后预交款被吞（既退了微信又没退预交款），造成资损与对账不一致。
+        // 注意：仅 PAY 态账单会进入此处，回调重复推送时 toRefund 为空直接 return，故每笔预交款只回滚一次，天然幂等。
+        for (Bill bill : bills) {
+            if (!BillStatus.PAY.getOrdinal().equals(bill.getTransactionStatus())) {
+                continue;
+            }
+            BigDecimal prepaidAmount = nullToZero(bill.getPrepaidAmount());
+            if (prepaidAmount.compareTo(BigDecimal.ZERO) > 0) {
+                balanceService.incrementPrepaid(bill.getElderId(), prepaidAmount);
+                log.info("退款回滚预交款余额：elderId={}, tradingOrderNo={}, amount={}",
+                        bill.getElderId(), bill.getTradingOrderNo(), prepaidAmount);
+            }
         }
         billMapper.obatchUpdateByTradingOrderNoSelective(toRefund, BillStatus.CLOSE.getOrdinal(), new BigDecimal(0));
     }
