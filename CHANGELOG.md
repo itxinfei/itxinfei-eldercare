@@ -2,6 +2,8 @@
 
 > 格式：日期 | 模块 | 更新内容 | 开发者
 
+2026-08-10 | 全项目缺陷全量修复（第三十一批·续审查补强四） | 修复（承接前批，聚焦 C 端设备属性越权，全量 clean install BUILD SUCCESS）：①设备属性直查越权（P1）：CustomerUserController.QueryDevicePropertyStatus 原仅校验"设备是否存在"(existByDeviceName)，不校验设备是否绑定当前会员家人，任意登录会员可查询全机构任意设备的实时属性（在线状态/体征），属越权探测；现复用 assertDeviceAccessible 统一做"设备必须绑定当前会员家人"的归属校验。附：续审查确认 ReservationServiceImpl.cancelReservation/deleteById/findById/findAll/findByPage 与 ContractServiceImpl.selectByPage 均已在前批加归属/会员过滤，C 端合同与预约的 IDOR 已闭环 | AI
+
 2026-08-10 | 全项目缺陷全量修复（第三十批·续审查补强三） | 修复（承接前批，聚焦余额资损并发与设备管理，全量 clean install BUILD SUCCESS）：①余额并发放大（P1）：BalanceMapper.incrementPrepaid 原按 elder_id 更新无 LIMIT 1，配合 BalanceServiceImpl.save 的"查-插"非原子竞态，并发同一老人可能产生多条 balance 记录，一次充值/扣减会同时更新多行导致余额计算被放大；现加 LIMIT 1 兜底（根治需在 balance.elder_id 建唯一索引，DDL 待授权）；②设备数据接口空指针（P1）：DeviceDataServiceImpl.updateDeviceData 原从 UserThreadLocal.getSubject() 直接 JSON.parseObject 未判空，未登录/上下文缺失时 NPE；现加防空且仅在 subject 非空时设置 processor；createDeviceData 加 null 入参防御；readDeviceData 加 selectByPrimaryKey 空防御 | AI
 
 2026-08-10 | 全项目缺陷全量修复（第二十九批·续审查补强二） | 修复（承接第二十七/二十八批，针对会员安全与调度链路续审查，全量 clean install BUILD SUCCESS）：①会员登录幽灵用户漏洞（P0）：MemberServiceImpl.login 原在微信手机号获取失败/返回空时静默放行，新用户因不进入 save 分支致 member.getId() 为 null，写入 token 的 userId 为 null，导致所有基于 UserThreadLocal 的家属归属校验（ElderOwnershipGuard 等）全部失效、越权防护形同虚设；现改为手机号获取失败即拒绝登录、新用户先 save 拿回自增 id 再按需更新手机号、登录前强制校验 id 非空、JWT_USERNAME 防空；②退款调度分片错配（P1）：TradeJob.refundJob 原用 @Scheduled 每分钟触发却依赖 XxlJobHelper 分片参数，@Scheduled 模式下分片参数恒为 0/1，多执行器实例全量重复处理退款单（重复查询+重复通知），现改为 @XxlJob("refundJob") 接入 xxl-job 分片广播与 tradingJob 调度体系一致，并补 queryRefundTrading 返回 null 防御 | AI

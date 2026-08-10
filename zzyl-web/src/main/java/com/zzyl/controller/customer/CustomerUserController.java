@@ -122,10 +122,13 @@ public class CustomerUserController extends BaseController {
     @PostMapping("/QueryDevicePropertyStatus")
     @ApiOperation(value = "查询指定设备的状态", notes = "查询指定设备的状态")
     public ResponseResult<QueryDevicePropertyStatusResponseBody.QueryDevicePropertyStatusResponseBodyData> QueryDevicePropertyStatus(@RequestBody QueryDevicePropertyStatusRequest request) throws Exception {
-        // 修改点：校验设备归属本机构，防止查询未知设备产生阿里云无效调用与信息泄露
+        // 修改点：设备属性直查接口原仅校验"设备是否存在"（existByDeviceName），不校验设备是否绑定当前会员家人，
+        // 任意登录会员可查询全机构任意设备的实时属性（在线状态/体征），属越权探测。
+        // 现复用 assertDeviceAccessible 统一做"设备必须绑定在当前会员的家人身上"的归属校验。
         if (request.getDeviceName() == null || !deviceMapper.existByDeviceName(request.getDeviceName())) {
             throw new BaseException("设备不存在或无权限查询");
         }
+        assertDeviceAccessible(request.getDeviceName());
         request.setIotInstanceId(iotInstanceId);
         QueryDevicePropertyStatusResponse deviceStatus = client.queryDevicePropertyStatus(request);
         return ResponseResult.success(deviceStatus.getBody().getData());
