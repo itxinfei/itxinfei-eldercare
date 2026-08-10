@@ -158,7 +158,8 @@ const emit: Function = defineEmits(['handleClose', 'addUserDeta'])
 // 表单数据
 const formVisible = ref(false)
 // 表单数据
-const formData = ref({
+// 修改点：原 ref({...}) 推断类型不含 id 字段，访问 formData.value.id 报 TS2339，桥接 any
+const formData = ref<any>({
   realName: '', // 用户账号
   mobile: '', // 手机
   deptNo: '', // 部门Id
@@ -280,7 +281,8 @@ watch(
     formData.value.sex = props.data.sex
     formData.value.dataState = props.data.dataState
     formData.value.roleVoIds = props.data.roleVoIds
-    formData.value.id = props.data.id
+    // 修改点：props.data 类型未含 id 字段，桥接 any 访问
+    formData.value.id = (props.data as any).id
     await getPostsList(formData.value.deptNo)
     formData.value.postNo = props.data.postNo
     originEmail.value = props.data.email

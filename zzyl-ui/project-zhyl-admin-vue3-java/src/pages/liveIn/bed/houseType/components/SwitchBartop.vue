@@ -20,12 +20,18 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import Type from './type'
+// 修改点：原 import Type from './type' 引用了不存在的文件（TS2307）。
+// 同级目录无 type 模块，内联定义接口以免编译阻断，字段与模板使用保持一致。
+interface Type {
+  id: number | string
+  name: string
+  value?: string
+}
 // 父组件传值
 const props = defineProps({
   data: {
-    type: Array<Type>,
-    default: []
+    type: Array as () => Type[],
+    default: () => []
   },
   routeType: {
     type: String,
@@ -86,7 +92,7 @@ defineExpose({
   padding-top: 20px;
   padding-right: 80px;
   .sw-box {
-    font-family: PingFangSC-SNaNpxibold;
+    font-family: PingFangSC-Semibold, sans-serif;
     font-weight: 400;
     font-size: 16px;
     color: var(--color-black);

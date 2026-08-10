@@ -71,8 +71,9 @@ onMounted(() => {
   const clientId = Math.random().toString(36).substr(2)
   // const env = import.meta.env.MODE || 'development'
   // socket.value = new WebSocket(`wss://zhyl-admin-t.itheima.net/ws/${clientId}`)
+  // 修改点：import.meta.env 类型未声明 VITE_APP_SOCKET_URL（全局 env.d.ts 合并未生效），桥接 any 访问
   socket.value = new WebSocket(
-    `${import.meta.env.VITE_APP_SOCKET_URL}/ws/${clientId}`
+    `${(import.meta.env as any).VITE_APP_SOCKET_URL}/ws/${clientId}`
   )
   socket.value.onmessage = (event) => {
     userStore.setUnusualFloorId(event.data)

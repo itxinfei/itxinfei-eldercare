@@ -10,7 +10,8 @@ import type {
 } from '@/api/model/serveModel'
 
 // 获取护理等级所有数据
-export function getLevelAllList(params) {
+// 修改点：为 params 提供默认空对象，兼容无参调用（原无默认值导致 L435 报 TS2554）
+export function getLevelAllList(params = {}) {
   return request.get<ListResult>({
     url: '/nursingLevel/listAll',
     params

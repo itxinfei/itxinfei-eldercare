@@ -199,9 +199,11 @@ const arrearageSum = computed(() => {
 })
 // 总计金额
 const moneySum = computed(() => {
-  let mSum = 0
+  // 修改点：decimalsReplenish 返回格式化字符串，mSum 放宽 any 避免 string 赋 number 报错（TS2322）
+  let mSum: any = 0
+  // 修改点：decimalsReplenish 期望 number，参与运算的 ref 可能为 string，统一转 number
   mSum = decimalsReplenish(
-    dueBackSum.value - arrearageSum.value + balanceSum.value
+    Number(dueBackSum.value) - Number(arrearageSum.value) + Number(balanceSum.value)
   )
   return mSum
 })

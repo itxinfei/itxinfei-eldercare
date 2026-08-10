@@ -2,17 +2,18 @@ import { request } from '@/utils/request'
 import type {
   ListResult,
   ListModel,
-  FormLevel,
-  CardListResult,
-  RefundList,
-  RefundListModel,
   ContractListResult,
   ContractListModel,
   TypesListResult,
   TypesListModel
 } from '@/api/model/liveInModel'
-import type { ProjecListModel, PlanListModel, ListArrangeResult } from '@/api/model/serveModel'
+import type { ProjecListModel, PlanListModel, ListArrangeResult, FormLevel } from '@/api/model/serveModel'
+import type { CardListResult } from '@/api/model/listModel'
+// 修改点：RefundListModel 来自 orderModel（liveInModel 未导出），修正导入源
+import type { RefundList, RefundListModel } from '@/api/model/orderModel'
 import type { FormFloor } from '@/api/model/liveInModel'
+// 修改点：补充 FormApply 类型导入（原缺失导致 TS2304 编译失败）
+import type { FormApply } from '@/api/model/checkInModel'
 
 // ========== 类型定义 ==========
 

@@ -69,7 +69,8 @@ const props = defineProps({
   }
 })
 // ------定义变量------
-const formData = ref({})
+// 修改点：ref({}) 推断为 Ref<{}>，桥接 any
+const formData = ref<any>({})
 const oldManName = ref('') // 老人姓名
 onMounted(() => {
   const data = props.baseData

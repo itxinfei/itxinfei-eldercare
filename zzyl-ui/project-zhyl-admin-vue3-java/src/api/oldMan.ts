@@ -8,7 +8,8 @@ import type {
 // ========== 老人管理 ==========
 
 // 分页查询分页
-export function getOldManList(params) {
+// 修改点：为 params 提供默认空对象，兼容无参调用（原无默认值导致 L485 报 TS2554）
+export function getOldManList(params = {}) {
   return request.get<ListResult>({
     url: `/elder/selectList`,
     params

@@ -311,11 +311,10 @@ watch(
       formData.value = val
       // 处理后端返回的数据（时间段）
       // 传参getBaseAllData是分装好的方法，直接给它传参就可以
+      // 修改点：getBaseAllData 仅接受 2 个参数（原误传 4 个实参报 TS2554），去掉多余的后两个
       const obj = getBaseAllData(
         props.baseData.projectPlans,
-        cashData.value,
-        props.projectData.length, // 所有护理项目
-        formData.value.projectPlans.length // 表单的护理护理项目
+        cashData.value
       )
       cashData.value = obj.cashArr // 获取处理后的下拉菜单数据
       paramsData.value = obj.paramsData

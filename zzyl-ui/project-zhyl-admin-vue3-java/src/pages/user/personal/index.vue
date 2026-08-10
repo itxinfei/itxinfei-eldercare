@@ -128,10 +128,12 @@ import { getpersonal, updatepersonal } from '@/api/user'
 import { validatePhone, validateIdentityNum } from '@/utils/validate'
 
 const userStore = useUserStore()
-const formData = ref({})
+// 修改点：原 ref({}) 推断为 Ref<{}>，访问子字段报 TS2339，桥接 any
+const formData = ref<any>({})
 const form = ref(null) // 表单
 const autoUpload = ref(true) // 是否在选择文件后自动发起请求上传文件
-const sizeLimit = ref({
+// 修改点：桥接 any，避免子字段类型推断失败
+const sizeLimit = ref<any>({
   size: 60,
   unit: 'MB',
   message: '图片大小超过60m，请重新上传'
@@ -139,13 +141,15 @@ const sizeLimit = ref({
 const isChick = ref(false) // 是否触发了保存按钮
 const router = useRouter() // 获取全局
 // 显示的图片
-const file = ref([
+// 修改点：原 ref([{url:''}]) 推断为 {url:string}[]，访问 .avatar/.response 等子字段报 TS2339，桥接 any[]
+const file = ref<any[]>([
   {
     url: ''
   }
 ])
 // 默认图片
-const files = ref([
+// 修改点：桥接 any[]
+const files = ref<any[]>([
   {
     url: 'https://yjy-oss-videos.oss-accelerate.aliyuncs.com/grzxhz.jpg'
   }
@@ -196,9 +200,10 @@ const updatepersonalData = () => {
         MessagePlugin.success('操作成功')
         userStore.setUserAvatar(parent)
         getpersonalData()
-        setTimeout(() => {
+        // 修改点：原 clearTimeout() 缺参数（TS2554），保存定时器句柄并传入
+        const timer = setTimeout(() => {
           isChick.value = false
-          clearTimeout()
+          clearTimeout(timer)
         }, 3000)
       }
     }
@@ -219,7 +224,8 @@ const beforeUpload = (file) => {
 }
 // 上传成功后触发。
 const handleSuccess = (params, val) => {
-  const avatar = params.response.data
+  // 修改点：upload 回调参数 params 类型不含 response，桥接 any 访问
+  const avatar = (params as any).response.data
   formData.value.avatar = avatar
   file.value[0].response.url = avatar
   file.value[0].url = avatar
@@ -236,7 +242,8 @@ onMounted(() => {
   getpersonalData()
 })
 // 校验
-const rules = ref({
+// 修改点：桥接 any，避免校验规则子字段类型推断失败
+const rules = ref<any>({
   realName: [
     {
       required: true,

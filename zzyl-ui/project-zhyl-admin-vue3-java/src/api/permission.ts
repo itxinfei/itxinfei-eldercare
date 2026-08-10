@@ -139,7 +139,8 @@ export function getUserList(params) {
   })
 }
 // 获取用户列表
-export function getAllUserList(params) {
+// 修改点：为 params 提供默认空对象，兼容无参调用（原无默认值导致 L195 报 TS2554）
+export function getAllUserList(params = {}) {
   return request.post<UserListResult>({
     url: `/user/list`,
     data: params

@@ -153,10 +153,13 @@ echarts.use([
   CanvasRenderer
 ])
 const dateData = ref(['今日', '本周', '本月'])
+// 修改点：模板 subtitle 引用了未定义的 currentMonth（TS2304），补定义为当前年月
+const currentMonth = ref(`${new Date().getFullYear()}-${new Date().getMonth() + 1}`)
 const active = ref(0)
 const store = useSettingStore()
 const tabActive = ref(0)
-const days = ref([])
+// 修改点：days 为当月天数（number），原 ref([]) 推断为 any[] 导致赋值/比较报 TS2322/TS2365，改为 number
+const days = ref(0)
 const chartColors = computed(() => store.chartColors)
 const startDate = ref()
 const endDate = ref()
@@ -167,7 +170,8 @@ let serveContainer: HTMLElement // 服务情况
 let monitorChart: echarts.ECharts
 const todayNumData = ref(TODAY_NUM_A) // 收益今日
 const weekNumData = ref(WEEK_NUM_A) // 收益周
-const monNumData = ref(MONTH_NUM_A) // 收益月
+// 修改点：MONTH_NUM_A/B/C 内部 incomeData/refundData 类型不一致（string[] vs number[]），桥接 any 兼容
+const monNumData = ref<any>(MONTH_NUM_A) // 收益月
 const todayEarningData = ref(TODAY_EARNING_NUM_A) // 入退今日
 const weekEarningData = ref(WEEK_EARNING_NUM_A) // 入退周
 const montyEarningData = ref(MONTH_EARNING_NUM_A) // 入退月

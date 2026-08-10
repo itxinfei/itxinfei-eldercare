@@ -154,7 +154,8 @@ const baseData = ref<Object | any>({
 const orderId = ref('')
 // 生命周期
 onMounted(() => {
-  orderId.value = route.query.id
+  // 修改点：route.query.id 类型为 string | string[]，赋值给 ref<string> 需收窄
+  orderId.value = route.query.id as string
   getBaseData()
 })
 // ------定义方法------

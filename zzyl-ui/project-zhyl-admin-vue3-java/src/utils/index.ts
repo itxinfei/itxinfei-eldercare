@@ -237,7 +237,8 @@ function routerForm(data, tag?: string, par?: string, parentData?: any) {
     path: '',
     name: '',
     redirect: undefined,
-    meta: { title: '', icon: '' },
+    // 修改点：meta 实际会携带 single/fullPath 等扩展字段，放宽类型为 any 避免 TS2322
+    meta: { title: '', icon: '' } as any,
     parent: undefined,
     children: []
   }

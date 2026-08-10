@@ -59,10 +59,12 @@ const props = defineProps({
 })
 
 // ------定义变量------
-const bedVoData = ref({}) // 床位信息
-const elderVoData = ref({}) // 老人信息
-const memberVoData = ref({}) //
-const nursingProjectVo = ref({}) // 护理项目
+// 修改点：ref({}) 推断为 Ref<{}>，访问动态子字段报 TS2339，桥接 any
+const bedVoData = ref<any>({}) // 床位信息
+const elderVoData = ref<any>({}) // 老人信息
+const memberVoData = ref<any>({}) //
+// 修改点：原 ref({}) 推断为 Ref<{}>，访问 .name 等子字段报 TS2339，桥接 any
+const nursingProjectVo = ref<any>({}) // 护理项目
 // watch(props, (val) => {
 //   bedVoData.value = val.data.bedVo
 //   elderVoData.value = val.data.elderVo

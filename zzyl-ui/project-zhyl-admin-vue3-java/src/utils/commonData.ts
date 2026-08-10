@@ -8,13 +8,13 @@ export const statusData = [
     id: 0,
     value: '禁用'
   }
-]
+] as any[]
 // 执行周期
 export const periodData = [
   { label: '每日', value: 0 },
   { label: '每周', value: 1 },
   { label: '每月', value: 2 }
-]
+] as any[]
 export const tabData = [
   {
     id: 1,
@@ -24,19 +24,19 @@ export const tabData = [
     id: 2,
     name: '线索池子'
   }
-]
+] as any[]
 // 入住tab
 export const checkIntabData = [
   { value: 0, name: '基本信息' },
   { value: 1, name: '家属信息' },
   { value: 2, name: '资料上传' }
-]
+] as any[]
 // 入住评估tab
 export const evaluatetabData = [
   { value: 0, name: '健康评估' },
   { value: 1, name: '能力评估' },
   { value: 2, name: '评估报告' }
-]
+] as any[]
 // 预约登记tab
 export const subscribeTabData = [
   {
@@ -51,7 +51,7 @@ export const subscribeTabData = [
     id: 1,
     name: '探访预约'
   }
-]
+] as any[]
 // 来访登记tab
 export const subVisitTabData = [
   {
@@ -66,7 +66,7 @@ export const subVisitTabData = [
     id: 1,
     name: '探访来访'
   }
-]
+] as any[]
 // 状态数据
 export const appTypeData = [
   {
@@ -77,7 +77,7 @@ export const appTypeData = [
     id: 1,
     name: '探访来访'
   }
-]
+] as any[]
 // 预约tab
 export const subscribeStatus = [
   {
@@ -96,7 +96,7 @@ export const subscribeStatus = [
     id: 3,
     value: '已过期'
   }
-]
+] as any[]
 // 合同状态
 export const contractStatus = [
   {
@@ -115,8 +115,9 @@ export const contractStatus = [
     id: 3,
     value: '已失效'
   }
-]
+] as any[]
 // 协同工作
+// 修改点：下拉选项供 SwitchBar 等组件使用，结构为动态 {id, value}，标注 any[] 避免与组件 Type[] 推断不匹配
 export const operationStatus = [
   {
     id: null,
@@ -134,7 +135,7 @@ export const operationStatus = [
     id: 3,
     value: '已关闭'
   }
-]
+] as any[] as any[]
 export const operationStatus2 = [
   {
     id: null,
@@ -148,7 +149,7 @@ export const operationStatus2 = [
     id: 2,
     value: '已关闭'
   }
-]
+] as any[]
 // 任务安排tab
 export const arrangeData = [
   {
@@ -163,7 +164,7 @@ export const arrangeData = [
     id: 3,
     value: '已取消'
   }
-]
+] as any[]
 // 单据类型
 export const invoicesType = [
   {
@@ -178,7 +179,7 @@ export const invoicesType = [
     id: 2,
     value: '请假'
   }
-]
+] as any[]
 // 退住步骤信息
 export const checkinStepsData = [
   {
@@ -201,7 +202,7 @@ export const checkinStepsData = [
     id: 4,
     value: '签约办理'
   }
-]
+] as any[]
 // 入住步骤信息
 export const quitStepsData = [
   {
@@ -232,7 +233,7 @@ export const quitStepsData = [
     id: 6,
     value: '费用清算'
   }
-]
+] as any[]
 // 退住原因
 export const quitCauseData = [
   {
@@ -263,7 +264,7 @@ export const quitCauseData = [
     id: 6,
     value: '其他'
   }
-]
+] as any[]
 // 审批状态
 export const approveStatusData = [
   {
@@ -282,7 +283,7 @@ export const approveStatusData = [
     id: 3,
     value: '驳回'
   }
-]
+] as any[]
 // 退款方式
 export const refundModeData = [
   {
@@ -305,7 +306,7 @@ export const refundModeData = [
     id: 4,
     value: '其他'
   }
-]
+] as any[]
 // 退款方式
 export const backlogStatusData = [
   {
@@ -316,7 +317,7 @@ export const backlogStatusData = [
     id: 1,
     value: '已处理'
   }
-]
+] as any[]
 // 报警管理
 export const tabStatusData = [
   {
@@ -331,7 +332,7 @@ export const tabStatusData = [
     id: 1,
     value: '已处理'
   }
-]
+] as any[]
 // 退款状态
 export const refundStatusData = [
   {
@@ -350,7 +351,7 @@ export const refundStatusData = [
     id: 3,
     value: '退款失败'
   }
-]
+] as any[]
 // 订单状态
 export const orderStatusData = [
   {
@@ -381,7 +382,7 @@ export const orderStatusData = [
     id: 4,
     value: '已关闭'
   }
-]
+] as any[]
 // 订单进度条
 export const orderStepData = [
   {
@@ -400,7 +401,7 @@ export const orderStepData = [
     id: 3,
     value: '已完成'
   }
-]
+] as any[]
 // 取消原因
 export const cancelCauseData = [
   {
@@ -427,7 +428,7 @@ export const cancelCauseData = [
     id: 5,
     value: '重复下单'
   }
-]
+] as any[]
 // 性别
 export const sexData = [
   {
@@ -438,7 +439,7 @@ export const sexData = [
     id: 1,
     value: '女'
   }
-]
+] as any[]
 // 关系
 export const relationData = [
   { label: '子女', value: '0' },
@@ -456,7 +457,7 @@ export const relationData = [
     value: '5',
     label: '其他'
   }
-]
+] as any[]
 // 账单tab
 // 任务安排tab
 export const billTabData = [
@@ -476,7 +477,7 @@ export const billTabData = [
     id: 2,
     value: '已关闭'
   }
-]
+] as any[]
 // 性别
 export const cutInData = [
   {
@@ -487,7 +488,7 @@ export const cutInData = [
     id: 1,
     value: '位置'
   }
-]
+] as any[]
 export const facilityTabData = [
   {
     id: 0,
@@ -497,7 +498,7 @@ export const facilityTabData = [
     id: 1,
     name: '物模型数据'
   }
-]
+] as any[]
 export const modelTabData = [
   {
     id: 0,
@@ -507,7 +508,7 @@ export const modelTabData = [
     id: 1,
     name: '事件管理'
   }
-]
+] as any[]
 export const timeData = [
   {
     id: 0,
@@ -525,7 +526,7 @@ export const timeData = [
     id: 3,
     value: '自定义'
   }
-]
+] as any[]
 // 统计字段
 export const statistFicalData = [
   {
@@ -552,7 +553,7 @@ export const statistFicalData = [
     id: 5,
     value: '平均值'
   }
-]
+] as any[]
 // 运算符
 export const operatorData = [
   {
@@ -575,7 +576,7 @@ export const operatorData = [
   //   id: 4,
   //   value: '!='
   // }
-]
+] as any[]
 // 持续周期
 export const continuePeriodData = [
   {
@@ -594,7 +595,7 @@ export const continuePeriodData = [
     id: 3,
     value: '10'
   }
-]
+] as any[]
 // 数据聚合周期
 export const aggregationPeriodData = [
   {
@@ -605,7 +606,7 @@ export const aggregationPeriodData = [
     id: 1,
     value: 5
   }
-]
+] as any[]
 // 报警沉默周期
 export const silenceCycleData = [
   {
@@ -644,4 +645,4 @@ export const silenceCycleData = [
     id: 8,
     value: 24
   }
-]
+] as any[]

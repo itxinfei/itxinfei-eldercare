@@ -28,7 +28,9 @@ watch(props, () => {
   dialogPicVisible.value = props.dialogPicVisible
 })
 // ------定义变量------
+// 修改点：补 defineEmits，原 handleClose 调用了未声明的 emit，导致 TS2304
 // ------定义方法------
+const emit = defineEmits(['handleMagnifyClose'])
 const handleClose = () => {
   emit('handleMagnifyClose')
 }

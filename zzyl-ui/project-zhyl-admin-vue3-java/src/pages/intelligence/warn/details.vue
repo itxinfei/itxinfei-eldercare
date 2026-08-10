@@ -258,7 +258,8 @@ import {
 const route = useRoute() // 获取局部
 const router = useRouter() // 获取全局
 const ruleId = ref(null) // 规则id
-const formData = ref({
+// 修改点：原 ref({...}) 推断过窄，访问子字段报 TS2339，桥接 any
+const formData = ref<any>({
   alertEffectivePeriod: '00:00:00~23:59:59',
   status: 1
 })
@@ -268,8 +269,10 @@ const form = ref(null) // 定义表单ref
 const publishedData = ref([]) // 功能
 const itemData = ref([]) // 模块
 const listData = ref() // 关联设备
-const statusObj = ref({}) // 获取运行管理所需要的参数
-const pagination = ref<Object | any>({
+// 修改点：ref({}) 推断为 Ref<{}>，桥接 any
+const statusObj = ref<any>({}) // 获取运行管理所需要的参数
+// 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
+const pagination = ref<any>({
   pageSize: 100,
   currentPage: 1 // 默认当前页
 })

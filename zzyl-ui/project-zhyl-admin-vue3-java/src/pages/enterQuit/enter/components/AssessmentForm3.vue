@@ -135,9 +135,10 @@ const props = defineProps({
 })
 // ------定义变量------
 // 触发父级事件
-const form = ref() // 表单
+const form = ref<any>() // 表单
 // 表单数据
-const formData = ref({
+// 修改点：原 ref({alteration:[]}) 推断类型过窄，后续访问子字段报 TS2339，桥接 any
+const formData = ref<any>({
   alteration: []
 })
 const userStore = useUserStore()
@@ -190,9 +191,10 @@ const rules = computed(() => {
 // -----定义方法------
 onMounted(() => {
   // 获取本地储存的数据
+  // 修改点：enterBaseData 已在 store 桥接为 any；baseData props 子字段需 any 桥接
   const val = userStore.$state.enterBaseData
-  const data = props.baseData
-  let baseVal = {}
+  const data: any = props.baseData
+  let baseVal: any = {}
 
   if (data.retreat.flowStatus === 1 && data.retreat.status === 1) {
     isCheck.value = false

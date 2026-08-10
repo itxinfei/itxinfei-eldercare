@@ -54,7 +54,8 @@ const baseData = ref<Object | any>({})
 const taskId = ref('') // 账单id
 // 生命周期
 onMounted(() => {
-  taskId.value = route.query.id
+  // 修改点：route.query.id 类型为 string | string[]，赋值给 ref<string> 需收窄
+  taskId.value = route.query.id as string
   getBaseData()
 })
 // ------定义方法------

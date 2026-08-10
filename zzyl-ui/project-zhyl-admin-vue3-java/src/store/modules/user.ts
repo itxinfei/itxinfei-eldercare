@@ -12,14 +12,17 @@ export const useUserStore = defineStore('user', {
     floorId: '',
     token: '', // 默认token不走权限
     userInfo: { ...InitUserInfo } as any,
-    userAvatar: {},
+    // 修改点：userAvatar 为后端动态返回，原 {} 推断为 {} 导致 .avatar/.realName 访问报 TS2339，桥接 any
+    userAvatar: {} as any,
     floorInfo: {},
     trendsRoute: [],
     trendsRouteButton: [],
     routeNewButton: [],
     leftRoutes: [],
     roleSubmitData: [], // 角色模块的权限菜单和数据权限
-    enterBaseData: {}, // 入住表单基本信息
+    // 修改点：enterBaseData 为后端动态返回的入住表单数据，原 {} 推断为 {} 导致所有 .retreat 等子字段访问报 TS2339，
+    // 桥接为 any 使消费点类型正确，运行时行为不变。
+    enterBaseData: {} as any, // 入住表单基本信息
     isShowTab3: false,
     // 修改点：token 前端过期时间戳（与后端 3 天 TTL 对齐），用于请求拦截器兜底校验
     tokenExpireAt: 0

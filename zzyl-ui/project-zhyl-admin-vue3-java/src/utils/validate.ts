@@ -99,7 +99,9 @@ export const validateIdentityCard = (value) => {
 }
 // 数字校验
 export const validateIdentityNum = (value) => {
-  if (value === NaN) {
+  // 修改点：NaN 不能用 === 比较（NaN === NaN 恒为 false），原判断形同虚设，
+  // 改用 Number.isNaN 正确识别非数值输入，避免误判与类型隐患。
+  if (Number.isNaN(value)) {
     return false
   }
   const accountreg = /^[0-9]*$/

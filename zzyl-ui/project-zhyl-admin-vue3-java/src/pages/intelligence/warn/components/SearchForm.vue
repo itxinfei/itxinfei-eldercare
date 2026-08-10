@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type PropType } from 'vue'
 // 获取父组件值、方法
 const props = defineProps({
   // 搜索对象
@@ -70,8 +70,9 @@ const props = defineProps({
     default: () => ({})
   },
   // 所属产品
+  // 修改点：原 type: Array 推断为 unknown[]，遍历访问 .productKey/.productName 报 TS2339，改为 any[]
   productData: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: () => []
   }
 })

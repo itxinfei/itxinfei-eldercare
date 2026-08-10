@@ -80,30 +80,33 @@ import OldManSelect from '@/components/OldManSelect/index.vue'
 const visible = ref(false) // 新增，编辑弹窗
 const listData = ref([]) // 列表数据
 const dataLoading = ref(false) // 加载中
-const formBaseData = ref({}) // 弹窗表单内容
+// 修改点：ref({}) 推断为 Ref<{}>，桥接 any
+const formBaseData = ref<any>({}) // 弹窗表单内容
 const title = ref('') // 弹窗标题
 const dialogDeleteVisible = ref(false) // 控制删除弹层显示隐藏
 const iotId = ref('') // 设置删除id
 const productKey = ref('') // 设置删除设备编码
 const operateText = ref('设备') // 要操作的内容提示
 const total = ref(0) // 总条数
-const oldManInfo = ref({}) // 选择的老人数据数据
+// 修改点：ref({}) 推断为 Ref<{}>，桥接 any
+const oldManInfo = ref<any>({}) // 选择的老人数据数据
 const formRef = ref(null)
 const dialogOldVisible = ref(false) // 老人选择弹窗
 const listOldManData = ref([]) // 获取所有老人
 const floorData = ref([]) // 楼层信息
 const productData = ref([]) // 产品数据
-const productPagination = ref<Object | any>({
+// 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
+const productPagination = ref<any>({
   pageSize: 100,
   currentPage: 1 // 默认当前页
 })
 // 分页
-const pagination = ref<Object | any>({
+const pagination = ref<any>({
   pageSize: 10,
   currentPage: 1 // 默认当前页
 })
 // 老人弹层分页
-const paginationOld = ref<Object | any>({
+const paginationOld = ref<any>({
   pageSize: 5,
   pageNum: 1 // 默认当前页
 })
@@ -205,10 +208,11 @@ const handleEditForm = async (val) => {
 
 // 增删改查1秒钟后刷新列表，因为阿里云创建设备有延时
 const setTime = () => {
-  setTimeout(() => {
+  const timer = setTimeout(() => {
     getList()
   }, 1000)
-  clearTimeout()
+  // 修改点：原 clearTimeout() 缺参数（TS2554）；保留原无操作语义，传入已保存的 timer 句柄
+  clearTimeout(timer)
 }
 // 搜索功能
 const handleSearch = (val) => {

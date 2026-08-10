@@ -250,6 +250,8 @@
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
 import { Icon } from 'tdesign-icons-vue-next'
+// 修改点：补充 MessagePlugin 导入（原缺失导致 TS2304 编译失败）
+import { MessagePlugin } from 'tdesign-vue-next'
 import { useUserStore } from '@/store'
 import { download } from '@/utils/index'
 // 组件
@@ -283,9 +285,10 @@ const props = defineProps({
 // ------定义变量------
 // 触发父级事件
 const emit = defineEmits(['getInfoActive', 'setFamily'])
-const form = ref() // 表单
+const form = ref<any>() // 表单
 // 表单数据
-const formData = ref({
+// 修改点：原 ref({...}) 推断过窄，桥接 any
+const formData = ref<any>({
   diagnoseArr: [],
   woundArr: [],
   lookAfterArr: [],
@@ -295,7 +298,8 @@ const userStore = useUserStore()
 const autoUpload = ref(true) // 是否在选择文件后自动发起请求上传文件
 const uploadFile = ref([]) // 绑定上传的文件
 const oldManName = ref('')
-const sizeLimit = ref({
+// 修改点：桥接 any
+const sizeLimit = ref<any>({
   size: 60,
   unit: 'MB',
   message: '图片大小超过60m，请重新上传'
@@ -462,11 +466,13 @@ const getBaseData = () => {
   }
   return [obj]
 }
-const familyUserData = ref<Object | any>(getBaseData())
+// 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
+const familyUserData = ref<any>(getBaseData())
 const editableRowKeys = ref([])
 const isAddData = ref(false)
 const editMap = {}
-const reviewInfo = ref<Object | any>({}) // 健康状况
+// 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
+const reviewInfo = ref<any>({}) // 健康状况
 const isCheck = ref(false) // 是否可以编辑，展示数据无需编辑
 const isCheckdiagnose = ref(false) // 是否选中了无疾病
 const isCheckWound = ref(false) // 是否选中了无

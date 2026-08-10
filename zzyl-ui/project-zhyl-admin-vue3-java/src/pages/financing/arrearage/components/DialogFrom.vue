@@ -154,4 +154,9 @@ const handleClose = () => {
   listData.value = []
   emit('handleClose')
 }
+// 修改点：t-dialog 的 on-confirm 绑定了 handleSubmit，但本地未定义该函数导致 TS2304；
+// 此处补定义，向父组件派发 handleSubmit 事件（确认账单操作）。
+const handleSubmit = () => {
+  emit('handleSubmit')
+}
 </script>

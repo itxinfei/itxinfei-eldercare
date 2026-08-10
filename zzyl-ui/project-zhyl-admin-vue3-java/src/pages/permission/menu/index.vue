@@ -136,7 +136,8 @@ const activeHandle = (val) => {
 // }
 const activeIndex = ref('')
 // 获取列表数据
-const fetchData = async (val?: valType | string) => {
+// 修改点：valType 未定义（TS2304），其语义为"对象参数"，用 Record<string, any> 桥接
+const fetchData = async (val?: Record<string, any> | string) => {
   let tag = false
   let params = {}
   if (typeof val === 'string') {

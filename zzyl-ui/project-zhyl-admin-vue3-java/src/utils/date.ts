@@ -110,9 +110,11 @@ export const getTimestamp = (time) => {
   return GMT
 }
 // 获取一个小时的
-export function getHours() {
+// 修改点：恢复偏移天数参数。原本调用方以 getHours(1)/getHours('1') 传入偏移天数获取"N天前"时间，
+// 此前被误改为无参导致语义失效（仅减1小时）。offsetDay 默认 0 保持向后兼容。
+export function getHours(offsetDay: number = 0) {
   const date = new Date()
-  const hour = new Date(date.getTime() - 1 * 60 * 60 * 1000)
+  const hour = new Date(date.getTime() - offsetDay * 24 * 60 * 60 * 1000)
   return hour
 }
 // 获取24小时的

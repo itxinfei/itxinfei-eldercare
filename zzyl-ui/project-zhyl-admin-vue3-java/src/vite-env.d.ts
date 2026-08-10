@@ -1,9 +1,13 @@
 /// <reference types="vite/client" />
 
-// https://cn.vitejs.dev/guide/env-and-mode.html#env-files
-declare module '*.vue' {
-  import type { DefineComponent } from 'vue'
+interface ImportMetaEnv {
+  readonly VITE_APP_SOCKET_URL: string
+  readonly VITE_APP_API_BASE_URL: string
+  readonly VITE_APP_WS_BASE_URL: string
+  // 任何以 VITE_ 开头的环境变量
+  readonly [key: string]: string | undefined
+}
 
-  const component: DefineComponent<{}, {}, any>
-  export default component
+interface ImportMeta {
+  readonly env: ImportMetaEnv
 }

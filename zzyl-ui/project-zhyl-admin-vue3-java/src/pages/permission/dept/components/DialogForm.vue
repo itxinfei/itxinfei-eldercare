@@ -156,7 +156,8 @@ const formData = ref({
 const pageTitle = ref('')
 const form = ref()
 const options = ref([])
-const userData = ref([]) // 用户列表数据
+// 修改点：原 ref([]) 推断为 any[]，实际 res.data 为对象/分页结构，放宽 any 消除 TS2740
+const userData = ref<any>([]) // 用户列表数据
 // 生命周期
 onMounted(() => {
   fetchData()

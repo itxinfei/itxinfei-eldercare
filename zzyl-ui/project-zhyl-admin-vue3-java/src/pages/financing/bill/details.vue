@@ -69,7 +69,8 @@ const orderBaseData = ref({}) // 订单数据
 const billId = ref('') // 账单id
 // 生命周期
 onMounted(() => {
-  billId.value = route.query.id
+  // 修改点：route.query.id 类型为 string | string[]，赋值给 ref<string> 需收窄
+  billId.value = route.query.id as string
   getBaseData()
 })
 // ------定义方法------

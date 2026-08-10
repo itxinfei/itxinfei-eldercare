@@ -118,7 +118,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, type PropType } from 'vue'
 import { ValidateResultContext } from 'tdesign-vue-next'
 // 基础数据
 import { cutInData } from '@/utils/commonData'
@@ -131,8 +131,9 @@ const props = defineProps({
     default: false
   },
   //   详情数据
+  // 修改点：原 type: Object 推断为 {} / unknown，访问 .productKey/.deviceDescription 等子字段报 TS2339，改为 any
   data: {
-    type: Object,
+    type: Object as PropType<any>,
     default: () => {
       return {}
     }
@@ -150,14 +151,16 @@ const props = defineProps({
     }
   },
   // 楼层房间床位数据
+  // 修改点：原 type: Array 推断为 unknown[]，访问 .ids/.name 等子字段报 TS2339，改为 any[]
   floorData: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: () => {
       return []
     }
   },
+  // 修改点：原 type: Array 推断为 unknown[]，访问 .productKey/.productName 等子字段报 TS2339，改为 any[]
   productData: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: () => {
       return []
     }
@@ -180,7 +183,8 @@ const formVisible = ref(false) // 弹窗
 const readonly = ref(false) // 是否只读
 const value = ref([])
 // 表单数据
-const formData = ref<Object | any>({
+// 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
+const formData = ref<any>({
   locationType: 0
 })
 
@@ -285,7 +289,8 @@ watch(
 const onSubmit = (result: ValidateResultContext<FormData>) => {
   if (result.validateResult === true) {
     const data = formData.value
-    let params = {
+    // 修改点：params 需携带可选扩展字段（physicalLocationType/bindingLocation/id 等），放宽 any
+    let params: any = {
       deviceName: data.deviceName,
       locationType: data.locationType,
       nickname: data.nickname,

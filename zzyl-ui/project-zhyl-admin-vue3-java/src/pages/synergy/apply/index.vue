@@ -74,7 +74,8 @@ const dialogVisible = ref(false) // 控制操作弹层显示隐藏
 const operateTitle = ref('') // 操作弹层标题
 const operateText = ref('') // 要操作的内容提示
 const visible = ref(false) // 申请类别弹层
-const applyObj = ref('') // 申请id
+// 修改点：applyObj 实际承载对象（val），原 ref('') 推断为 string 导致 .type/.code 访问报 TS2339，桥接 any
+const applyObj = ref<any>('') // 申请id
 const tabBar = ref(null) // tab ref
 // 分页
 const pagination = ref<Object | any>({

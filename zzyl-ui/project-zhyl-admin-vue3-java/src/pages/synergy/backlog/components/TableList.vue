@@ -150,13 +150,15 @@ const CountDown = (year, month, day, hours, min, sec) => {
   if (leftTime <= 0) {
     leftTime = 0
   }
-  const leftsecond = parseInt(leftTime / 1000) // 计算剩余的秒数
+  // 修改点：parseInt 第一个参数应为 string，leftTime/1000 为 number，改用 Math.floor
+  const leftsecond = Math.floor(leftTime / 1000) // 计算剩余的秒数
   day = Math.floor(leftsecond / (60 * 60 * 24))
   const hour = Math.floor((leftsecond - day * 24 * 60 * 60) / 3600)
   const minute = Math.floor(
     (leftsecond - day * 24 * 60 * 60 - hour * 3600) / 60
   )
-  const second = Math.floor((leftTime / 1000) % 60, 10)
+  // 修改点：Math.floor 仅接受 1 个参数，去掉多余的 10
+  const second = Math.floor((leftTime / 1000) % 60)
   let times = ''
   if (day > 0) {
     times = `${day}天${hour}小时${minute}分钟${second}秒`

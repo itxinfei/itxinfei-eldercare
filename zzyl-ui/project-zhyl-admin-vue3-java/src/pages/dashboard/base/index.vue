@@ -24,7 +24,8 @@ import RankList from './components/RankList.vue'
 import OutputOverview from './components/OutputOverview.vue'
 import { getpersonal } from '@/api/user'
 
-const baseData = ref({}) // 用户信息
+// 修改点：原 ref({}) 推断为 Ref<{}>，访问 .roleLabels 等子字段报 TS2339，桥接 any
+const baseData = ref<any>({}) // 用户信息
 const roleListData = ref('') // 角色
 const getpersonalData = async () => {
   const res = await getpersonal()

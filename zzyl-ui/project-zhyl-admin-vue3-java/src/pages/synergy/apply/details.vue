@@ -436,9 +436,10 @@ onMounted(() => {
   getAllOldMan()
   // 如果是从待办列表中进来的，利用待办编号来获取申请表单查询
   if (route.query.code !== undefined) {
-    retreatCode.value = route.query.code
-    assigneeId.value = route.query.assigneeId
-    taskId.value = route.query.taskId
+    // 修改点：route.query.* 类型为 string | string[]，赋值给 ref<string> 需收窄
+    retreatCode.value = route.query.code as string
+    assigneeId.value = route.query.assigneeId as string
+    taskId.value = route.query.taskId as string
     getFromData()
   } else {
     defaultCurrent.value = 0
@@ -569,9 +570,10 @@ const getFromData = async () => {
 }
 // 按钮触发3秒后才可以再次触发-防止连续触发操作按钮
 const handleIsChick = () => {
-  setTimeout(() => {
+  // 修改点：原 clearTimeout() 缺参数（TS2554），保存定时器句柄并传入
+  const timer = setTimeout(() => {
     getIsChick()
-    clearTimeout()
+    clearTimeout(timer)
   }, 3000)
 }
 // 触发按钮可以触发

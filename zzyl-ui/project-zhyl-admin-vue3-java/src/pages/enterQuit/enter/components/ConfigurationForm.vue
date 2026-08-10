@@ -202,11 +202,13 @@ const form = ref() // 表单
 const router = useRouter() // 获取全局
 const route = useRoute() // 获取局部
 // 表单数据
-const formData = ref<Object | any>({
+const formData = ref<any>({
   depositAmount: '3000.00'
 })
 const nursData = ref([]) // 护理等级列表
 const billVisible = ref(false) // 账单预览弹层
+// 修改点：原 disableTime 中使用未定义的 pickDate（TS2304），补定义为当前日期，保留"禁止过去时段"语义
+const pickDate = ref(dayjs().format('YYYY-MM-DD'))
 // 表单校验
 const rules = {
   checkInTime: [
@@ -259,7 +261,7 @@ const rules = {
         const retreatVal = props.baseData.retreat.checkInConfigVo
         let routeRetreatVal = null
         if (route.query.obj !== undefined) {
-          routeRetreatVal = JSON.parse(decodeURIComponent(route.query.obj))
+          routeRetreatVal = JSON.parse(decodeURIComponent(route.query.obj as string))
         }
         let valStr = null
         // 如果是地址栏里自带的数据执行
@@ -304,9 +306,10 @@ const rules = {
     {
       validator: (val) => {
         // 费用上下浮动不能超过10%
-        let bedSelectData = {}
+        // 修改点：let bedSelectData = {} 推断为 {}，后续 .bedCost 访问报 TS2339，显式 any 桥接
+    let bedSelectData: any = {}
         if (route.query.obj !== undefined) {
-          bedSelectData = JSON.parse(decodeURIComponent(route.query.obj))
+          bedSelectData = JSON.parse(decodeURIComponent(route.query.obj as string))
         } else {
           bedSelectData = props.baseData.retreat.checkInConfigVo
         }
@@ -340,7 +343,7 @@ const timePickerProps = computed(() => {
 onMounted(() => {
   if (route.query.obj !== undefined) {
     // 获取地址栏信息
-    const bedSelectData = JSON.parse(decodeURIComponent(route.query.obj))
+    const bedSelectData: any = JSON.parse(decodeURIComponent(route.query.obj as string))
     // 获取床位id
     if (bedSelectData.bedId !== undefined) {
       formData.value.bedId = bedSelectData.bedId

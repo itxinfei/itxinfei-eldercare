@@ -138,7 +138,8 @@ const emit: Function = defineEmits(['upLoadSuccess'])
 // 触发父级事件
 const visible = ref(false) // 退款凭证弹窗
 const fromRef = ref(null)
-const uploadData = ref({}) // 获取上传凭证的详情
+// 修改点：ref({}) 推断为 Ref<{}>，访问 .refundVoucherUrl 等子字段报 TS2339，桥接 any
+const uploadData = ref<any>({}) // 获取上传凭证的详情
 watch(
   () => props.baseData,
   (val) => {

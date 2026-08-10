@@ -146,9 +146,10 @@ const onSubmit = (result: ValidateResultContext<FormData>) => {
         // 调用编辑接口
         emit('handleEdit', formData.value)
       }
-      setTimeout(() => {
+      // 修改点：原 clearTimeout() 缺参数（TS2554），保存定时器句柄并传入
+      const timer = setTimeout(() => {
         isChick.value = false
-        clearTimeout()
+        clearTimeout(timer)
       }, 3000)
     }
   }

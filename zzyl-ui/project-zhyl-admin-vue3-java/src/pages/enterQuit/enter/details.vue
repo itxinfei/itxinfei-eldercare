@@ -378,7 +378,9 @@ const operateTitle = ref('') // 操作弹层标题
 const operateText = ref('') // 要操作的内容提示
 const checkInCode = ref('') // 获取待办编号
 const assigneeId = ref('') // 代理人id
-const approveData = ref<Object | any>({
+// 修改点：原 ref<Object | any> 中 Object 类型导致 .retreat 子字段无法推断（TS2339），
+// 改为 ref<any> 以桥接后端动态返回结构，运行时行为不变。
+const approveData = ref<any>({
   retreat: {}
 }) // 获取的审批信息
 const taskId = ref('') // 待办任务id或者申请任务id
@@ -389,9 +391,10 @@ const isTurn = ref(false) // 是否驳回
 const isRefuse = ref(false) // 审批时是否触发了拒绝
 const footFlex = ref(false) // 定位底部提交按钮
 const infoActive = ref(0) // 获取基本信息tab值
-const localStorageData = ref({}) // 本地信息
+// 修改点：原为 ref({})，推断为 Ref<{}>，访问动态子字段会报 TS2339，桥接为 any 保持运行时不变
+const localStorageData = ref<any>({}) // 本地信息
 const isShowSave = ref(false) // 显示保存还是提交按钮
-const baseSaveData = ref({}) // 需要保存的表单信息
+const baseSaveData = ref<any>({}) // 需要保存的表单信息
 const isShowTab3 = ref(false) // 是否显示提交按钮，申请入住和入住评估里面都有3个tab，到第3个tab可以体提交表单
 const transactForm = ref(null) // 签约办理
 const isSave = ref(false) // 是否触发过保存按钮
@@ -402,9 +405,10 @@ const isChick = ref(false) // 是否触发了提交按钮，触发3秒后才可�
 onMounted(() => {
   // 如果是从待办列表中进来的，利用待办编号来获取申请表单查询
   if (route.query.code !== undefined) {
-    checkInCode.value = route.query.code
-    assigneeId.value = route.query.assigneeId
-    taskId.value = route.query.taskId
+    // 修改点：route.query.* 类型为 string | string[] | undefined，赋值给 ref<string> 需收窄
+    checkInCode.value = route.query.code as string
+    assigneeId.value = route.query.assigneeId as string
+    taskId.value = route.query.taskId as string
     getFromData()
   } else {
     defaultCurrent.value = 0
@@ -667,9 +671,10 @@ const handleFormSub = async (parent) => {
 }
 // 按钮触发3秒后才可以再次触发
 const handleIsChick = () => {
-  setTimeout(() => {
+  // 修改点：原 clearTimeout() 缺参数（TS2554），保存定时器句柄并传入
+  const timer = setTimeout(() => {
     getIsChick()
-    clearTimeout()
+    clearTimeout(timer)
   }, 3000)
 }
 // 触发按钮可以触发
@@ -687,7 +692,8 @@ const handleSub = () => {
   }
   // 第一步表单提交
   if (defaultCurrent.value === 0) {
-    let data = {}
+    // 修改点：原 let data = {} 推断为 {}，后续 data.retreat 访问报 TS2339，显式 any 桥接
+    let data: any = {}
     const obj = userStore.$state.enterBaseData
     if (
       // data.retreat !== undefined &&

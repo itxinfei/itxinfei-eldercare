@@ -152,7 +152,8 @@ const textVal = ref('') // 弹层标题
 const tabBar = ref(null) // 楼层的ref
 const tabData = ref([]) // 定义tab切换数据
 const roomVoList = ref([])
-const floorData = ref<Object | any>({}) // 楼层基本信息
+// 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
+const floorData = ref<any>({}) // 楼层基本信息
 const floorId = ref('') // 楼层id
 const floorVisible = ref(false) // 添加、编辑楼层弹层显示/隐藏
 const minNum = ref(null) // 最小的排序号
@@ -165,7 +166,8 @@ const floor = ref(null)
 const roomId = ref('') // 房间id
 const roomVisible = ref(false) // 添加、编辑房间弹层显示/隐藏
 const checkVisible = ref(false) // 查看房间弹层显示/隐藏
-const roomData = ref({}) // 房间表单信息
+// 修改点：ref({}) 推断为 Ref<{}>，桥接 any
+const roomData = ref<any>({}) // 房间表单信息
 const roomTypeData = ref([]) // 所有房间类型
 const room = ref(null)
 const dataLoading = ref(false) // 加载loading
@@ -173,8 +175,9 @@ const dataLoading = ref(false) // 加载loading
 const bed = ref(null)
 const bedId = ref('') // 房间id
 const bedVisible = ref(false) // 添加、编辑房间弹层显示/隐藏
-const bedData = ref({}) // 床位表单数据
-const bedSelectData = ref({}) // 选择的床位信息
+// 修改点：ref({}) 推断为 Ref<{}>，桥接 any
+const bedData = ref<any>({}) // 床位表单数据
+const bedSelectData = ref<any>({}) // 选择的床位信息
 const tabCheck = ref(false) // 是否触发了tab切换
 // 删除弹层
 const deleteVisible = ref(false) // 删除弹层显示/隐藏
@@ -233,7 +236,8 @@ const getAllFloorList = async () => {
         }
 
         if (route.query.obj !== undefined) {
-          bedSelectData.value = JSON.parse(decodeURIComponent(route.query.obj))
+          // 修改点：route.query.obj 类型为 string | string[]，decodeURIComponent 需 string
+          bedSelectData.value = JSON.parse(decodeURIComponent(route.query.obj as string))
         }
 
         // 从入组配置页面首次进入，显示当前列表数据
@@ -570,7 +574,8 @@ const getBedInfo = (val) => {
 const handleBack = () => {
   if (route.query.obj !== undefined) {
     // 如果已经选中床位了，点击的是返回，不向床位配置传参
-    bedSelectData.value = JSON.parse(decodeURIComponent(route.query.obj))
+    // 修改点：route.query.obj 类型为 string | string[]，decodeURIComponent 需 string
+    bedSelectData.value = JSON.parse(decodeURIComponent(route.query.obj as string))
     if (bedSelectData.value.bedId !== undefined) {
       router.push({
         path: `/active/checkDetails`,

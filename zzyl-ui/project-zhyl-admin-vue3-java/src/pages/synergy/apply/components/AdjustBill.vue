@@ -208,7 +208,8 @@ const dueBackList = ref<Object | any>([]) // 应退数据
 const dueBackSum = ref(0) // 应退小计
 const unpaidList = ref<Object | any>([]) // 未交费用数据
 const unpaidSum = ref(0) // 未缴小计
-const moneySum = ref(0) // 总计金额
+// 修改点：decimalsReplenish 返回格式化字符串，放宽 any 避免 string 赋 number 报错（TS2322）
+const moneySum = ref<any>(0) // 总计金额
 onMounted(() => {
   arrearageList.value = props.baseData.retreatBillVo.arrearageList
   balanceVo.value = props.baseData.retreatBillVo.balanceVo
@@ -274,8 +275,9 @@ const textBlurDueBack = (item) => {
 }
 // 总计金额
 const handleSum = () => {
+  // 修改点：decimalsReplenish 期望 number，参与运算的 ref 可能为 string，统一转 number
   moneySum.value = decimalsReplenish(
-    dueBackSum.value - arrearageSum.value + balanceSum.value
+    Number(dueBackSum.value) - Number(arrearageSum.value) + Number(balanceSum.value)
   )
 }
 // 触发键盘

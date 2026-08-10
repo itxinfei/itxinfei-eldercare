@@ -87,7 +87,7 @@
 </template>
 
 <script setup lang="ts">
-import { watch, ref } from 'vue'
+import { watch, ref, type PropType } from 'vue'
 import { useRouter } from 'vue-router'
 import { COLUMNS } from '../constants' // 表格列
 import { getTateDt } from '@/utils/date'
@@ -119,8 +119,9 @@ const props = defineProps({
     default: false
   },
   // 所属产品
+  // 修改点：原 type: Array 推断为 unknown[]，遍历访问 .productKey/.productName 报 TS2339，改为 any[]
   productData: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: () => []
   }
 })

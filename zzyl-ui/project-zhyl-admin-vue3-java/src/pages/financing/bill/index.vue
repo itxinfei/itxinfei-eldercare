@@ -163,9 +163,10 @@ const handleBillSub = async (val) => {
     const res: any = await createBill(val)
     if (res.code === 200) {
       MessagePlugin.success('操作成功')
-      setTimeout(() => {
+      // 修改点：原 clearTimeout() 缺参数（TS2554），保存定时器句柄并传入
+      const timer = setTimeout(() => {
         isCheck.value = false
-        clearTimeout()
+        clearTimeout(timer)
       }, 1000)
       getList()
       handleBillClose()

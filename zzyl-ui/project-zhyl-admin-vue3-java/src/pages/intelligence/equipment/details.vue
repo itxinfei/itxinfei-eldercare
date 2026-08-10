@@ -296,19 +296,21 @@ const dialogVisible = ref(false) // 查看数据弹层
 const listLookData = ref([]) // 查看数据
 const eventListData = ref([])
 const dataLoading = ref(false) // 加载中
-const baseData = ref({}) // 基础信息
+// 修改点：原 ref({}) 推断为 Ref<{}>，访问后端动态返回子字段报 TS2339，桥接 any
+const baseData = ref<any>({}) // 基础信息
 const publishedData = ref([]) // 运行状态 事件管理
-const statusObj = ref({}) // 获取运行管理所需要的参数
-const eventObj = ref({}) // 获取事件管理所需要的参数
+const statusObj = ref<any>({}) // 获取运行管理所需要的参数
+const eventObj = ref<any>({}) // 获取事件管理所需要的参数
 const locationData = ref([]) // 获取接入的位置名称分老人和楼层
 const nextValid = ref(null) // 是否还有下一页
 const preValid = ref(null) // 是否还有上一页
 const dateData = ref(null) // 时间戳
 // 查看数据分页
-const paginationLook = ref<Object | any>({
+// 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
+const paginationLook = ref<any>({
   pageSize: 5,
   pageNum: 1, // 默认当前页
-  startTime: new Date(getHours('1')).getTime(),
+  startTime: new Date(getHours(1)).getTime(),
   endTime: new Date().getTime()
 })
 // 行的key
@@ -316,7 +318,8 @@ const rowKey = 'index'
 const itemData = ref([]) // 默认模块数据
 //
 // 分页
-const pagination = ref<Object | any>({
+// 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
+const pagination = ref<any>({
   pageSize: 10,
   pageNum: 1 // 默认当前页
 })
@@ -324,8 +327,9 @@ const total = ref(0) // 总条数
 // 生命周期
 onMounted(() => {
   if (route.query.iotId !== undefined) {
-    iotId.value = route.query.iotId
-    productKey.value = route.query.productKey
+    // 修改点：route.query.* 类型为 string | string[]，赋值给 ref<string> 需收窄
+    iotId.value = route.query.iotId as string
+    productKey.value = route.query.productKey as string
     getDetails()
   }
 })
@@ -447,7 +451,8 @@ const changeModelId = (val) => {
   getPublished(baseData.value)
 }
 // 触发默认模块
-const handleActive = (i, item) => {
+// 修改点：模板调用 handleActive(0) 仅传 i，item 可选，补默认值消除 TS2554
+const handleActive = (i: number, item?: any) => {
   isActive.value = i
   // 如果选择的是自定义模块需要传functionBlockId
   if (i > 0 && item !== undefined) {
@@ -471,7 +476,7 @@ const handleOpen = (row) => {
 // 关闭查看数据弹层
 const handleCloseDialog = () => {
   dialogVisible.value = false
-  paginationLook.value.startTime = new Date(getHours('1')).getTime()
+  paginationLook.value.startTime = new Date(getHours(1)).getTime()
   paginationLook.value.endTime = new Date().getTime()
   getLookList()
 }
@@ -487,11 +492,13 @@ const handleLookSearch = (val) => {
     dateData.value = 60 * 60 * 1000
   } else if (val === '24') {
     // 24小时
-    paginationLook.value.startTime = new Date(getHours24(val)).getTime()
+    // 修改点：getHours24 无参（取24小时前），原传 val 报 TS2554，去掉实参
+    paginationLook.value.startTime = new Date(getHours24()).getTime()
     dateData.value = 24 * 60 * 60 * 1000
   } else if (val === '7') {
     // 7天
-    paginationLook.value.startTime = new Date(getDay7(val)).getTime()
+    // 修改点：getDay7 无参（取7天前），原传 val 报 TS2554，去掉实参
+    paginationLook.value.startTime = new Date(getDay7()).getTime()
     dateData.value = 7 * 24 * 60 * 60 * 1000
   } else {
     dateData.value = null

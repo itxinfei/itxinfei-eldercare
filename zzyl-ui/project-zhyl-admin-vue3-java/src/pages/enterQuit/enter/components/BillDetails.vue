@@ -232,13 +232,17 @@ const currentPeriod = ref(null) // 本期应付
 const billAmount = ref(null) // 账单金额
 const amountPayable = ref(null) // 应付金额
 const billPeriod = ref(null)
-const billDataTime = ref({})
+// 修改点：ref({}) 推断为 Ref<{}>，桥接 any
+const billDataTime = ref<any>({})
 // -----定义方法------
 // 监听器，监听父级传递的visible值，控制弹窗显示隐藏
-const getCurrentMonthLast = () => {
-  const date = new Date()
+// 修改点：恢复日期参数语义。原先被误改为无参，导致账期计算忽略 costStartTime 所在月份（始终取当前月），
+// 传参调用报 TS2554。此处接受可选日期字符串，返回该月最后一天，向后兼容无参调用。
+const getCurrentMonthLast = (dateStr?: string) => {
+  const date = dateStr ? new Date(dateStr) : new Date()
   const year = date.getFullYear()
-  let month = date.getMonth() + 1
+  // 修改点：month 用于拼接日期字符串，统一为 string 避免 string|number 赋值报错（TS2322）
+  let month: any = date.getMonth() + 1
   month = month < 10 ? `0${month}` : month
   const day = new Date(year, month, 0)
   return `${year}-${month}-${day.getDate()}`
