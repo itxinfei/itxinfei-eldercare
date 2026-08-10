@@ -64,8 +64,12 @@ public class CommonPayFeignController {
             throw new BaseException("用户未登录，无权限发起退款");
         }
         //1、对交易订单加锁
+        // 修改点：锁粒度由"订单号"细化为"订单号 + 支付渠道"，避免同一订单不同渠道（如微信/支付宝）退款互相阻塞，
+        // 同时防止跨渠道误串行。tradingChannel 为空时回退为订单号维度，保持旧行为兼容。
         Long productOrderNo = tradingVo.getProductOrderNo();
-        String key = TradingCacheConstant.REFUND_PAY + productOrderNo;
+        String channel = tradingVo.getTradingChannel();
+        String key = TradingCacheConstant.REFUND_PAY + productOrderNo
+                + (channel == null ? "" : ":" + channel);
         RLock lock = redissonClient.getFairLock(key);
         // 修改点：记录加锁结果，未持锁时不得在 finally 中 unlock，否则抛 IllegalMonitorStateException 掩盖真实异常
         boolean locked = false;
