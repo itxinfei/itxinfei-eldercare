@@ -191,7 +191,7 @@
 **根因归类**：第 1 项是"付款路径扣减预交款、退款路径漏回滚"的对称性缺失（资损）；第 2/3 项是消息消费端 ack 语义错误（死循环重投 + 跨线程 ack 隐患）。
 
 **仍需迭代项**：
-- `balance.elder_id` 唯一索引 DDL（根治并发双记录放大，当前仅 `LIMIT 1` 兜底）。
+- ~~`balance.elder_id` 唯一索引 DDL（根治并发双记录放大，当前仅 `LIMIT 1` 兜底）~~ → **本轮已做**：生成幂等 DDL 脚本 `docs/sql/balance_elder_id_unique_index.sql`（含只读核查/幂等建索引/去重备份/验证四步），并同步改造 `BalanceServiceImpl.save`（并发插入撞唯一索引捕获 `DuplicateKeyException` 回退更新 + 更新改 `updateByPrimaryKeySelective` 防覆盖 null 清押金）。DDL 需在可连库环境执行（本会话服务器 `172.168.20.222:3306` 不可达，未直连执行）。
 - 退款对账后余额回滚链路已闭环；P2 性能项（护理任务批量生成未分页、账单月结无并发上限）仍待第三批迭代。
 - 会员注册 openid 幂等（并发重复注册）仍未处理。
 

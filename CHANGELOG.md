@@ -2,6 +2,8 @@
 
 > 格式：日期 | 模块 | 更新内容 | 开发者
 
+2026-08-10 | 余额并发根治（DDL+代码） | 根治 balance 表并发双记录与余额放大：①新增幂等 DDL 脚本 `docs/sql/balance_elder_id_unique_index.sql`（四步：只读核查重复/幂等建 `uk_elder_id` 唯一索引/可选去重备份删除/验证），因本会话服务器 172.168.20.222:3306 不可达，DDL 未直连执行，待用户在可连库环境运行；②改造 `BalanceServiceImpl.save`：并发首次充值插入撞唯一索引时捕获 Spring `DuplicateKeyException` 回退到按 elderId 重新 select 再更新（不抛错中断业务），且更新由 `updateByPrimaryKey` 改为 `updateByPrimaryKeySelective`，避免未传字段（如 deposit_amount）被覆盖成 null 清掉押金造成资损。配套前批 `BalanceMapper.incrementPrepaid` 的 `LIMIT 1` 兜底形成完整并发防护 | AI
+
 2026-08-10 | 全项目缺陷全量修复（第三十二批·续审查补强五） | 修复（深挖退款对账后余额回滚链路 + IoT 设备上报消费端，全量 clean install BUILD SUCCESS）：①退款漏回滚预交款（P0·资损）：BillServiceImpl.refundOrder 原只把账单置 CLOSE 不回滚预交款余额，账单用预交款抵扣支付（prepaidAmount>0）时用户退款后钱既没退微信也没退回余额被直接吞；现对 PAY 态含预交款抵扣的账单原子 incrementPrepaid 加回余额，整方法加 @Transactional 保证"关账单+回滚余额"原子，回调重复推送时 toRefund 为空直接 return 天然幂等；②MQTT 消息死循环重投（P1）：AmqpClient.processMessage 原设备不存在时 return 未 acknowledge，CLIENT_ACKNOWLEDGE 模式下消息永不被确认致 Broker 无限重投占用消费线程，现 return 前显式 acknowledge 丢弃脏数据；③跨线程 ack 隐患（P1）：原 executorService.submit 异步处理消息却在异步线程调 message.acknowledge()，CLIENT_ACKNOWLEDGE 要求 ack 在消费 session 同线程调用，跨线程会抛 IllegalStateException/未定义行为，现改为同步 processMessage 保证 ack 语义正确 | AI
 
 2026-08-10 | 全项目缺陷全量修复（第三十一批·续审查补强四） | 修复（承接前批，聚焦 C 端设备属性越权，全量 clean install BUILD SUCCESS）：①设备属性直查越权（P1）：CustomerUserController.QueryDevicePropertyStatus 原仅校验"设备是否存在"(existByDeviceName)，不校验设备是否绑定当前会员家人，任意登录会员可查询全机构任意设备的实时属性（在线状态/体征），属越权探测；现复用 assertDeviceAccessible 统一做"设备必须绑定当前会员家人"的归属校验。附：续审查确认 ReservationServiceImpl.cancelReservation/deleteById/findById/findAll/findByPage 与 ContractServiceImpl.selectByPage 均已在前批加归属/会员过滤，C 端合同与预约的 IDOR 已闭环 | AI
