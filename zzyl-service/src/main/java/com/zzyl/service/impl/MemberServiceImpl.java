@@ -19,6 +19,7 @@ import com.zzyl.utils.JwtUtil;
 import com.zzyl.vo.*;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -135,10 +136,23 @@ public class MemberServiceImpl implements MemberService {
          */
         // 修改点：新用户必须先 save 拿到自增主键（MyBatis useGeneratedKeys 回写），否则后续 token 中 userId 为 null；
         // 因此先持久化（无论新旧用户，save 对老用户为 no-op 同值更新，影响可忽略），再按需更新手机号
+        // 修改点：配合 member.open_id 唯一索引（uk_open_id，见 docs/sql/member_open_id_unique_index.sql），
+        // 解决并发重复注册导致的"同一 openid 生成两条会员记录、账号分裂"问题。
+        // 并发登录时两线程都查到 member==null，都尝试 save，后者撞唯一索引被 Spring 转为 DuplicateKeyException，
+        // 捕获后回退重新 getByOpenid 拿回已落库记录，再继续手机号绑定，避免抛错中断登录或产生幽灵重复账户。
         if (member.getId() == null) {
             member.setPhone(phone);
-            save(member);
-        } else if (ObjectUtil.notEqual(member.getPhone(), phone)) {
+            try {
+                save(member);
+            } catch (DuplicateKeyException e) {
+                Member exists = getByOpenid(openId);
+                if (ObjectUtil.isEmpty(exists)) {
+                    throw e;
+                }
+                member = exists;
+            }
+        }
+        if (member.getId() != null && ObjectUtil.notEqual(member.getPhone(), phone)) {
             member.setPhone(phone);
             memberMapper.update(member);
         }

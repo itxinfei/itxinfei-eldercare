@@ -195,6 +195,16 @@
         order by create_time desc
     </select>
 
+    <!-- 修改点：月度账单/护理任务定时任务专用分页游标查询，复用 selectList 的在住过滤条件，
+         由调用方用 PageHelper.startPage 控制分页，避免一次性全表载入内存（P2 性能优化）。 -->
+    <select id="selectListForJob" parameterType="map" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from elder
+        where status != 0 and 5 > status
+        order by id asc
+    </select>
+
     <select id="selectByIds" parameterType="long" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>

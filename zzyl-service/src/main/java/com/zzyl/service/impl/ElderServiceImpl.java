@@ -133,6 +133,18 @@ public class ElderServiceImpl implements ElderService {
         return BeanUtil.copyToList(elder, ElderVo.class);
     }
 
+    /**
+     * 分页游标查询在住老人（月度任务专用）。
+     * 修改点：P2 性能优化——原 BillJob 通过 selectList() 一次性全表载入所有在住老人，
+     * 老人量级大时内存峰值高且单线程阻塞；现改为 PageHelper 分页游标，由调用方控制批次。
+     */
+    @Override
+    public List<ElderVo> selectListForJob(int pageNum, int pageSize) {
+        PageHelper.startPage(pageNum, pageSize);
+        List<Elder> elder = elderMapper.selectListForJob();
+        return BeanUtil.copyToList(elder, ElderVo.class);
+    }
+
     @Override
     public List<Elder> selectByIds(List<Long> ids) {
         return elderMapper.selectByIds(ids);

@@ -70,6 +70,15 @@ public interface ElderService {
     List<ElderVo> selectList();
 
     /**
+     * 分页游标查询在住老人（月度账单/护理任务定时任务专用）
+     * 由调用方通过 PageHelper.startPage 控制分页，避免一次性全表载入内存
+     * @param pageNum 页码（从 1 开始）
+     * @param pageSize 每页大小
+     * @return 在住老人视图列表
+     */
+    List<ElderVo> selectListForJob(int pageNum, int pageSize);
+
+    /**
      * 根据id集合查询老人列表
      * @param ids
      * @return

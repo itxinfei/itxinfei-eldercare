@@ -70,6 +70,9 @@ public interface ElderMapper {
 
     List<Elder> selectList();
 
+    // 修改点：月度任务分页游标专用，由调用方 PageHelper.startPage 控制分页
+    List<Elder> selectListForJob();
+
     List<Elder> selectByIds(List<Long> ids);
 
     Page<List<ChoiceElderVo>> selectListByPage(@Param("name") String name, @Param("idCardNo") String idCardNo, @Param("pageNum") Integer pageNum, @Param("pageSize") Integer pageSize);
