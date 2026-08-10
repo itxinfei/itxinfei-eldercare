@@ -75,8 +75,12 @@
                 and data_state=#{userDto.dataState}
             </if>
             <!-- 修改点：数据权限过滤占位符，由 @DataScope 切面将部门隔离 SQL 注入到 userDto.params.dataScope。
-                 sys_user 表含 dept_no 列，注入的裸列 dept_no 可直接生效。1=1 保证无其它条件时 SQL 仍合法。 -->
-            and ${userDto.params.dataScope}
+                 sys_user 表含 dept_no 列，注入的裸列 dept_no 可直接生效。1=1 保证无其它条件时 SQL 仍合法。
+                 修复点：必须包裹 <if>，否则 admin/ALL 角色查询时 dataScope 为 null 渲染成 "and null"，
+                 导致整条 SQL 条件恒假、用户列表返回空。 -->
+            <if test="userDto.params != null and userDto.params.dataScope != null and userDto.params.dataScope != ''">
+                and ${userDto.params.dataScope}
+            </if>
         </where>
         order by create_time desc
     </select>

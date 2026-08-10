@@ -70,8 +70,8 @@ const userStore = useUserStore()
 const loadSt = ref(false)
 
 const INITIAL_DATA = {
-  username: 'admin',
-  password: '123456'
+  username: '',
+  password: ''
 }
 
 const FORM_RULES: Record<string, FormRule[]> = {

@@ -6,10 +6,12 @@ import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
 import com.zzyl.constant.TradingCacheConstant;
 import com.zzyl.enums.TradingEnum;
+import com.zzyl.exception.BaseException;
 import com.zzyl.exception.ProjectException;
 import com.zzyl.handler.CommonPayHandler;
 import com.zzyl.service.RefundRecordService;
 import com.zzyl.utils.ExceptionsUtil;
+import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.RefundRecordVo;
 import com.zzyl.vo.TradingVo;
 import io.swagger.annotations.Api;
@@ -56,6 +58,11 @@ public class CommonPayFeignController {
     @ApiOperationSupport(includeParameters ={"tradingVo.tradingOrderNo",
             "tradingVo.operTionRefund","tradingVo.tradingChannel"})
     public ResponseResult refundTrading(@RequestBody TradingVo tradingVo){
+        //修改点：退款接口此前无任何鉴权（userToken 拦截器恒 return true 且本接口不在 /customer 范围），
+        // 任何匿名请求均可发起退款造成资损。此处显式校验管理端登录态。
+        if (UserThreadLocal.getMgtUserId() == null) {
+            throw new BaseException("用户未登录，无权限发起退款");
+        }
         //1、对交易订单加锁
         Long productOrderNo = tradingVo.getProductOrderNo();
         String key = TradingCacheConstant.REFUND_PAY + productOrderNo;

@@ -272,6 +272,11 @@ public class UserServiceImpl implements UserService {
         if ("admin".equals(target.getUsername())) {
             throw new BaseException("不允许重置管理员账号密码");
         }
+        // 修改点：修复水平越权。原逻辑仅拦截 admin，未校验当前登录用户是否有权管理该目标用户。
+        // 任何已登录用户可篡改 userId 重置他人密码。现补充部门归属校验：仅本人/同部门/管理员可重置。
+        if (!dataScopeAuthHelper.canManage(target.getDeptNo(), target.getCreateBy())) {
+            throw new BaseException("无权限重置该用户密码");
+        }
         String password = bCryptPasswordEncoder.encode(defaultPassword);
         User user = User.builder().password(password).build();
         user.setId(Long.valueOf(userId));

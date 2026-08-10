@@ -176,7 +176,8 @@ const renderCountChart = () => {
   if (!oldContainer) {
     oldContainer = document.getElementById('oldContainer')
   }
-  chartList.push(echarts.init(oldContainer)
+  const countChart = echarts.init(oldContainer)
+  chartList.push(countChart)
   countChart.setOption(
     getOldPieChartDataSet((chartColors as any).value, oldNumData.value)
   )
@@ -186,8 +187,9 @@ const bedCountChart = () => {
   if (!bedContainer) {
     bedContainer = document.getElementById('bedContainer')
   }
-  chartList.push(echarts.init(bedContainer)
-  countChart.setOption(
+  const bedChart = echarts.init(bedContainer)
+  chartList.push(bedChart)
+  bedChart.setOption(
     getBedPieChartDataSet((chartColors as any).value, bedNumData.value)
   )
 }
@@ -196,8 +198,9 @@ const serveCountChart = () => {
   if (!serveContainer) {
     serveContainer = document.getElementById('serveContainer')
   }
-  chartList.push(echarts.init(serveContainer)
-  countChart.setOption(
+  const serveChart = echarts.init(serveContainer)
+  chartList.push(serveChart)
+  serveChart.setOption(
     getservePieChartDataSet((chartColors as any).value, serveNumData.value)
   )
 }
@@ -206,8 +209,9 @@ const staffCountChart = () => {
   if (!staffContainer) {
     staffContainer = document.getElementById('staffContainer')
   }
-  chartList.push(echarts.init(staffContainer)
-  countChart.setOption(
+  const staffChart = echarts.init(staffContainer)
+  chartList.push(staffChart)
+  staffChart.setOption(
     getStaffPieChartDataSet((chartColors as any).value, staffNumData.value)
   )
 }
@@ -216,8 +220,9 @@ const moneyCountChart = () => {
   if (!moneyContainer) {
     moneyContainer = document.getElementById('moneyContainer')
   }
-  chartList.push(echarts.init(moneyContainer)
-  countChart.setOption(
+  const moneyChart = echarts.init(moneyContainer)
+  chartList.push(moneyChart)
+  moneyChart.setOption(
     getMoneyPieChartDataSet((chartColors as any).value, moneyNumData.value)
   )
 }

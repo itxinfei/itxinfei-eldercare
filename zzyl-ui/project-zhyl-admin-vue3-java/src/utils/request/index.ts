@@ -138,7 +138,7 @@ const transform: AxiosTransform = {
           requestRedirecting = false
         }, 1500)
       }
-      return Promise.reject(new Error('token expired'))
+      throw new Error('token expired')
     }
     // 若没有token则返回登录页面并中断请求
     if (!user || !user.token) {
@@ -149,7 +149,7 @@ const transform: AxiosTransform = {
           requestRedirecting = false
         }, 1500)
       }
-      return Promise.reject(new Error('no token'))
+      throw new Error('no token')
     }
     let token = ''
     if (user) token = user.token

@@ -9,6 +9,7 @@ target/
 # ===================== 前端构建产物 =====================
 node_modules
 dist/
+dist_verify/
 unpackage/
 **/dist/
 **/unpackage/
