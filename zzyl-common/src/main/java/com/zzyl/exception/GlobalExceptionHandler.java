@@ -7,12 +7,18 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
+import javax.validation.ConstraintViolation;
+import javax.validation.ConstraintViolationException;
 import java.io.FileNotFoundException;
 import java.nio.file.AccessDeniedException;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,6 +26,46 @@ import org.slf4j.LoggerFactory;
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    /**
+     * 处理 @Validated / @Valid 触发的请求体参数校验失败（含 Form 绑定 BindException）。
+     * 返回 HTTP 400 与字段级错误信息，避免落入兜底 Exception 处理器泄露内部堆栈。
+     *
+     * @param exception 方法参数校验异常
+     * @return 响应数据，包含错误代码与字段错误消息
+     */
+    @ExceptionHandler({MethodArgumentNotValidException.class, BindException.class})
+    public ResponseEntity<Object> handleMethodArgumentNotValidException(MethodArgumentNotValidException exception) {
+        String msg = exception.getBindingResult().getFieldErrors().stream()
+                .map(error -> error.getField() + ":" + error.getDefaultMessage())
+                .collect(Collectors.joining("; "));
+        log.warn("请求参数校验失败 -> {}", msg);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(MapUtil.<String, Object>builder()
+                        .put("code", HttpStatus.BAD_REQUEST.value())
+                        .put("msg", msg)
+                        .build());
+    }
+
+    /**
+     * 处理方法级 @Validated 约束（如 Controller 方法参数上的 @NotBlank 等）校验失败。
+     * 返回 HTTP 400 与约束违反信息。
+     *
+     * @param exception 约束违反异常
+     * @return 响应数据，包含错误代码与约束错误消息
+     */
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<Object> handleConstraintViolationException(ConstraintViolationException exception) {
+        String msg = exception.getConstraintViolations().stream()
+                .map(ConstraintViolation::getMessage)
+                .collect(Collectors.joining("; "));
+        log.warn("方法参数约束校验失败 -> {}", msg);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(MapUtil.<String, Object>builder()
+                        .put("code", HttpStatus.BAD_REQUEST.value())
+                        .put("msg", msg)
+                        .build());
+    }
 
     /**
      * 处理自定义异常BaseException。

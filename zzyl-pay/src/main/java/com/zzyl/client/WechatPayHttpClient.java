@@ -1,6 +1,5 @@
 package com.zzyl.client;
 
-import com.alibaba.fastjson.JSON;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.wechat.pay.contrib.apache.httpclient.auth.PrivateKeySigner;
@@ -11,8 +10,6 @@ import com.wechat.pay.contrib.apache.httpclient.cert.CertificatesManager;
 import com.wechat.pay.contrib.apache.httpclient.exception.HttpCodeException;
 import com.wechat.pay.contrib.apache.httpclient.exception.NotFoundException;
 import com.wechat.pay.contrib.apache.httpclient.util.PemUtil;
-import com.zzyl.utils.EmptyUtil;
-import com.zzyl.utils.ExceptionsUtil;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -83,25 +80,22 @@ public class WechatPayHttpClient {
         // 获取证书管理器实例
         CertificatesManager certificatesManager = CertificatesManager.getInstance();
         // 向证书管理器增加需要自动更新平台证书的商户信息
+        // 修改点：异常分支不再返回 null（否则调用方 null.execute() 必现 NPE），统一抛出带上下文的运行时异常
         try {
             certificatesManager.putMerchant(mchId, new WechatPay2Credentials(mchId,
                     new PrivateKeySigner(mchSerialNo, merchantPrivateKey)), apiV3Key.getBytes(StandardCharsets.UTF_8));
         } catch (IOException e) {
-            log.error("流处理异常：{}", ExceptionsUtil.getStackTraceAsString(e));
-            return null;
+            throw new RuntimeException("微信支付证书加载流处理异常, mchId=" + mchId, e);
         } catch (GeneralSecurityException e) {
-            log.error("微信支付权限异常：{}", ExceptionsUtil.getStackTraceAsString(e));
-            return null;
+            throw new RuntimeException("微信支付权限异常, mchId=" + mchId, e);
         } catch (HttpCodeException e) {
-            log.error("微信支付请求异常：{}", ExceptionsUtil.getStackTraceAsString(e));
-            return null;
+            throw new RuntimeException("微信支付请求异常, mchId=" + mchId, e);
         }
-        Verifier verifier = null;
+        Verifier verifier;
         try {
             verifier = certificatesManager.getVerifier(mchId);
         } catch (NotFoundException e) {
-            log.error("微信支付验证者创建异常：{}", ExceptionsUtil.getStackTraceAsString(e));
-            return null;
+            throw new RuntimeException("微信支付验证者创建异常, mchId=" + mchId, e);
         }
         // 初始化httpClient
         return com.wechat.pay.contrib.apache.httpclient.WechatPayHttpClientBuilder.create()
@@ -125,12 +119,13 @@ public class WechatPayHttpClient {
         objectMapper.writeValue(bos, params);
 
         httpPost.setEntity(new StringEntity(bos.toString("UTF-8"), "UTF-8"));
-        CloseableHttpResponse response = this.createHttpClient().execute(httpPost);
-        log.info("关闭交易单：网关返回 -->" + JSON.toJSONString(response));
-        if (!EmptyUtil.isNullOrEmpty(response)){
-            return EntityUtils.toString(response.getEntity());
+        // 修改点：CloseableHttpClient/CloseableHttpResponse 必须用 try-with-resources 关闭，避免 HTTP 连接池泄漏
+        try (CloseableHttpClient httpClient = this.createHttpClient();
+             CloseableHttpResponse response = httpClient.execute(httpPost)) {
+            String result = EntityUtils.toString(response.getEntity());
+            log.info("微信支付网关-post 交易单返回, mchId={}, statusLine={}", mchId, response.getStatusLine());
+            return result;
         }
-        return null;
     }
 
     /***
@@ -143,8 +138,13 @@ public class WechatPayHttpClient {
         URIBuilder uriBuilder = new URIBuilder("https://"+domain+param);
         HttpGet httpGet = new HttpGet(uriBuilder.build());
         httpGet.addHeader("Accept", "application/json");
-        CloseableHttpResponse response = this.createHttpClient().execute(httpGet);
-        return EntityUtils.toString(response.getEntity());
+        // 修改点：CloseableHttpClient/CloseableHttpResponse 必须用 try-with-resources 关闭，避免 HTTP 连接池泄漏
+        try (CloseableHttpClient httpClient = this.createHttpClient();
+             CloseableHttpResponse response = httpClient.execute(httpGet)) {
+            String result = EntityUtils.toString(response.getEntity());
+            log.info("微信支付网关-get 交易单返回, mchId={}, statusLine={}", mchId, response.getStatusLine());
+            return result;
+        }
     }
 
 }

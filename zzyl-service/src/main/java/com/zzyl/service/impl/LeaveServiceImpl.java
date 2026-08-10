@@ -151,7 +151,7 @@ public class LeaveServiceImpl implements LeaveService {
         if (ObjectUtil.isNotEmpty(leave.getTaskId())) {
             actFlowCommService.completeProcess(leave.getTitle(), leave.getTaskId(), user.getId().toString(), 1, leave.getStatus());
         } else {
-            Map<String, Object> variables = setvariables(leave.getLeaveCode());
+            Map<String, Object> variables = setVariables(leave.getLeaveCode());
             actFlowCommService.start(leave.getId(), "leave", user, variables, true);
         }
 
@@ -194,7 +194,7 @@ public class LeaveServiceImpl implements LeaveService {
     /**
      * 设置流程变量
      */
-    public Map<String, Object> setvariables(String leaveCode) {
+    public Map<String, Object> setVariables(String leaveCode) {
         Map<String, Object> variables = new HashMap<>();
 
         Leave leave = leaveMapper.getLeaveByCode(leaveCode);

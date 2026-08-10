@@ -13,6 +13,6 @@ public interface ActFlowCustomService {
 	 * @param id
 	 * @return
 	 */
-	Map<String, Object> setvariables(Long id);
+	Map<String, Object> setVariables(Long id);
 
 }

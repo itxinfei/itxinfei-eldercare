@@ -170,9 +170,9 @@ public class CheckInServiceImpl implements CheckInService {
             actFlowCommService.completeProcess(checkIn.getTitle(), checkInDto.getTaskId(), user.getId().toString(), 1, checkIn.getStatus());
         } else {
             //准备流程变量
-            Map<String, Object> setvariables = setvariables(checkIn.getId());
+            Map<String, Object> variables = setVariables(checkIn.getId());
             //启动流程实例
-            actFlowCommService.start(checkIn.getId(), "checkIn", user, setvariables, true);
+            actFlowCommService.start(checkIn.getId(), "checkIn", user, variables, true);
         }
 
         //保存审核记录
@@ -295,7 +295,7 @@ public class CheckInServiceImpl implements CheckInService {
         TasVo tasVo = new TasVo();
 
         //只有在院长审批之后，养老顾问设置入住配置之前才会有撤回按钮
-        tasVo.setIsRevocation(isShow == 2 && flowStatus.equals(checkIn.getFlowStatus() - 1) && checkIn.getStatus().equals(1));
+        tasVo.setIsRevocation(isShow == 2 && flowStatus.equals(checkIn.getFlowStatus() - 1) && checkIn.getStatus().equals(CheckIn.Status.APPLICATION.getCode()));
 
         //如果当前是院长审批，如果是养老顾问设置入住配置，显示表单数据
         if (isShow.equals(2) || isShow.equals(3)) {
@@ -665,7 +665,7 @@ public class CheckInServiceImpl implements CheckInService {
     }
 
     @Override
-    public Map<String, Object> setvariables(Long id) {
+    public Map<String, Object> setVariables(Long id) {
         //设置流程变量
         Map<String, Object> variables = new HashMap<>();
 

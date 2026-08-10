@@ -19,9 +19,11 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 import java.io.IOException;
 import java.util.List;
 
@@ -33,6 +35,7 @@ import java.util.List;
 @Api(tags = "客户管理")
 @RestController
 @RequestMapping("/customer/user")
+@Validated
 public class CustomerUserController extends BaseController {
 
     @Resource
@@ -64,7 +67,7 @@ public class CustomerUserController extends BaseController {
      */
     @PostMapping("/login")
     @ApiOperation("登录")
-    public ResponseResult<LoginVo> login(@RequestBody UserLoginRequestDto userLoginRequestDto) throws IOException {
+    public ResponseResult<LoginVo> login(@Valid @RequestBody UserLoginRequestDto userLoginRequestDto) throws IOException {
         LoginVo login = memberService.login(userLoginRequestDto);
         return success(login);
     }
