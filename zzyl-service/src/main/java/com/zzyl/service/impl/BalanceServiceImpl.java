@@ -83,4 +83,15 @@ public class BalanceServiceImpl implements BalanceService {
         }
         throw new BaseException("关闭余额账户失败");
     }
+
+    /**
+     * 修改点：原子增减预交款余额，避免并发充值/扣减时的丢失更新。
+     * 直接走 SQL 级别 prepaid_balance = prepaid_balance + amount，无需先读出再写回。
+     * @param elderId 老人id
+     * @param amount  增减金额（可正可负）
+     */
+    @Override
+    public void incrementPrepaid(Long elderId, BigDecimal amount) {
+        balanceMapper.incrementPrepaid(elderId, amount);
+    }
 }

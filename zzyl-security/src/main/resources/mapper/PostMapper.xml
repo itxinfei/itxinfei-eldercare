@@ -113,6 +113,7 @@
         <include refid="Base_Column_List"/>
         from sys_post
         <where>
+            1=1
             <if test="postDto.postNo!=null and postDto.postNo!=''">
                 and post_no=#{postDto.postNo}
             </if>
@@ -125,6 +126,9 @@
             <if test="postDto.dataState!=null and postDto.dataState!=''">
                 and data_state=#{postDto.dataState}
             </if>
+            <!-- 修改点：数据权限过滤占位符，由 @DataScope 切面将部门隔离 SQL 注入到 postDto.params.dataScope。
+                 sys_post 表含 dept_no 列，注入的裸列 dept_no 可直接生效。1=1 保证无其它条件时 SQL 仍合法。 -->
+            and ${postDto.params.dataScope}
         </where>
         order by create_time desc
     </select>

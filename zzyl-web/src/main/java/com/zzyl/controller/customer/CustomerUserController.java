@@ -6,6 +6,7 @@ import com.aliyun.iot20180120.models.*;
 import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
 import com.zzyl.controller.BaseController;
+import com.zzyl.exception.BaseException;
 import com.zzyl.dto.UserLoginRequestDto;
 import com.zzyl.service.DeviceDataService;
 import com.zzyl.service.MemberService;
@@ -16,7 +17,6 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,11 +33,14 @@ import java.io.IOException;
 @RequestMapping("/customer/user")
 public class CustomerUserController extends BaseController {
 
-    @Autowired
+    @Resource
     private MemberService memberService;
 
     @Resource
     private DeviceDataService deviceDataService;
+
+    @Resource
+    private com.zzyl.mapper.DeviceMapper deviceMapper;
 
     @Resource
     private Client client;
@@ -84,6 +87,10 @@ public class CustomerUserController extends BaseController {
     @PostMapping("/QueryDevicePropertyStatus")
     @ApiOperation(value = "查询指定设备的状态", notes = "查询指定设备的状态")
     public ResponseResult<QueryDevicePropertyStatusResponseBody.QueryDevicePropertyStatusResponseBodyData> QueryDevicePropertyStatus(@RequestBody QueryDevicePropertyStatusRequest request) throws Exception {
+        // 修改点：校验设备归属本机构，防止查询未知设备产生阿里云无效调用与信息泄露
+        if (request.getDeviceName() == null || !deviceMapper.existByDeviceName(request.getDeviceName())) {
+            throw new BaseException("设备不存在或无权限查询");
+        }
         request.setIotInstanceId(iotInstanceId);
         QueryDevicePropertyStatusResponse deviceStatus = client.queryDevicePropertyStatus(request);
         return ResponseResult.success(deviceStatus.getBody().getData());

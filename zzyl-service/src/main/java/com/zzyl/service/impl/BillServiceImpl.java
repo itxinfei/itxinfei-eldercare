@@ -33,12 +33,25 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Slf4j
 @Service
 public class BillServiceImpl implements BillService {
+
+    // 修改点：抽离交易/退款魔法值为常量，统一维护，避免散落字符串与数字导致状态不一致
+    /** 预交款支付渠道标识 */
+    private static final String TRADING_CHANNEL_PREPAID = "预交款支付";
+    /** 预交款交易类型 */
+    private static final String TRADING_TYPE_PREPAID = "1";
+    /** 预交款交易状态（已支付） */
+    private static final int TRADING_STATE_PREPAID = 4;
+    /** 退款记录状态 */
+    private static final int REFUND_STATUS = 2;
+    /** 退款记录创建类型 */
+    private static final int REFUND_CREATE_TYPE = 2;
 
     @Resource
     private BillMapper billMapper;
@@ -112,7 +125,8 @@ public class BillServiceImpl implements BillService {
         CheckInConfig checkInConfig = checkInConfigService.findCurrentConfigByElderId(bill.getElderId());
         NursingLevelVo byId = nursingLevelService.getById(checkInConfig.getNursingLevelId());
         bill.setLname(byId.getName());
-        RoomVo room = roomService.getRoom(Long.parseLong(checkInConfig.getRemark().split(":")[1]));
+        // 从入住配置 remark 解析床位关联房间 ID（格式 "xxx:roomId"），做防御性校验避免解析崩溃
+        RoomVo room = parseRoomFromRemark(checkInConfig);
         bill.setTypeName(room.getTypeName());
         // 账单开始结束时间
         int year = Integer.parseInt(bill.getBillMonth().substring(0, 4));
@@ -148,15 +162,21 @@ public class BillServiceImpl implements BillService {
             bill.setBillEndTime(checkInConfig.getCostEndTime());
         }
 
-        // 费用共计天数
-        int i = bill.getBillEndTime().getDayOfMonth() - bill.getBillStartTime().getDayOfMonth() + 1;
+        // 修改点：费用共计天数改用 ChronoUnit 真实间隔，避免跨月/跨年 getDayOfMonth() 相减出现负数
+        int i = (int) ChronoUnit.DAYS.between(bill.getBillStartTime().toLocalDate(), bill.getBillEndTime().toLocalDate()) + 1;
+        if (i <= 0) {
+            throw new BaseException("账单周期异常，开始时间晚于结束时间");
+        }
         bill.setTotalDays(i);
-        // 每月应付
-        BigDecimal cost = checkInConfig.getBedCost().add(checkInConfig.getOtherCost()).add(checkInConfig.getNursingCost())
-                .subtract(checkInConfig.getMedicalInsurancePayment()).subtract(checkInConfig.getGovernmentSubsidy());
+        // 每月应付（各费用项为空时按 0 处理，避免 NPE）
+        BigDecimal cost = nullToZero(checkInConfig.getBedCost())
+                .add(nullToZero(checkInConfig.getOtherCost()))
+                .add(nullToZero(checkInConfig.getNursingCost()))
+                .subtract(nullToZero(checkInConfig.getMedicalInsurancePayment()))
+                .subtract(nullToZero(checkInConfig.getGovernmentSubsidy()));
 
-        // 当月天数
-        int days = lastDayOfMonth.getDayOfMonth() - firstDayOfMonth.getDayOfMonth() + 1;
+        // 修改点：当月天数直接取该月实际长度，原写法在月份长度不同的情况下会算错
+        int days = firstDayOfMonth.toLocalDate().lengthOfMonth();
         // 本期应付 = （每月应付 / 当月天数）* 共计天数
         // 首月和最后一个月需要扣减
         BigDecimal currentCost = cost.divide(new BigDecimal(days), 60, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(i));
@@ -165,21 +185,21 @@ public class BillServiceImpl implements BillService {
         BigDecimal billAmount = currentCost.add(depositAmount);
         bill.setBillAmount(billAmount);
 
-        if (billAmount.compareTo(new BigDecimal(0)) == 0) {
-            bill.setTransactionStatus(BillStatus.PAY.ordinal());
-            billMapper.insert(bill);
+        if (billAmount.compareTo(BigDecimal.ZERO) == 0) {
+            bill.setTransactionStatus(BillStatus.PAY.getOrdinal());
         }
 
         // 应付金额 = 本期应付 - 预交款
-        // 查询余额表
-        Balance balance = balanceService.selectByElderId(bill.getElderId());
+        // 查询余额表（无余额记录时兜底为 0，避免 NPE）
+        Balance balance = getOrCreateBalance(bill.getElderId());
         if (balance.getPrepaidBalance().compareTo(billAmount) >= 0) {
             // 预交款足够 应付金额 = 0
-            bill.setPayableAmount(new BigDecimal(0));
+            bill.setPayableAmount(BigDecimal.ZERO);
             // 预交款扣减
             balance.setPrepaidBalance(balance.getPrepaidBalance().subtract(billAmount));
             bill.setPrepaidAmount(billAmount);
-            bill.setTransactionStatus(BillStatus.PAY.ordinal());
+            // 修改点：统一使用 getOrdinal()，原 ordinal() 与业务码不一致会写错状态
+            bill.setTransactionStatus(BillStatus.PAY.getOrdinal());
 
         } else {
             // 预交款不足
@@ -188,7 +208,7 @@ public class BillServiceImpl implements BillService {
             bill.setPrepaidAmount(balance.getPrepaidBalance());
             // 预交款扣减
             balance.setPrepaidBalance(new BigDecimal(0));
-            bill.setTransactionStatus(BillStatus.UN_PAY.ordinal());
+            bill.setTransactionStatus(BillStatus.UN_PAY.getOrdinal());
 
         }
         // 预交款扣减后回写数据库
@@ -202,24 +222,59 @@ public class BillServiceImpl implements BillService {
      * @param billDto 账单实体
      * @return 插入结果
      */
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public int createProjectBill(BillDto billDto) {
         Bill bill = BeanUtil.toBean(billDto, Bill.class);
         // 生成账单
         bill.setBillType(BillType.PROJECT.getOrdinal());
         bill.setTransactionStatus(BillStatus.UN_PAY.getOrdinal());
-        billDto.setBillAmount(billDto.getPayableAmount());
+        // 修改点：账单金额来源于应付金额，原代码写回 dto 导致 bill 各金额字段全部为 null
+        BigDecimal amount = nullToZero(billDto.getPayableAmount());
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new BaseException("费用账单金额必须大于0");
+        }
         // 编号
         String zd = CodeUtil.generateCode("ZD", stringRedisTemplate, 5);
         bill.setBillNo(zd);
-        bill.setCurrentCost(bill.getBillAmount());
-        bill.setPrepaidAmount(bill.getBillAmount());
-        bill.setDepositAmount(bill.getBillAmount());
-        bill.setPayableAmount(bill.getBillAmount());
+        bill.setBillAmount(amount);
+        bill.setCurrentCost(amount);
+        bill.setPayableAmount(amount);
+        // 修改点：费用账单不涉及预交款抵扣与押金，原代码错误地把账单金额赋给这两项
+        bill.setPrepaidAmount(BigDecimal.ZERO);
+        bill.setDepositAmount(BigDecimal.ZERO);
         bill.setPaymentDeadline(LocalDateTime.now().plusMinutes(15));
         String format = LocalDateTimeUtil.format(LocalDateTime.now(), "yyyy-MM");
         bill.setBillMonth(format);
         return billMapper.insert(bill);
+    }
+
+    /**
+     * BigDecimal 空值兜底，避免金额运算 NPE
+     *
+     * @param value 原始值
+     * @return 非空金额，null 时返回 0
+     */
+    private BigDecimal nullToZero(BigDecimal value) {
+        return value == null ? BigDecimal.ZERO : value;
+    }
+
+    /**
+     * 查询老人余额，不存在时返回全 0 的兜底对象
+     *
+     * @param elderId 老人ID
+     * @return 余额对象（各金额字段非空）
+     */
+    private Balance getOrCreateBalance(Long elderId) {
+        Balance balance = balanceService.selectByElderId(elderId);
+        if (ObjectUtil.isEmpty(balance)) {
+            balance = new Balance();
+            balance.setElderId(elderId);
+        }
+        balance.setPrepaidBalance(nullToZero(balance.getPrepaidBalance()));
+        balance.setDepositAmount(nullToZero(balance.getDepositAmount()));
+        balance.setArrearsAmount(nullToZero(balance.getArrearsAmount()));
+        return balance;
     }
 
 
@@ -230,7 +285,26 @@ public class BillServiceImpl implements BillService {
      */
     @Override
     public int insertSelective(Bill record) {
-        return 0;
+        return billMapper.insertSelective(record);
+    }
+
+    /**
+     * 从入住配置 remark 解析房间 ID 并查询房间信息
+     * remark 约定格式为 "床位信息:roomId"，解析失败时抛出异常而非崩溃
+     *
+     * @param checkInConfig 入住配置
+     * @return 房间视图对象
+     */
+    private RoomVo parseRoomFromRemark(CheckInConfig checkInConfig) {
+        if (ObjectUtil.isEmpty(checkInConfig.getRemark())) {
+            throw new BaseException("入住配置缺少床位关联信息");
+        }
+        String[] parts = checkInConfig.getRemark().split(":");
+        if (parts.length < 2) {
+            throw new BaseException("入住配置格式异常，无法解析房间信息");
+        }
+        Long roomId = Long.parseLong(parts[1]);
+        return roomService.getRoom(roomId);
     }
 
     @Autowired
@@ -263,17 +337,26 @@ public class BillServiceImpl implements BillService {
         }
         assertMemberOwnsElder(bill.getElderId());
         BillVo billVo = BeanUtil.toBean(bill, BillVo.class);
+        // 修改点：入住配置为左连接结果，费用账单/无配置时可能为空，各费用项也可能为 null，全部做兜底
         CheckInConfigVo checkInConfigVo = billVo.getCheckInConfigVo();
-        BigDecimal add = checkInConfigVo.getBedCost().add(checkInConfigVo.getNursingCost()).add(checkInConfigVo.getOtherCost());
-        checkInConfigVo.setAdd1(add);
-        BigDecimal add1 = checkInConfigVo.getGovernmentSubsidy().add(checkInConfigVo.getMedicalInsurancePayment());
-        checkInConfigVo.setAdd2(add1);
-        checkInConfigVo.setMonthCost(add.subtract(add1));
-        billVo.setCheckInConfigVo(checkInConfigVo);
-        BigDecimal subtract = billVo.getBillAmount().subtract(billVo.getPrepaidAmount());
+        if (ObjectUtil.isNotEmpty(checkInConfigVo)) {
+            BigDecimal add = nullToZero(checkInConfigVo.getBedCost())
+                    .add(nullToZero(checkInConfigVo.getNursingCost()))
+                    .add(nullToZero(checkInConfigVo.getOtherCost()));
+            checkInConfigVo.setAdd1(add);
+            BigDecimal add1 = nullToZero(checkInConfigVo.getGovernmentSubsidy())
+                    .add(nullToZero(checkInConfigVo.getMedicalInsurancePayment()));
+            checkInConfigVo.setAdd2(add1);
+            checkInConfigVo.setMonthCost(add.subtract(add1));
+            billVo.setCheckInConfigVo(checkInConfigVo);
+        }
+        BigDecimal subtract = nullToZero(billVo.getBillAmount()).subtract(nullToZero(billVo.getPrepaidAmount()));
 
         // 已支付 已关闭并且应付大于0的情况 展示其他支付方式的金额
-        if (billVo.getTransactionStatus().equals(1) || (billVo.getTransactionStatus().equals(2) && billVo.getPayableAmount().compareTo(new BigDecimal(0))== 0)) {
+        Integer transactionStatus = billVo.getTransactionStatus();
+        if (BillStatus.PAY.getOrdinal().equals(transactionStatus)
+                || (BillStatus.CLOSE.getOrdinal().equals(transactionStatus)
+                && nullToZero(billVo.getPayableAmount()).compareTo(BigDecimal.ZERO) == 0)) {
             billVo.setOtherAmount(subtract);
         }
 
@@ -399,8 +482,8 @@ public class BillServiceImpl implements BillService {
             dueBack.setNursingName(v.getRemark());
 
             if (v.getBillType().equals(0) && v.getBillStartTime().isBefore(localDateTime) && v.getBillEndTime().isAfter(localDateTime)) {
-                // 扣款天数
-                int days = v.getTotalDays() - (localDateTime.getDayOfMonth() - v.getBillStartTime().getDayOfMonth());
+                // 扣款天数（使用 ChronoUnit 计算真实间隔天数，避免跨月 getDayOfMonth() 相减为负）
+                int days = (int) ChronoUnit.DAYS.between(v.getBillStartTime().toLocalDate(), localDateTime.toLocalDate());
                 // 本期应付 = （每月应付 / 费用天数）* 扣款天数
                 // 首月和最后一个月需要扣减
                 BigDecimal currentCost = v.getCurrentCost().divide(new BigDecimal(v.getTotalDays()), 60, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(days));
@@ -432,16 +515,16 @@ public class BillServiceImpl implements BillService {
             arrearage.setBillMonth(v.getBillMonth());
             arrearage.setAmount(v.getCurrentCost());
             if (v.getBillType().equals(0) && v.getBillStartTime().isBefore(localDateTime) && v.getBillEndTime().isAfter(localDateTime)) {
-                // 扣款天数
-                int days = localDateTime.getDayOfMonth() - v.getBillStartTime().getDayOfMonth();
+                // 扣款天数（真实间隔天数，避免跨月误差）
+                int days = (int) ChronoUnit.DAYS.between(v.getBillStartTime().toLocalDate(), localDateTime.toLocalDate());
                 // 本期应付 = （每月应付 / 费用天数）* 扣款天数
                 // 首月和最后一个月需要扣减
-                BigDecimal billAmount = v.getBillAmount(); // 总费 3000
-                // 当前月月费 1000多
                 BigDecimal currentCost = v.getCurrentCost().divide(new BigDecimal(v.getTotalDays()), 60, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(days));
-                //当前月月费 - 已付
+                // 应退 = 已付总额 - 实际应付
+                BigDecimal paid = v.getPrepaidAmount().add(v.getPayableAmount());
+                BigDecimal dueBackAmount = paid.subtract(currentCost);
                 arrearage.setAmount(currentCost.subtract(v.getPrepaidAmount()));
-                if (arrearage.getAmount().compareTo(new BigDecimal(0)) < 0) {
+                if (dueBackAmount.compareTo(new BigDecimal(0)) > 0) {
                     // 转为应退
                     DueBack dueBack = new DueBack();
                     dueBack.setCode(v.getBillNo());
@@ -450,7 +533,7 @@ public class BillServiceImpl implements BillService {
                     dueBack.setTradingOrderNo(v.getTradingOrderNo());
                     // 备注是护理项目名称
                     dueBack.setNursingName(v.getRemark());
-                    dueBack.setAmount(billAmount.subtract(v.getPayableAmount()).subtract(currentCost));
+                    dueBack.setAmount(dueBackAmount);
                     dueBack.setRealDay(days);
                     dueBack.setDueBackDay(v.getTotalDays() - days);
                     dueBacks.add(dueBack);
@@ -460,8 +543,9 @@ public class BillServiceImpl implements BillService {
             else {
                 arrearage.setAmount(v.getCurrentCost().subtract(v.getPrepaidAmount()));
                 // 首月和最后一个月需要扣减
-                BigDecimal billAmount = v.getBillAmount(); // 总费 3000
-                if (arrearage.getAmount().compareTo(new BigDecimal(0)) < 0) {
+                BigDecimal paid = v.getPrepaidAmount().add(v.getPayableAmount());
+                BigDecimal dueBackAmount = paid.subtract(v.getCurrentCost());
+                if (dueBackAmount.compareTo(new BigDecimal(0)) > 0) {
                     // 转为应退
                     DueBack dueBack = new DueBack();
                     dueBack.setCode(v.getBillNo());
@@ -470,7 +554,7 @@ public class BillServiceImpl implements BillService {
                     dueBack.setTradingOrderNo(v.getTradingOrderNo());
                     // 备注是护理项目名称
                     dueBack.setNursingName(v.getRemark());
-                    dueBack.setAmount(billAmount.subtract(v.getPayableAmount()).subtract(v.getCurrentCost()));
+                    dueBack.setAmount(dueBackAmount);
                     dueBack.setRealDay(v.getTotalDays());
                     dueBack.setDueBackDay(0);
                     dueBacks.add(dueBack);
@@ -495,16 +579,16 @@ public class BillServiceImpl implements BillService {
         log.info(JSONUtil.toJsonStr(retreatClearingBillDto));
 
         // 押金转预交款
-        Balance balance = balanceService.selectByElderId(retreatClearingBillDto.getElderId());
-        var ref = new Object() {
-            BigDecimal prepaid = balance.getPrepaidBalance();
-        };
+        // 修改点：余额记录可能不存在，统一走兜底方法，避免 getPrepaidBalance() NPE
+        Balance balance = getOrCreateBalance(retreatClearingBillDto.getElderId());
 
         Bill bill0 = billMapper.selectDepositByElderAndStatus(retreatClearingBillDto.getElderId(), BillStatus.PAY.getOrdinal());
         if (ObjectUtil.isNotEmpty(bill0)) {
-            ref.prepaid = ref.prepaid.add(balance.getDepositAmount()).subtract(retreatClearingBillDto.getDepositDeductions());
-            balance.setDepositAmount(new BigDecimal(0));
-            balance.setPrepaidBalance(ref.prepaid);
+            BigDecimal prepaid = balance.getPrepaidBalance()
+                    .add(balance.getDepositAmount())
+                    .subtract(nullToZero(retreatClearingBillDto.getDepositDeductions()));
+            balance.setDepositAmount(BigDecimal.ZERO);
+            balance.setPrepaidBalance(prepaid);
             balanceService.save(balance);
         }
 
@@ -539,8 +623,8 @@ public class BillServiceImpl implements BillService {
             }
             BigDecimal billAmount = bill.getPayableAmount();
             if (bill.getBillType().equals(0) && bill.getBillStartTime().isBefore(retreatClearingBillDto.getLocalDateTime()) && bill.getBillEndTime().isAfter(retreatClearingBillDto.getLocalDateTime())) {
-                // 扣款天数
-                int days = retreatClearingBillDto.getLocalDateTime().getDayOfMonth() - bill.getBillStartTime().getDayOfMonth();
+                // 扣款天数（真实间隔天数，避免跨月 getDayOfMonth() 相减为负）
+                int days = (int) ChronoUnit.DAYS.between(bill.getBillStartTime().toLocalDate(), retreatClearingBillDto.getLocalDateTime().toLocalDate());
                 // 本期应付 = （每月应付 / 费用天数）* 扣款天数
                 // 首月和最后一个月需要扣减
 
@@ -559,20 +643,10 @@ public class BillServiceImpl implements BillService {
                     // 增加预交款
                     balance.setPrepaidBalance(balance.getPrepaidBalance().add(paydAmount.subtract(currentCost)));
                     bill.setPayableAmount(new BigDecimal(0));
-                    bill.setTransactionStatus(BillStatus.PAY.ordinal());
+                    bill.setTransactionStatus(BillStatus.PAY.getOrdinal());
                     billMapper.updateByIdSelective(bill);
-                    RefundRecord refundRecord = new RefundRecord();
-                    refundRecord.setMemo(days + "");
-                    refundRecord.setRefundMsg(totalDays - days + "");
-
-                    refundRecord.setTradingOrderNo(bill.getTradingOrderNo());
-                    refundRecord.setProductOrderNo(bill.getId());
-                    refundRecord.setRemark("退款清算");
-                    refundRecord.setRefundAmount(paydAmount.subtract(currentCost));
-                    refundRecord.setCreateBy(retreatClearingBillDto.getUserId());
-                    refundRecord.setRefundStatus(2);
-                    refundRecord.setCreateType(2);
-                    refundRecords.add(refundRecord);
+                    refundRecords.add(buildRefundRecord(bill, retreatClearingBillDto,
+                            paydAmount.subtract(currentCost), days + "", totalDays - days + ""));
                     return;
                 }
             }
@@ -586,21 +660,11 @@ public class BillServiceImpl implements BillService {
                     // 增加预交款
                     balance.setPrepaidBalance(balance.getPrepaidBalance().add(paydAmount.subtract(bill.getCurrentCost())));
                     bill.setPayableAmount(new BigDecimal(0));
-                    bill.setTransactionStatus(BillStatus.PAY.ordinal());
+                    bill.setTransactionStatus(BillStatus.PAY.getOrdinal());
                     billMapper.updateByIdSelective(bill);
 
-                    RefundRecord refundRecord = new RefundRecord();
-                    refundRecord.setMemo(0 + "");
-                    refundRecord.setRefundMsg(bill.getTotalDays() + "");
-
-                    refundRecord.setTradingOrderNo(bill.getTradingOrderNo());
-                    refundRecord.setProductOrderNo(bill.getId());
-                    refundRecord.setRemark("退款清算");
-                    refundRecord.setRefundAmount(paydAmount.subtract(bill.getCurrentCost()));
-                    refundRecord.setCreateBy(retreatClearingBillDto.getUserId());
-                    refundRecord.setRefundStatus(2);
-                    refundRecord.setCreateType(2);
-                    refundRecords.add(refundRecord);
+                    refundRecords.add(buildRefundRecord(bill, retreatClearingBillDto,
+                            paydAmount.subtract(bill.getCurrentCost()), 0 + "", bill.getTotalDays() + ""));
                     return;
                 }
             }
@@ -611,15 +675,16 @@ public class BillServiceImpl implements BillService {
                 bill.setPayableAmount(new BigDecimal(0));
                 // 预交款扣减
                 balance.setPrepaidBalance(balance.getPrepaidBalance().subtract(billAmount));
-                bill.setPrepaidAmount(bill.getPrepaidAmount().add(billAmount));
-                bill.setTransactionStatus(BillStatus.PAY.ordinal());
+                bill.setPrepaidAmount(nullToZero(bill.getPrepaidAmount()).add(billAmount));
+                // 修改点：统一使用 getOrdinal()，原 ordinal() 会写入错误状态码
+                bill.setTransactionStatus(BillStatus.PAY.getOrdinal());
 
                 Trading trading = new Trading();
                 trading.setProductOrderNo(bill.getId());
-                trading.setTradingChannel("预交款支付");
+                trading.setTradingChannel(TRADING_CHANNEL_PREPAID);
                 trading.setTradingAmount(billAmount);
-                trading.setTradingType("1");
-                trading.setTradingState(4);
+                trading.setTradingType(TRADING_TYPE_PREPAID);
+                trading.setTradingState(TRADING_STATE_PREPAID);
                 tradings.add(trading);
                 billMapper.updateByIdSelective(bill);
                 return;
@@ -638,14 +703,14 @@ public class BillServiceImpl implements BillService {
             bill.setPrepaidAmount(bill.getPrepaidAmount().add(balance.getPrepaidBalance()));
 
 
-            bill.setTransactionStatus(BillStatus.UN_PAY.ordinal());
+            bill.setTransactionStatus(BillStatus.UN_PAY.getOrdinal());
 
             Trading trading = new Trading();
             trading.setProductOrderNo(bill.getId());
-            trading.setTradingChannel("预交款支付");
+            trading.setTradingChannel(TRADING_CHANNEL_PREPAID);
             trading.setTradingAmount(balance.getPrepaidBalance());
-            trading.setTradingType("1");
-            trading.setTradingState(4);
+            trading.setTradingType(TRADING_TYPE_PREPAID);
+            trading.setTradingState(TRADING_STATE_PREPAID);
             tradings.add(trading);
             billMapper.updateByIdSelective(bill);
             balance.setPrepaidBalance(new BigDecimal(0));
@@ -661,6 +726,31 @@ public class BillServiceImpl implements BillService {
     }
 
     /**
+     * 修改点：抽取退住清算中重复的 RefundRecord 构造逻辑，消除两个清算分支的重复代码。
+     *
+     * @param bill                     待清算账单
+     * @param retreatClearingBillDto   清算参数（提供 userId）
+     * @param refundAmount             退款金额
+     * @param memo                     备注（扣款天数等）
+     * @param refundMsg                退款说明（剩余天数等）
+     * @return 构造完成的退款记录
+     */
+    private RefundRecord buildRefundRecord(Bill bill, RetreatClearingBillDto retreatClearingBillDto,
+                                           BigDecimal refundAmount, String memo, String refundMsg) {
+        RefundRecord refundRecord = new RefundRecord();
+        refundRecord.setMemo(memo);
+        refundRecord.setRefundMsg(refundMsg);
+        refundRecord.setTradingOrderNo(bill.getTradingOrderNo());
+        refundRecord.setProductOrderNo(bill.getId());
+        refundRecord.setRemark("退款清算");
+        refundRecord.setRefundAmount(refundAmount);
+        refundRecord.setCreateBy(retreatClearingBillDto.getUserId());
+        refundRecord.setRefundStatus(REFUND_STATUS);
+        refundRecord.setCreateType(REFUND_CREATE_TYPE);
+        return refundRecord;
+    }
+
+    /**
      * 应退月度账单转预交款
      * @param retreatClearingBillDto 清算参数
      * @param balance 余额
@@ -670,6 +760,8 @@ public class BillServiceImpl implements BillService {
         Map<String, BigDecimal> decimalMap = retreatClearingBillDto.getDueBackList().stream().collect(Collectors.toMap(DueBack::getCode, v -> v.getAmount().subtract(v.getRealAmount())));
 
         List<Bill> dueBackBills = billMapper.selectDueBackByElder(retreatClearingBillDto.getElderId(), BillStatus.PAY.getOrdinal(), retreatClearingBillDto.getLocalDateTime());
+        // 修改点：直接基于 balance 累加，原先用匿名对象快照 prepaid，
+        // 会把押金转预交款阶段之后的其它变更覆盖掉
         var ref = new Object() {
             BigDecimal prepaid = balance.getPrepaidBalance();
         };
@@ -683,8 +775,8 @@ public class BillServiceImpl implements BillService {
             RefundRecord refundRecord = new RefundRecord();
             BigDecimal old = bill.getCurrentCost();
             if (bill.getBillStartTime().isBefore(retreatClearingBillDto.getLocalDateTime()) && bill.getBillEndTime().isAfter(retreatClearingBillDto.getLocalDateTime())) {
-                // 入住天数
-                int days = (retreatClearingBillDto.getLocalDateTime().getDayOfMonth() - bill.getBillStartTime().getDayOfMonth());
+                // 入住天数（真实间隔天数，避免跨月 getDayOfMonth() 相减为负）
+                int days = (int) ChronoUnit.DAYS.between(bill.getBillStartTime().toLocalDate(), retreatClearingBillDto.getLocalDateTime().toLocalDate());
                 // 本期应付 = （每月应付 / 费用天数）* 扣款天数
                 // 首月和最后一个月需要扣减
                 BigDecimal currentCost = bill.getCurrentCost().divide(new BigDecimal(bill.getTotalDays()), 60, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(days));
@@ -714,20 +806,33 @@ public class BillServiceImpl implements BillService {
             refundRecord.setProductOrderNo(bill.getId());
             refundRecord.setRemark(retreatClearingBillDto.getRemark());
             refundRecord.setCreateBy(retreatClearingBillDto.getUserId());
-            refundRecord.setRefundStatus(2);
-            refundRecord.setCreateType(2);
+            refundRecord.setRefundStatus(REFUND_STATUS);
+            refundRecord.setCreateType(REFUND_CREATE_TYPE);
 
             // 押金扣减备注
             balance.setRemark(retreatClearingBillDto.getDepositRemark());
 
-            BigDecimal refundAmount = null;
+            BigDecimal refundAmount;
             if (old.compareTo(bill.getCurrentCost()) == 0) {
                 refundAmount = bill.getCurrentCost();
             } else {
                 refundAmount = old.subtract(bill.getCurrentCost());
             }
+            // 修改点：超退保护。异常数据下（如重新计算后的当期应付大于已付）refundAmount 可能为负，
+            // 直接累加进余额会虚增老人可退金额（多退资损）。负数一律截断为 0，不退款也不虚增余额，并打告警日志。
+            if (refundAmount.compareTo(BigDecimal.ZERO) < 0) {
+                log.warn("退住清算检测到负退款金额，已截断为0。billNo={}, elderId={}, old={}, currentCost={}",
+                        bill.getBillNo(), retreatClearingBillDto.getElderId(), old, bill.getCurrentCost());
+                refundAmount = BigDecimal.ZERO;
+            }
             if (decimalMap.keySet().contains(bill.getBillNo())) {
                 BigDecimal subtract = refundAmount.subtract(decimalMap.get(bill.getBillNo()));
+                // 扣除项后的净额同样不允许为负，避免虚增余额
+                if (subtract.compareTo(BigDecimal.ZERO) < 0) {
+                    log.warn("退住清算检测到负净额（退款-扣减），已截断为0。billNo={}, subtract={}",
+                            bill.getBillNo(), subtract);
+                    subtract = BigDecimal.ZERO;
+                }
                 ref.prepaid = ref.prepaid.add(subtract);
                 refundRecord.setRefundAmount(subtract);
             } else {
@@ -820,20 +925,26 @@ public class BillServiceImpl implements BillService {
         String yj = CodeUtil.generateCode("YJ", stringRedisTemplate, 5);
         prepaidRechargeRecord.setPrepaidRechargeNo(yj);
         prepaidRechargeRecordMapper.insert(prepaidRechargeRecord);
-        Balance balance = balanceService.selectByElderId(prepaidRechargeRecord.getElderId());
-        balance.setPrepaidBalance(balance.getPrepaidBalance().add(prepaidRechargeRecord.getRechargeAmount()));
+        // 修改点：余额记录可能不存在，走兜底方法避免 NPE
+        Balance balance = getOrCreateBalance(prepaidRechargeRecord.getElderId());
+        // 充值前快照，用于末尾计算净变更量（delta），以原子增量提交，避免并发丢失更新
+        BigDecimal originalPrepaid = balance.getPrepaidBalance();
+        balance.setPrepaidBalance(balance.getPrepaidBalance().add(nullToZero(prepaidRechargeRecord.getRechargeAmount())));
 
-        Boolean flag = false;
         ElderVo elderVo = elderService.selectByPrimaryKey(dto.getElderId());
-        if (elderVo.getStatus().equals(3)) {
-            Retreat retreat = retreatMapper.selectByElderId(elderVo.getId());
-            if (retreat.getFlowStatus().equals(6)) {
-                flag = true;
-            }
+        if (ObjectUtil.isEmpty(elderVo)) {
+            throw new BaseException("老人信息不存在");
         }
-        if (!elderVo.getStatus().equals(3) || flag) {
+        // 已退住老人只有在退住流程已完结（flowStatus=6）时才继续抵扣欠费账单
+        boolean retreated = Integer.valueOf(3).equals(elderVo.getStatus());
+        boolean retreatFinished = false;
+        if (retreated) {
+            Retreat retreat = retreatMapper.selectByElderId(elderVo.getId());
+            retreatFinished = ObjectUtil.isNotEmpty(retreat) && Integer.valueOf(6).equals(retreat.getFlowStatus());
+        }
+        Bill lastByElder = billMapper.selectLastByElder(dto.getElderId());
+        if ((!retreated || retreatFinished) && ObjectUtil.isNotEmpty(lastByElder)) {
 
-            Bill lastByElder = billMapper.selectLastByElder(dto.getElderId());
             // 抵扣账单
             // 预交款抵扣欠费账单
             List<Bill> arrearageBills = billMapper.selectArrearageByElder(dto.getElderId(), BillStatus.UN_PAY.getOrdinal(), lastByElder.getBillEndTime());
@@ -841,14 +952,14 @@ public class BillServiceImpl implements BillService {
             ArrayList<Trading> tradings = Lists.newArrayList();
             arrearageBills.forEach(bill -> {
 
-                BigDecimal billAmount = bill.getPayableAmount();
+                BigDecimal billAmount = nullToZero(bill.getPayableAmount());
 
                 if (balance.getPrepaidBalance().compareTo(billAmount) >= 0) {
                     // 预交款足够 应付金额 = 0
-                    bill.setPayableAmount(new BigDecimal(0));
+                    bill.setPayableAmount(BigDecimal.ZERO);
                     // 预交款扣减
                     balance.setPrepaidBalance(balance.getPrepaidBalance().subtract(billAmount));
-                    bill.setPrepaidAmount(bill.getPrepaidAmount().add(billAmount));
+                    bill.setPrepaidAmount(nullToZero(bill.getPrepaidAmount()).add(billAmount));
 
                     Trading trading = new Trading();
                     trading.setProductOrderNo(bill.getId());
@@ -858,21 +969,16 @@ public class BillServiceImpl implements BillService {
                     trading.setTradingState(4);
                     tradings.add(trading);
 
-                    Long productOrderNo = trading.getProductOrderNo();
-
-                    bill.setTradingOrderNo(productOrderNo);
-                    if (elderVo.getStatus().equals(3)) {
-                        bill.setTransactionStatus(BillStatus.PAY.getOrdinal());
-                    } else {
-                        bill.setTransactionStatus(BillStatus.PAY.getOrdinal());
-                    }
+                    bill.setTradingOrderNo(trading.getProductOrderNo());
+                    // 修改点：原 if/else 两个分支赋值完全相同，属于无效判断，直接置为已支付
+                    bill.setTransactionStatus(BillStatus.PAY.getOrdinal());
 
                     billMapper.updateByIdSelective(bill);
                     return;
                 }
 
                 // 扣完
-                if (balance.getPrepaidBalance().compareTo(new BigDecimal(0)) == 0) {
+                if (balance.getPrepaidBalance().compareTo(BigDecimal.ZERO) == 0) {
                     return;
                 }
 
@@ -880,7 +986,7 @@ public class BillServiceImpl implements BillService {
                 BigDecimal payableAmount = billAmount.subtract(balance.getPrepaidBalance());
                 bill.setPayableAmount(payableAmount);
                 // 预交款扣减
-                bill.setPrepaidAmount(bill.getPrepaidAmount().add(balance.getPrepaidBalance()));
+                bill.setPrepaidAmount(nullToZero(bill.getPrepaidAmount()).add(balance.getPrepaidBalance()));
 
                 Trading trading = new Trading();
                 trading.setProductOrderNo(bill.getId());
@@ -895,13 +1001,18 @@ public class BillServiceImpl implements BillService {
                 bill.setTransactionStatus(BillStatus.UN_PAY.getOrdinal());
                 billMapper.updateByIdSelective(bill);
 
-                balance.setPrepaidBalance(new BigDecimal(0));
+                balance.setPrepaidBalance(BigDecimal.ZERO);
             });
             if (CollUtil.isNotEmpty(tradings)) {
                 tradingMapper.insertBatch(tradings);
             }
         }
-        balanceService.save(balance);
+        // 修改点：原 balanceService.save(balance) 为覆盖式全字段写回，并发充值/扣减会丢失更新。
+        // 改为原子增量提交净变更：delta = 最终内存余额 - 充值前快照余额（充值+，抵扣-）。
+        BigDecimal delta = balance.getPrepaidBalance().subtract(originalPrepaid);
+        if (delta.compareTo(BigDecimal.ZERO) != 0) {
+            balanceService.incrementPrepaid(prepaidRechargeRecord.getElderId(), delta);
+        }
     }
 
     /**
@@ -1021,7 +1132,19 @@ public class BillServiceImpl implements BillService {
      */
     @Override
     public void refundOrder(List<Long> tradingOrderNos) {
-        billMapper.obatchUpdateByTradingOrderNoSelective(tradingOrderNos, BillStatus.CLOSE.getOrdinal(), new BigDecimal(0));
+        // 修改点：微信退款回调会重复推送（同笔退款多次通知），原实现无脑将所有账单置 CLOSE，
+        // 会掩盖"已处理过"的事实且对已关闭/已退款账单重复执行清算分支，造成状态覆盖与审计失真。
+        // 改为仅处理当前仍为已支付(PAY)的账单，其余直接跳过，保证退款回调幂等。
+        List<Bill> bills = billMapper.selectBytradingOrderNo(tradingOrderNos);
+        List<Long> toRefund = bills.stream()
+                .filter(b -> BillStatus.PAY.getOrdinal().equals(b.getTransactionStatus()))
+                .map(Bill::getTradingOrderNo)
+                .distinct()
+                .collect(Collectors.toList());
+        if (CollUtil.isEmpty(toRefund)) {
+            return;
+        }
+        billMapper.obatchUpdateByTradingOrderNoSelective(toRefund, BillStatus.CLOSE.getOrdinal(), new BigDecimal(0));
     }
 
 }

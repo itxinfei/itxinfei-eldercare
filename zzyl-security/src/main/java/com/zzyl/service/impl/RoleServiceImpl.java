@@ -16,6 +16,7 @@ import com.zzyl.mapper.RoleMapper;
 import com.zzyl.mapper.UserRoleMapper;
 import com.zzyl.service.*;
 import com.zzyl.utils.BeanConv;
+import com.zzyl.utils.DataScopeAuthHelper;
 import com.zzyl.utils.EmptyUtil;
 import com.zzyl.utils.ObjectUtil;
 import com.zzyl.vo.DeptVo;
@@ -54,8 +55,21 @@ public class RoleServiceImpl implements RoleService {
     @Autowired
     UserRoleMapper userRoleMapper;
 
+    @Autowired
+    DataScopeAuthHelper dataScopeAuthHelper;
+
     //自定义
     public static final String DATA_SCOPE_0 = "0";
+
+    /**
+     * 修改点：sys_role 无 dept_no 列，无法做部门级数据权限隔离，角色管理属于系统级特权功能，
+     * 仅超级管理员可维护。写操作前置 adminOnly 校验，阻断普通用户越权增删改角色（垂直越权）。
+     */
+    private void assertAdminOnly() {
+        if (!dataScopeAuthHelper.isAdmin()) {
+            throw new BaseException("角色管理为系统特权，仅超级管理员可操作");
+        }
+    }
 
     @Override
     public PageResponse<RoleVo> findRolePage(RoleDto roleDto, int pageNum, int pageSize) {
@@ -101,11 +115,13 @@ public class RoleServiceImpl implements RoleService {
     @Override
     @Transactional
     public RoleVo createRole(RoleDto roleDto) {
+        //修改点：仅超级管理员可创建角色
+        assertAdminOnly();
         //转换RoleVo为Role
         Role role = BeanConv.toBean(roleDto, Role.class);
         int flag = roleMapper.insert(role);
         if (flag==0){
-            throw new RuntimeException("保存角色信息出错");
+            throw new BaseException("保存角色信息出错");
         }
         return BeanConv.toBean(role, RoleVo.class);
     }
@@ -114,16 +130,18 @@ public class RoleServiceImpl implements RoleService {
     @Override
     @Transactional
     public Boolean updateRole(RoleDto roleDto) {
+        //修改点：仅超级管理员可修改角色
+        assertAdminOnly();
         //转换RoleVo为Role
         Role role = BeanConv.toBean(roleDto, Role.class);
         if (ObjectUtil.isNotEmpty(role.getDataState()) && role.getDataState().equals("1")) {
             if (countUserRoleByRoleId(role.getId()) > 0) {
-                throw new RuntimeException("该角色已分配用户,不能禁用");
+                throw new BaseException("该角色已分配用户,不能禁用");
             }
         }
         int flag = roleMapper.updateByPrimaryKeySelective(role);
         if (flag==0){
-            throw new RuntimeException("修改角色信息出错");
+            throw new BaseException("修改角色信息出错");
         }
 
         if (ObjectUtil.isNotEmpty(role.getDataState())) {
@@ -173,7 +191,7 @@ public class RoleServiceImpl implements RoleService {
             });
             flag = roleDeptService.batchInsert(roleDeptList);
             if (flag==0){
-                throw new RuntimeException("保存角色部门中间信息出错");
+                throw new BaseException("保存角色部门中间信息出错");
             }
         }
         return true;
@@ -198,8 +216,15 @@ public class RoleServiceImpl implements RoleService {
         return BeanConv.toBeanList(roleList,RoleVo.class);
     }
 
+    /**
+     * 修改点：删除角色前需清理资源/部门关联，三步写操作必须事务保证一致性，
+     * 否则中途失败会残留脏关联数据。
+     */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public int deleteRoleByIds(List<Long> roleIds) {
+        //修改点：仅超级管理员可删除角色
+        assertAdminOnly();
         for (Long roleId : roleIds) {
             if (countUserRoleByRoleId(roleId) > 0) {
                 throw new BaseException("该角色已分配用户,不能删除");

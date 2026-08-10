@@ -46,5 +46,13 @@ public interface BalanceService {
      */
     void close(Long elderId, BigDecimal deductions);
 
+    /**
+     * 原子增减预交款余额（SQL 级别加减，避免并发读-改-写丢失更新）。
+     * amount 为正表示充值，为负表示扣减。
+     * @param elderId 老人id
+     * @param amount 增减金额（可正可负）
+     */
+    void incrementPrepaid(Long elderId, BigDecimal amount);
+
 }
 

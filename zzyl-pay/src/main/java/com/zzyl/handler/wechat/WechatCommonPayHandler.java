@@ -8,6 +8,7 @@ import com.zzyl.client.response.CloseResponse;
 import com.zzyl.client.response.QueryResponse;
 import com.zzyl.client.response.RefundResponse;
 import com.zzyl.config.WechatPayConfig;
+import com.zzyl.constant.SuperConstant;
 import com.zzyl.constant.TradingConstant;
 import com.zzyl.entity.RefundRecord;
 import com.zzyl.entity.Trading;
@@ -24,6 +25,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -95,11 +97,11 @@ public class WechatCommonPayHandler implements CommonPayHandler {
 //                    log.info("查询微信交易单：{},结果：{}", tradingVo.getTradingOrderNo(),queryResponse.getTradeState());
                 }
             }else {
-                throw new RuntimeException("查询微信统一下单失败！");
+                throw new ProjectException(TradingEnum.NATIVE_QUERY_FAIL);
             }
         } catch (Exception e) {
             log.warn("查询微信统一下单失败：{}", ExceptionsUtil.getStackTraceAsString(e));
-            throw new RuntimeException("查询微信统一下单失败！");
+            throw new ProjectException(TradingEnum.NATIVE_QUERY_FAIL);
         }
         return tradingVo;
     }
@@ -109,9 +111,29 @@ public class WechatCommonPayHandler implements CommonPayHandler {
         //1、生成退款请求编号
         tradingVo.setOutRequestNo(UUID.getSecureRandom().nextLong());
         Trading tradingHandler = tradingService.findTradByTradingOrderNo(tradingVo.getTradingOrderNo());
-        tradingVo.setTradingAmount(tradingHandler.getTradingAmount());
-        tradingVo.setRefund(tradingHandler.getRefund());
-        tradingVo.setOperTionRefund(tradingHandler.getTradingAmount());
+        // 修改点：交易单不存在直接拦截，避免后续 NPE
+        if (EmptyUtil.isNullOrEmpty(tradingHandler)) {
+            log.error("退款失败，交易单不存在, tradingOrderNo={}", tradingVo.getTradingOrderNo());
+            throw new ProjectException(TradingEnum.REFUND_FAIL);
+        }
+        BigDecimal tradingAmount = tradingHandler.getTradingAmount() == null
+                ? BigDecimal.ZERO : tradingHandler.getTradingAmount();
+        BigDecimal refunded = tradingHandler.getRefund() == null
+                ? BigDecimal.ZERO : tradingHandler.getRefund();
+        tradingVo.setTradingAmount(tradingAmount);
+        tradingVo.setRefund(refunded);
+        // 修改点：原代码无条件把退款金额改成订单全额，导致部分退款变成全额退款。
+        // 现在只在调用方未指定金额时才默认全额，并校验不得超过可退余额。
+        BigDecimal operTionRefund = tradingVo.getOperTionRefund();
+        if (operTionRefund == null || operTionRefund.compareTo(BigDecimal.ZERO) <= 0) {
+            operTionRefund = tradingAmount.subtract(refunded);
+        }
+        if (operTionRefund.compareTo(tradingAmount.subtract(refunded)) > 0) {
+            log.error("退款金额超过可退余额, tradingOrderNo={}, 申请={}, 可退={}",
+                    tradingVo.getTradingOrderNo(), operTionRefund, tradingAmount.subtract(refunded));
+            throw new ProjectException(TradingEnum.REFUND_FAIL);
+        }
+        tradingVo.setOperTionRefund(operTionRefund);
         //2、退款前置处理：检测交易单参数
         Boolean flag = beforePayHandler.checkeRefundTrading(tradingVo);
         if (!flag){
@@ -137,13 +159,11 @@ public class WechatCommonPayHandler implements CommonPayHandler {
                     String.valueOf(tradingVo.getTradingAmount()));
             boolean success = ResponseChecker.success(refundResponse);
             if (success&&String.valueOf(tradingVo.getTradingOrderNo()).equals(refundResponse.getOutTradeNo())){
-                //8、指定此交易单是否有退款：YES
-//                tradingHandler.setIsRefund(SuperConstant.YES);
-////                tradingHandler.setRefund(tradingHandler.getRefund().add(tradingVo.getOperTionRefund()));
-////                Trading trading = BeanConv.toBean(tradingVo, Trading.class);
-//                tradingHandler.setRemark(tradingVo.getTradingChannel());
-////                tradingHandler.setCreateTime(LocalDateTime.now());
-//                tradingService.saveOrUpdate(tradingHandler);
+                // 修改点：退款受理成功后回写交易单的累计退款金额与退款标识，
+                // 原逻辑被整体注释掉，导致同一交易单可被反复全额退款
+                tradingHandler.setIsRefund(SuperConstant.YES);
+                tradingHandler.setRefund(refunded.add(tradingVo.getOperTionRefund()));
+                tradingService.saveOrUpdate(tradingHandler);
                 //6、保存退款单信息
                 RefundRecord refundRecord = RefundRecord.builder()
                     .enterpriseId(tradingHandler.getEnterpriseId())
@@ -174,7 +194,7 @@ public class WechatCommonPayHandler implements CommonPayHandler {
             }else {
                 log.error("网关：微信统一下单退款失败：{},结果：{}", tradingVo.getTradingOrderNo(),
                         JSONObject.toJSONString(refundResponse));
-                throw new RuntimeException("网关：微信统一下单退款失败!");
+                throw new ProjectException(TradingEnum.REFUND_FAIL);
             }
         } catch (Exception e) {
             log.error("微信统一下单退款失败：{}", ExceptionsUtil.getStackTraceAsString(e));
@@ -214,11 +234,11 @@ public class WechatCommonPayHandler implements CommonPayHandler {
             }else {
                 log.error("网关：查询微信统一下单退款失败：{},结果：{}", refundRecordVo.getTradingOrderNo(),
                         JSONObject.toJSONString(refundResponse));
-                throw new RuntimeException("网关：查询微信统一下单退款失败！");
+                throw new ProjectException(TradingEnum.NATIVE_QUERY_REFUND_FAIL);
             }
         } catch (Exception e) {
             log.warn("查询微信统一下单退款失败：{}", ExceptionsUtil.getStackTraceAsString(e));
-            throw new RuntimeException("查询微信统一下单退款失败！");
+            throw new ProjectException(TradingEnum.NATIVE_QUERY_REFUND_FAIL);
         }
         return BeanUtil.toBean(refundRecordHandler, RefundRecordVo.class);
     }

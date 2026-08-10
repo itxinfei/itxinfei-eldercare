@@ -54,6 +54,7 @@
         <include refid="Base_Column_List"/>
         from sys_user
         <where>
+            1=1
             <if test="userDto.realName!=null and userDto.realName!=''">
                 and real_name like concat('%',#{userDto.realName},'%')
             </if>
@@ -73,6 +74,9 @@
             <if test="userDto.dataState!=null and userDto.dataState!=''">
                 and data_state=#{userDto.dataState}
             </if>
+            <!-- 修改点：数据权限过滤占位符，由 @DataScope 切面将部门隔离 SQL 注入到 userDto.params.dataScope。
+                 sys_user 表含 dept_no 列，注入的裸列 dept_no 可直接生效。1=1 保证无其它条件时 SQL 仍合法。 -->
+            and ${userDto.params.dataScope}
         </where>
         order by create_time desc
     </select>

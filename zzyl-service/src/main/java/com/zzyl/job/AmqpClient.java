@@ -45,7 +45,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -57,6 +56,11 @@ public class AmqpClient implements ApplicationRunner {
 
     private static final String GREATER_THAN_OR_EQUAL = ">=";
     private static final String LESS_THAN = "<";
+
+    /**
+     * 告警沉默周期默认值（分钟）
+     */
+    private static final int DEFAULT_SILENT_MINUTES = 5;
 
     @Autowired
     private AliIoTConfigProperties aliIoTConfigProperties;
@@ -197,10 +201,16 @@ public class AmqpClient implements ApplicationRunner {
 
                 deviceDataMapper.insert(build);
 
-                if (status.equals(2) && device.getLocationType().equals(1)) {
-                    // 获取楼层ID
-                    String[] strings = device.getDeviceDescription().split(",");
-                    webSocketServer.sendToAllClient(strings[0]);
+                // 修改点：locationType / deviceDescription 可能为空，原代码会 NPE 或数组越界，加防御判断
+                if (Integer.valueOf(2).equals(status) && Integer.valueOf(1).equals(device.getLocationType())) {
+                    String deviceDescription = device.getDeviceDescription();
+                    if (ObjectUtil.isNotEmpty(deviceDescription)) {
+                        // 获取楼层ID
+                        String[] strings = deviceDescription.split(",");
+                        webSocketServer.sendToAllClient(strings[0]);
+                    } else {
+                        logger.warn("设备缺少位置描述，无法推送楼层告警, iotId={}", c.getIotId());
+                    }
                 }
 
                 DeviceDataVo deviceDataVo = BeanUtil.toBean(build, DeviceDataVo.class);
@@ -244,7 +254,17 @@ public class AmqpClient implements ApplicationRunner {
             Integer status = 0;
 
             //报警生效时段
-            String[] aepArr = alertRule.getAlertEffectivePeriod().split("~");
+            // 修改点：生效时段未配置或格式非法时原代码会 NPE / 数组越界，改为跳过该规则并告警
+            String alertEffectivePeriod = alertRule.getAlertEffectivePeriod();
+            if (ObjectUtil.isEmpty(alertEffectivePeriod) || !alertEffectivePeriod.contains("~")) {
+                logger.warn("告警规则生效时段配置非法，已跳过, ruleId={}, period={}", alertRule.getId(), alertEffectivePeriod);
+                return;
+            }
+            String[] aepArr = alertEffectivePeriod.split("~");
+            if (aepArr.length < 2) {
+                logger.warn("告警规则生效时段配置非法，已跳过, ruleId={}, period={}", alertRule.getId(), alertEffectivePeriod);
+                return;
+            }
 
             //上报时间
             LocalDateTime time = LocalDateTimeUtil.of(value.getTime());
@@ -320,7 +340,10 @@ public class AmqpClient implements ApplicationRunner {
                     redisTemplate.delete(aggCountkey);
 
                     // 转化为告警沉默周期
-                    redisTemplate.opsForValue().set(slientCacheKey, value.getValue() + "", Integer.parseInt(Optional.of(alertRule.getRemark()).orElse("5")), TimeUnit.MINUTES);
+                    // 修改点：原写法 Optional.of(remark).orElse("5") 在 remark 为 null 时会直接抛 NPE，
+                    // orElse 分支永远不可达；且 remark 非数字会抛 NumberFormatException。统一走安全解析。
+                    redisTemplate.opsForValue().set(slientCacheKey, value.getValue() + "",
+                            parseSilentMinutes(alertRule.getRemark(), alertRule.getId()), TimeUnit.MINUTES);
                     finalStatus.set(2);
                     return;
                 }
@@ -361,11 +384,33 @@ public class AmqpClient implements ApplicationRunner {
             redisTemplate.delete(aggCountkey);
 
             // 转化为告警沉默周期
-            redisTemplate.opsForValue().set(slientCacheKey, value.getValue() + "", Integer.parseInt(alertRule.getRemark()), TimeUnit.MINUTES);
+            // 修改点：remark 为空或非数字时原代码抛异常中断整条规则链，改为安全解析并回退默认值
+            redisTemplate.opsForValue().set(slientCacheKey, value.getValue() + "",
+                    parseSilentMinutes(alertRule.getRemark(), alertRule.getId()), TimeUnit.MINUTES);
             //数据设置为待处理状态
             finalStatus.set(2);
         });
         return finalStatus.get();
+    }
+
+    /**
+     * 解析告警沉默周期（分钟），配置为空或非法时回退默认值
+     *
+     * @param remark 告警规则备注字段，存放沉默周期分钟数
+     * @param ruleId 告警规则ID，仅用于日志定位
+     * @return 沉默周期分钟数，非法时返回默认 5 分钟
+     */
+    private int parseSilentMinutes(String remark, Long ruleId) {
+        if (ObjectUtil.isEmpty(remark)) {
+            return DEFAULT_SILENT_MINUTES;
+        }
+        try {
+            int minutes = Integer.parseInt(remark.trim());
+            return minutes > 0 ? minutes : DEFAULT_SILENT_MINUTES;
+        } catch (NumberFormatException e) {
+            logger.warn("告警沉默周期配置非法，回退默认{}分钟, ruleId={}, remark={}", DEFAULT_SILENT_MINUTES, ruleId, remark);
+            return DEFAULT_SILENT_MINUTES;
+        }
     }
 
     private JmsConnectionListener myJmsConnectionListener = new JmsConnectionListener() {

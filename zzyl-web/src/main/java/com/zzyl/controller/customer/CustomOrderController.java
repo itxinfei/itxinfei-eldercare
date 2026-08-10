@@ -158,24 +158,38 @@ public class CustomOrderController {
         //1、对交易订单加锁
         Long productOrderNo = tradingVo.getProductOrderNo();
         OrderVo orderById = orderService.getOrderById(productOrderNo);
+        // 修改点：订单不存在时直接拦截，避免 getStatus() 空指针
+        if (ObjectUtil.isEmpty(orderById)) {
+            throw new BaseException("订单不存在");
+        }
         if (orderById.getStatus() > OrderStatus.PENDING_DO.getCode()) {
             throw new BaseException("已执行的订单不可退款");
         }
         String key = TradingCacheConstant.REFUND_PAY + productOrderNo;
         RLock lock = redissonClient.getFairLock(key);
+        // 修改点：记录加锁结果，未持锁时不得在 finally 中 unlock，否则抛 IllegalMonitorStateException 掩盖真实异常
+        boolean locked = false;
         try {
-            boolean flag = lock.tryLock(TradingCacheConstant.REDIS_WAIT_TIME, TimeUnit.SECONDS);
-            if (flag){
-                tradingVo.setCreateType(1);
-                return ResponseResult.success(wechatCommonPayHandler.refundTrading(tradingVo));
-            }else {
+            locked = lock.tryLock(TradingCacheConstant.REDIS_WAIT_TIME, TimeUnit.SECONDS);
+            if (!locked) {
+                log.warn("退款获取分布式锁失败, productOrderNo={}", productOrderNo);
                 throw new ProjectException(TradingEnum.REFUND_FAIL);
             }
-        } catch (Exception e) {
-            log.error("统一收单交易退款接口异常:{}", ExceptionsUtil.getStackTraceAsString(e));
+            tradingVo.setCreateType(1);
+            return ResponseResult.success(wechatCommonPayHandler.refundTrading(tradingVo));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("退款加锁被中断, productOrderNo={}, 异常:{}", productOrderNo, ExceptionsUtil.getStackTraceAsString(e));
             throw new ProjectException(TradingEnum.REFUND_FAIL);
-        }finally {
-            lock.unlock();
+        } catch (ProjectException | BaseException e) {
+            throw e;
+        } catch (RuntimeException e) {
+            log.error("统一收单交易退款接口异常, productOrderNo={}, 异常:{}", productOrderNo, ExceptionsUtil.getStackTraceAsString(e));
+            throw new ProjectException(TradingEnum.REFUND_FAIL);
+        } finally {
+            if (locked && lock.isHeldByCurrentThread()) {
+                lock.unlock();
+            }
         }
     }
 }

@@ -10,8 +10,8 @@ import javax.websocket.Session;
 import javax.websocket.server.PathParam;
 import javax.websocket.server.ServerEndpoint;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * WebSocket服务
@@ -21,8 +21,9 @@ import java.util.Map;
 @ServerEndpoint("/ws/{sid}")
 public class WebSocketServer {
 
-    //存放会话对象
-    private static Map<String, Session> sessionMap = new HashMap();
+    //修改点：WebSocket 由容器多线程并发调用 onOpen/onClose/sendToAllClient，静态 HashMap 存在并发
+    //丢失与 ConcurrentModificationException 风险，改用线程安全的 ConcurrentHashMap
+    private static final Map<String, Session> sessionMap = new ConcurrentHashMap<>();
 
     /**
      * 连接建立成功调用的方法

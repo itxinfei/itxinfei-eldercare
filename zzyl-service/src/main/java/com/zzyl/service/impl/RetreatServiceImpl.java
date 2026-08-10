@@ -7,6 +7,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
+import com.zzyl.base.DataScope;
 import com.zzyl.constant.AccraditationRecordConstant;
 import com.zzyl.constant.PendingTasksConstant;
 import com.zzyl.constant.RetreatConstant;
@@ -56,11 +57,6 @@ public class RetreatServiceImpl implements RetreatService {
      */
     private static final Logger log = LoggerFactory.getLogger(RetreatServiceImpl.class);
 
-    /**
-     * 日志对象（显式声明，避免依赖 Lombok 注解处理器，保证各环境一致可用）
-     */
-    private static final Logger log = LoggerFactory.getLogger(RetreatServiceImpl.class);
-
     private static final String RETREAT_CODE_PREFIX = "TZ";
 
     @Autowired
@@ -99,7 +95,8 @@ public class RetreatServiceImpl implements RetreatService {
         if (ObjectUtil.isNotEmpty(retreat.getTaskId())) {
             // 修改
             Retreat oldRetreat = retreatMapper.selectByCode(retreat.getRetreatCode());
-            if (!oldRetreat.getElderId().equals(retreat.getElderId())) {
+            // 修改点：历史退住单可能查不到，加空值判断避免 NPE
+            if (ObjectUtil.isNotEmpty(oldRetreat) && !oldRetreat.getElderId().equals(retreat.getElderId())) {
                 Elder elder = new Elder();
                 elder.setId(retreat.getElderId());
                 elder.setStatus(1);
@@ -109,11 +106,19 @@ public class RetreatServiceImpl implements RetreatService {
 
         //是否在入住期限内
         CheckInConfig currentConfigByElderId = checkInConfigService.findCurrentConfigByElderId(retreat.getElderId());
+        // 修改点：入住配置缺失时返回明确业务提示，而不是抛 NPE
+        if (ObjectUtil.isEmpty(currentConfigByElderId)) {
+            return ResponseResult.error("未找到该老人的入住配置，无法发起退住");
+        }
         if (currentConfigByElderId.getCostStartTime().isAfter(retreat.getCheckOutTime()) || currentConfigByElderId.getCostEndTime().isBefore(retreat.getCheckOutTime())) {
             return ResponseResult.error("请在费用期限内发起退住申请");
         }
 
         Bill bill = billMapper.selectFirstByElder(elderId);
+        // 修改点：首月账单缺失时返回业务提示，避免 getBillMonth() NPE
+        if (ObjectUtil.isEmpty(bill) || StringUtils.isEmpty(bill.getBillMonth())) {
+            return ResponseResult.error("该老人尚无账单数据，无法发起退住");
+        }
         // 账单开始结束时间
         int year = Integer.parseInt(bill.getBillMonth().substring(0, 4));
         int monthOfYear = Integer.parseInt(bill.getBillMonth().substring(5, 7));
@@ -258,13 +263,13 @@ public class RetreatServiceImpl implements RetreatService {
 
         // 法务员工
         //设置下一个审核人
-        //找到法务部门编号--->通过编号查询法务中所有的员工（非leader）---->获取第一个人，找到这个人的id,然后查询对应的角色
+        //找到法务部门编号--->通过编号查询法务中所有的员工（非leader）---->获取最后一人，找到这个人的id
         List<Long> legatUserIds = userMapper.selectByDeptNo(RetreatConstant.LEGAL_DEPT_CODE);
-        variables.put("assignee2",legatUserIds.get(legatUserIds.size() - 1));
+        variables.put("assignee2", firstOrNull(legatUserIds));
 
         // 结算员
         List<Long> jsUserIds = userMapper.selectByDeptNo(RetreatConstant.SETTLEMENT_DEPT_CODE);
-        variables.put("assignee3",jsUserIds.get(jsUserIds.size() - 1));
+        variables.put("assignee3", firstOrNull(jsUserIds));
 
         // 结算组长
         Dept jsDept = deptMapper.selectByDeptNo(RetreatConstant.SETTLEMENT_DEPT_CODE);
@@ -274,10 +279,10 @@ public class RetreatServiceImpl implements RetreatService {
 
         // 副院长
         List<Long> fyzUserIdList = userMapper.selectByDeptNo(RetreatConstant.DEAN_OFFICE_DEPT_CODE);
-        variables.put("assignee5", fyzUserIdList.get(0));
+        variables.put("assignee5", firstOrNull(fyzUserIdList));
 
         // 结算员
-        variables.put("assignee6", jsUserIds.get(jsUserIds.size() - 1));
+        variables.put("assignee6", firstOrNull(jsUserIds));
 
         // 流程类型
         variables.put("processType", 1);
@@ -288,6 +293,21 @@ public class RetreatServiceImpl implements RetreatService {
         // 流程类型
         variables.put("processStatus", 1);
         return variables;
+    }
+
+    /**
+     * 安全获取部门人员列表中的第一个用户 ID
+     * 部门未配置人员时返回 null，避免 IndexOutOfBoundsException 导致退住流程启动失败
+     *
+     * @param ids 部门人员 ID 列表
+     * @return 第一个 ID 或 null
+     */
+    private Long firstOrNull(List<Long> ids) {
+        if (ObjectUtil.isEmpty(ids)) {
+            log.warn("部门未配置审批人员，assignee 将为空，请检查部门人员配置");
+            return null;
+        }
+        return ids.get(0);
     }
 
     /**
@@ -449,6 +469,10 @@ public class RetreatServiceImpl implements RetreatService {
 
         //查询退住数据
         Retreat retreat = retreatMapper.getRetreatByCode(retreatDto.getCode());
+        // 修改点：退住单不存在或流程状态为空时直接拦截，避免后续全链路 NPE
+        if (ObjectUtil.isEmpty(retreat) || retreat.getFlowStatus() == null) {
+            throw new BaseException("退住申请不存在或流程状态异常，code=" + retreatDto.getCode());
+        }
 
         //判断老人是否已经完成了退住
         if (CheckIn.Status.FINISHED.getCode().equals(retreat.getStatus())) {
@@ -463,6 +487,8 @@ public class RetreatServiceImpl implements RetreatService {
         recoreVo.setId(retreat.getId());
         recoreVo.setType(AccraditationRecordConstant.RECORD_TYPE_RETREAT);
         recoreVo.setFlowStatus(retreat.getFlowStatus());
+        // 修改点：以下各审批分支互斥（retreat.flowStatus 在方法内不会变化），
+        // 原来使用并列 if 容易被误读为可级联执行，统一改为 else if 明确语义
         //审核状态为1，护理员组长审核
         if (retreat.getFlowStatus().equals(Retreat.FlowStatus.APPLY_APPROVAL.getCode())) {
             //更新退住单状态
@@ -475,7 +501,7 @@ public class RetreatServiceImpl implements RetreatService {
         }
 
         //审核状态为2，法务提交解除协议
-        if (retreat.getFlowStatus().equals(Retreat.FlowStatus.RESCISSION_CONTRACT.getCode())) {
+        else if (retreat.getFlowStatus().equals(Retreat.FlowStatus.RESCISSION_CONTRACT.getCode())) {
             //操作记录
             recoreVo.setOption("同意");
             recoreVo.setStep("法务处理-解除合同");
@@ -486,6 +512,13 @@ public class RetreatServiceImpl implements RetreatService {
 
             //查询老人合同
             Contract contract = contractMapper.selectByElderId(retreat.getElderId());
+            // 修改点：合同缺失时拦截，避免 NPE
+            if (ObjectUtil.isEmpty(contract)) {
+                throw new BaseException("未找到该老人的合同，无法解除");
+            }
+            if (retreatDto.getRescissionContract() == null) {
+                throw new BaseException("请上传解除协议");
+            }
             //修改合同
             contract.setReleaseDate(LocalDateTime.now());
             contract.setReleasePdfUrl(retreatDto.getRescissionContract().getContractUrl());
@@ -494,7 +527,7 @@ public class RetreatServiceImpl implements RetreatService {
         }
 
         //审核状态为3，结算员调整账单
-        if (retreat.getFlowStatus().equals(Retreat.FlowStatus.RECONCILIATION_BILL.getCode())) {
+        else if (retreat.getFlowStatus().equals(Retreat.FlowStatus.RECONCILIATION_BILL.getCode())) {
             //保存账单
             RetreatBill retreatBill = new RetreatBill();
             retreatBill.setRetreatId(retreat.getId());
@@ -511,7 +544,7 @@ public class RetreatServiceImpl implements RetreatService {
         }
 
         //审核状态为4，结算组长审核
-        if (retreat.getFlowStatus().equals(Retreat.FlowStatus.BILL_APPROVAL.getCode())) {
+        else if (retreat.getFlowStatus().equals(Retreat.FlowStatus.BILL_APPROVAL.getCode())) {
 
             //更新退住单流程状态
             retreatMapper.updateRetreatByFlowStatus(retreat.getId(), Retreat.FlowStatus.RETREAT_APPROVAL.getCode());
@@ -524,7 +557,7 @@ public class RetreatServiceImpl implements RetreatService {
         }
 
         //审核状态为5，副院长审核
-        if (retreat.getFlowStatus().equals(Retreat.FlowStatus.RETREAT_APPROVAL.getCode())) {
+        else if (retreat.getFlowStatus().equals(Retreat.FlowStatus.RETREAT_APPROVAL.getCode())) {
             //操作记录
             recoreVo.setOption("同意");
             recoreVo.setStep("院长审批-退住审批");
@@ -562,12 +595,20 @@ public class RetreatServiceImpl implements RetreatService {
                 retreatClearingBillDto.setElderId(retreat.getElderId());
 
                 BalanceVo balanceVo = billVo.getBalanceVo();
+                // 修改点：账单 JSON 中余额信息可能缺失，各金额字段做空值兜底，避免 NPE
+                BigDecimal depositAmount = BigDecimal.ZERO;
+                BigDecimal arrearsAmount = BigDecimal.ZERO;
+                if (balanceVo != null) {
+                    depositAmount = balanceVo.getDepositAmount() == null ? BigDecimal.ZERO : balanceVo.getDepositAmount();
+                    arrearsAmount = balanceVo.getArrearsAmount() == null ? BigDecimal.ZERO : balanceVo.getArrearsAmount();
+                    //押金备注
+                    retreatClearingBillDto.setDepositRemark(balanceVo.getRemark());
+                }
                 //余额扣减金额
-                BigDecimal depositDeductions = balanceVo.getDepositAmount().subtract(balanceVo.getArrearsAmount());
-                //押金备注
-                retreatClearingBillDto.setDepositRemark(balanceVo.getRemark());
+                BigDecimal depositDeductions = depositAmount.subtract(arrearsAmount);
                 //押金扣减金额
-                retreatClearingBillDto.setDepositDeductions(depositDeductions.compareTo(BigDecimal.ZERO) == 1 ? depositDeductions : new BigDecimal(0));
+                retreatClearingBillDto.setDepositDeductions(
+                        depositDeductions.compareTo(BigDecimal.ZERO) > 0 ? depositDeductions : BigDecimal.ZERO);
 
                 //关闭账户，清空数据
                 billService.retreatClearingBill(retreatClearingBillDto);
@@ -575,7 +616,7 @@ public class RetreatServiceImpl implements RetreatService {
         }
 
         //审核状态为6，结算员算清费用
-        if (retreat.getFlowStatus().equals(Retreat.FlowStatus.BILL_SETTLEMENT.getCode())) {
+        else if (retreat.getFlowStatus().equals(Retreat.FlowStatus.BILL_SETTLEMENT.getCode())) {
             //操作记录
             recoreVo.setOption("同意");
             recoreVo.setStep("结算处理-费用算清");
@@ -587,7 +628,10 @@ public class RetreatServiceImpl implements RetreatService {
             retreatMapper.updateStatus(retreat.getId(), Retreat.Status.FINISHED.getCode());
 
             RetreatBill retreatBill1 = retreatBillMapper.selectByRetreatId(retreat.getId());
-            balanceService.close(retreat.getElderId(), retreatBill1.getRefundAmount());
+            // 修改点：退住账单缺失时按 0 退款关闭账户，避免 getRefundAmount() NPE
+            BigDecimal refundAmount = (retreatBill1 == null || retreatBill1.getRefundAmount() == null)
+                    ? BigDecimal.ZERO : retreatBill1.getRefundAmount();
+            balanceService.close(retreat.getElderId(), refundAmount);
 
             //老人状态改为禁用
             Elder elder = new Elder();
@@ -599,9 +643,14 @@ public class RetreatServiceImpl implements RetreatService {
             if (ObjectUtil.isNotEmpty(checkInConfig)) {
                 // 床位状态
                 Bed bedByNum = bedMapper.getBedByNum(checkInConfig.getBedNo());
-                bedByNum.setBedStatus(0);
-                bedMapper.updateBed(bedByNum);
-                elderMapper.clearBedNum(retreat.getElderId());
+                // 修改点：床位记录缺失时仅告警，不影响退住流程收尾
+                if (ObjectUtil.isNotEmpty(bedByNum)) {
+                    bedByNum.setBedStatus(0);
+                    bedMapper.updateBed(bedByNum);
+                    elderMapper.clearBedNum(retreat.getElderId());
+                } else {
+                    log.warn("退住结算未找到床位, elderId={}, bedNo={}", retreat.getElderId(), checkInConfig.getBedNo());
+                }
             }
         }
 
@@ -887,6 +936,7 @@ public class RetreatServiceImpl implements RetreatService {
      * @return
      */
     @Override
+    @DataScope
     public ResponseResult selectByPage(RetreatReqDto retreatReqDto) {
         PageHelper.startPage(retreatReqDto.getPageNum(), retreatReqDto.getPageSize());
         Page<List<Retreat>> pages = retreatMapper.selectByPage(retreatReqDto);

@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 /**
  * @author itheima
  */
-public interface CheckInService extends IActFlowCustomService {
+public interface CheckInService extends ActFlowCustomService {
     /**
      * 入住申请
      * @param checkInDto

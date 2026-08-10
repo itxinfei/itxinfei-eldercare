@@ -133,10 +133,17 @@ public class OrderServiceImpl implements OrderService {
      * @param createType
      * @return 订单vo
      */
+    /**
+     * 修改点：取消订单前校验归属，防止越权操作他人订单（IDOR）。
+     */
     @Override
     public OrderVo cancelOrder(Long orderId, String reason, Integer createType) {
 
         Order order1 = orderMapper.selectByPrimaryKey(orderId);
+        if (order1 == null) {
+            throw new BaseException("订单不存在");
+        }
+        assertOwnedByCurrentMember(order1);
         if (order1.getStatus().equals(OrderStatus.CLOSE.getCode())) {
             throw new BaseException("订单已关闭");
         }
@@ -167,10 +174,16 @@ public class OrderServiceImpl implements OrderService {
         orderMapper.updateStatusBycode(OrderStatus.DONE.getCode(), orderNo);
     }
 
+    /**
+     * 修改点：完成订单前校验归属，防止越权操作他人订单（IDOR）。
+     */
     @Override
     public OrderVo doOrder(Long orderId) {
-        Order order = new Order();
-        order.setId(orderId);
+        Order order = orderMapper.selectByPrimaryKey(orderId);
+        if (order == null) {
+            throw new BaseException("订单不存在");
+        }
+        assertOwnedByCurrentMember(order);
         order.setStatus(OrderStatus.DONE.getCode());
         orderMapper.updateByPrimaryKeySelective(order);
         return BeanUtil.toBean(order, OrderVo.class);
@@ -180,9 +193,16 @@ public class OrderServiceImpl implements OrderService {
      * @param orderId 订单id
      * @return 订单vo
      */
+    /**
+     * 修改点：获取订单详情前校验归属，防止越权查看他人订单（IDOR）。
+     */
     @Override
     public OrderVo getOrderById(Long orderId) {
         Order order = orderMapper.selectByPrimaryKey(orderId);
+        if (order == null) {
+            throw new BaseException("订单不存在");
+        }
+        assertOwnedByCurrentMember(order);
         return BeanUtil.toBean(order, OrderVo.class);
     }
 
@@ -268,9 +288,28 @@ public class OrderServiceImpl implements OrderService {
         nursingTaskMapper.updateByBillNoSelective(collect);
     }
 
+    /**
+     * 修改点：删除订单前校验归属，防止越权删除他人订单（IDOR）。
+     */
     @Override
     public void delete(Long orderId) {
+        Order order = orderMapper.selectByPrimaryKey(orderId);
+        if (order == null) {
+            throw new BaseException("订单不存在");
+        }
+        assertOwnedByCurrentMember(order);
         orderMapper.deleteByPrimaryKey(orderId);
+    }
+
+    /**
+     * 校验指定订单是否属于当前登录会员，不属于则抛出越权异常。
+     * @param order 订单实体
+     */
+    private void assertOwnedByCurrentMember(Order order) {
+        Long currentUserId = UserThreadLocal.getUserId();
+        if (!currentUserId.equals(order.getMemberId())) {
+            throw new BaseException("无权操作该订单");
+        }
     }
 
     @Override

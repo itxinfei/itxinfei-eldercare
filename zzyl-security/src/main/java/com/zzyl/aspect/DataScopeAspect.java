@@ -2,6 +2,7 @@ package com.zzyl.aspect;
 
 import cn.hutool.json.JSONUtil;
 import com.zzyl.base.BaseDto;
+import com.zzyl.base.BaseEntity;
 import com.zzyl.base.DataScope;
 import com.zzyl.utils.NoProcessing;
 import com.zzyl.utils.StringUtils;
@@ -136,10 +137,15 @@ public class DataScopeAspect {
         }
 
         if (StringUtils.isNotBlank(sqlString.toString())) {
-            Object params = joinPoint.getArgs()[0];  //获取第一个参数  要求一定得是一个BaseEntity  在Service执行前 则就已经加上了 Sql   or u.user_id = 登录用户id
-            if (StringUtils.isNotNull(params) && params instanceof BaseDto) {
-                BaseDto baseDto = (BaseDto) params;
-                baseDto.getParams().put(DATA_SCOPE, "(" + sqlString.substring(4) + ")");
+            Object params = joinPoint.getArgs()[0];  //获取第一个参数，要求为 BaseDto 或 BaseEntity 子类（二者均有 params.getParams()）
+            if (StringUtils.isNotNull(params)) {
+                if (params instanceof BaseDto) {
+                    ((BaseDto) params).getParams().put(DATA_SCOPE, "(" + sqlString.substring(4) + ")");
+                } else if (params instanceof BaseEntity) {
+                    // 修改点：原切面仅支持 BaseDto，导致继承 BaseEntity 的查询 DTO（如 RetreatReqDto）被排除，
+                    // 数据权限 SQL 无法注入，部门隔离形同虚设。放宽支持 BaseEntity（其同样提供 getParams()）。
+                    ((BaseEntity) params).getParams().put(DATA_SCOPE, "(" + sqlString.substring(4) + ")");
+                }
             }
         }
     }

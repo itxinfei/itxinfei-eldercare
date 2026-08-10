@@ -67,7 +67,7 @@ public class DeptServiceImpl implements DeptService {
         //保存
         int flag = deptMapper.insert(dept);
         if (flag != 1) {
-            throw new RuntimeException("保存部门信息出错");
+            throw new BaseException("保存部门信息出错");
         }
 
         //如果当前leader也是其他其他部门的负责人，则清空其他部门的leader数据
@@ -98,17 +98,17 @@ public class DeptServiceImpl implements DeptService {
         //检验是否可以修改
         if (dept.getDataState().equals("1")) {
             if (hasChildByDeptId(dept.getDeptNo())) {
-                throw new RuntimeException("存在下级部门,不允许禁用");
+                throw new BaseException("存在下级部门,不允许禁用");
             }
             if (checkDeptExistUser(dept.getDeptNo())) {
-                throw new RuntimeException("部门存在用户,不允许禁用");
+                throw new BaseException("部门存在用户,不允许禁用");
             }
         }
 
         //修改
         int flag = deptMapper.updateByPrimaryKey(dept);
         if (flag == 0) {
-            throw new RuntimeException("修改部门信息出错");
+            throw new BaseException("修改部门信息出错");
         }
 
         //如果当前leader也是其他其他部门的负责人，则清空其他部门的leader数据
@@ -177,10 +177,10 @@ public class DeptServiceImpl implements DeptService {
     @Override
     public int deleteDeptById(String deptId) {
         if (hasChildByDeptId(deptId)) {
-            throw new RuntimeException("存在下级部门,不允许删除");
+            throw new BaseException("存在下级部门,不允许删除");
         }
         if (checkDeptExistUser(deptId)) {
-            throw new RuntimeException("部门存在用户,不允许删除");
+            throw new BaseException("部门存在用户,不允许删除");
         }
 
         postMapper.deletePostByDeptNo(deptId);
@@ -208,7 +208,7 @@ public class DeptServiceImpl implements DeptService {
         //修改
         int count = deptMapper.updateByPrimaryKey(dept);
         if (count == 0) {
-            throw new RuntimeException("修改部门信息出错");
+            throw new BaseException("修改部门信息出错");
         }
         return true;
     }
@@ -253,7 +253,7 @@ public class DeptServiceImpl implements DeptService {
         List<Dept> deptList =  deptMapper.selectList(deptDto);
 
         if (EmptyUtil.isNullOrEmpty(deptList)) {
-            throw new RuntimeException("部门数据没有定义！");
+            throw new BaseException("部门数据没有定义！");
         }
         //返回的部门列表
         List<TreeItemVo> treeItemVoList = new ArrayList<>();

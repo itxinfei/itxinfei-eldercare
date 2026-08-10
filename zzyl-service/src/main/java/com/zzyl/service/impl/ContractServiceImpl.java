@@ -101,6 +101,10 @@ public class ContractServiceImpl implements ContractService {
 
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(contractDto.getCheckInId());
+        // 修改点：入住单不存在时直接拦截，避免后续 NPE
+        if (ObjectUtil.isEmpty(checkIn)) {
+            throw new BaseException("入住申请不存在，checkInId=" + contractDto.getCheckInId());
+        }
         if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())) {
             throw new BaseException("该老人已经完成入住办理");
         }
@@ -115,6 +119,10 @@ public class ContractServiceImpl implements ContractService {
 
 
         CheckInConfig checkInConfig = checkInConfigService.findCurrentConfigByElderId(checkIn.getElderId());
+        // 修改点：入住配置缺失时无法确定床位与押金，直接拦截而非 NPE
+        if (ObjectUtil.isEmpty(checkInConfig)) {
+            throw new BaseException("未找到该老人的入住配置，无法签约");
+        }
         // 老人
         ElderDto elderDto = new ElderDto();
         elderDto.setId(checkInConfig.getElderId());
@@ -122,33 +130,47 @@ public class ContractServiceImpl implements ContractService {
         elderService.updateByPrimaryKeySelective(elderDto, false);
 
         // 余额
-        Balance balance = new Balance();
-        balance.setElderId(elderDto.getId());
-        balance.setPrepaidBalance(new BigDecimal(0));
-        balance.setArrearsAmount(new BigDecimal(0));
-        balance.setStatus(0);
-        balance.setDepositAmount(checkInConfig.getDepositAmount());
-        Balance balance1 = balanceMapper.selectByElderId(elderDto.getId());
-        if (ObjectUtil.isNotEmpty(balance1)) {
-            balanceMapper.deleteByPrimaryKey(balance1.getId());
+        // 修改点：原实现"先删后插"会把老人已有的预交款/欠费直接清零。
+        // 现改为：已存在余额记录时只更新押金，不存在时才新建。
+        Balance existBalance = balanceMapper.selectByElderId(elderDto.getId());
+        if (ObjectUtil.isNotEmpty(existBalance)) {
+            existBalance.setDepositAmount(checkInConfig.getDepositAmount());
+            existBalance.setStatus(0);
+            balanceMapper.updateByPrimaryKeySelective(existBalance);
+        } else {
+            Balance balance = new Balance();
+            balance.setElderId(elderDto.getId());
+            balance.setPrepaidBalance(BigDecimal.ZERO);
+            balance.setArrearsAmount(BigDecimal.ZERO);
+            balance.setStatus(0);
+            balance.setDepositAmount(checkInConfig.getDepositAmount());
+            balanceMapper.insert(balance);
         }
-        balanceMapper.insert(balance);
-
-
 
         // 床位状态
         Bed bedByNum = bedMapper.getBedByNum(checkInConfig.getBedNo());
+        // 修改点：床位不存在时拦截，避免 BeanUtil 转换出空对象后更新失败且无提示
+        if (ObjectUtil.isEmpty(bedByNum)) {
+            throw new BaseException("床位不存在，bedNo=" + checkInConfig.getBedNo());
+        }
         BedDto bedDto = BeanUtil.toBean(bedByNum, BedDto.class);
         bedDto.setBedStatus(1);
         bedService.updateBed(bedDto);
 
 
         ElderVo elderVo = elderService.selectByPrimaryKey(checkIn.getElderId());
+        if (ObjectUtil.isEmpty(elderVo)) {
+            throw new BaseException("老人信息不存在，elderId=" + checkIn.getElderId());
+        }
 
         contract.setElderName(elderVo.getName());
         contract.setElderId(checkIn.getElderId());
         contract.setCheckInNo(checkIn.getCheckInCode());
         contract.setStatus(ContractStatusEnum.PENDING_EFFECTIVE.getOrdinal());
+
+        // 修改点：合同先落库再做账单/护理任务/流程流转。
+        // 原实现把 insert 放在方法最后，一旦后续步骤抛异常，日志与外部调用会看到"已签约"的假象。
+        int rows = contractMapper.insert(contract);
 
         // 生成首月账单
         BillDto billDto = new BillDto();
@@ -172,8 +194,7 @@ public class ContractServiceImpl implements ContractService {
                 AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
         accraditationRecordService.insert(recoreVo);
 
-
-        return contractMapper.insert(contract);
+        return rows;
     }
 
     /**

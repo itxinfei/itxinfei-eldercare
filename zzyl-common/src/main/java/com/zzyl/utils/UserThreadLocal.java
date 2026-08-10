@@ -1,5 +1,6 @@
 package com.zzyl.utils;
 
+import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.zzyl.base.BaseVo;
 import org.slf4j.Logger;
@@ -94,6 +95,17 @@ public class UserThreadLocal {
             log.error("获取用户ID失败", e);
             return null;
         }
+    }
+
+    /**
+     * 修改点：统一清理全部线程局部变量（subjectThreadLocal + LOCAL）。
+     * 项目存在两套 ThreadLocal（管理端 subject、小程序端 user），为避免请求因路径被 MVC 拦截器
+     * 排除（如 /security/**、/customer/**）导致其中一套残留而引发用户串号/越权，提供统一清理入口，
+     * 由 ThreadLocalClearFilter 在过滤器链 finally 中调用，覆盖所有请求路径。
+     */
+    public static void clearAll() {
+        subjectThreadLocal.remove();
+        LOCAL.remove();
     }
 
 

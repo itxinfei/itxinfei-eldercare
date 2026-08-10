@@ -1,5 +1,6 @@
 package com.zzyl.dto;
 
+import com.zzyl.base.BaseEntity;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -7,9 +8,11 @@ import java.time.LocalDateTime;
 
 /**
  * 请假管理列表查询DTO
+ * 修改点：继承 BaseEntity 以提供 getParams()，使 @DataScope 切面能将部门隔离 SQL 注入到 params.dataScope，
+ * 否则切面检测到参数非 BaseDto/BaseEntity 子类会跳过注入，请假列表查询无法按部门隔离（越权查看他部门数据）。
  */
 @Data
-public class LeaveQueryDto {
+public class LeaveQueryDto extends BaseEntity {
 
     /**
      * 请假编码

@@ -217,4 +217,13 @@
             remark           = #{remark,jdbcType=VARCHAR}
         where id = #{id,jdbcType=BIGINT}
     </update>
+
+    <!-- 修改点：原子增减预交款余额，避免并发充值/扣减时的丢失更新（读-改-写非原子问题）。
+         amount 为正充值、为负扣减；同时刷新 update_time。 -->
+    <update id="incrementPrepaid">
+        update balance
+        set prepaid_balance = prepaid_balance + #{amount,jdbcType=DECIMAL},
+            update_time     = NOW()
+        where elder_id = #{elderId,jdbcType=BIGINT}
+    </update>
 </mapper>

@@ -3,6 +3,8 @@ package com.zzyl.mapper;
 import com.github.pagehelper.Page;
 import com.zzyl.entity.Balance;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.math.BigDecimal;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
@@ -56,6 +58,15 @@ public interface BalanceMapper {
 
     @Select("select * from balance where elder_id = #{elderId}")
     Balance selectByElderId(Long elderId);
+
+    /**
+     * 原子增减预交款余额（SQL 级别加减，避免并发读-改-写丢失更新）。
+     * amount 为正表示充值，为负表示扣减。
+     * @param elderId 老人id
+     * @param amount 增减金额（可正可负）
+     * @return 受影响行数
+     */
+    int incrementPrepaid(@Param("elderId") Long elderId, @Param("amount") BigDecimal amount);
 
     /**
      * 分页查询余额信息

@@ -26,11 +26,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import lombok.extern.slf4j.Slf4j;
 
 import javax.annotation.Resource;
 
 
 @Service
+@Slf4j
 public class CheckInConfigServiceImpl implements CheckInConfigService {
 
     @Resource
@@ -167,6 +169,38 @@ public class CheckInConfigServiceImpl implements CheckInConfigService {
         recoreVo.setHandleType(handleType);
         recoreVo.setStep(step);
         return recoreVo;
+    }
+
+    /**
+     * 评估定级联动：写入/预建老人护理等级到入住配置。
+     * <p>
+     * 修改点：护理部组长完成入住评估后，依据评估结论自动定级，
+     * 使养老顾问在入住配置步骤能直接带出护理等级，无需手动选择。
+     * 若老人尚无入住配置（养老顾问尚未配置床位/费用），则预建一条最小配置，后续补全。
+     * </p>
+     *
+     * @param elderId         老人id
+     * @param nursingLevelId 护理等级id
+     */
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public void applyNursingLevel(Long elderId, Long nursingLevelId) {
+        if (ObjectUtil.isEmpty(elderId) || ObjectUtil.isEmpty(nursingLevelId)) {
+            log.warn("评估定级联动跳过：参数缺失, elderId={}, nursingLevelId={}", elderId, nursingLevelId);
+            return;
+        }
+        CheckInConfig exist = checkInConfigMapper.findCurrentConfigByElderId(elderId);
+        if (ObjectUtil.isNotEmpty(exist)) {
+            // 已存在配置：仅更新护理等级，保留其余字段（床位/费用等）
+            exist.setNursingLevelId(nursingLevelId);
+            checkInConfigMapper.updateByPrimaryKeySelective(exist);
+        } else {
+            // 预建最小配置：养老顾问后续补全床位、费用等信息
+            CheckInConfig config = new CheckInConfig();
+            config.setElderId(elderId);
+            config.setNursingLevelId(nursingLevelId);
+            checkInConfigMapper.insertSelective(config);
+        }
     }
 }
 

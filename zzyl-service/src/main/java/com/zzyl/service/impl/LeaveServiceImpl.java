@@ -480,8 +480,12 @@ public class LeaveServiceImpl implements LeaveService {
 
     /**
      * 请假管理列表查询
+     * 修改点：增加 @DataScope 注解，按登录用户部门权限过滤请假数据（leave 表已含 dept_no 列，
+     * LeaveMapper.selectByPage 已预留 ${params.dataScope} 占位符）。
+     * 传入 leaveQueryDto.getParams()（与切面注入为同一 Map 引用），使 Mapper 能读取到部门隔离 SQL。
      */
     @Override
+    @com.zzyl.base.DataScope
     public ResponseResult selectByPage(LeaveQueryDto leaveQueryDto) {
         com.github.pagehelper.PageHelper.startPage(leaveQueryDto.getPageNum(), leaveQueryDto.getPageSize());
         List<Leave> list = leaveMapper.selectByPage(
@@ -490,7 +494,7 @@ public class LeaveServiceImpl implements LeaveService {
                 leaveQueryDto.getIdCardNo(),
                 leaveQueryDto.getStartTime(),
                 leaveQueryDto.getEndTime(),
-                null);
+                leaveQueryDto.getParams());
         com.github.pagehelper.Page<Leave> page = (com.github.pagehelper.Page<Leave>) list;
         return ResponseResult.success(PageResponse.of(page, Leave.class));
     }

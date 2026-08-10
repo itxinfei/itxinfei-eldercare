@@ -21,4 +21,11 @@ public interface DeviceMapper {
     List<DeviceVo> selectByDeviceIds(List<String> list);
 
     List<DeviceVo> selectByLocation(List<String> ids, int type);
+
+    /**
+     * 根据设备名称判断本机构是否存在该设备
+     * @param deviceName 设备名称
+     * @return 存在返回 true
+     */
+    boolean existByDeviceName(@Param("deviceName") String deviceName);
 }

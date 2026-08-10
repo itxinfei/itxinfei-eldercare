@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @Api(tags = "客户账单")
 @RestController
 @RequestMapping("/customer/bill")
-public class CostomerBillController {
+public class CustomerBillController {
 
     @Autowired
     private BillService billService;

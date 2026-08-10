@@ -44,7 +44,11 @@ public class WechatServiceImpl implements WechatService {
         requestUrlParam.put("js_code", code);
         // 发送post请求读取调用微信接口获取openid用户唯一标识
         String result = HttpUtil.get(REQUEST_URL, requestUrlParam);
-        log.info("getOpenid result:{}", result);
+        // 修改点：禁止打印微信原始响应，避免 session_key/openid 等敏感凭证泄露到日志
+        // 仅记录调用结果是否包含错误码用于排查
+        if (JSONUtil.parseObj(result).getInt("errcode") != null) {
+            log.warn("调用微信 jscode2session 返回异常: {}", JSONUtil.parseObj(result).getStr("errmsg"));
+        }
         // {"session_key":"QbEw1Bp2OpkeCQ36gXvPRg==","openid":"oV4KY1Exd7NebGjfbYK7_KTPeNm4"}
         return JSONUtil.parseObj(result);
 
@@ -57,8 +61,11 @@ public class WechatServiceImpl implements WechatService {
     public String getToken() {
         Map<String, Object> requestUrlParam = getAppConfig();
         String result = HttpUtil.get(TOKEN_URL, requestUrlParam);
-        log.info("getToken result:{}", result);
+        // 修改点：禁止打印微信 access_token（全局凭证，泄露可冒用服务端身份），仅记录错误
         JSONObject jsonObject = JSONUtil.parseObj(result);
+        if (ObjectUtil.isNotEmpty(jsonObject.getInt("errcode"))) {
+            log.warn("获取微信 access_token 异常: {}", jsonObject.getStr("errmsg"));
+        }
         //若code不正确，则获取不到openid，响应失败
         if (ObjectUtil.isNotEmpty(jsonObject.getInt("errcode"))) {
             throw new BaseException(jsonObject.getStr("errmsg"));
@@ -83,8 +90,11 @@ public class WechatServiceImpl implements WechatService {
         map.put("code", code);
         // 发送post请求读取调用微信接口获取手机号
         String result = HttpUtil.post(url, JSONUtil.toJsonStr(map));
-        log.info("getPhone result:{}", result);
+        // 修改点：禁止打印含用户手机号的微信原始响应，仅记录错误
         JSONObject jsonObject = JSONUtil.parseObj(result);
+        if (jsonObject.getInt("errcode") != 0) {
+            log.warn("获取微信手机号异常: {}", jsonObject.getStr("errmsg"));
+        }
         if (jsonObject.getInt("errcode") != 0) {
             //若code不正确，则获取不到phone，响应失败
             throw new BaseException(jsonObject.getStr("errmsg"));

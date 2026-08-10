@@ -16,6 +16,7 @@ import com.zzyl.mapper.PostMapper;
 import com.zzyl.service.DeptService;
 import com.zzyl.service.PostService;
 import com.zzyl.utils.BeanConv;
+import com.zzyl.utils.DataScopeAuthHelper;
 import com.zzyl.utils.EmptyUtil;
 import com.zzyl.utils.NoProcessing;
 import com.zzyl.vo.DeptVo;
@@ -42,6 +43,9 @@ public class PostServiceImpl implements PostService {
     @Autowired
     DeptMapper deptMapper;
 
+    @Autowired
+    DataScopeAuthHelper dataScopeAuthHelper;
+
     /**
      *  多条件查询岗位表分页列表
      * @param postDto 查询条件
@@ -50,6 +54,7 @@ public class PostServiceImpl implements PostService {
      * @return Page<PostVo>
      */
     @Override
+    @com.zzyl.base.DataScope
     public PageResponse<PostVo> findPostPage(PostDto postDto, int pageNum, int pageSize) {
         PageHelper.startPage(pageNum, pageSize);
         if (EmptyUtil.isNullOrEmpty(postDto.getDeptNo())){
@@ -87,7 +92,7 @@ public class PostServiceImpl implements PostService {
         post.setPostNo(postNo);
         int flag = postMapper.insert(post);
         if (flag==0){
-            throw new RuntimeException("保存职位信息出错");
+            throw new BaseException("保存职位信息出错");
         }
         PostVo postVoResult = BeanConv.toBean(post, PostVo.class);
         //装配部门
@@ -108,6 +113,17 @@ public class PostServiceImpl implements PostService {
      */
     @Override
     public Boolean updatePost(PostDto postDto) {
+        // 修改点：修改岗位前先校验部门归属，防止非超管员工越部门修改他人岗位（水平越权）。
+        if (postDto.getId() == null) {
+            throw new BaseException("岗位主键缺失");
+        }
+        Post existing = postMapper.selectById(postDto.getId());
+        if (existing == null) {
+            throw new BaseException("岗位不存在");
+        }
+        if (!dataScopeAuthHelper.canManage(existing.getDeptNo(), existing.getCreateBy())) {
+            throw new BaseException("无权修改非本部门的岗位，请联系上级管理员");
+        }
         //转换PostVo为Post
         Post post = BeanUtil.toBean(postDto, Post.class);
         if (post.getDataState().equals("1")) {
@@ -115,12 +131,12 @@ public class PostServiceImpl implements PostService {
             s[0] = post.getPostNo();
             Integer total = checkPostHasUser(s);
             if(total>0){
-                throw new RuntimeException("岗位已分配,不能禁用");
+                throw new BaseException("岗位已分配,不能禁用");
             }
         }
         int flag = postMapper.updateByPrimaryKey(post);
         if (flag==0){
-            throw new RuntimeException("修改职位信息出错");
+            throw new BaseException("修改职位信息出错");
         }
         return true;
     }
@@ -176,10 +192,17 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public int deletePostByIds(String[] postIds) {
+        // 修改点：删除岗位前先校验部门归属，防止非超管员工越部门删除他人岗位（水平越权）。
+        for (String postId : postIds) {
+            Post existing = postMapper.selectById(Long.valueOf(postId));
+            if (existing != null && !dataScopeAuthHelper.canManage(existing.getDeptNo(), existing.getCreateBy())) {
+                throw new BaseException("无权删除非本部门的岗位，请联系上级管理员");
+            }
+        }
         //验证当前岗位是否被用户关联
         Integer total = checkPostHasUser(postIds);
         if(total>0){
-            throw new RuntimeException("岗位已分配,不能删除");
+            throw new BaseException("岗位已分配,不能删除");
         }
         return postMapper.deletePostByIds(postIds);
     }

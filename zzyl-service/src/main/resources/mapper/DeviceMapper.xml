@@ -78,6 +78,13 @@
         group by d.id
     </select>
 
+    <select id="existByDeviceName" parameterType="java.lang.String" resultType="java.lang.Boolean">
+        select count(1) > 0
+        from device
+        where device_name = #{deviceName,jdbcType=VARCHAR}
+        and is_deleted = 0
+    </select>
+
     <update id="updateByPrimaryKeySelective" parameterType="com.zzyl.entity.Device">
         update device
         <set>

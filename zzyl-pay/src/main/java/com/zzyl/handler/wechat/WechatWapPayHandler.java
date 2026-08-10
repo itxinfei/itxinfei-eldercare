@@ -49,7 +49,7 @@ public class WechatWapPayHandler extends WechatCommonPayHandler implements WapPa
         Config config = wechatPayConfig.config();
         //4、配置如果为空，抛出异常
         if (EmptyUtil.isNullOrEmpty(config)){
-            throw new RuntimeException("微信支付配置为空！");
+            throw new ProjectException(TradingEnum.CONFIG_EMPTY);
         }
         //5、指定配置文件
         Factory factory = new Factory();
@@ -93,11 +93,11 @@ public class WechatWapPayHandler extends WechatCommonPayHandler implements WapPa
             }else {
                 log.error("网关：支付宝手机网页支付统一下单创建：{},结果：{}", tradingVo.getTradingOrderNo(),
                         JSONObject.toJSONString(wapPayResponse));
-                throw new RuntimeException("网关：微信手机网页支付统一下单创建失败！");
+                throw new ProjectException(TradingEnum.NATIVE_PAY_FAIL);
             }
         } catch (Exception e) {
             log.error("微信手机网页支付统一下单创建失败：{}", ExceptionsUtil.getStackTraceAsString(e));
-            throw new RuntimeException("微信手机网页支付统一下单创建失败");
+            throw new ProjectException(TradingEnum.NATIVE_PAY_FAIL);
         }
     }
 

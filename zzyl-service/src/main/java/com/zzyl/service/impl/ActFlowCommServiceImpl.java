@@ -1,7 +1,9 @@
 package com.zzyl.service.impl;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.StrUtil;
+import com.zzyl.exception.BaseException;
 import com.zzyl.base.PageResponse;
 import com.zzyl.constant.PendingTasksConstant;
 import com.zzyl.dto.PendingTasksDto;
@@ -248,9 +250,11 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
         //任务Id 查询任务对象
         Task task = taskService.createTaskQuery().taskId(taskId).singleResult();
 
+        // 修改点：原来任务不存在时仅打日志然后静默返回，业务数据已被修改却没有推进流程，
+        // 造成"业务已完成、流程仍挂起"的不一致。现改为抛业务异常触发事务回滚。
         if (task == null) {
-            log.error("completeProcess - task is null!!");
-            return;
+            log.error("完成流程任务失败，任务不存在, taskId={}", taskId);
+            throw new BaseException("流程任务不存在或已被处理，taskId=" + taskId);
         }
 
 
@@ -261,12 +265,23 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
 
         HistoricTaskInstanceQuery historicTaskInstanceQuery = historyService.createHistoricTaskInstanceQuery().processInstanceId(processInstanceId);
         List<HistoricTaskInstance> list = historicTaskInstanceQuery.list();
+        // 修改点：formKey 可能为空或非数字，原代码直接 equals/parseInt 会抛 NPE / NumberFormatException
+        String currentFormKey = task.getFormKey();
+        String nextFormKey = null;
+        if (StrUtil.isNotBlank(currentFormKey) && NumberUtil.isInteger(currentFormKey)) {
+            nextFormKey = (Integer.parseInt(currentFormKey) + 1) + "";
+        }
         if (CollUtil.isNotEmpty(list)) {
+            String finalNextFormKey = nextFormKey;
             list.forEach(v -> {
-                if (v.getFormKey().equals((Integer.parseInt(task.getFormKey()) + 1) + "")) {
+                String formKey = v.getFormKey();
+                if (StrUtil.isBlank(formKey)) {
+                    return;
+                }
+                if (formKey.equals(finalNextFormKey)) {
                     historyService.deleteHistoricTaskInstance(v.getId());
                 }
-                if (code.equals(3) && (v.getFormKey().equals("0"))) {
+                if (Integer.valueOf(3).equals(code) && "0".equals(formKey)) {
                     historyService.deleteHistoricTaskInstance(v.getId());
                 }
             });
@@ -446,6 +461,10 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
     @Override
     public void anyJump(String taskId, boolean first) {
         HistoricTaskInstance historicTaskInstance = historyService.createHistoricTaskInstanceQuery().taskId(taskId).singleResult();
+        // 修改点：历史任务不存在时直接抛业务异常，避免 NPE 且让调用方事务回滚
+        if (historicTaskInstance == null) {
+            throw new BaseException("流程任务不存在，taskId=" + taskId);
+        }
         //实例定义id：checkIn:1:0f97a26d-5697-11ee-bf3f-5405db5be13e
         String processDefinitionId = historicTaskInstance.getProcessDefinitionId();
         //实例id：16ea626d-5755-11ee-849a-5405db5be13e
@@ -503,8 +522,10 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
                 }
             }
         } catch (Exception e) {
-            // 修改点：e.printStackTrace() 改为 SLF4J 日志
-            log.error("删除历史任务实例失败", e);
+            // 修改点：原来仅打印日志后正常返回，导致流程跳转失败却被上层当成成功、业务数据不回滚。
+            // 现改为记录日志后抛出业务异常，交由调用方事务统一回滚。
+            log.error("流程跳转失败, taskId={}, first={}", taskId, first, e);
+            throw new BaseException("流程跳转失败：" + e.getMessage());
         }
     }
 
@@ -534,23 +555,32 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
                 }
             }
         }
+        // 修改点：子流程中也找不到当前节点时直接抛异常，避免 curFlowNode 空指针
+        if (curFlowNode == null) {
+            throw new BaseException("流程定义中未找到当前节点：" + task.getTaskDefinitionKey());
+        }
         //备份原始连线
         List<SequenceFlow> tempOutgoingSequenceFlows = new ArrayList<>(curFlowNode.getOutgoingFlows());
         //最新任务id与要删除的id一致
-        if (taskId.equals(task.getId())) {
-            //当前节点设置流出的连线
-            curFlowNode.setOutgoingFlows(targetSequenceFlow);
-            //完成当前任务
-            taskService.complete(task.getId());
-            if (!first) {
-                //删除任务实例
-                historyService.deleteHistoricTaskInstance(task.getId());
-                //删除历史任务
-                hiActinstMapper.deleteHiActivityInstByTaskId(task.getId());
+        // 修改点：BpmnModel 为 Activiti 进程级缓存的共享对象，此处会临时改写节点连线。
+        // 必须保证任何异常路径下都能恢复原始连线，否则会污染缓存影响后续所有流程实例。
+        try {
+            if (taskId.equals(task.getId())) {
+                //当前节点设置流出的连线
+                curFlowNode.setOutgoingFlows(targetSequenceFlow);
+                //完成当前任务
+                taskService.complete(task.getId());
+                if (!first) {
+                    //删除任务实例
+                    historyService.deleteHistoricTaskInstance(task.getId());
+                    //删除历史任务
+                    hiActinstMapper.deleteHiActivityInstByTaskId(task.getId());
+                }
             }
+        } finally {
+            //恢复之前的连线
+            curFlowNode.setOutgoingFlows(tempOutgoingSequenceFlows);
         }
-        //恢复之前的连线
-        curFlowNode.setOutgoingFlows(tempOutgoingSequenceFlows);
     }
 
     /**

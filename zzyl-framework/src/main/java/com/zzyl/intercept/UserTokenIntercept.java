@@ -53,7 +53,7 @@ public class UserTokenIntercept implements HandlerInterceptor {
 
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
-        //移除当前线程中的参数
-        UserThreadLocal.removeSubject();
+        //修改点：统一清理全部线程局部变量（subject 与 user），与 ThreadLocalClearFilter 双保险，防止串号/越权
+        UserThreadLocal.clearAll();
     }
 }

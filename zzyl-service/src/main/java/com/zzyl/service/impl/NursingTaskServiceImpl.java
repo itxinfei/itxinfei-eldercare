@@ -19,8 +19,11 @@ import com.zzyl.vo.NursingPlanVo;
 import com.zzyl.vo.NursingProjectPlanVo;
 import com.zzyl.vo.NursingTaskVo;
 import com.zzyl.vo.retreat.ElderVo;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
@@ -29,6 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 public class NursingTaskServiceImpl implements NursingTaskService {
 
@@ -154,28 +158,72 @@ public class NursingTaskServiceImpl implements NursingTaskService {
      * @param startTime
      */
     @Override
+    // 修改点：批量生成护理任务涉及多次读写，补充事务保证一致性
+    @Transactional(rollbackFor = Exception.class)
     public void createMonthTask(ElderVo elderVo, LocalDateTime signDate, LocalDateTime startTime) {
         //获取老人的入住配置
         CheckInConfig checkInConfig = checkInConfigService.findCurrentConfigByElderId(elderVo.getId());
+        // 修改点：以下各项缺失时原代码直接 NPE，改为告警后跳过，不阻断签约/账单主流程
+        if (ObjectUtil.isEmpty(checkInConfig)) {
+            log.warn("未找到入住配置，跳过护理任务生成, elderId={}", elderVo.getId());
+            return;
+        }
         if (ObjectUtil.isEmpty(startTime)) {
             startTime = checkInConfig.getCostStartTime();
         }
+        if (ObjectUtil.isEmpty(startTime)) {
+            log.warn("入住配置缺少费用开始时间，跳过护理任务生成, elderId={}", elderVo.getId());
+            return;
+        }
         //护理等级
         NursingLevelVo nursingLevelVo = nursingLevelService.getById(checkInConfig.getNursingLevelId());
+        if (ObjectUtil.isEmpty(nursingLevelVo)) {
+            log.warn("护理等级不存在，跳过护理任务生成, elderId={}, nursingLevelId={}",
+                    elderVo.getId(), checkInConfig.getNursingLevelId());
+            return;
+        }
         //护理计划
+        // 修改点：护理等级未配置关联计划(planId为空)时，提前告警退出，避免 NPE 静默失败
+        if (ObjectUtil.isEmpty(nursingLevelVo.getPlanId())) {
+            log.warn("护理等级未关联护理计划(planId为空)，跳过护理任务生成, elderId={}, nursingLevelId={}",
+                    elderVo.getId(), checkInConfig.getNursingLevelId());
+            return;
+        }
         NursingPlanVo nursingPlanVo = nursingPlanService.getById(nursingLevelVo.getPlanId());
+        if (ObjectUtil.isEmpty(nursingPlanVo) || CollUtil.isEmpty(nursingPlanVo.getProjectPlans())) {
+            log.warn("护理计划为空，跳过护理任务生成, elderId={}, planId={}",
+                    elderVo.getId(), nursingLevelVo.getPlanId());
+            return;
+        }
 
         String format = LocalDateTimeUtil.format(startTime, "yyyy-MM");
         //查询老人月度账单
         Bill bill = billMapper.selectByElderAndMonth(elderVo.getId(), format);
+        if (ObjectUtil.isEmpty(bill)) {
+            log.warn("未找到当月账单，跳过护理任务生成, elderId={}, billMonth={}", elderVo.getId(), format);
+            return;
+        }
 
         //组装护理任务
         List<NursingTask> nursingTasks = new ArrayList<>();
         for (NursingProjectPlanVo v : nursingPlanVo.getProjectPlans()) {
             Integer executeFrequency = v.getExecuteFrequency();
             String executeTime = v.getExecuteTime();
+            // 修改点：执行频次为空或非正数会导致除零异常；执行时间格式不合法会导致下标越界，统一跳过并告警
+            if (executeFrequency == null || executeFrequency <= 0) {
+                log.warn("护理项目执行频次非法，已跳过, projectId={}, executeFrequency={}", v.getProjectId(), executeFrequency);
+                continue;
+            }
+            if (StringUtils.isEmpty(executeTime) || executeTime.length() < 5) {
+                log.warn("护理项目执行时间格式非法，已跳过, projectId={}, executeTime={}", v.getProjectId(), executeTime);
+                continue;
+            }
+            if (v.getExecuteCycle() == null) {
+                log.warn("护理项目执行周期为空，已跳过, projectId={}", v.getProjectId());
+                continue;
+            }
 
-            LocalDateTime firstExecutionTime = LocalDateTime.of(startTime.toLocalDate(), LocalTime.of(Integer.parseInt(executeTime.substring(0, 2)), Integer.parseInt(executeTime.substring(3))));
+            LocalDateTime firstExecutionTime = LocalDateTime.of(startTime.toLocalDate(), LocalTime.of(Integer.parseInt(executeTime.substring(0, 2)), Integer.parseInt(executeTime.substring(3, 5))));
             // 计算相差天数
             LocalDateTime monthEndTime = LocalDateTime.of(startTime.getYear(), checkInConfig.getCostStartTime().getMonth(), startTime.toLocalDate().lengthOfMonth(), 23, 59);
             long diffDays = monthEndTime.toLocalDate().toEpochDay() - startTime.toLocalDate().toEpochDay() + 1;

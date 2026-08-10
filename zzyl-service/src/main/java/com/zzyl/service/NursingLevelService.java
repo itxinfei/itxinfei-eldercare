@@ -72,4 +72,11 @@ public interface NursingLevelService {
      * @return
      */
     List<NursingLevel> listAllByPlanIds(List<Long> ids);
+
+    /**
+     * 根据护理等级名称查询护理等级
+     * @param name 护理等级名称（与评估等级名称对应）
+     * @return 护理等级，未找到时返回 null
+     */
+    NursingLevel findByName(String name);
 }

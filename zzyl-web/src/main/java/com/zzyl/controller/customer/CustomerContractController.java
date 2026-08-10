@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/customer/contract")
 @Api(tags = "客户合同")
-public class CostomerContractController {
+public class CustomerContractController {
 
     @Autowired
     private ContractService contractService;
@@ -53,4 +53,3 @@ public class CostomerContractController {
         return ResponseResult.success(pageInfo);
     }
 }
-

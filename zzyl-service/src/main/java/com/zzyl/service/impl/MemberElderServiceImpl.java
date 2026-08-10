@@ -55,33 +55,63 @@ public class MemberElderServiceImpl implements MemberElderService {
     }
 
     /**
-     * 更新客户老人关联
+     * 修改点：更新客户老人关联前校验归属，防止越权篡改他人绑定关系（IDOR）。
      * @param memberElder 客户老人关联实体
      */
     @Override
     public void update(MemberElderDto memberElder) {
+        Long currentUserId = UserThreadLocal.getUserId();
+        MemberElder exist = memberElderMapper.getById(memberElder.getId());
+        if (exist == null) {
+            throw new BaseException("家人关系不存在");
+        }
+        if (!currentUserId.equals(exist.getMemberId())) {
+            throw new BaseException("无权操作该家人关系");
+        }
         MemberElder memberElder1 = BeanUtil.toBean(memberElder, MemberElder.class);
+        memberElder1.setMemberId(currentUserId);
         memberElderMapper.update(memberElder1);
     }
 
     /**
-     * 根据ID删除客户老人关联
+     * 修改点：删除客户老人关联前校验归属，防止越权删除他人绑定关系（IDOR）。
      * @param id 客户老人关联ID
      */
     @Override
     public void deleteById(Long id) {
+        assertOwnedByCurrentMember(id);
         memberElderMapper.deleteById(id);
     }
 
     /**
-     * 根据ID获取客户老人关联
+     * 修改点：获取客户老人关联前校验归属，防止越权查看他人绑定关系（IDOR）。
      * @param id 客户老人关联ID
      * @return 客户老人关联实体
      */
     @Override
     public MemberElderVo getById(Long id) {
         MemberElder byId = memberElderMapper.getById(id);
+        if (byId == null) {
+            throw new BaseException("家人关系不存在");
+        }
+        if (!UserThreadLocal.getUserId().equals(byId.getMemberId())) {
+            throw new BaseException("无权查看该家人关系");
+        }
         return BeanUtil.toBean(byId, MemberElderVo.class);
+    }
+
+    /**
+     * 校验指定家人关系是否属于当前登录会员，不属于则抛出越权异常。
+     * @param id 客户老人关联ID
+     */
+    private void assertOwnedByCurrentMember(Long id) {
+        MemberElder exist = memberElderMapper.getById(id);
+        if (exist == null) {
+            throw new BaseException("家人关系不存在");
+        }
+        if (!UserThreadLocal.getUserId().equals(exist.getMemberId())) {
+            throw new BaseException("无权操作该家人关系");
+        }
     }
 
     /**

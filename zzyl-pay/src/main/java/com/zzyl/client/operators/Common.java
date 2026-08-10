@@ -136,13 +136,18 @@ public class Common {
         ObjectMapper objectMapper = new ObjectMapper();
         ObjectNode bodyParams = objectMapper.createObjectNode();
         bodyParams.put("mchid", config.getMchId());
+        CloseResponse closeResponse = new CloseResponse();
+        // 修改点：原实现吞掉所有异常并固定返回 200，会把关单失败伪造成成功，
+        // 导致订单被误判为已关闭。现在如实返回失败码并打印上下文日志。
         try {
             httpClient.doPost(bodyParams);
-        } catch (Exception e){}
-
-        CloseResponse closeResponse = new CloseResponse();
-        closeResponse.setCode("200");
-        closeResponse.setMessage("网关请求成功");
+            closeResponse.setCode("200");
+            closeResponse.setMessage("网关请求成功");
+        } catch (Exception e) {
+            log.error("微信关单失败, outTradeNo={}, 原因:{}", outTradeNo, e.getMessage(), e);
+            closeResponse.setCode("500");
+            closeResponse.setMessage("网关关单失败:" + e.getMessage());
+        }
         return closeResponse;
     }
 }

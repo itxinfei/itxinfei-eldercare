@@ -98,35 +98,53 @@ public class ReservationServiceImpl implements ReservationService {
     }
 
     /**
-     * 取消预约
+     * 修改点：取消预约前校验归属（create_by == 当前用户），防止越权取消他人预约（IDOR）。
      */
     @Override
     public void cancelReservation(Long id) {
         Reservation reservation = reservationMapper.findById(id);
         if (reservation != null) {
+            assertOwnedByCurrentMember(reservation);
             reservation.setStatus(ReservationStatus.CANCELED.getOrdinal());
             reservationMapper.update(reservation);
         }
     }
 
     /**
-     * 根据id删除预约
+     * 修改点：删除预约前校验归属（create_by == 当前用户），防止越权删除他人预约（IDOR）。
      */
     @Override
     public void deleteById(Long id) {
+        Reservation reservation = reservationMapper.findById(id);
+        if (reservation != null) {
+            assertOwnedByCurrentMember(reservation);
+        }
         reservationMapper.deleteById(id);
     }
 
     /**
-     * 根据id查找预约
+     * 修改点：查询预约详情前校验归属（create_by == 当前用户），防止越权查看他人预约（IDOR）。
      */
     @Override
     public ReservationVo findById(Long id) {
         Reservation reservation = reservationMapper.findById(id);
         if (reservation != null) {
+            assertOwnedByCurrentMember(reservation);
             return convertToVO(reservation);
         }
         return null;
+    }
+
+    /**
+     * 校验指定预约是否由当前登录会员创建，不属于则抛出越权异常。
+     * 预约通过 create_by 字段绑定创建会员 id。
+     * @param reservation 预约实体
+     */
+    private void assertOwnedByCurrentMember(Reservation reservation) {
+        Long currentUserId = UserThreadLocal.getUserId();
+        if (!currentUserId.equals(reservation.getCreateBy())) {
+            throw new BaseException("无权操作该预约");
+        }
     }
 
 

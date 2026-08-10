@@ -48,7 +48,8 @@ public class UserInterceptor implements HandlerInterceptor {
         //获取header的参数
         String token = request.getHeader(header);
 
-        log.info("开始解析 customer user token {}", token);
+        // 修改点：降级为 debug 且只打印 token 前 8 位，避免完整 JWT 明文进入日志被运维重放冒充用户
+        log.debug("开始解析 customer user token {}", token != null && token.length() > 8 ? token.substring(0, 8) + "..." : token);
         if (ObjectUtil.isEmpty(token)) {
             throw new BaseException("小程序登录","401",null,"没有权限,请登录");
         }
@@ -56,7 +57,8 @@ public class UserInterceptor implements HandlerInterceptor {
         if (token.startsWith(Constants.TOKEN_PREFIX)) {
             token = token.substring(Constants.TOKEN_PREFIX.length()).trim();
         }
-        Map<String, Object> claims = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), token);
+        // 修改点：使用严格解析模式，精确区分"登录已过期"与"凭证无效"（含疑似伪造 token），避免笼统返回未登录
+        Map<String, Object> claims = JwtUtil.parseJWTOrThrow(jwtTokenManagerProperties.getBase64EncodedSecretKey(), token);
         if (ObjectUtil.isEmpty(claims)) {
             throw new BaseException("小程序登录","401",null,"没有权限,请登录");
         }
@@ -73,6 +75,7 @@ public class UserInterceptor implements HandlerInterceptor {
 
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
-        UserThreadLocal.remove();
+        //修改点：统一清理全部线程局部变量（subject 与 user），与 ThreadLocalClearFilter 双保险，防止串号/越权
+        UserThreadLocal.clearAll();
     }
 }

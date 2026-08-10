@@ -21,7 +21,9 @@ import org.springframework.security.web.access.intercept.RequestAuthorizationCon
 import org.springframework.stereotype.Component;
 import org.springframework.util.AntPathMatcher;
 
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
@@ -41,6 +43,50 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
     @Autowired
     private JwtTokenManagerProperties jwtTokenManagerProperties;
 
+    /**
+     * 本地缓存 TTL（毫秒）。用于吸收高并发下的 Redis 压力：
+     * 命中缓存时跳过 2 次 Redis GET + JWT 解析 + UserVo JSON 反序列化。
+     * 代价：踢人（单点登录）生效延迟不超过该值（标准 token 校验缓存模式，安全可接受）。
+     */
+    private static final long AUTH_CACHE_TTL_MS = 2000L;
+
+    /**
+     * 本地认证结果缓存：key=请求头中的 userToken(uuid)，value=解析后的上下文。
+     * 使用访问有序的 LinkedHashMap 实现 LRU 上限，配合 TTL 防止内存无限增长。
+     */
+    private final Map<String, AuthCacheEntry> localCache =
+            Collections.synchronizedMap(new LinkedHashMap<String, AuthCacheEntry>(256, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, AuthCacheEntry> eldest) {
+                    return size() > 10000;
+                }
+            });
+
+    /**
+     * 缓存的认证上下文（不可变，线程安全）
+     */
+    private static final class AuthCacheEntry {
+        final UserVo userVo;
+        final String jwtToken;
+        final String currentUserJson;
+        final String currentUserToken;
+        /** jwt 自身过期时间戳(ms)，命中缓存时仍用于过期判定 */
+        final long jwtExpireAt;
+        /** 本地缓存过期时间戳(ms) */
+        final long cacheExpireAt;
+
+        AuthCacheEntry(UserVo userVo, String jwtToken, String currentUserJson,
+                       String currentUserToken, long jwtExpireAt, long cacheExpireAt) {
+            this.userVo = userVo;
+            this.jwtToken = jwtToken;
+            this.currentUserJson = currentUserJson;
+            this.currentUserToken = currentUserToken;
+            this.jwtExpireAt = jwtExpireAt;
+            this.cacheExpireAt = cacheExpireAt;
+        }
+    }
+
+
 
     @Override
     public AuthorizationDecision check(Supplier<Authentication> authentication,
@@ -58,40 +104,75 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
             return new AuthorizationDecision(false);
         }
 
-        //通过userToken获取jwtToken
-        String jwtTokenKey = UserCacheConstant.JWT_TOKEN+userToken;
-        //key:uuid
-        String jwtToken = redisTemplate.opsForValue().get(jwtTokenKey);
-
-        //如果jwtToken为空,则当前请求不合法
-        if (EmptyUtil.isNullOrEmpty(jwtToken)){
-            return new AuthorizationDecision(false);
+        // 修改点：本地缓存命中则跳过 2 次 Redis GET + JWT 解析 + UserVo JSON 反序列化，降低高并发 Redis 压力
+        long now = System.currentTimeMillis();
+        AuthCacheEntry cached = localCache.get(userToken);
+        if (cached != null && cached.cacheExpireAt <= now) {
+            // 缓存已过期，移除并视为未命中（防止低流量时过期条目堆积）
+            localCache.remove(userToken);
+            cached = null;
         }
 
-        //校验jwtToken是否合法
-        Claims cla = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtToken);
-        if (ObjectUtil.isEmpty(cla)) {
-            //token失效
-            return new AuthorizationDecision(false);
-        }
+        String jwtToken;
+        String currentUserJson;
+        String currentUserToken;
+        UserVo userVo;
+        long jwtExpireAt = 0;
 
-        //如果校验jwtToken通过，则获得userVo对象
-        String currentUserJson = String.valueOf(cla.get("currentUser"));
-        UserVo userVo = JSONObject.parseObject(currentUserJson, UserVo.class);
-        if (ObjectUtil.isEmpty(userVo) || EmptyUtil.isNullOrEmpty(userVo.getUsername())) {
-            return new AuthorizationDecision(false);
-        }
+        if (cached != null) {
+            // 命中缓存：仍做 jwt 过期判定（踢人延迟不超过 AUTH_CACHE_TTL_MS）
+            if (cached.jwtExpireAt <= now) {
+                return new AuthorizationDecision(false);
+            }
+            userVo = cached.userVo;
+            jwtToken = cached.jwtToken;
+            currentUserJson = cached.currentUserJson;
+            currentUserToken = cached.currentUserToken;
+            jwtExpireAt = cached.jwtExpireAt;
+        } else {
+            // 全量校验（与原逻辑一致）：jwtTokenKey GET、parseJWT、JSON.parseObject、踢人校验 GET
+            String jwtTokenKey = UserCacheConstant.JWT_TOKEN+userToken;
+            //key:uuid
+            jwtToken = redisTemplate.opsForValue().get(jwtTokenKey);
 
-        //用户剔除校验:redis中最新的userToken与出入的userToken不符合，则认为当前用户被后续用户剔除
-        //key:username  value：uuid
-        String currentUserToken = redisTemplate.opsForValue().get(UserCacheConstant.USER_TOKEN + userVo.getUsername());
-        if (!userToken.equals(currentUserToken)){
-            return new AuthorizationDecision(false);
+            //如果jwtToken为空,则当前请求不合法
+            if (EmptyUtil.isNullOrEmpty(jwtToken)){
+                return new AuthorizationDecision(false);
+            }
+
+            //校验jwtToken是否合法
+            Claims cla = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtToken);
+            if (ObjectUtil.isEmpty(cla)) {
+                //token失效
+                return new AuthorizationDecision(false);
+            }
+
+            //如果校验jwtToken通过，则获得userVo对象
+            currentUserJson = String.valueOf(cla.get("currentUser"));
+            userVo = JSONObject.parseObject(currentUserJson, UserVo.class);
+            if (ObjectUtil.isEmpty(userVo) || EmptyUtil.isNullOrEmpty(userVo.getUsername())) {
+                return new AuthorizationDecision(false);
+            }
+
+            //用户剔除校验:redis中最新的userToken与出入的userToken不符合，则认为当前用户被后续用户剔除
+            //key:username  value：uuid
+            currentUserToken = redisTemplate.opsForValue().get(UserCacheConstant.USER_TOKEN + userVo.getUsername());
+            if (!userToken.equals(currentUserToken)){
+                return new AuthorizationDecision(false);
+            }
+
+            // 修改点：原 redisTemplate.getExpire(jwtTokenKey) 每次请求多一次 Redis IO；
+            // 改为直接使用 JWT 自带的 exp 声明计算剩余时间，消除该次 Redis 往返
+            jwtExpireAt = cla.getExpiration().getTime();
+            localCache.put(userToken, new AuthCacheEntry(userVo, jwtToken, currentUserJson,
+                    currentUserToken, jwtExpireAt, now + AUTH_CACHE_TTL_MS));
         }
 
         //如果当前UserToken存活时间少于10分钟，则进行续期
-        Long remainTimeToLive = redisTemplate.opsForValue().getOperations().getExpire(jwtTokenKey);
-        if (remainTimeToLive != null && remainTimeToLive.longValue() <= 600 && remainTimeToLive.longValue() >= 0) {
+        // 修改点：剩余时间由 JWT exp 声明计算（原 getExpire Redis IO 已移除）
+        long remainSeconds = (jwtExpireAt - now) / 1000;
+        if (remainSeconds <= 600 && remainSeconds >= 0) {
+            String jwtTokenKey = UserCacheConstant.JWT_TOKEN+userToken;
             //jwt生成的token也会过期，所以需要重新生成jwttoken
             Map<String, Object> claims = new HashMap<>();
             claims.put("currentUser", currentUserJson);

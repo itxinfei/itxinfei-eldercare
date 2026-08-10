@@ -79,5 +79,25 @@ public class NursingLevelServiceImpl implements NursingLevelService {
         NursingLevel level = BeanUtil.toBean(nursingLevel, NursingLevel.class);
         nursingLevelMapper.insert(level);
     }
+
+    /**
+     * 根据护理等级名称查询护理等级。
+     * <p>
+     * 修改点：评估定级联动时，依据评估结论名称（如"中度失能"）匹配 nursing_level 种子数据。
+     * </p>
+     *
+     * @param name 护理等级名称
+     * @return 护理等级，未找到时返回 null
+     */
+    @Override
+    public NursingLevel findByName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            return null;
+        }
+        return nursingLevelMapper.listAll().stream()
+                .filter(level -> name.trim().equals(level.getName()))
+                .findFirst()
+                .orElse(null);
+    }
 }
 

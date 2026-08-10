@@ -13,6 +13,7 @@ import com.zzyl.mapper.RoleResourceMapper;
 import com.zzyl.service.ResourceService;
 import com.zzyl.service.RoleService;
 import com.zzyl.utils.BeanConv;
+import com.zzyl.utils.DataScopeAuthHelper;
 import com.zzyl.utils.EmptyUtil;
 import com.zzyl.utils.NoProcessing;
 import com.zzyl.utils.UserThreadLocal;
@@ -25,6 +26,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 /**
@@ -42,8 +45,23 @@ public class ResourceServiceImpl implements ResourceService {
     @Autowired
     RoleResourceMapper roleResourceMapper;
 
+    @Autowired
+    DataScopeAuthHelper dataScopeAuthHelper;
+
+    /**
+     * 修改点：sys_resource 无 dept_no 列，无法做部门级数据权限隔离，菜单/按钮资源属于系统级特权功能，
+     * 仅超级管理员可维护。写操作前置 adminOnly 校验，阻断普通用户越权增删改资源（垂直越权）。
+     */
+    private void assertAdminOnly() {
+        if (!dataScopeAuthHelper.isAdmin()) {
+            throw new BaseException("资源菜单管理为系统特权，仅超级管理员可操作");
+        }
+    }
+
     @Override
     public Boolean createResource(ResourceDto resourceDto) {
+        //修改点：仅超级管理员可创建资源
+        assertAdminOnly();
 
         if (resourceDto.getResourceType().equals(SuperConstant.MENU)) {
             ResourceDto resourceDto1 = ResourceDto
@@ -67,26 +85,28 @@ public class ResourceServiceImpl implements ResourceService {
         resource.setResourceNo(resourceNo);
         int flag = resourceMapper.insert(resource);
         if (flag != 1) {
-            throw new RuntimeException("保存资源信息出错");
+            throw new BaseException("保存资源信息出错");
         }
         return true;
     }
 
     @Override
     public Boolean updateResource(ResourceDto resourceDto) {
+        //修改点：仅超级管理员可修改资源
+        assertAdminOnly();
         //转换
         Resource resource = BeanUtil.toBean(resourceDto, Resource.class);
         if (resource.getDataState().equals("1")) {
             if (hasChildByMenuId(resource.getResourceNo())) {
-                throw new RuntimeException("存在子菜单,不允许禁用");
+                throw new BaseException("存在子菜单,不允许禁用");
             }
             if (checkMenuExistRole(resource.getResourceNo())) {
-                throw new RuntimeException("菜单已分配,不允许禁用");
+                throw new BaseException("菜单已分配,不允许禁用");
             }
         }
         int flag = resourceMapper.updateByPrimaryKeySelective(resource);
         if (flag == 0) {
-            throw new RuntimeException("修改资源信息出错");
+            throw new BaseException("修改资源信息出错");
         }
         return true;
     }
@@ -108,7 +128,7 @@ public class ResourceServiceImpl implements ResourceService {
         //数据库查询资源数据
         List<Resource> resourceList = resourceMapper.selectList(resourceDto1);
         if (EmptyUtil.isNullOrEmpty(resourceList)) {
-            throw new RuntimeException("资源信息为定义！");
+            throw new BaseException("资源信息为定义！");
         }
         //返回的树形集合
         List<TreeItemVo> treeItemVoList = new ArrayList<>();
@@ -177,11 +197,13 @@ public class ResourceServiceImpl implements ResourceService {
 
     @Override
     public int deleteMenuById(String menuId) {
+        //修改点：仅超级管理员可删除资源
+        assertAdminOnly();
         if (hasChildByMenuId(menuId)) {
-            throw new RuntimeException("存在子菜单,不允许删除");
+            throw new BaseException("存在子菜单,不允许删除");
         }
         if (checkMenuExistRole(menuId)) {
-            throw new RuntimeException("菜单已分配,不允许删除");
+            throw new BaseException("菜单已分配,不允许删除");
         }
         return resourceMapper.deleteMenuById(menuId);
     }
@@ -212,9 +234,39 @@ public class ResourceServiceImpl implements ResourceService {
     @Autowired
     private RoleService roleService;
 
+    /**
+     * 菜单/按钮结果本地缓存 TTL（毫秒）。后台导航频繁调用 menus()/buttons()，
+     * 而其依赖的角色-资源映射极少变更，缓存可避免每次导航都查库（2 次 DB 查询）。
+     * 代价：角色或资源变更后，用户侧菜单/按钮最多延迟该时长生效（管理后台可接受）。
+     */
+    private static final long MENU_CACHE_TTL_MS = 5L * 60 * 1000;
+
+    private final Map<Long, MenuCacheEntry> menuCache = new ConcurrentHashMap<>(64);
+    private final Map<Long, MenuCacheEntry> buttonCache = new ConcurrentHashMap<>(64);
+
+    /**
+     * 菜单/按钮缓存项（不可变，线程安全）
+     */
+    private static final class MenuCacheEntry {
+        final List<MenuVo> value;
+        final long expireAt;
+
+        MenuCacheEntry(List<MenuVo> value, long expireAt) {
+            this.value = value;
+            this.expireAt = expireAt;
+        }
+    }
+
     @Override
     public List<MenuVo> menus() {
         Long mgtUserId = UserThreadLocal.getMgtUserId();
+        // 修改点：菜单结果缓存，避免每次后台导航都查库（角色/资源变更后最多延迟 MENU_CACHE_TTL_MS 生效）
+        if (mgtUserId != null) {
+            MenuCacheEntry cached = menuCache.get(mgtUserId);
+            if (cached != null && cached.expireAt > System.currentTimeMillis()) {
+                return new ArrayList<>(cached.value);
+            }
+        }
         //查询对应角色
         List<RoleVo> roleVoList = roleService.findRoleVoListInUserId(Arrays.asList(mgtUserId));
         List<Long> roleIds = roleVoList.stream().map(RoleVo::getId).collect(Collectors.toList());
@@ -227,6 +279,10 @@ public class ResourceServiceImpl implements ResourceService {
         List<MenuVo> list = new ArrayList<>();
 
         recursionMenuVo(list, resources);
+        // 修改点：仅缓存成功结果，避免把"未分配角色"异常路径误缓存
+        if (mgtUserId != null) {
+            menuCache.put(mgtUserId, new MenuCacheEntry(new ArrayList<>(list), System.currentTimeMillis() + MENU_CACHE_TTL_MS));
+        }
         return list;
 
     }
@@ -299,6 +355,13 @@ public class ResourceServiceImpl implements ResourceService {
     @Override
     public List<MenuVo> buttons() {
         Long mgtUserId = UserThreadLocal.getMgtUserId();
+        // 修改点：按钮结果缓存，避免每次后台导航都查库
+        if (mgtUserId != null) {
+            MenuCacheEntry cached = buttonCache.get(mgtUserId);
+            if (cached != null && cached.expireAt > System.currentTimeMillis()) {
+                return new ArrayList<>(cached.value);
+            }
+        }
         //查询对应角色
         List<RoleVo> roleVoList = roleService.findRoleVoListInUserId(Arrays.asList(mgtUserId));
         List<Long> roleIds = roleVoList.stream().map(RoleVo::getId).collect(Collectors.toList());
@@ -310,11 +373,17 @@ public class ResourceServiceImpl implements ResourceService {
 
         List<MenuVo> list = new ArrayList<>();
         recursionButtonVo(list, resources);
+        // 修改点：仅缓存成功结果
+        if (mgtUserId != null) {
+            buttonCache.put(mgtUserId, new MenuCacheEntry(new ArrayList<>(list), System.currentTimeMillis() + MENU_CACHE_TTL_MS));
+        }
         return list;
     }
 
     @Override
     public Boolean enableResource(ResourceDto resourceDto) {
+        //修改点：仅超级管理员可启停资源
+        assertAdminOnly();
         Resource resource = BeanUtil.toBean(resourceDto, Resource.class);
         int flag = resourceMapper.updateByPrimaryKeySelective(resource);
         return flag > 0;

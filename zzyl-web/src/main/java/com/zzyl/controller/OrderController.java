@@ -96,19 +96,29 @@ public class OrderController {
         Long productOrderNo = tradingVo.getProductOrderNo();
         String key = TradingCacheConstant.REFUND_PAY + productOrderNo;
         RLock lock = redissonClient.getFairLock(key);
+        // 修改点：记录加锁结果，未持锁时不得在 finally 中 unlock，否则抛 IllegalMonitorStateException 掩盖真实异常
+        boolean locked = false;
         try {
-            boolean flag = lock.tryLock(TradingCacheConstant.REDIS_WAIT_TIME, TimeUnit.SECONDS);
-            if (flag){
-                tradingVo.setCreateType(2);
-                return ResponseResult.success(wechatCommonPayHandler.refundTrading(tradingVo));
-            }else {
+            locked = lock.tryLock(TradingCacheConstant.REDIS_WAIT_TIME, TimeUnit.SECONDS);
+            if (!locked) {
+                log.warn("退款获取分布式锁失败, productOrderNo={}", productOrderNo);
                 throw new ProjectException(TradingEnum.REFUND_FAIL);
             }
-        } catch (Exception e) {
-            log.error("统一收单交易退款接口异常:{}", ExceptionsUtil.getStackTraceAsString(e));
+            tradingVo.setCreateType(2);
+            return ResponseResult.success(wechatCommonPayHandler.refundTrading(tradingVo));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("退款加锁被中断, productOrderNo={}, 异常:{}", productOrderNo, ExceptionsUtil.getStackTraceAsString(e));
             throw new ProjectException(TradingEnum.REFUND_FAIL);
-        }finally {
-            lock.unlock();
+        } catch (ProjectException e) {
+            throw e;
+        } catch (RuntimeException e) {
+            log.error("统一收单交易退款接口异常, productOrderNo={}, 异常:{}", productOrderNo, ExceptionsUtil.getStackTraceAsString(e));
+            throw new ProjectException(TradingEnum.REFUND_FAIL);
+        } finally {
+            if (locked && lock.isHeldByCurrentThread()) {
+                lock.unlock();
+            }
         }
     }
 }

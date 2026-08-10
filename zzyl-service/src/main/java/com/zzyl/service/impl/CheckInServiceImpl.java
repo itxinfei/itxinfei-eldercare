@@ -16,6 +16,7 @@ import com.zzyl.dto.CheckInDto;
 import com.zzyl.dto.CheckInOtherDto;
 import com.zzyl.dto.ElderDto;
 import com.zzyl.entity.*;
+import com.zzyl.enums.CareGrade;
 import com.zzyl.exception.BaseException;
 import com.zzyl.mapper.*;
 import com.zzyl.service.*;
@@ -390,17 +391,27 @@ public class CheckInServiceImpl implements CheckInService {
         return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
     }
 
+    /**
+     * 关闭入住申请：释放床位并删除老人档案
+     *
+     * @param checkIn 入住申请
+     */
     private void close(CheckIn checkIn) {
-        //删除老人数据
-        elderService.deleteByPrimaryKey(checkIn.getElderId());
-
+        // 修改点：必须先按老人ID查出入住配置并释放床位，再删除老人数据。
+        // 原顺序先删老人，若删除级联清理了入住配置则床位永远无法释放（床位泄漏）。
         CheckInConfig checkInConfig = checkInConfigService.findCurrentConfigByElderId(checkIn.getElderId());
         if (ObjectUtil.isNotEmpty(checkInConfig)) {
-            // 床位状态
+            // 床位状态置为空闲
             Bed bedByNum = bedMapper.getBedByNum(checkInConfig.getBedNo());
-            bedByNum.setBedStatus(0);
-            bedMapper.updateBed(bedByNum);
+            if (ObjectUtil.isNotEmpty(bedByNum)) {
+                bedByNum.setBedStatus(0);
+                bedMapper.updateBed(bedByNum);
+            } else {
+                log.warn("关闭入住申请时未找到床位, elderId={}, bedNo={}", checkIn.getElderId(), checkInConfig.getBedNo());
+            }
         }
+        //删除老人数据
+        elderService.deleteByPrimaryKey(checkIn.getElderId());
     }
 
     /**
@@ -571,7 +582,82 @@ public class CheckInServiceImpl implements CheckInService {
                 , AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
         accraditationRecordService.insert(recoreVo);
 
+        // 修改点：评估通过后自动定级联动（评估分→护理等级→入住配置）。
+        // 解析评估报告 reviewInfo2.lastGrade（最终等级名），匹配护理等级并写入老人入住配置，
+        // 使养老顾问在入住配置步骤直接带出护理等级，进而自动关联对应护理计划。
+        applyAssessmentGrade(checkIn);
+
         return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
+    }
+
+    /**
+     * 评估结论自动定级联动。
+     * <p>
+     * 解析评估报告中的最终护理等级名称（lastGrade），匹配 nursing_level 种子数据，
+     * 通过 {@link CheckInConfigService#applyNursingLevel} 写入/预建老人入住配置的护理等级。
+     * </p>
+     *
+     * @param checkIn 入住申请
+     */
+    private void applyAssessmentGrade(CheckIn checkIn) {
+        try {
+            String reviewInfo2 = checkInDtoReviewInfo2(checkIn);
+            if (reviewInfo2 == null) {
+                return;
+            }
+            JSONObject review = JSON.parseObject(reviewInfo2, JSONObject.class);
+            String lastGrade = review.getString("lastGrade");
+            if (lastGrade == null || lastGrade.trim().isEmpty()) {
+                log.warn("评估自动定级跳过：评估报告缺少 lastGrade, checkInId={}", checkIn.getId());
+                return;
+            }
+            // 修改点：若评估报告含评估总分(assessmentTotal)，用 CareGrade.ofTotal 反算等级做交叉校验，
+            // 防止前端传错的等级名导致定级偏差；以总分反算结果为准更可信。
+            String targetGradeName = lastGrade.trim();
+            if (review.containsKey("assessmentTotal")) {
+                try {
+                    int total = review.getInteger("assessmentTotal");
+                    CareGrade computed = CareGrade.ofTotal(total);
+                    if (computed != null && !computed.getName().equals(lastGrade.trim())) {
+                        log.info("评估定级交叉校验不一致：前端等级[{}]与总分反算[{}](total={})不符，以总分反算为准, checkInId={}",
+                                lastGrade, computed.getName(), total, checkIn.getId());
+                        targetGradeName = computed.getName();
+                    }
+                } catch (Exception e) {
+                    log.warn("评估总分反算失败，沿用前端等级名, checkInId={}", checkIn.getId(), e);
+                }
+            }
+            NursingLevel nursingLevel = nursingLevelService.findByName(targetGradeName);
+            if (nursingLevel == null) {
+                log.warn("评估自动定级跳过：未匹配到护理等级, lastGrade={}, checkInId={}", lastGrade, checkIn.getId());
+                return;
+            }
+            if (nursingLevel.getPlanId() == null) {
+                // 修改点：等级已匹配但缺少关联护理计划，属配置断点，告警提示业务先完善 NursingLevel.planId，
+                // 避免"定级成功却无护理计划"的静默断点。仍写入护理等级，保证入住配置可见。
+                log.warn("评估自动定级告警：护理等级[{}]未配置关联护理计划(planId为空)，将导致后续无法生成护理任务, checkInId={}",
+                        lastGrade, checkIn.getId());
+            }
+            checkInConfigService.applyNursingLevel(checkIn.getElderId(), nursingLevel.getId());
+        } catch (Exception e) {
+            // 定级联动失败不应阻断主流程（评估已审批通过），仅记录日志人工跟进
+            log.error("评估自动定级联动异常, checkInId={}, elderId={}", checkIn.getId(), checkIn.getElderId(), e);
+        }
+    }
+
+    /**
+     * 从入住申请取出评估报告（reviewInfo2）字符串。
+     *
+     * @param checkIn 入住申请
+     * @return reviewInfo2 字符串，不存在时返回 null
+     */
+    private String checkInDtoReviewInfo2(CheckIn checkIn) {
+        String reviewInfo = checkIn.getReviewInfo();
+        if (reviewInfo == null || reviewInfo.trim().isEmpty()) {
+            return null;
+        }
+        JSONObject jsonObject = JSON.parseObject(reviewInfo, JSONObject.class);
+        return jsonObject.getString("r2");
     }
 
     @Override
@@ -581,6 +667,10 @@ public class CheckInServiceImpl implements CheckInService {
 
         // 养老顾问
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：入住单不存在时直接抛业务异常，避免后续全链路 NPE
+        if (ObjectUtil.isEmpty(checkIn)) {
+            throw new BaseException("入住申请不存在，id=" + id);
+        }
         Long applicatId = checkIn.getApplicatId();
         variables.put("assignee0", applicatId);
 
@@ -588,25 +678,21 @@ public class CheckInServiceImpl implements CheckInService {
         variables.put("processTitle", checkIn.getTitle());
 
         // 护理部部门编号
-        Dept dept = deptMapper.selectByDeptNo(RetreatConstant.NURSING_DEPT_CODE);
-        //部门领导id
-        Long leaderId = dept.getLeaderId();
-        variables.put("assignee1", leaderId);
+        variables.put("assignee1", leaderIdOrNull(RetreatConstant.NURSING_DEPT_CODE));
 
         // 副院长
+        // 修改点：部门未配置人员时原 get(0) 会抛 IndexOutOfBoundsException，改为安全取值
         List<Long> userIdList = userMapper.selectByDeptNo(RetreatConstant.DEAN_OFFICE_DEPT_CODE);
-        Long userId = userIdList.get(0);
-        variables.put("assignee2", userId);
+        variables.put("assignee2", firstOrNull(userIdList, RetreatConstant.DEAN_OFFICE_DEPT_CODE));
 
         // 养老顾问
         variables.put("assignee3", applicatId);
 
         // 法务员工
         //设置下一个审核人
-        //找到法务部门编号--->通过编号查询法务中所有的员工（非leader）---->获取第一个人，找到这个人的id,然后查询对应的角色
+        //找到法务部门编号--->通过编号查询法务中所有的员工（非leader）---->获取最后一个人，找到这个人的id
         List<Long> legatUser = userMapper.selectByDeptNo(RetreatConstant.LEGAL_DEPT_CODE);
-        Long legatUserId = legatUser.get(legatUser.size() - 1);
-        variables.put("assignee4", legatUserId);
+        variables.put("assignee4", lastOrNull(legatUser, RetreatConstant.LEGAL_DEPT_CODE));
 
         // 流程类型入住
         variables.put("processType", 3);
@@ -617,5 +703,50 @@ public class CheckInServiceImpl implements CheckInService {
         // 流程类型入住
         variables.put("processStatus", 1);
         return variables;
+    }
+
+    /**
+     * 安全获取部门人员列表中的第一个用户ID
+     *
+     * @param ids     部门人员ID列表
+     * @param deptNo  部门编号，仅用于日志定位
+     * @return 第一个ID，列表为空时返回 null
+     */
+    private Long firstOrNull(List<Long> ids, String deptNo) {
+        if (ObjectUtil.isEmpty(ids)) {
+            log.warn("部门未配置审批人员, deptNo={}, assignee 将为空", deptNo);
+            return null;
+        }
+        return ids.get(0);
+    }
+
+    /**
+     * 安全获取部门人员列表中的最后一个用户ID
+     *
+     * @param ids     部门人员ID列表
+     * @param deptNo  部门编号，仅用于日志定位
+     * @return 最后一个ID，列表为空时返回 null
+     */
+    private Long lastOrNull(List<Long> ids, String deptNo) {
+        if (ObjectUtil.isEmpty(ids)) {
+            log.warn("部门未配置审批人员, deptNo={}, assignee 将为空", deptNo);
+            return null;
+        }
+        return ids.get(ids.size() - 1);
+    }
+
+    /**
+     * 安全获取部门领导ID
+     *
+     * @param deptNo 部门编号
+     * @return 部门领导ID，部门不存在时返回 null
+     */
+    private Long leaderIdOrNull(String deptNo) {
+        Dept dept = deptMapper.selectByDeptNo(deptNo);
+        if (ObjectUtil.isEmpty(dept)) {
+            log.warn("部门不存在, deptNo={}, assignee 将为空", deptNo);
+            return null;
+        }
+        return dept.getLeaderId();
     }
 }
