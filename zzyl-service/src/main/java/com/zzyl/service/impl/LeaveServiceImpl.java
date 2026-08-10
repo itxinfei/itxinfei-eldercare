@@ -71,7 +71,9 @@ public class LeaveServiceImpl implements LeaveService {
      * 请假申请
      */
     @Override
-    @Transactional
+    // 修改点：补 rollbackFor。默认只对 RuntimeException 回滚，
+    // 本方法会调用 Activiti 接口（可能抛受检异常），漏配将导致老人状态已改、流程未启动的数据不一致。
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult createLeave(Leave leave) {
 
         // 验证是否已在请假中
@@ -84,10 +86,23 @@ public class LeaveServiceImpl implements LeaveService {
         if (ObjectUtil.isNotEmpty(leave.getTaskId())) {
             // 修改模式：不重复修改老人状态
             Leave oldLeave = leaveMapper.getLeaveByCode(leave.getLeaveCode());
+            // 修改点1：oldLeave 可能为空（leaveCode 不存在/被删除），原代码直接 .getElderId() 会 NPE
+            if (oldLeave == null) {
+                log.warn("请假单不存在，无法修改, leaveCode={}", leave.getLeaveCode());
+                return ResponseResult.error("请假单不存在或已被删除");
+            }
+            // 修改点2：换老人时，原代码只把「新老人」置为 1（在院），
+            // 却没把「原老人」从请假中恢复为在院，导致原老人被永久卡在请假状态。
             if (!oldLeave.getElderId().equals(leave.getElderId())) {
+                // 原老人恢复为在院
+                Elder oldElder = new Elder();
+                oldElder.setId(oldLeave.getElderId());
+                oldElder.setStatus(1);
+                elderMapper.updateByPrimaryKeySelective(oldElder);
+                // 新老人置为请假中
                 Elder elder = new Elder();
                 elder.setId(leave.getElderId());
-                elder.setStatus(1);
+                elder.setStatus(2);
                 elderMapper.updateByPrimaryKeySelective(elder);
             }
         }

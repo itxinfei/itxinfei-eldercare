@@ -26,7 +26,8 @@
     </resultMap>
 
     <insert id="createLeave" parameterType="com.zzyl.entity.Leave" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO leave(leave_code, title, elder_id, name, id_card_no, phone, nursing_level_name,
+        <!-- 修改点：leave 是 MySQL 保留字，必须用反引号包裹，否则报 1064 语法错误 -->
+        INSERT INTO `leave`(leave_code, title, elder_id, name, id_card_no, phone, nursing_level_name,
                             bed_no, counselor, leave_start_time, leave_end_time, leave_reason, remark,
                             applicat, applicat_id, dept_no, create_time, flow_status, status, create_by)
         VALUES (#{leaveCode}, #{title}, #{elderId}, #{name}, #{idCardNo}, #{phone}, #{nursingLevelName},
@@ -34,15 +35,18 @@
                 #{applicat}, #{applicatId}, #{deptNo}, #{createTime}, #{flowStatus}, #{status}, #{createBy})
     </insert>
 
+    <!-- 修改点：补上 id 列。原列表缺少主键，selectByPage 返回的 Leave.id 恒为 null，
+         导致列表页无法据此发起审批、查看详情等后续操作 -->
     <sql id="Base_Column_List">
-        leave_code, title, elder_id, name, id_card_no, phone, nursing_level_name,
+        id, leave_code, title, elder_id, name, id_card_no, phone, nursing_level_name,
         bed_no, counselor, leave_start_time, leave_end_time, leave_reason, remark,
         applicat, applicat_id, dept_no, create_time, flow_status, status, create_by
     </sql>
 
     <select id="selectByPage" resultMap="BaseResultMap">
         SELECT <include refid="Base_Column_List"/>
-        FROM leave
+        <!-- 修改点：leave 为 MySQL 保留字，补反引号 -->
+        FROM `leave`
         WHERE status = 2
         <if test="leaveCode != null and leaveCode != ''">
             AND leave_code = #{leaveCode}

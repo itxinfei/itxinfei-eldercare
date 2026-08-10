@@ -8,6 +8,7 @@ import com.zzyl.base.PageResponse;
 import com.zzyl.dto.NursingPlanDto;
 import com.zzyl.entity.NursingLevel;
 import com.zzyl.entity.NursingPlan;
+import com.zzyl.exception.BaseException;
 import com.zzyl.mapper.NursingPlanMapper;
 import com.zzyl.service.NursingLevelService;
 import com.zzyl.service.NursingPlanService;
@@ -61,10 +62,20 @@ public class NursingPlanServiceImpl implements NursingPlanService {
     @Transactional
     @Override
     public void update(NursingPlanDto nursingPlan) {
-        NursingPlan plan = BeanUtil.toBean(nursingPlan, NursingPlan.class);
+        // 修改点：查询已存在的护理计划，用于补全字段与防御空指针
+        NursingPlan existing = nursingPlanMapper.getById(nursingPlan.getId());
+        if (existing == null) {
+            throw new BaseException("护理计划不存在");
+        }
+
+        // 修改点：以数据库现有对象为基础，仅覆盖 DTO 中非空字段，避免全字段 UPDATE 把未传字段置为 NULL
+        NursingPlan plan = BeanUtil.toBean(existing, NursingPlan.class);
+        BeanUtil.copyProperties(nursingPlan, plan, cn.hutool.core.bean.copier.CopyOptions.create().ignoreNullValue());
+
         // 删除原来的所有护理计划和项目关联表中的Ids
-        NursingPlanVo byId = getById(nursingPlan.getId());
-        List<Long> ids = byId.getProjectPlans().stream().map(NursingProjectPlanVo::getId).collect(Collectors.toList());
+        List<NursingProjectPlanVo> existingProjects = existing.getProjectPlans();
+        List<Long> ids = (existingProjects == null ? java.util.Collections.<NursingProjectPlanVo>emptyList() : existingProjects)
+                .stream().map(NursingProjectPlanVo::getId).collect(Collectors.toList());
         nursingProjectPlanService.deleteByIds(ids);
         if (CollUtil.isNotEmpty(nursingPlan.getProjectPlans())) {
             nursingPlan.getProjectPlans().forEach(v -> v.setPlanId(nursingPlan.getId()));
@@ -89,7 +100,11 @@ public class NursingPlanServiceImpl implements NursingPlanService {
      */
     @Override
     public NursingPlanVo getById(Long id) {
-        return BeanUtil.toBean(nursingPlanMapper.getById(id), NursingPlanVo.class);
+        NursingPlan nursingPlan = nursingPlanMapper.getById(id);
+        if (nursingPlan == null) {
+            return null;
+        }
+        return BeanUtil.toBean(nursingPlan, NursingPlanVo.class);
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.zzyl.job;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.LocalDateTimeUtil;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import com.zzyl.dto.BillDto;
@@ -37,18 +38,33 @@ public class BillJob {
     @XxlJob("createMothBillAndTaskJob")
     public void createMothBillAndTaskJob() {
         List<ElderVo> elderVos = elderService.selectList();
-        String format = LocalDateTimeUtil.format(LocalDateTime.now(), "yyyy-MM");
+        if (CollUtil.isEmpty(elderVos)) {
+            log.info("无在住老人，跳过月度账单与护理任务生成");
+            return;
+        }
+        LocalDateTime now = LocalDateTime.now();
+        String format = LocalDateTimeUtil.format(now, "yyyy-MM");
+        // 修改点：护理任务的起算时间由 LocalDateTime.now() 改为「当月 1 日 0 点」。
+        // 原实现传 now，NursingTaskServiceImpl 会以「任务执行当天」为首个执行日，
+        // 只为本月剩余天数派任务；若任务在月中补跑，本月前半月的护理任务全部丢失。
+        LocalDateTime monthStart = now.toLocalDate().withDayOfMonth(1).atStartOfDay();
+        int success = 0;
+        int failed = 0;
         for (ElderVo elder : elderVos) {
             BillDto billDto = new BillDto();
             billDto.setElderId(elder.getId());
             billDto.setBillMonth(format);
             try {
                 billService.createMonthBill(billDto);
-                nursingTaskService.createMonthTask(elder, LocalDateTime.now(), LocalDateTime.now());
-        } catch (Exception e) {
-            // 修改点：吞异常改为 SLF4J 记录，避免月度账单/护理任务生成失败被静默忽略
-            log.error("生成月度账单或护理任务失败, elderId={}, billMonth={}", elder.getId(), format, e);
+                nursingTaskService.createMonthTask(elder, now, monthStart);
+                success++;
+            } catch (Exception e) {
+                // 修改点：吞异常改为 SLF4J 记录，避免月度账单/护理任务生成失败被静默忽略；
+                // 单个老人失败不影响其余老人继续处理。
+                failed++;
+                log.error("生成月度账单或护理任务失败, elderId={}, billMonth={}", elder.getId(), format, e);
+            }
         }
-        }
+        log.info("月度账单与护理任务生成完成, billMonth={}, 成功={}, 失败={}", format, success, failed);
     }
 }

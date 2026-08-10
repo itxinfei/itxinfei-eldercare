@@ -233,14 +233,75 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
         return PageResponse.of(tasks, pendingTasksDto.getPageNum(), pendingTasksDto.getPageSize(), (count + pendingTasksDto.getPageSize() - 1) / pendingTasksDto.getPageSize(), count);
     }
 
+    /**
+     * 修改点：审核记录可能尚未生成（如流程刚启动、历史脏数据），
+     * 原实现直接 .getCreateTime() 会 NPE，导致整个待办/已办列表接口 500。
+     * 现改为记录不存在时返回 null，由前端按空值展示。
+     *
+     * @param id   业务id
+     * @param type 业务类型
+     * @return 首条审核记录时间，无记录时为 null
+     */
     private LocalDateTime getStartTime(Long id, Integer type) {
-        return accraditationRecordMapper.getFirstByBuisId(id, type).getCreateTime();
+        AccraditationRecord record = accraditationRecordMapper.getFirstByBuisId(id, type);
+        return record == null ? null : record.getCreateTime();
     }
 
+    /**
+     * 修改点：同 getStartTime，补充空值防御。
+     *
+     * @param id   业务id
+     * @param type 业务类型
+     * @return 末条审核记录时间，无记录时为 null
+     */
     private LocalDateTime getFinishTime(Long id, Integer type) {
-        return accraditationRecordMapper.getLastByBuisId(id, type).getCreateTime();
+        AccraditationRecord record = accraditationRecordMapper.getLastByBuisId(id, type);
+        return record == null ? null : record.getCreateTime();
     }
 
+
+    /**
+     * 修改点：校验当前操作人是否有权处理该流程任务。
+     * <p>
+     * 判定规则（满足其一即通过）：
+     * <ol>
+     *   <li>任务已签收，且办理人（assignee）就是当前操作人；</li>
+     *   <li>任务未签收，且当前操作人在任务的候选用户列表中；</li>
+     *   <li>任务未签收且未配置任何候选人（老数据兼容），此时放行并记录告警。</li>
+     * </ol>
+     * 不满足则抛出业务异常，阻止越权审批。
+     *
+     * @param task   流程任务
+     * @param userId 当前操作人id（字符串形式）
+     * @throws BaseException 无权处理该任务时抛出
+     */
+    private void assertTaskAssignable(Task task, String userId) {
+        if (StrUtil.isBlank(userId)) {
+            throw new BaseException("未获取到当前操作人，无法处理审批任务");
+        }
+        String assignee = task.getAssignee();
+        if (StrUtil.isNotBlank(assignee)) {
+            if (!assignee.equals(userId)) {
+                log.warn("拦截越权审批：taskId={}, assignee={}, 操作人={}", task.getId(), assignee, userId);
+                throw new BaseException("该任务不属于您，无法处理");
+            }
+            return;
+        }
+        // 未签收任务：校验候选人
+        List<org.activiti.engine.task.IdentityLink> links =
+                taskService.getIdentityLinksForTask(task.getId());
+        if (CollUtil.isEmpty(links)) {
+            log.warn("流程任务未配置办理人与候选人，放行但需关注流程定义。taskId={}, 操作人={}",
+                    task.getId(), userId);
+            return;
+        }
+        boolean candidate = links.stream()
+                .anyMatch(link -> userId.equals(link.getUserId()));
+        if (!candidate) {
+            log.warn("拦截越权审批：taskId={} 候选人中不含操作人={}", task.getId(), userId);
+            throw new BaseException("该任务不属于您，无法处理");
+        }
+    }
 
     /**
      * 完成提交任务
@@ -257,6 +318,10 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
             throw new BaseException("流程任务不存在或已被处理，taskId=" + taskId);
         }
 
+        // 修改点：校验任务归属。原实现完全信任前端传入的 taskId，
+        // 任意登录用户只要猜到/拿到他人 taskId 即可替别人完成审批（越权审批）。
+        // 现要求当前操作人必须是任务的办理人，或该任务的候选人之一。
+        assertTaskAssignable(task, userId);
 
         //任务对象  获取流程实例Id
         String processInstanceId = task.getProcessInstanceId();

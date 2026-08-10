@@ -18,7 +18,6 @@ import com.zzyl.vo.RefundRecordVo;
 import com.zzyl.vo.TradingVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
@@ -99,8 +98,12 @@ public class TradeJob {
 
     /**
      * 分片广播方式查询退款状态
+     * 修改点：原使用 @Scheduled 每分钟触发，但方法体内依赖 XxlJobHelper 分片参数。
+     * 在 @Scheduled 模式下 XxlJobHelper 无执行上下文，shardIndex/shardTotal 恒为 0/1，
+     * 导致多执行器实例均处理全量退款单（重复查询 + 重复通知）。改为 @XxlJob 接入 xxl-job 分片广播，
+     * 与 tradingJob 调度体系一致，真正按 refundNo % shardTotal 分发。
      */
-    @Scheduled(cron = "0 * * * * ?")
+    @XxlJob("refundJob")
     public void refundJob() {
         // 分片参数
         int shardIndex = NumberUtil.max(XxlJobHelper.getShardIndex(), 0);
@@ -123,6 +126,10 @@ public class TradeJob {
                 //查询退款单
                 RefundRecordVo refundRecordVo = BeanUtil.toBean(refundRecord, RefundRecordVo.class);
                 RefundRecordVo refundRecordVo1 = this.wechatCommonPayHandler.queryRefundTrading(refundRecordVo);
+                if (refundRecordVo1 == null) {
+                    XxlJobHelper.log("退款单查询返回空！refundRecord = {}", refundRecord);
+                    continue;
+                }
                 if (RefundStatusEnum.SUCCESS.getCode().equals(refundRecordVo1.getRefundStatus())) {
 
                     tradeMsgList.add(refundRecord);

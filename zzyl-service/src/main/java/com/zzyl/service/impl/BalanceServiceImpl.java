@@ -35,8 +35,27 @@ public class BalanceServiceImpl implements BalanceService {
         return balanceMapper.selectByElderId(elderId);
     }
 
+    /**
+     * 保存余额（有主键则更新，无主键则新增）。
+     * 修改点：原实现只做 updateByPrimaryKey，当老人首次产生余额（尚无 balance 记录）时，
+     * id 为 null 导致 update 影响 0 行，充值/清算金额被静默丢弃（资损）。
+     * 现改为：id 为空时先按 elderId 复查一次，仍不存在则 insertSelective 落库。
+     *
+     * @param balance 余额实体
+     */
     @Override
     public void save(Balance balance) {
+        if (balance == null) {
+            return;
+        }
+        if (balance.getId() == null) {
+            Balance exists = balanceMapper.selectByElderId(balance.getElderId());
+            if (ObjectUtil.isEmpty(exists)) {
+                balanceMapper.insertSelective(balance);
+                return;
+            }
+            balance.setId(exists.getId());
+        }
         balanceMapper.updateByPrimaryKey(balance);
     }
 
@@ -73,7 +92,14 @@ public class BalanceServiceImpl implements BalanceService {
         if (ObjectUtil.isEmpty(deductions)) {
             deductions = new BigDecimal(0);
         }
-        if (deductions.compareTo(balance.getPrepaidBalance()) <= 0) {
+        // 修改点：余额账户不存在时直接关账单，避免 NPE 导致退住清算中断
+        if (ObjectUtil.isEmpty(balance)) {
+            billMapper.close(elderId);
+            return;
+        }
+        BigDecimal prepaid = ObjectUtil.isEmpty(balance.getPrepaidBalance())
+                ? BigDecimal.ZERO : balance.getPrepaidBalance();
+        if (deductions.compareTo(prepaid) <= 0) {
             balance.setPrepaidBalance(new BigDecimal(0));
             // 删除数据
             balanceMapper.deleteByPrimaryKey(balance.getId());

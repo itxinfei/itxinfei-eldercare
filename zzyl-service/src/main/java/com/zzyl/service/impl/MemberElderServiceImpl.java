@@ -14,7 +14,9 @@ import com.zzyl.utils.ObjectUtil;
 import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.MemberElderVo;
 import com.zzyl.vo.retreat.ElderVo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -23,6 +25,7 @@ import java.util.List;
 /**
  * 客户老人关联 Service 实现类
  */
+@Slf4j
 @Service
 public class MemberElderServiceImpl implements MemberElderService {
 
@@ -44,12 +47,25 @@ public class MemberElderServiceImpl implements MemberElderService {
             throw new BaseException("老人不存在");
         }
 
+        Long currentUserId = UserThreadLocal.getUserId();
+        // 修改点：用显式查询判重，替代原来的 catch(Exception) 判重。
+        // 原写法会把数据库连接异常、字段超长等真实故障统一吞成「已绑定过此家人」，
+        // 掩盖故障且误导用户。唯一索引冲突仍保留兜底捕获。
+        List<MemberElder> bound = memberElderMapper.listByMemberId(currentUserId);
+        boolean duplicated = bound != null && bound.stream()
+                .anyMatch(v -> elder.getId().equals(v.getElderId()));
+        if (duplicated) {
+            throw new BaseException("已绑定过此家人");
+        }
+
         MemberElder memberElder1 = BeanUtil.toBean(memberElder, MemberElder.class);
-        memberElder1.setMemberId(UserThreadLocal.getUserId());
+        memberElder1.setMemberId(currentUserId);
         memberElder1.setElderId(elder.getId());
         try {
             memberElderMapper.add(memberElder1);
-        }catch (Exception e) {
+        } catch (DuplicateKeyException e) {
+            // 并发下唯一索引兜底
+            log.warn("重复绑定家人被唯一索引拦截, memberId={}, elderId={}", currentUserId, elder.getId());
             throw new BaseException("已绑定过此家人");
         }
     }
@@ -70,6 +86,11 @@ public class MemberElderServiceImpl implements MemberElderService {
         }
         MemberElder memberElder1 = BeanUtil.toBean(memberElder, MemberElder.class);
         memberElder1.setMemberId(currentUserId);
+        // 修改点：禁止通过 update 变更 elderId。
+        // 下游账单、健康数据、订单等模块都以 member_elder 作为归属信任源，
+        // 若允许把已合法绑定关系的 elderId 改成任意他人 id，等于绕过全部 IDOR 治理，
+        // 直接获得他人隐私数据访问权。这里强制回填为原绑定的 elderId。
+        memberElder1.setElderId(exist.getElderId());
         memberElderMapper.update(memberElder1);
     }
 
@@ -146,11 +167,18 @@ public class MemberElderServiceImpl implements MemberElderService {
      */
     @Override
     public PageResponse<MemberElderVo> listByPage(Long memberId, Long elderId, Integer pageNum, Integer pageSize) {
-        PageHelper.startPage(pageNum, pageSize);
-        if (ObjectUtil.isEmpty(memberId)) {
-            memberId = UserThreadLocal.getUserId();
+        // 修改点：强制以当前登录会员为查询维度，忽略前端传入的 memberId。
+        // 原实现只在 memberId 为空时才回填当前用户，传他人 memberId 即可分页查看
+        // 别人的家人绑定关系（含老人 id），构成越权与隐私泄露。
+        Long currentUserId = UserThreadLocal.getUserId();
+        if (ObjectUtil.isEmpty(currentUserId)) {
+            throw new BaseException("未登录，无法查询家人列表");
         }
-        Page<List<MemberElder>> page = memberElderMapper.listByCondition(memberId, elderId);
+        if (!ObjectUtil.isEmpty(memberId) && !currentUserId.equals(memberId)) {
+            log.warn("拦截越权查询家人列表：currentUserId={}, 请求 memberId={}", currentUserId, memberId);
+        }
+        PageHelper.startPage(pageNum, pageSize);
+        Page<List<MemberElder>> page = memberElderMapper.listByCondition(currentUserId, elderId);
         return PageResponse.of(page,  MemberElderVo.class);
     }
 

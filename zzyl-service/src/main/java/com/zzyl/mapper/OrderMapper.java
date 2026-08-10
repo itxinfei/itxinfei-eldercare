@@ -69,7 +69,19 @@ public interface OrderMapper {
      * @param status 订单状态
      * @return 更新数量
      */
-    int batchUpdateByTradingOrderNoSelective(@Param("list")List<Long> list, @Param("status")int status);
+    /**
+     * 修改点：新增 expectStatusList 参数，实现「当前状态白名单」CAS 语义。
+     * 仅当订单当前状态位于 expectStatusList 中时才更新；传 null 表示不限制（兼容旧语义）。
+     * 用于防止支付/退款轮询把已关闭、已取消的订单复活并重复派发护理任务。
+     *
+     * @param list             交易单号列表
+     * @param status           目标订单状态
+     * @param expectStatusList 允许迁移的当前状态列表，可为 null
+     * @return 实际更新行数
+     */
+    int batchUpdateByTradingOrderNoSelective(@Param("list")List<Long> list,
+                                             @Param("status")int status,
+                                             @Param("expectStatusList")List<Integer> expectStatusList);
 
     List<Order> selectByTradingOrderNo(@Param("list")List<Long> list);
 }

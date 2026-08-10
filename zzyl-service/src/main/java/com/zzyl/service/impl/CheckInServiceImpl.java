@@ -94,8 +94,12 @@ public class CheckInServiceImpl implements CheckInService {
         ElderDto elderDto = checkIn.getElderDto();
 
         CheckInOtherDto checkInOtherDto = BeanUtil.toBean(checkInDto, CheckInOtherDto.class);
-        elderDto.setAge(jsonObject.getInteger("age").toString());
-        elderDto.setSex(jsonObject.getInteger("sex").toString());
+        // 修改点：otherApplyInfo 中 age/sex 可能为 null，getInteger 返回 null 时直接 toString 会 NPE；
+        // 此处做防空处理，缺省为 0，避免入住申请因 JSON 字段缺失而崩溃
+        Integer age = jsonObject.getInteger("age");
+        Integer sex = jsonObject.getInteger("sex");
+        elderDto.setAge(age == null ? "0" : age.toString());
+        elderDto.setSex(sex == null ? "0" : sex.toString());
         jsonObject.put("checkInOtherDto", JSONUtil.toJsonStr(checkInOtherDto));
         jsonObject.put("elderDto", JSONUtil.toJsonStr(checkIn.getElderDto()));
 

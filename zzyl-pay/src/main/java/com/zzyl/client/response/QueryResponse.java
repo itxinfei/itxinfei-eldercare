@@ -24,4 +24,31 @@ public class QueryResponse extends BasicResponse{
     //交易状态描述
     @JSONField(name="trade_state_desc")
     private String tradeStateDesc;
+
+    /**
+     * 修改点：新增订单金额节点，用于支付成功后核对实付金额与本地交易单金额是否一致，
+     * 防止「改价 / 少付」被系统误判为已结算造成资损。
+     */
+    @JSONField(name="amount")
+    private Amount amount;
+
+    /**
+     * 微信支付返回的订单金额信息。
+     */
+    @Data
+    @NoArgsConstructor
+    public static class Amount {
+
+        /** 订单总金额，单位为分 */
+        @JSONField(name="total")
+        private Integer total;
+
+        /** 用户支付金额，单位为分 */
+        @JSONField(name="payer_total")
+        private Integer payerTotal;
+
+        /** 货币类型 */
+        @JSONField(name="currency")
+        private String currency;
+    }
 }

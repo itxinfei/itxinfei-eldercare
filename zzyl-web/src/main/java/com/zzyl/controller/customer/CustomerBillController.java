@@ -3,6 +3,8 @@ package com.zzyl.controller.customer;
 import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
 import com.zzyl.dto.BillDto;
+import com.zzyl.exception.BaseException;
+import com.zzyl.security.ElderOwnershipGuard;
 import com.zzyl.service.BillService;
 import com.zzyl.vo.BillVo;
 import com.zzyl.vo.TradingVo;
@@ -23,6 +25,11 @@ public class CustomerBillController {
     @Autowired
     private BillService billService;
 
+    /**
+     * 修改点：注入老人归属校验器，用于拦截 C 端账单详情接口的 IDOR 越权。
+     */
+    @Autowired
+    private ElderOwnershipGuard elderOwnershipGuard;
 
     /**
      * 支付账单
@@ -36,11 +43,19 @@ public class CustomerBillController {
 
     /**
      * 根据id查询账单
+     *
+     * <p>修改点：查询到账单后校验其所属老人是否为当前会员绑定的家人。
+     * 原实现仅凭账单 id 即可遍历查看任意老人的账单金额与欠费明细（IDOR 越权）。
+     * 分页接口的归属过滤已在 {@code BillServiceImpl#getBillPage} 中统一处理。
      */
     @ApiOperation("根据id查询账单")
     @GetMapping("/{id}")
     public ResponseResult<BillVo> getById(@PathVariable Long id) {
         BillVo billVo = billService.selectByPrimaryKey(id);
+        if (billVo == null) {
+            throw new BaseException("账单不存在");
+        }
+        elderOwnershipGuard.assertOwns(billVo.getElderId());
         return ResponseResult.success(billVo);
     }
 

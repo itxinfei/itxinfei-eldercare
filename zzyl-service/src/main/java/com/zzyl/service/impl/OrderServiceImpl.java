@@ -19,6 +19,7 @@ import com.zzyl.handler.wechat.WechatWapPayHandler;
 import com.zzyl.mapper.BillMapper;
 import com.zzyl.mapper.NursingTaskMapper;
 import com.zzyl.mapper.OrderMapper;
+import com.zzyl.security.ElderOwnershipGuard;
 import com.zzyl.service.*;
 import com.zzyl.utils.CodeUtil;
 import com.zzyl.utils.UserThreadLocal;
@@ -26,6 +27,7 @@ import com.zzyl.vo.NursingProjectVo;
 import com.zzyl.vo.OrderVo;
 import com.zzyl.vo.TradingVo;
 import com.zzyl.vo.retreat.ElderVo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
@@ -34,6 +36,8 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -41,6 +45,7 @@ import java.util.stream.Collectors;
 /**
  * 订单服务实现类
  */
+@Slf4j
 @Service
 public class OrderServiceImpl implements OrderService {
 
@@ -75,6 +80,9 @@ public class OrderServiceImpl implements OrderService {
     @Resource
     private ElderService elderService;
 
+    @Resource
+    private ElderOwnershipGuard elderOwnershipGuard;
+
     /**
      * 创建订单
      * @param orderDto 订单dto
@@ -83,7 +91,13 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     @Override
     public OrderVo createOrder(OrderDto orderDto) {
+        // 修改点：下单前校验「当前登录会员是否是该老人的家属」，防止 IDOR 越权给任意老人下单
+        elderOwnershipGuard.assertOwns(orderDto.getElderId());
+
         ElderVo elderVo = elderService.selectByPrimaryKey(orderDto.getElderId());
+        if (elderVo == null) {
+            throw new BaseException("老人信息不存在");
+        }
         if (elderVo.getStatus() == 3) {
             throw new BaseException("退住中，不可下单");
         }
@@ -118,6 +132,9 @@ public class OrderServiceImpl implements OrderService {
         billDto.setTradingOrderNo(tradingVo1.getTradingOrderNo());
         billDto.setElderId(order.getElderId());
         NursingProjectVo byId = nursingProjectService.getById(order.getProjectId());
+        if (byId == null) {
+            throw new BaseException("护理项目不存在");
+        }
         billDto.setRemark(byId.getName());
         billService.createProjectBill(billDto);
 
@@ -248,8 +265,19 @@ public class OrderServiceImpl implements OrderService {
      * @param tradingOrderNos 交易号
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void payOrder(List<Long> tradingOrderNos) {
-        orderMapper.batchUpdateByTradingOrderNoSelective(tradingOrderNos, OrderStatus.PENDING_DO.getCode());
+        // 修改点1：只允许「待支付」订单迁移到「待服务」，避免支付轮询把已关闭/已取消订单复活。
+        // 修改点2：受影响行数为 0 说明这批交易单已被处理过（回调重复推送），直接返回，
+        //         防止重复生成护理任务（重复派单）。
+        int updated = orderMapper.batchUpdateByTradingOrderNoSelective(
+                tradingOrderNos,
+                OrderStatus.PENDING_DO.getCode(),
+                Collections.singletonList(OrderStatus.PENDING_PAY.getCode()));
+        if (updated == 0) {
+            log.info("支付回调无可迁移订单（可能已处理过），跳过护理任务生成。tradingOrderNos={}", tradingOrderNos);
+            return;
+        }
         //  生成护理任务 创建时间是支付完成时间
         List<Order> orders = orderMapper.selectByTradingOrderNo(tradingOrderNos);
         List<Bill> bills = billMapper.selectBytradingOrderNo(tradingOrderNos);
@@ -280,12 +308,25 @@ public class OrderServiceImpl implements OrderService {
      * @param tradingOrderNos 交易号
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void refundOrder(List<Long> tradingOrderNos) {
-        orderMapper.batchUpdateByTradingOrderNoSelective(tradingOrderNos, OrderStatus.REFUND.getCode());
-
+        // 修改点：只允许「待服务/服务中/已完成」等已支付态订单迁移到「已退款」，
+        // 并在受影响行数为 0（退款回调重复推送）时直接返回，保证退款处理幂等。
+        int updated = orderMapper.batchUpdateByTradingOrderNoSelective(
+                tradingOrderNos,
+                OrderStatus.REFUND.getCode(),
+                Arrays.asList(OrderStatus.PENDING_DO.getCode(),
+                        OrderStatus.DONE.getCode(),
+                        OrderStatus.FINISHED.getCode()));
+        if (updated == 0) {
+            log.info("退款回调无可迁移订单（可能已处理过），跳过护理任务作废。tradingOrderNos={}", tradingOrderNos);
+            return;
+        }
         List<Bill> bills = billMapper.selectBytradingOrderNo(tradingOrderNos);
         List<String> collect = bills.stream().map(Bill::getBillNo).collect(Collectors.toList());
-        nursingTaskMapper.updateByBillNoSelective(collect);
+        if (CollUtil.isNotEmpty(collect)) {
+            nursingTaskMapper.updateByBillNoSelective(collect);
+        }
     }
 
     /**

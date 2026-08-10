@@ -56,6 +56,11 @@ public class WechatCommonPayHandler implements CommonPayHandler {
             throw new ProjectException(TradingEnum.CHECK_TRADING_FAIL);
         }
         Trading tradingHandler = tradingService.findTradByTradingOrderNo(tradingVo.getTradingOrderNo());
+        // 修改点：本地交易单不存在时直接拦截，原代码后续 tradingHandler.setXxx 会 NPE
+        if (EmptyUtil.isNullOrEmpty(tradingHandler)) {
+            log.error("查询交易单失败，本地交易单不存在, tradingOrderNo={}", tradingVo.getTradingOrderNo());
+            throw new ProjectException(TradingEnum.NATIVE_QUERY_FAIL);
+        }
         //2、获得微信客户端
         Config config = wechatPayConfig.config();
         //3、配置如果为空，抛出异常
@@ -86,6 +91,16 @@ public class WechatCommonPayHandler implements CommonPayHandler {
                     default:
                         flag = false;break;
                 }
+                // 修改点：支付成功时必须核对微信返回的实付金额与本地交易单金额。
+                // 原实现只认状态不认金额，若下单金额被篡改（如前端改价重新下单同一单号），
+                // 系统会把「少付」的订单标记为已结算，直接造成资损。金额不符时不置成功态。
+                if (TradingConstant.WECHAT_TRADE_SUCCESS.equals(queryResponse.getTradeState())
+                        && !amountMatched(tradingHandler, queryResponse)) {
+                    log.error("微信支付金额核对失败，拒绝置为已结算。tradingOrderNo={}, 本地金额={}, 微信返回={}",
+                            tradingVo.getTradingOrderNo(), tradingHandler.getTradingAmount(),
+                            queryResponse.getAmount() == null ? null : queryResponse.getAmount().getTotal());
+                    throw new ProjectException(TradingEnum.NATIVE_QUERY_FAIL);
+                }
                 //8、修改交易单状态
                 if (flag){
                     tradingHandler.setResultCode(queryResponse.getTradeState());
@@ -99,11 +114,41 @@ public class WechatCommonPayHandler implements CommonPayHandler {
             }else {
                 throw new ProjectException(TradingEnum.NATIVE_QUERY_FAIL);
             }
+        } catch (ProjectException e) {
+            // 修改点：业务异常（含金额核对失败）原样抛出，避免被下面的 Exception 分支吞掉真实原因
+            throw e;
         } catch (Exception e) {
             log.warn("查询微信统一下单失败：{}", ExceptionsUtil.getStackTraceAsString(e));
             throw new ProjectException(TradingEnum.NATIVE_QUERY_FAIL);
         }
         return tradingVo;
+    }
+
+    /**
+     * 修改点：核对微信返回的订单金额与本地交易单金额是否一致。
+     * <p>
+     * 微信返回的 amount.total 单位为「分」，本地 tradingAmount 单位为「元」，
+     * 比较前需换算。为兼容旧交易单（微信侧未返回金额节点）不做误杀：
+     * 金额节点缺失时视为通过，仅记录告警日志。
+     *
+     * @param trading       本地交易单
+     * @param queryResponse 微信查询响应
+     * @return true 表示金额一致或无法核对；false 表示金额不一致
+     */
+    private boolean amountMatched(Trading trading, QueryResponse queryResponse) {
+        if (queryResponse.getAmount() == null || queryResponse.getAmount().getTotal() == null) {
+            log.warn("微信查询响应未返回金额节点，跳过金额核对。tradingOrderNo={}", trading.getTradingOrderNo());
+            return true;
+        }
+        if (trading.getTradingAmount() == null) {
+            log.warn("本地交易单金额为空，跳过金额核对。tradingOrderNo={}", trading.getTradingOrderNo());
+            return true;
+        }
+        // 本地金额（元）换算为分，四舍五入到整数分后比较
+        BigDecimal localFen = trading.getTradingAmount()
+                .multiply(new BigDecimal("100"))
+                .setScale(0, BigDecimal.ROUND_HALF_UP);
+        return localFen.compareTo(new BigDecimal(queryResponse.getAmount().getTotal())) == 0;
     }
 
     @Override
@@ -251,6 +296,11 @@ public class WechatCommonPayHandler implements CommonPayHandler {
             throw new ProjectException(TradingEnum.CLOSE_FAIL);
         }
         Trading tradingHandler = tradingService.findTradByTradingOrderNo(tradingVo.getTradingOrderNo());
+        // 修改点：本地交易单不存在时直接拦截，避免后续空指针
+        if (EmptyUtil.isNullOrEmpty(tradingHandler)) {
+            log.error("退款查询失败，本地交易单不存在, tradingOrderNo={}", tradingVo.getTradingOrderNo());
+            throw new ProjectException(TradingEnum.NATIVE_QUERY_FAIL);
+        }
         //2、获得微信客户端
         Config config = wechatPayConfig.config();
         //3、配置如果为空，抛出异常

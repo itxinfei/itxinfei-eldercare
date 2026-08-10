@@ -85,6 +85,22 @@
         and is_deleted = 0
     </select>
 
+    <!--
+        修改点：按老人查询其绑定的设备名称。
+        device 表中 location_type = 0 表示「绑定到老人」，binding_location 存放老人 id。
+        C 端健康监测接口据此把可见范围限制为「当前会员绑定家人的设备」。
+    -->
+    <select id="selectDeviceNamesByElderIds" resultType="java.lang.String">
+        select device_name
+        from device
+        where is_deleted = 0
+        and location_type = 0
+        and binding_location in
+        <foreach collection="elderIds" item="elderId" separator="," open="(" close=")">
+            #{elderId,jdbcType=BIGINT}
+        </foreach>
+    </select>
+
     <update id="updateByPrimaryKeySelective" parameterType="com.zzyl.entity.Device">
         update device
         <set>

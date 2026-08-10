@@ -2,6 +2,7 @@ package com.zzyl.service.impl;
 
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -119,6 +120,12 @@ public class MemberServiceImpl implements MemberService {
 
         // 5 调用微信开放平台小程序的api获取微信绑定的手机号
         String phone = wechatService.getPhone(userLoginRequestDto.getPhoneCode());
+        // 修改点：微信手机号获取失败（null/空）必须拒绝登录，避免产生"无手机号 + 无 id"的幽灵用户，
+        // 否则新用户 save 不触发、member.getId() 为 null，写入 token 的 userId 为 null，
+        // 导致所有基于 UserThreadLocal 的家属归属校验（ElderOwnershipGuard 等）全部失效，造成越权
+        if (StrUtil.isBlank(phone)) {
+            throw new BaseException("微信手机号获取失败，请重试");
+        }
 
         /*
          * 6 新用户绑定手机号或者老用户更新手机号
@@ -126,15 +133,25 @@ public class MemberServiceImpl implements MemberService {
          * 6.2 如果user.getPhone()不为null，但是与微信获取到的手机号不一样  则表示用户改了微信绑定的手机号，需要设置手机号，并保存数据库
          * 以上俩种情况，都需要重新设置手机号，并保存数据库
          */
-        if (ObjectUtil.notEqual(member.getPhone(), phone)) {
+        // 修改点：新用户必须先 save 拿到自增主键（MyBatis useGeneratedKeys 回写），否则后续 token 中 userId 为 null；
+        // 因此先持久化（无论新旧用户，save 对老用户为 no-op 同值更新，影响可忽略），再按需更新手机号
+        if (member.getId() == null) {
             member.setPhone(phone);
             save(member);
+        } else if (ObjectUtil.notEqual(member.getPhone(), phone)) {
+            member.setPhone(phone);
+            memberMapper.update(member);
+        }
+
+        // 修改点：登录前强制校验 memberId 已就绪，杜绝 null userId 写入 token
+        if (member.getId() == null) {
+            throw new BaseException("登录失败，用户身份创建异常");
         }
 
         // 7 将用户ID存入token
         Map<String, Object> claims = MapUtil.<String, Object>builder()
                 .put(Constants.JWT_USERID, member.getId()).build();
-        claims.put(Constants.JWT_USERNAME, member.getName());
+        claims.put(Constants.JWT_USERNAME, StrUtil.nullToEmpty(member.getName()));
         // 8 封装token，响应结果
         String token = JwtUtil.createJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtTokenManagerProperties.getTtl(), claims);
         LoginVo loginVO = new LoginVo();

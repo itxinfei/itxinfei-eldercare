@@ -8,6 +8,7 @@ import com.zzyl.base.ResponseResult;
 import com.zzyl.controller.BaseController;
 import com.zzyl.exception.BaseException;
 import com.zzyl.dto.UserLoginRequestDto;
+import com.zzyl.security.ElderOwnershipGuard;
 import com.zzyl.service.DeviceDataService;
 import com.zzyl.service.MemberService;
 import com.zzyl.utils.ObjectUtil;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.io.IOException;
+import java.util.List;
 
 /**
  * <p>
@@ -41,6 +43,12 @@ public class CustomerUserController extends BaseController {
 
     @Resource
     private com.zzyl.mapper.DeviceMapper deviceMapper;
+
+    /**
+     * 修改点：注入老人归属校验器，用于健康监测接口的数据归属过滤
+     */
+    @Resource
+    private ElderOwnershipGuard elderOwnershipGuard;
 
     @Resource
     private Client client;
@@ -73,7 +81,34 @@ public class CustomerUserController extends BaseController {
             @ApiParam(value = "开始时间")  @RequestParam(required = false) Long startTime,
             @ApiParam(value = "结束时间")  @RequestParam(required = false) Long endTime,
             @ApiParam(value = "状态 0 正常 1 异常 2待处理 3已处理")  @RequestParam(required = false) Integer status) {
+        // 修改点：健康监测数据属于敏感个人信息。原实现不校验 deviceName 归属，
+        // 任意持有合法登录态的用户都能分页拉取全机构老人的体征数据（隐私泄露）。
+        // 现要求必须指定 deviceName，且该设备必须绑定在当前会员的家人身上。
+        assertDeviceAccessible(deviceName);
         return ResponseResult.success(deviceDataService.getDeviceDataPage(pageNum, pageSize, status, deviceName, accessLocation, locationType, functionId, ObjectUtil.isEmpty(startTime)? null : LocalDateTimeUtil.of(startTime), ObjectUtil.isEmpty(endTime)? null : LocalDateTimeUtil.of(endTime)));
+    }
+
+    /**
+     * 修改点：校验设备是否绑定在当前登录会员的家人身上。
+     * <p>
+     * 只允许家属查看自己绑定老人的设备数据，防止越权访问他人健康隐私。
+     *
+     * @param deviceName 设备名称
+     * @throws BaseException 未指定设备、当前会员未绑定家人或设备不属于其家人时抛出
+     */
+    private void assertDeviceAccessible(String deviceName) {
+        if (ObjectUtil.isEmpty(deviceName)) {
+            throw new BaseException("请先选择要查看的设备");
+        }
+        List<Long> elderIds = elderOwnershipGuard.currentOwnedElderIds();
+        if (elderIds.isEmpty()) {
+            throw new BaseException("您还未绑定家人，无法查看健康监测数据");
+        }
+        List<String> accessibleDeviceNames = deviceMapper.selectDeviceNamesByElderIds(elderIds);
+        if (accessibleDeviceNames == null || !accessibleDeviceNames.contains(deviceName)) {
+            log.warn("拦截越权访问健康监测数据：ownedElderIds={}, 请求 deviceName={}", elderIds, deviceName);
+            throw new BaseException("无权查看该设备的健康数据");
+        }
     }
 
     /*@PostMapping("/QueryThingModelPublished")
@@ -109,6 +144,8 @@ public class CustomerUserController extends BaseController {
             @ApiParam(value = "开始时间")  @RequestParam(required = false) Long startTime,
             @ApiParam(value = "结束时间")  @RequestParam(required = false) Long endTime,
             @ApiParam(value = "状态 0 正常 1 异常 2待处理 3已处理")  @RequestParam(required = false) Integer status) {
+        // 修改点：同 get-page，按设备归属校验，防止越权拉取他人体征周报
+        assertDeviceAccessible(deviceName);
         return ResponseResult.success(deviceDataService.getDeviceWeekDataPage(pageNum, pageSize, status, deviceName, accessLocation, locationType, functionId, ObjectUtil.isEmpty(startTime)? null : LocalDateTimeUtil.of(startTime), ObjectUtil.isEmpty(endTime)? null : LocalDateTimeUtil.of(endTime)));
     }
 

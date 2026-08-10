@@ -491,8 +491,8 @@ public class RetreatServiceImpl implements RetreatService {
         // 原来使用并列 if 容易被误读为可级联执行，统一改为 else if 明确语义
         //审核状态为1，护理员组长审核
         if (retreat.getFlowStatus().equals(Retreat.FlowStatus.APPLY_APPROVAL.getCode())) {
-            //更新退住单状态
-            retreatMapper.updateRetreatByFlowStatus(retreat.getId(), Retreat.FlowStatus.RESCISSION_CONTRACT.getCode());
+            //更新退住单状态（CAS 幂等推进）
+            casFlowStatusOrThrow(retreat, Retreat.FlowStatus.RESCISSION_CONTRACT.getCode());
             //操作记录
             recoreVo.setOption("同意");
             recoreVo.setStep("护理组长审批-申请审批");
@@ -507,8 +507,8 @@ public class RetreatServiceImpl implements RetreatService {
             recoreVo.setStep("法务处理-解除合同");
             recoreVo.setNextStep("结算员处理-调整账单");
             recoreVo.setHandleType(AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
-            //更新退住单流程状态
-            retreatMapper.updateRetreatByFlowStatus(retreat.getId(), Retreat.FlowStatus.RECONCILIATION_BILL.getCode());
+            //更新退住单流程状态（CAS 幂等推进）
+            casFlowStatusOrThrow(retreat, Retreat.FlowStatus.RECONCILIATION_BILL.getCode());
 
             //查询老人合同
             Contract contract = contractMapper.selectByElderId(retreat.getElderId());
@@ -532,9 +532,9 @@ public class RetreatServiceImpl implements RetreatService {
             RetreatBill retreatBill = new RetreatBill();
             retreatBill.setRetreatId(retreat.getId());
             retreatBill.setBillJson(retreatDto.getBillJson());
+            //更新退住单流程状态（CAS 幂等推进，先抢状态再写账单，避免并发重复插入退住账单）
+            casFlowStatusOrThrow(retreat, Retreat.FlowStatus.BILL_APPROVAL.getCode());
             retreatBillMapper.insert(retreatBill);
-            //更新退住单流程状态
-            retreatMapper.updateRetreatByFlowStatus(retreat.getId(), Retreat.FlowStatus.BILL_APPROVAL.getCode());
 
             //操作记录
             recoreVo.setOption("同意");
@@ -546,8 +546,8 @@ public class RetreatServiceImpl implements RetreatService {
         //审核状态为4，结算组长审核
         else if (retreat.getFlowStatus().equals(Retreat.FlowStatus.BILL_APPROVAL.getCode())) {
 
-            //更新退住单流程状态
-            retreatMapper.updateRetreatByFlowStatus(retreat.getId(), Retreat.FlowStatus.RETREAT_APPROVAL.getCode());
+            //更新退住单流程状态（CAS 幂等推进）
+            casFlowStatusOrThrow(retreat, Retreat.FlowStatus.RETREAT_APPROVAL.getCode());
 
             //操作记录
             recoreVo.setOption("同意");
@@ -563,8 +563,9 @@ public class RetreatServiceImpl implements RetreatService {
             recoreVo.setStep("院长审批-退住审批");
             recoreVo.setNextStep("结算处理-费用算清");
             recoreVo.setHandleType(AccraditationRecordConstant.RECORD_HANDLE_TYPE_AUDIT);
-            //更新退住单流程状态
-            retreatMapper.updateRetreatByFlowStatus(retreat.getId(), Retreat.FlowStatus.BILL_SETTLEMENT.getCode());
+            //更新退住单流程状态（CAS 幂等推进：本分支后续会触发真实退款+清算，
+            //必须先抢到状态，避免并发/重复提交造成重复退款资损）
+            casFlowStatusOrThrow(retreat, Retreat.FlowStatus.BILL_SETTLEMENT.getCode());
 
             //停止老人合同
             contractMapper.updateStatusByElderId(retreat.getElderId(), 3);
@@ -624,8 +625,16 @@ public class RetreatServiceImpl implements RetreatService {
             recoreVo.setHandleType(AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
 
             //修改退住单状态 status为为2(已完成)
+            // 修改点：先用 CAS 抢占「已完成」状态，抢不到说明其他请求已完成算清，
+            // 直接放弃本次，避免 balanceService.close 重复执行造成重复退款/重复关账。
+            int finished = retreatMapper.casStatus(retreat.getId(), retreat.getStatus(),
+                    Retreat.Status.FINISHED.getCode());
+            if (finished == 0) {
+                log.warn("退住算清并发拦截：状态已变更，放弃本次处理。retreatId={}, expectStatus={}",
+                        retreat.getId(), retreat.getStatus());
+                return ResponseResult.error("该退住单已被处理，请刷新后重试");
+            }
             retreat.setStatus(Retreat.Status.FINISHED.getCode());
-            retreatMapper.updateStatus(retreat.getId(), Retreat.Status.FINISHED.getCode());
 
             RetreatBill retreatBill1 = retreatBillMapper.selectByRetreatId(retreat.getId());
             // 修改点：退住账单缺失时按 0 退款关闭账户，避免 getRefundAmount() NPE
@@ -663,6 +672,28 @@ public class RetreatServiceImpl implements RetreatService {
         accraditationRecordService.insert(recoreVo);
 
         return ResponseResult.success("提交成功");
+    }
+
+    /**
+     * 修改点：CAS 推进退住流程状态，抢不到则抛异常回滚整个审批事务。
+     * <p>
+     * 退住审批的每一步都可能触发合同解除、账单调整、真实退款等不可逆操作。
+     * 原实现直接 update flow_status，无并发保护：用户重复点击或消息重投时，
+     * 同一节点会被执行多次，造成重复退款、重复插入退住账单等资损。
+     * 这里以数据库行级 CAS（where flow_status = 期望值）作为并发闸门，
+     * 受影响行数为 0 说明状态已被其他请求推进，本次直接失败回滚。
+     *
+     * @param retreat       当前退住单（其 flowStatus 为读取时的期望值）
+     * @param targetStatus  目标流程状态
+     * @throws BaseException 状态已被其他请求变更时抛出
+     */
+    private void casFlowStatusOrThrow(Retreat retreat, Integer targetStatus) {
+        int rows = retreatMapper.casFlowStatus(retreat.getId(), retreat.getFlowStatus(), targetStatus);
+        if (rows == 0) {
+            log.warn("退住审批并发拦截：流程状态已变更。retreatId={}, expectFlowStatus={}, targetFlowStatus={}",
+                    retreat.getId(), retreat.getFlowStatus(), targetStatus);
+            throw new BaseException("该退住单已被其他人处理，请刷新后重试");
+        }
     }
 
     @Autowired
@@ -731,6 +762,9 @@ public class RetreatServiceImpl implements RetreatService {
             throw new BaseException("退住单不存在");
         }
 
+        // 修改点：终态护栏，已清算完成的退住单（FINISHED）禁止拒绝操作
+        assertRetreatRollbackable(retreat, "退住审核拒绝");
+
         //修改退住单状态为3（已关闭）
         retreatMapper.updateStatus(retreat.getId(), Retreat.Status.CLOSED.getCode());
 
@@ -781,6 +815,20 @@ public class RetreatServiceImpl implements RetreatService {
     }
 
     /**
+     * 退住单反向操作（撤销/撤回/驳回/拒绝）前的终态护栏。
+     * 已清算完成的退住单（status=FINISHED）禁止任何回退操作，避免已退款完成的老人被重新恢复为在住、
+     * 已失效合同被重新激活等状态机错乱导致的数据与资损问题。
+     *
+     * @param retreat 退住单
+     * @param action  当前操作名称（用于异常提示）
+     */
+    private void assertRetreatRollbackable(Retreat retreat, String action) {
+        if (Retreat.Status.FINISHED.getCode().equals(retreat.getStatus())) {
+            throw new BaseException(action + "失败：退住单已清算完成，不可撤销");
+        }
+    }
+
+    /**
      * 撤回
      *
      * @param retreatCode
@@ -800,6 +848,9 @@ public class RetreatServiceImpl implements RetreatService {
         if (retreat == null) {
             throw new BaseException("退住单不存在");
         }
+
+        // 修改点：终态护栏，已清算完成的退住单（FINISHED）禁止撤回
+        assertRetreatRollbackable(retreat, "退住撤回");
 
         //当前状态+1 == reteat.flowstatus
         if (retreat.getFlowStatus() > flowStatus) {
@@ -862,6 +913,9 @@ public class RetreatServiceImpl implements RetreatService {
             throw new BaseException("退住单不存在");
         }
 
+        // 修改点：终态护栏，已清算完成的退住单（FINISHED）禁止驳回
+        assertRetreatRollbackable(retreat, "退住驳回");
+
         //删除账单数据
         retreatBillMapper.deleteByByRetreatId(retreat.getId());
 
@@ -904,9 +958,16 @@ public class RetreatServiceImpl implements RetreatService {
         if (retreat == null) {
             throw new BaseException("退住单不存在");
         }
-        retreatMapper.updateRetreatByFlowStatus(retreat.getId(), retreat.getFlowStatus() -1);
-        //修改退住单状态为3（已关闭）
-        retreatMapper.updateStatus(retreat.getId(), Retreat.Status.CLOSED.getCode());
+
+        // 修改点：终态护栏，已清算完成的退住单（FINISHED）禁止撤销
+        assertRetreatRollbackable(retreat, "退住撤销");
+
+        // 修改点：原逻辑先 flowStatus-1 再覆盖为 CLOSED 存在状态错乱风险；
+        // 此处直接使用 CAS 抢占业务状态，避免并发回退或误覆盖已清算完成的退住单
+        int updated = retreatMapper.casStatus(retreat.getId(), retreat.getStatus(), Retreat.Status.CLOSED.getCode());
+        if (updated == 0) {
+            throw new BaseException("退住单状态已变更，撤销失败，请刷新后重试");
+        }
 
         //如果审核状态大于2，则需要恢复老人合同为生效
         if (retreat.getFlowStatus() > 2) {

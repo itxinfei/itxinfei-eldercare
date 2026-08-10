@@ -283,8 +283,12 @@ public class ContractServiceImpl implements ContractService {
 
     @Override
     public void updateBatchById(List<Contract> updateList) {
-        List<Long> collect = updateList.stream().map(Contract::getId).collect(Collectors.toList());
-        contractMapper.batchUpdateByPrimaryKeySelective(collect, updateList.get(0).getStatus());
+        // 修改点：原实现把整批合同统一更新为 updateList.get(0).getStatus()，
+        // 一旦调用方传入不同状态的合同会批量错乱。改为逐条按其自身状态更新，杜绝状态覆盖风险
+        if (updateList == null || updateList.isEmpty()) {
+            return;
+        }
+        updateList.forEach(contractMapper::updateByPrimaryKeySelective);
     }
 
     @Override

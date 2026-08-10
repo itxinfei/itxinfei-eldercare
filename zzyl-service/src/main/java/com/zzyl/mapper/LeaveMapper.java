@@ -18,23 +18,25 @@ public interface LeaveMapper {
 
     void createLeave(Leave leave);
 
-    @Select("SELECT * FROM leave WHERE leave_code = #{leaveCode}")
+    // 修改点：leave 是 MySQL 保留字，未加反引号的 `FROM leave` / `UPDATE leave`
+    // 会直接抛 SQL 语法错误（1064），导致整个请假模块不可用。以下全部补上反引号。
+    @Select("SELECT * FROM `leave` WHERE leave_code = #{leaveCode}")
     Leave getLeaveByCode(String leaveCode);
 
-    @Select("SELECT * FROM leave WHERE elder_id = #{elderId} AND status = 1")
+    @Select("SELECT * FROM `leave` WHERE elder_id = #{elderId} AND status = 1")
     Leave selectByElderId(Long elderId);
 
-    @Select("SELECT * FROM leave WHERE leave_code = #{leaveCode} AND status = 1")
+    @Select("SELECT * FROM `leave` WHERE leave_code = #{leaveCode} AND status = 1")
     Leave selectByCode(String leaveCode);
 
-    @Update("UPDATE leave SET flow_status = #{flowStatus} WHERE id = #{id}")
+    @Update("UPDATE `leave` SET flow_status = #{flowStatus} WHERE id = #{id}")
     void updateLeaveFlowStatus(@Param("id") Long id, @Param("flowStatus") Integer flowStatus);
 
-    @Update("UPDATE leave SET status = #{status} WHERE id = #{id}")
+    @Update("UPDATE `leave` SET status = #{status} WHERE id = #{id}")
     void updateStatus(@Param("id") Long id, @Param("status") Integer status);
 
     @Update("<script>" +
-            "UPDATE leave" +
+            "UPDATE `leave` " +
             "<set>" +
             "<if test=\"title != null\">title = #{title},</if>" +
             "<if test=\"elderId != null\">elder_id = #{elderId},</if>" +
@@ -54,7 +56,7 @@ public interface LeaveMapper {
             "<if test=\"flowStatus != null\">flow_status = #{flowStatus},</if>" +
             "<if test=\"status != null\">status = #{status},</if>" +
             "</set>" +
-            "WHERE leave_code = #{leaveCode}" +
+            " WHERE leave_code = #{leaveCode}" +
             "</script>")
     void update(Leave leave);
 

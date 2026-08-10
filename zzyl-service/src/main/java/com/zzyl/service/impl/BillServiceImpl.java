@@ -107,6 +107,9 @@ public class BillServiceImpl implements BillService {
      * @param billDto 账单实体
      * @return 插入结果
      */
+    // 修改点：补充事务。方法内先扣减预交款余额（balanceService.save）再插入账单，
+    // 原来无事务时若 insert 失败，余额已被扣减且无法回滚，直接造成资损。
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public int createMonthBill(BillDto billDto) {
         Bill bill1 = billMapper.selectByElderAndMonth(billDto.getElderId(), billDto.getBillMonth());
@@ -791,9 +794,16 @@ public class BillServiceImpl implements BillService {
                 bill.setTotalDays(days);
 
             } else {
+                // 修改点：全额退款分支。原实现只把 totalDays 置 0，却保留了 currentCost /
+                // billAmount / payableAmount 原值，导致「账单已全额退款」但账单上仍挂着应付金额，
+                // 后续预交款抵扣欠费会再次扣一遍（重复扣费资损），且对账数据自相矛盾。
+                // 现同步把当期应付、账单金额、应付金额一并归零，只保留押金部分由押金流程处理。
                 refundRecord.setMemo(0 + "");
                 refundRecord.setRefundMsg(bill.getTotalDays() + "");
                 bill.setTotalDays(0);
+                bill.setCurrentCost(BigDecimal.ZERO);
+                bill.setBillAmount(nullToZero(bill.getDepositAmount()));
+                bill.setPayableAmount(BigDecimal.ZERO);
             }
 
             if (ObjectUtil.isEmpty(bill.getTradingOrderNo())) {

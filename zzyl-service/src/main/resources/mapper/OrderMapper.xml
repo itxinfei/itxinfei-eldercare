@@ -512,6 +512,18 @@
         <foreach collection="list" item="item" separator="," open="(" close=")">
             #{item,jdbcType=BIGINT}
         </foreach>
+        <!--
+            修改点：新增当前状态白名单约束（CAS 语义）。
+            原 SQL 不限制订单当前状态，支付轮询任务一旦查到渠道已支付，
+            会把「已关闭/已取消/已退款」的订单也强行改回目标状态并重新生成护理任务，
+            造成死单复活、重复派单。现只允许从 expectStatusList 中的状态迁移。
+        -->
+        <if test="expectStatusList != null and expectStatusList.size() > 0">
+            and status in
+            <foreach collection="expectStatusList" item="st" separator="," open="(" close=")">
+                #{st,jdbcType=INTEGER}
+            </foreach>
+        </if>
     </update>
 
     <select id="selectByTradingOrderNo" resultMap="BaseResultMap">
