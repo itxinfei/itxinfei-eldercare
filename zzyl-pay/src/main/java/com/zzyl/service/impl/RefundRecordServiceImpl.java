@@ -11,6 +11,7 @@ import com.zzyl.enums.RefundStatusEnum;
 import com.zzyl.mapper.RefundRecordMapper;
 import com.zzyl.service.RefundRecordService;
 import com.zzyl.vo.RefundRecordVo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -19,6 +20,7 @@ import java.util.List;
 /**
  *  退款记录服务实现类
  */
+@Slf4j
 @Service
 public class RefundRecordServiceImpl implements RefundRecordService {
 
@@ -115,8 +117,10 @@ public class RefundRecordServiceImpl implements RefundRecordService {
                 Long aLong = Long.valueOf(refundRecordVo.getRefundNoStr());
                 refundRecordVo.setRefundNo(aLong);
             }
-        } catch (Exception e) {
-            return PageResponse.of(new Page<>(),RefundRecordVo.class);
+        } catch (NumberFormatException e) {
+            // 修改点：退款单号格式非法时记录日志并返回空结果，避免裸捕获 Exception 吞掉异常且无上下文
+            log.warn("查询退款记录时退款单号格式非法，refundNoStr={}", refundRecordVo.getRefundNoStr(), e);
+            return PageResponse.of(new Page<>(), RefundRecordVo.class);
         }
         PageHelper.startPage(refundRecordVo.getPageNum(), refundRecordVo.getPageSize());
         Page<List<RefundRecordVo>> lists = refundRecordMapper.queryRefundRecord(refundRecordVo);

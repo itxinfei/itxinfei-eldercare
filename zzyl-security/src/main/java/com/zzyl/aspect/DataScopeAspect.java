@@ -117,7 +117,7 @@ public class DataScopeAspect {
                 // 如果是自定数据权限，则只查看自己的数据
             } else if (DATA_SCOPE_CUSTOM.equals(dataScope)) {
                 // role.getId() 为 Long 类型，拼接后必然是数字，无注入风险
-                sqlString.append(" OR dept_no IN ( SELECT dept_no FROM sys_role_dept WHERE role_id = " + role.getId() + " ) ");
+                sqlString.append(" OR dept_no IN ( SELECT dept_no FROM sys_role_dept WHERE role_id = " + String.valueOf(role.getId()) + " ) ");
                 // 如果是部门数据权限，则只查看本部门数据
             } else if (DATA_SCOPE_DEPT.equals(dataScope)) {
                 // 修改点：deptNo 为字符串，拼接进 ${dataScope} 前先做纯数字白名单校验，阻断二次 SQL 注入
@@ -132,7 +132,7 @@ public class DataScopeAspect {
                 // 如果是仅本人数据权限，则只查看本人的数据
             } else if (DATA_SCOPE_SELF.equals(dataScope)) {//  or u.user_id = 登录用户id
                 // user.getId() 为 Long 类型，无注入风险
-                sqlString.append(" OR create_by = " + user.getId());
+                sqlString.append(" OR create_by = " + String.valueOf(user.getId()));
             }
         }
 
