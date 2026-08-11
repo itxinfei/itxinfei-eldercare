@@ -325,6 +325,8 @@ public class CheckInServiceImpl implements CheckInService {
     public ResponseResult<CheckInVo> submitCheckIn(Long id, String info, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：CAS 抢占推进（院长审批 APPROVAL → 入住配置 CONFIG），阻断并发/重复提交导致的状态回退
+        casFlowStatusOrThrow(checkIn, CheckIn.FlowStatus.CONFIG.getCode());
         //设置流程状态
         checkIn.setFlowStatus(CheckIn.FlowStatus.CONFIG.getCode());
         checkInMapper.updateByPrimaryKeySelective(checkIn);
@@ -420,6 +422,14 @@ public class CheckInServiceImpl implements CheckInService {
     public ResponseResult<CheckInVo> revocation(Long id, Integer flowStatus, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：撤回前守卫——① 已完成（FINISHED）入住单禁止撤回，避免已签约/已入住状态被回退；
+        // ② 已是最初状态（APPLY=0）时 flowStatus-1 会越界为 -1 污染状态码，直接拦截。
+        if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())) {
+            throw new BaseException("已完成入住流程，不可撤回");
+        }
+        if (CheckIn.FlowStatus.APPLY.getCode().equals(checkIn.getFlowStatus())) {
+            throw new BaseException("已是入住申请状态，不可撤回");
+        }
         //设置流程状态
         checkIn.setFlowStatus(checkIn.getFlowStatus() - 1);
 
@@ -474,6 +484,14 @@ public class CheckInServiceImpl implements CheckInService {
     public ResponseResult<CheckInVo> disapprove(Long id, String message, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：驳回前终态校验——已完成（FINISHED）入住单禁止驳回回退；
+        // 已进入签约办理（SIGN=4，法务节点）后状态已接近落定，同样禁止驳回回退到申请态。
+        if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())) {
+            throw new BaseException("已完成入住流程，不可驳回");
+        }
+        if (CheckIn.FlowStatus.SIGN.getCode().equals(checkIn.getFlowStatus())) {
+            throw new BaseException("已进入签约办理，不可驳回");
+        }
         //设置流程状态
         checkIn.setFlowStatus(CheckIn.FlowStatus.APPLY.getCode());
         checkIn.setReviewInfo(null);
@@ -551,6 +569,8 @@ public class CheckInServiceImpl implements CheckInService {
         jsonObject.put("r1", checkInDto.getReviewInfo1());
         jsonObject.put("r2", checkInDto.getReviewInfo2());
         checkIn.setReviewInfo(JSONUtil.toJsonStr(jsonObject));
+        // 修改点：CAS 抢占推进（入住评估 REVIEW → 入住审核 APPROVAL），阻断并发/重复提交导致的状态回退
+        casFlowStatusOrThrow(checkIn, CheckIn.FlowStatus.APPROVAL.getCode());
         //设置流程状态
         checkIn.setFlowStatus(CheckIn.FlowStatus.APPROVAL.getCode());
         checkInMapper.updateByPrimaryKeySelective(checkIn);
@@ -742,5 +762,21 @@ public class CheckInServiceImpl implements CheckInService {
             return null;
         }
         return dept.getLeaderId();
+    }
+
+    /**
+     * 修改点：CAS 状态推进守卫——仅当 flow_status 仍为期望值时更新为目标值，
+     * 影响行数为 0 说明并发/重复操作已变更状态，阻断状态回退（参照 Retreat 模式）。
+     *
+     * @param checkIn      入住单（其 flowStatus 为期望的当前状态）
+     * @param targetStatus 目标状态
+     */
+    private void casFlowStatusOrThrow(CheckIn checkIn, Integer targetStatus) {
+        int rows = checkInMapper.casFlowStatus(checkIn.getId(), checkIn.getFlowStatus(), targetStatus);
+        if (rows == 0) {
+            log.warn("入住审批并发拦截：流程状态已变更。checkInId={}, expectFlowStatus={}, targetFlowStatus={}",
+                    checkIn.getId(), checkIn.getFlowStatus(), targetStatus);
+            throw new BaseException("该入住单已被其他人处理，请刷新后重试");
+        }
     }
 }
