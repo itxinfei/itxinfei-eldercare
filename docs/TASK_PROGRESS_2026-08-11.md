@@ -283,11 +283,27 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 **依赖升级最终状态（联网后全部完成）**：commons-fileupload 1.5、commons-io 2.15.1、jjwt 0.11.5、hutool 5.8.21、**spring-boot 2.7.18**、**fastjson 1.2.84**——六项 CVE/维护线升级全部落地，验证全绿（全量 6 模块 BUILD SUCCESS + common 78/service 12 单测全绿 + vue-tsc 0 错误）。
 
 **下次会话剩余待办**：
-1. push `01b27c4a`（61 批 + 文档，用户确认后 push）。
+1. push `01b27c4a`（61 批 + 文档，用户确认后 push）。**已 push（第八轮会话，`a4db42bc`）**。
 2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）。
-3. 超大 Service 拆分（长期项，需集成测试环境）。
+3. 超大 Service 拆分（长期项，需集成测试环境）。**已部分实施（第八轮会话，`a8ed524d`）——BillServiceImpl 退住清算域已拆分**。
 
-### 9.14 关键命令备忘（构建基线）
+### 9.15 第八轮会话记录（2026-08-11：BillServiceImpl 拆分离地，已提交待 push）
+
+> 本轮（62 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 62 | BillServiceImpl 拆分：退住清算域独立 RetreatSettlementService（接口 + 实现，含应退/欠费/押金转预交款/预交款抵扣/退款记录构造），BillService 接口与调用点不变、BillServiceImpl 委托，删除 8 个已迁移私有方法 + 无用 nursingElderMapper 字段 | a8ed524d |
+| — | 审查文档 REVIEW_ROUND30_FIX（依赖升级更正）+ ROUND31（超大 Service 拆分评估）+ 汇总更新 | 35ec8af2 |
+
+**拆分说明**：BillServiceImpl 由 1200+ 行降至约 700 行；退住清算域（高内聚）抽至 `RetreatSettlementService`。委托调用保持事务边界（`@Transactional` 仍在 BillServiceImpl.retreatClearingBill 上，propagation 默认 REQUIRED 会并入新服务同一事务）。行为等价，验证全绿（全量 6 模块 BUILD SUCCESS + common 78/service 12 单测全绿 + vue-tsc 0 错误）。
+
+**下次会话剩余待办**：
+1. push `35ec8af2`（62 批 + 文档，用户确认后 push）。
+2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）。
+3. RetreatServiceImpl（997 行）拆分：可参照 BillServiceImpl 模式，将退住审批/状态流转域抽独立 Service（长期项）。
+
+### 9.16 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
