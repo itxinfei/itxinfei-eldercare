@@ -24,7 +24,7 @@ public interface PostMapper {
 
     int updateByPrimaryKey(Post record);
 
-    Page<List<Post>> selectPage(@Param("postDto") PostDto postDto);
+    Page<Post> selectPage(@Param("postDto") PostDto postDto);
 
     List<Post> selectList(@Param("postDto")PostDto postDto);
 

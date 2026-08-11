@@ -18,7 +18,7 @@ public interface RoleMapper {
 
     int updateByPrimaryKeySelective(Role record);
 
-    Page<List<Role>> selectPage(@Param("roleDto") RoleDto roleDto);
+    Page<Role> selectPage(@Param("roleDto") RoleDto roleDto);
 
     List<Role> selectList(@Param("roleVo") RoleVo roleVo);
 

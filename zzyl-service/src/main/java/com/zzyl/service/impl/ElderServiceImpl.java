@@ -165,7 +165,7 @@ public class ElderServiceImpl implements ElderService {
     public PageResponse selectListByPage(String name, String idCardNo, Integer pageNum, Integer pageSize) {
         // 使用pagehelper进行分页查询护理等级数据
         PageHelper.startPage(pageNum, pageSize);
-        Page<List<ChoiceElderVo>> page = elderMapper.selectListByPage(name, idCardNo, pageNum, pageSize);
+        Page<ChoiceElderVo> page = elderMapper.selectListByPage(name, idCardNo, pageNum, pageSize);
         // 封装分页信息
         return PageResponse.of(page, ChoiceElderVo.class);
     }

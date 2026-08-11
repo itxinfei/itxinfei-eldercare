@@ -178,7 +178,7 @@ public class MemberElderServiceImpl implements MemberElderService {
             log.warn("拦截越权查询家人列表：currentUserId={}, 请求 memberId={}", currentUserId, memberId);
         }
         PageHelper.startPage(pageNum, pageSize);
-        Page<List<MemberElder>> page = memberElderMapper.listByCondition(currentUserId, elderId);
+        Page<MemberElder> page = memberElderMapper.listByCondition(currentUserId, elderId);
         return PageResponse.of(page,  MemberElderVo.class);
     }
 

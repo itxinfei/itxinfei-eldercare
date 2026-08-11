@@ -58,7 +58,7 @@ public interface NursingLevelMapper {
      * @param status 护理等级状态，0：禁用，1：启用
      * @return 满足条件的护理等级信息列表
      */
-    Page<List<NursingLevel>> listByPage(
+    Page<NursingLevel> listByPage(
             @Param("page") int page, @Param("pageSize") int pageSize, @Param("name") String name,
             @Param("status") Integer status
     );

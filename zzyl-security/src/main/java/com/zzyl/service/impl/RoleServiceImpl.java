@@ -74,7 +74,7 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public PageResponse<RoleVo> findRolePage(RoleDto roleDto, int pageNum, int pageSize) {
         PageHelper.startPage(pageNum, pageSize);
-        Page<List<Role>> page = roleMapper.selectPage(roleDto);
+        Page<Role> page = roleMapper.selectPage(roleDto);
         PageResponse<RoleVo> pageResponse = PageResponse.of(page, RoleVo.class);
         if (!EmptyUtil.isNullOrEmpty(pageResponse.getRecords())){
             List<Long> roleIdSet = pageResponse.getRecords().stream().map(RoleVo::getId).collect(Collectors.toList());

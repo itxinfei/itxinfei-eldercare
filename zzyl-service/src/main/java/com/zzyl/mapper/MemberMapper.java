@@ -55,7 +55,7 @@ public interface MemberMapper {
      * @param nickname nickname
      * @return 返回
      */
-    Page<List<Member>> page(@Param("phone") String phone, @Param("name") String nickname);
+    Page<Member> page(@Param("phone") String phone, @Param("name") String nickname);
 }
 
 

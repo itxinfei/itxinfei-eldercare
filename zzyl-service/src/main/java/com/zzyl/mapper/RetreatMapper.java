@@ -59,7 +59,7 @@ public interface RetreatMapper {
 
     void update(Retreat retreat);
 
-    Page<List<Retreat>> selectByPage(RetreatReqDto retreatReqDto);
+    Page<Retreat> selectByPage(RetreatReqDto retreatReqDto);
 
     @Select("select * from retreat where elder_id = #{elderId} and status = 1")
     Retreat selectByElderId(Long elderId);

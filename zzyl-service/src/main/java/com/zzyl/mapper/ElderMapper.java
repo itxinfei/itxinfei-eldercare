@@ -75,7 +75,7 @@ public interface ElderMapper {
 
     List<Elder> selectByIds(List<Long> ids);
 
-    Page<List<ChoiceElderVo>> selectListByPage(@Param("name") String name, @Param("idCardNo") String idCardNo, @Param("pageNum") Integer pageNum, @Param("pageSize") Integer pageSize);
+    Page<ChoiceElderVo> selectListByPage(@Param("name") String name, @Param("idCardNo") String idCardNo, @Param("pageNum") Integer pageNum, @Param("pageSize") Integer pageSize);
 
     Elder selectByIdCard(String idCard);
 

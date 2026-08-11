@@ -58,7 +58,7 @@ public class NursingLevelServiceImpl implements NursingLevelService {
     public PageResponse<NursingLevelVo> listByPage(Integer pageNum, Integer pageSize, String name, Integer status) {
         // 使用pagehelper进行分页查询护理等级数据
         PageHelper.startPage(pageNum, pageSize);
-        Page<List<NursingLevel>> page = nursingLevelMapper.listByPage(pageNum, pageSize, name, status);
+        Page<NursingLevel> page = nursingLevelMapper.listByPage(pageNum, pageSize, name, status);
         // 封装分页信息
         return  PageResponse.of(page, NursingLevelVo.class);
     }

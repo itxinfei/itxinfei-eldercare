@@ -20,7 +20,7 @@ public interface UserMapper {
 
     int updateByPrimaryKeySelective(User record);
 
-    Page<List<User>> selectPage(@Param("userDto") UserDto userDto);
+    Page<User> selectPage(@Param("userDto") UserDto userDto);
 
     List<User> selectList(@Param("userVo") UserVo userVo);
 

@@ -60,7 +60,7 @@ public class PostServiceImpl implements PostService {
         if (EmptyUtil.isNullOrEmpty(postDto.getDeptNo())){
             throw new BaseException("部门不能为空");
         }
-        Page<List<Post>> page = postMapper.selectPage(postDto);
+        Page<Post> page = postMapper.selectPage(postDto);
         PageResponse<PostVo> pageResponse = PageResponse.of(page, PostVo.class);
         if (!EmptyUtil.isNullOrEmpty(pageResponse.getRecords())){
             //对应部门

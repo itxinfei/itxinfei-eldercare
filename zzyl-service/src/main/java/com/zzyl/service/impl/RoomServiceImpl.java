@@ -146,18 +146,43 @@ public class RoomServiceImpl implements RoomService {
     public List<RoomVo> getRoomsWithDeviceByFloorId(Long floorId) {
         //根据楼层ID查询包含的设备（房间 | 床位）
         List<RoomVo> roomVos = roomMapper.selectByFloorIdWithDevice(floorId);
+        // 修改点：P1-10 N+1 优化——原实现在每个设备上逐个 opsForHash().get()（房间×床位×设备 = 数百次 Redis 往返）。
+        // 先收集本楼层全部设备 ID，用 multiGet 一次性批量拉取，再按 deviceId 回填，将 N 次往返降为 1 次。
+        // 注意：DeviceVo.deviceId 为 String（IoT 设备 ID），Hash field 与之对应。
+        List<String> allDeviceIds = new ArrayList<>();
+        roomVos.forEach(roomVo -> {
+            if (CollUtil.isNotEmpty(roomVo.getDeviceVos())) {
+                roomVo.getDeviceVos().forEach(d -> allDeviceIds.add(d.getDeviceId()));
+            }
+            if (CollUtil.isNotEmpty(roomVo.getBedVoList())) {
+                roomVo.getBedVoList().forEach(bedVo -> {
+                    if (CollUtil.isNotEmpty(bedVo.getDeviceVos())) {
+                        bedVo.getDeviceVos().forEach(d -> allDeviceIds.add(d.getDeviceId()));
+                    }
+                });
+            }
+        });
+        // 批量获取设备最后数据（multiGet 保序返回，与 deviceIds 一一对应）
+        List<Object> lastDataList = CollUtil.isEmpty(allDeviceIds)
+                ? Collections.emptyList()
+                : redisTemplate.opsForHash().multiGet(Constants.DEVICE_LASTDATA_CACHE_KEY, allDeviceIds);
+        Map<String, List<DeviceDataVo>> lastDataMap = new HashMap<>();
+        for (int i = 0; i < allDeviceIds.size(); i++) {
+            Object json = lastDataList.get(i);
+            if (json != null && StringUtils.isNotEmpty(String.valueOf(json))) {
+                lastDataMap.put(allDeviceIds.get(i), JSONUtil.toList(String.valueOf(json), DeviceDataVo.class));
+            }
+        }
+
         return roomVos.stream().map(roomVo -> {
             //获取楼层中的所有房间设备数据
             List<DeviceVo> devices = roomVo.getDeviceVos();
             if (CollUtil.isNotEmpty(devices)) {
                 devices.forEach(deviceVo -> {
-                    //根据设备ID查询缓存
-                    // 修改点：硬编码 key 统一为 Constants.DEVICE_LASTDATA_CACHE_KEY 常量（与下方 174 行一致），避免两处字符串分叉
-                    String deviceLastDataJson = (String) redisTemplate.opsForHash().get(Constants.DEVICE_LASTDATA_CACHE_KEY, deviceVo.getDeviceId());
-                    if (StringUtils.isEmpty(deviceLastDataJson)) {
+                    List<DeviceDataVo> list = lastDataMap.get(deviceVo.getDeviceId());
+                    if (CollUtil.isEmpty(list)) {
                         return;
                     }
-                    List<DeviceDataVo> list = JSONUtil.toList(deviceLastDataJson, DeviceDataVo.class);
                     deviceVo.setDeviceDataVos(list);
                     deviceVo.getDeviceDataVos().forEach(deviceDataVo -> {
                         if (deviceDataVo.getStatus() > 0) {
@@ -171,12 +196,10 @@ public class RoomServiceImpl implements RoomService {
             roomVo.getBedVoList().forEach(bedVo -> {
                 List<DeviceVo> deviceVos = bedVo.getDeviceVos();
                 deviceVos.forEach(deviceVo -> {
-                    //根据设备ID查询缓存
-                    String deviceLastDataJson = (String) redisTemplate.opsForHash().get(Constants.DEVICE_LASTDATA_CACHE_KEY, deviceVo.getDeviceId());
-                    if (StringUtils.isEmpty(deviceLastDataJson)) {
+                    List<DeviceDataVo> list = lastDataMap.get(deviceVo.getDeviceId());
+                    if (CollUtil.isEmpty(list)) {
                         return;
                     }
-                    List<DeviceDataVo> list = JSONUtil.toList(deviceLastDataJson, DeviceDataVo.class);
                     deviceVo.setDeviceDataVos(list);
                     deviceVo.getDeviceDataVos().forEach(deviceDataVo -> {
                         if (deviceDataVo.getStatus() > 0) {

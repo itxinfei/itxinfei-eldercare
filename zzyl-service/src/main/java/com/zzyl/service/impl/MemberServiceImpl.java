@@ -218,7 +218,7 @@ public class MemberServiceImpl implements MemberService {
     @Override
     public PageResponse<MemberVo> page(Integer page, Integer pageSize, String phone, String nickname) {
         PageHelper.startPage(page, pageSize);
-        Page<List<Member>> listPage = memberMapper.page(phone, nickname);
+        Page<Member> listPage = memberMapper.page(phone, nickname);
 
         PageResponse<MemberVo> pageResponse = PageResponse.of(listPage, MemberVo.class);
         List<Long> ids = pageResponse.getRecords().stream().map(MemberVo::getId).distinct().collect(Collectors.toList());

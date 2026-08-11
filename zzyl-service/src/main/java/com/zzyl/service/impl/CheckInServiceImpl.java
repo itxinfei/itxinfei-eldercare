@@ -352,7 +352,7 @@ public class CheckInServiceImpl implements CheckInService {
     @Override
     public ResponseResult<PageResponse<CheckInVo>> selectByPage(String checkInCode, String name, String idCardNo, LocalDateTime start, LocalDateTime end, Integer pageNum, Integer pageSize, String deptNo, Long userId) {
         PageHelper.startPage(pageNum, pageSize);
-        Page<List<CheckIn>> lists = checkInMapper.selectByPage(checkInCode, name, idCardNo, start, end, userId, deptNo);
+        Page<CheckIn> lists = checkInMapper.selectByPage(checkInCode, name, idCardNo, start, end, userId, deptNo);
         return ResponseResult.success(PageResponse.of(lists, CheckInVo.class));
     }
 

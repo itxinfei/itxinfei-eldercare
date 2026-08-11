@@ -62,6 +62,6 @@ public interface MemberElderMapper {
     List<MemberElder> listByElderId(Long elderId);
 
 
-    Page<List<MemberElder>> listByCondition(@Param("memberId") Long memberId, @Param("elderId") Long elderId); // 根据客户id和老人id查询客户老人关联记录列表
+    Page<MemberElder> listByCondition(@Param("memberId") Long memberId, @Param("elderId") Long elderId); // 根据客户id和老人id查询客户老人关联记录列表
 }
 

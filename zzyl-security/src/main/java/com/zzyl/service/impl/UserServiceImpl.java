@@ -79,7 +79,7 @@ public class UserServiceImpl implements UserService {
 
         //构建分页对象
         PageHelper.startPage(pageNum, pageSize);
-        Page<List<User>> page = userMapper.selectPage(userDto);
+        Page<User> page = userMapper.selectPage(userDto);
         PageResponse<UserVo> pageResponse = PageResponse.of(page, UserVo.class);
         if (!EmptyUtil.isNullOrEmpty(pageResponse.getRecords())){
             List<Long> userIds = pageResponse.getRecords().stream().map(UserVo::getId).collect(Collectors.toList());

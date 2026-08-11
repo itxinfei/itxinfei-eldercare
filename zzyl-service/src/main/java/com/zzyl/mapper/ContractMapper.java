@@ -64,7 +64,7 @@ public interface ContractMapper {
      * @param endTime 结束时间
      * @return 分页结果
      */
-    Page<List<Contract>> selectByPage(@Param("memberPhone") String memberPhone, @Param("contractNo") String contractNo, @Param("elderName") String elderName,
+    Page<Contract> selectByPage(@Param("memberPhone") String memberPhone, @Param("contractNo") String contractNo, @Param("elderName") String elderName,
                                       @Param("status") Integer status, @Param("startTime") LocalDateTime startTime, @Param("endTime") LocalDateTime endTime);
 
 

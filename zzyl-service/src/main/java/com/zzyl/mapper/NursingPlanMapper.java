@@ -52,7 +52,7 @@ public interface NursingPlanMapper {
      * @param status 状态
      * @return 分页的护理计划实体列表
      */
-    Page<List<NursingPlan>> listByPage(@Param("page") int page, @Param("pageSize") int pageSize, @Param("name") String name, @Param("status") Integer status);
+    Page<NursingPlan> listByPage(@Param("page") int page, @Param("pageSize") int pageSize, @Param("name") String name, @Param("status") Integer status);
 
     /**
      * 启用或禁用护理计划

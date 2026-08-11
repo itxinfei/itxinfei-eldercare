@@ -129,7 +129,7 @@ public class NursingPlanServiceImpl implements NursingPlanService {
     public PageResponse<NursingPlanVo> listByPage(String name, Integer status, Integer pageNum, Integer pageSize) {
         // 使用 PageHelper 分页插件
         PageHelper.startPage(pageNum, pageSize);
-        Page<List<NursingPlan>> lists = nursingPlanMapper.listByPage(pageNum, pageSize, name, status);// 获取所有护理计划
+        Page<NursingPlan> lists = nursingPlanMapper.listByPage(pageNum, pageSize, name, status);// 获取所有护理计划
         // 增加护理项目和计划的绑定关系
         PageResponse<NursingPlanVo> nursingPlanVoPageResponse = PageResponse.of(lists, NursingPlanVo.class);
         List<Long> ids = nursingPlanVoPageResponse.getRecords().stream().map(NursingPlanVo::getId).distinct().collect(Collectors.toList());
