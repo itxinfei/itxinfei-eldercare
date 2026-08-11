@@ -101,7 +101,7 @@ public class RetreatServiceImpl implements RetreatService {
      * @param retreat
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult createRetreat(Retreat retreat) {
 
         //1.验证状态
@@ -511,7 +511,7 @@ public class RetreatServiceImpl implements RetreatService {
     @DataScope
     public ResponseResult selectByPage(RetreatReqDto retreatReqDto) {
         PageHelper.startPage(retreatReqDto.getPageNum(), retreatReqDto.getPageSize());
-        Page<List<Retreat>> pages = retreatMapper.selectByPage(retreatReqDto);
+        Page<Retreat> pages = retreatMapper.selectByPage(retreatReqDto);
         PageResponse<Retreat> of = PageResponse.of(pages, Retreat.class);
         return ResponseResult.success(of);
     }

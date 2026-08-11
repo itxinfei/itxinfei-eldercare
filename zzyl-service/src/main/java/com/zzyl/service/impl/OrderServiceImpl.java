@@ -92,7 +92,7 @@ public class OrderServiceImpl implements OrderService {
      * @param orderDto 订单dto
      * @return 订单vo
      */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public OrderVo createOrder(OrderDto orderDto) {
         // 修改点：下单前校验「当前登录会员是否是该老人的家属」，防止 IDOR 越权给任意老人下单
@@ -160,6 +160,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 修改点：取消订单前校验归属，防止越权操作他人订单（IDOR）。
      */
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public OrderVo cancelOrder(Long orderId, String reason, Integer createType) {
 
@@ -251,7 +252,7 @@ public class OrderServiceImpl implements OrderService {
     public PageResponse<OrderVo> searchOrders(Integer status, String orderNo, String elderlyName, String creator, LocalDateTime startTime, LocalDateTime endTime, Integer page, Integer pageSize) {
         PageHelper.startPage(page, pageSize);
         Long userId = UserThreadLocal.getUserId();
-        Page<List<Order>> lists =
+        Page<Order> lists =
                 orderMapper.searchOrders(status, orderNo, elderlyName, creator, startTime, endTime, userId);
         return PageResponse.of(lists, OrderVo.class);
     }
