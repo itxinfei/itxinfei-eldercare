@@ -85,6 +85,10 @@ public class CheckInConfigServiceImpl implements CheckInConfigService {
         CheckInConfig checkInConfig = BeanUtil.toBean(checkInConfigDto, CheckInConfig.class);
         //查询选择的床位
         BedVo bedById = bedService.getBedById(checkInConfigDto.getBedId());
+        // 修改点：床位不存在时直接拦截，避免 NPE
+        if (bedById == null) {
+            throw new BaseException("床位不存在");
+        }
         //入住配置中设置床位号
         checkInConfig.setBedNo(bedById.getBedNumber());
         //组装床位信息，方便前端展示和回显 拼接规则：   楼层id:房间id:床位id:楼层名称:入住编码
@@ -109,12 +113,20 @@ public class CheckInConfigServiceImpl implements CheckInConfigService {
 
         //更新老人的床位数据
         Elder elder = elderMapper.selectByPrimaryKey(checkInConfig.getElderId());
+        // 修改点：老人不存在时直接拦截，避免 NPE
+        if (elder == null) {
+            throw new BaseException("老人不存在");
+        }
         elder.setBedId(bedById.getId());
         elder.setBedNumber(bedById.getBedNumber());
         elderMapper.updateByPrimaryKeySelective(elder);
 
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(checkInConfigDto.getCheckInId());
+        // 修改点：入住单不存在时直接拦截，避免 NPE
+        if (checkIn == null) {
+            throw new BaseException("入住单不存在");
+        }
         //设置流程状态
         checkIn.setFlowStatus(CheckIn.FlowStatus.SIGN.getCode());
         //生成合同编号

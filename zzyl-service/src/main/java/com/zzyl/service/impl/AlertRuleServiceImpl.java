@@ -51,6 +51,10 @@ public class AlertRuleServiceImpl implements AlertRuleService {
     @Override
     public AlertRuleVo readAlertRule(Long id) {
         AlertRule alertRule = alertRuleMapper.selectByPrimaryKey(id);
+        // 修改点：规则不存在时直接拦截，避免 NPE
+        if (alertRule == null) {
+            return null;
+        }
         AlertRuleVo alertRuleVo = BeanUtil.toBean(alertRule, AlertRuleVo.class);
 
         alertRuleVo.setProductKey(alertRule.getProductId());
