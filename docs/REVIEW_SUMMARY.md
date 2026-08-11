@@ -42,7 +42,7 @@
 | 11 | 合同状态前后端枚举值完全不一致（后端4个，前端5个，含义全不同） | `ContractStatusEnum.java` / `constants/index.ts` | 状态展示错乱、按钮逻辑错误 | 对齐前后端枚举值 |
 | 12 | Jackson 序列化策略不一致（部分枚举返回 ordinal，部分返回 code，部分返回枚举名） | 全局枚举 | 前端 `===` 比较失败 | 统一添加 `@JsonValue` 标注 |
 
-### P2（中优先级，591 项）
+### P2（中优先级，620 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -484,6 +484,40 @@
 | 376 | 点餐金额计算未指定舍入模式 | `DiningOrderServiceImpl.java:68` | 精度丢失 | 使用setScale(2, RoundingMode.HALF_UP) |
 | 377 | 设备数据服务无IDOR防护（readDeviceData） | `DeviceDataServiceImpl.java:51-57` | 越权查看 | 添加归属校验 |
 
+### 第65轮新增 P2（29 项，护理等级服务+护理项目服务+护理计划服务+护理项目计划服务+前端护理等级页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `listByPage` 分页参数类型错误 | `NursingLevelServiceImpl.java:61` | 类型不安全 |
+| 2 | `getById` 无空值判断 | `NursingLevelServiceImpl.java:40` | NPE |
+| 3 | `findByName` 全表扫描 | `NursingLevelServiceImpl.java:97` | 性能问题 |
+| 4 | 护理等级服务所有方法无 IDOR 防护 | `NursingLevelServiceImpl.java` | 越权操作 |
+| 5 | `insertBatch` 无参数校验 | `NursingLevelServiceImpl.java:32-35` | 可优化 |
+| 6 | `enableOrDisable` 无状态校验 | `NursingLevelServiceImpl.java:67-69` | 重复操作 |
+| 7 | `getByPage` 使用 `getResult()` | `NursingProjectServiceImpl.java:62-66` | 兼容性差 |
+| 8 | `getById` 无空值判断 | `NursingProjectServiceImpl.java:49-53` | NPE |
+| 9 | 护理项目服务所有方法无 IDOR 防护 | `NursingProjectServiceImpl.java` | 越权操作 |
+| 10 | `add` 无参数校验 | `NursingProjectServiceImpl.java:42-46` | 重复数据 |
+| 11 | `deleteById` 无关联校验 | `NursingProjectServiceImpl.java:90-92` | 数据不一致 |
+| 12 | `add` 事务未指定 rollbackFor | `NursingPlanServiceImpl.java:48` | 受检异常不回滚 |
+| 13 | `update` 事务未指定 rollbackFor | `NursingPlanServiceImpl.java:62` | 受检异常不回滚 |
+| 14 | `listByPage` 分页参数类型错误 | `NursingPlanServiceImpl.java:132` | 类型不安全 |
+| 15 | `getById` 返回 null 未处理 | `NursingPlanServiceImpl.java:102-108` | 前端 NPE |
+| 16 | 护理计划服务所有方法无 IDOR 防护 | `NursingPlanServiceImpl.java` | 越权操作 |
+| 17 | `deleteById` 无关联校验 | `NursingPlanServiceImpl.java:92-94` | 数据不一致 |
+| 18 | 依赖注入字段名拼写错误 | `NursingProjectPlanServiceImpl.java:21-24` | 代码冗余 |
+| 19 | `getById` 无空值判断 | `NursingProjectPlanServiceImpl.java:45-48` | NPE |
+| 20 | 护理项目计划服务所有方法无 IDOR 防护 | `NursingProjectPlanServiceImpl.java` | 越权操作 |
+| 21 | `addList` 无参数校验 | `NursingProjectPlanServiceImpl.java:51-54` | 可优化 |
+| 22 | `dataLoading` 初始化为 false | `grade/index.vue:107,113` | loading 失效 |
+| 23 | 无错误处理 | `grade/index.vue:106-122` | 用户无感知 |
+| 24 | `statusList[row.status].label` 可能 undefined | `grade/constants.ts:62` | 显示异常 |
+| 25 | `rowKey="index"` | `grade/components/TableList.vue:109` | 渲染异常 |
+| 26 | `handleForbiddenSub` 失败无提示 | `grade/index.vue:155-166` | 用户无感知 |
+| 27 | `getPlanList` 仅判断 code === 200 | `grade/index.vue:117-122` | 扩展性差 |
+| 28 | 护理费用格式化问题 | `grade/components/TableList.vue:23` | 金额显示不统一 |
+| 29 | `fee` 字段初始化为字符串 '0.00' | `DialogFrom.vue:245` | 类型不一致 |
+
 ### 第64轮新增 P2（36 项，房间服务+设备服务+来访服务+预约服务+前端预约来访页面深度审计）
 
 | # | 问题 | 文件 | 风险 |
@@ -847,6 +881,7 @@
 | **设备服务** (DeviceServiceImpl) | ⭐⭐⭐⭐ | 注册失败回滚阿里云设备，但update/delete/detail无IDOR防护 |
 | **告警规则服务** (AlertRuleServiceImpl) | ⭐⭐⭐⭐ | update已修复IDOR，但delete无关联校验、enableOrDisable无状态校验 |
 | **护理项目计划** (NursingProjectPlanServiceImpl) | ⭐⭐⭐ | 所有操作无IDOR防护，addList批量操作无事务 |
+| **护理等级/项目/计划服务** (NursingLevel/NursingProject/NursingPlan) | ⭐⭐⭐ | 护理计划事务保护/update字段补全/评估定级联动优秀，但事务未指定rollbackFor、所有方法无IDOR防护、findByName全表扫描、依赖注入重复 |
 | **退住账单** (RetreatBillServiceImpl) | ⭐⭐⭐ | 无事务保护、无IDOR防护 |
 
 ### 4.2 前端页面设计
@@ -872,6 +907,10 @@
 | **设备报警** (intelligence/facility) | ⭐⭐⭐⭐⭐ | 组件复用良好 |
 | **护理任务** (serve/task) | ⭐⭐⭐⭐ | 错误处理模式不一致 |
 | **入住申请** (enterQuit/enter) | ⭐⭐⭐⭐ | URL 参数未编码 |
+| **退住申请** (enterQuit/quit) | ⭐⭐⭐⭐ | 标准列表页，handleClear 清空逻辑不一致 |
+| **来访登记** (appointment/comeVisit) | ⭐⭐⭐⭐ | 手机号未脱敏、loading 失效 |
+| **预约登记** (appointment/subscribe) | ⭐⭐⭐⭐ | URL 参数未编码 |
+| **护理等级** (serve/plan/grade) | ⭐⭐⭐ | 标准列表页模式、多弹窗分离，但 dataLoading 失效、无错误处理、statusList 可能 undefined |
 | **余额查询** (financing/balance) | ⭐⭐⭐⭐⭐ | 标准列表页 |
 | **账单管理** (financing/bill) | ⭐⭐⭐⭐⭐ | Tab + 多弹窗（生成/支付/取消） |
 | **用户权限** (permission/user) | ⭐⭐⭐⭐⭐ | 左树右表布局，功能完整 |
@@ -1063,6 +1102,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND51.md` | 第五十一轮（前端组件库一致性与设计系统+权限控制+错误处理） | 待提交 |
 | `docs/REVIEW_ROUND52.md` | 第五十二轮（前端性能优化深度审查+WebSocket健康检查+深拷贝优化） | 待提交 |
 | `docs/REVIEW_ROUND55.md` | 第五十五轮（设备管理与IoT数据消费系统+预约来访与餐饮管理系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND65.md` | 第六十五轮（护理等级服务+护理项目服务+护理计划服务+护理项目计划服务+前端护理等级页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND64.md` | 第六十四轮（房间服务+设备服务+来访服务+预约服务+前端预约来访页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND63.md` | 第六十三轮（入住配置服务+床位服务+楼层服务+前端入住申请与退住申请页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND62.md` | 第六十二轮（余额服务+老人服务资金安全核心+前端余额查询与房间类型管理页面深度审计） | 待提交 |
@@ -1072,7 +1112,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND58.md` | 第五十八轮（入住退住流程核心服务+合同/护理等级/护理计划/护理项目服务+前端客户与合同页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND57.md` | 第五十七轮（Activiti工作流与审批模块+房间类型管理深度审计） | 待提交 |
 | `docs/REVIEW_ROUND56.md` | 第五十六轮（请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第64轮） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第65轮） | 待提交 |
 
 ---
 
@@ -1191,14 +1231,15 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖来访预约管理**：2 个核心服务（VisitServiceImpl/ReservationServiceImpl 全量审计）
 - **覆盖房间管理**：1 个核心服务（RoomServiceImpl 全量审计）
 - **覆盖设备管理**：1 个核心服务（DeviceServiceImpl 全量审计）
+- **覆盖护理等级项目计划**：4 个核心服务（NursingLevelServiceImpl/NursingProjectServiceImpl/NursingPlanServiceImpl/NursingProjectPlanServiceImpl 全量审计）
 - **发现 P1 问题**：14 项（新增 1 项：来访管理所有操作均无 IDOR 防护）
-- **发现 P2 问题**：591 项（新增 36 项：房间服务+设备服务+来访服务+预约服务+前端预约来访页面深度审计）
+- **发现 P2 问题**：620 项（新增 29 项：护理等级服务+护理项目服务+护理计划服务+护理项目计划服务+前端护理等级页面深度审计）
 - **发现安全专项**：5 项（OWASP Top 10）
 - **发现缓存专项**：6 项（新增）
 - **发现 Bug**：2 项（新增 1 项 uniapp Store Bug）
 - **架构建议**：24 项（新增：资金对账系统、风控系统、审计日志系统）
 - **已修复验证**：8 项
-- **产出文档**：57 份（含第64轮）
+- **产出文档**：58 份（含第65轮）
 
 ### 核心建议
 
@@ -1211,7 +1252,8 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_审查轮次：64 轮（已完成）_
+_审查轮次：65 轮（已完成）_
+_第六十五轮审查完成时间：2026-08-12_
 _第六十四轮审查完成时间：2026-08-12_
 _第六十三轮审查完成时间：2026-08-12_
 _第六十二轮审查完成时间：2026-08-12_
