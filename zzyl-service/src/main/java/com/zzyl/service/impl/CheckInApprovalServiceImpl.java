@@ -62,6 +62,10 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     public ResponseResult<CheckInVo> submitCheckIn(Long id, String info, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：入住单不存在时直接拦截，避免 NPE
+        if (checkIn == null) {
+            throw new BaseException("入住单不存在");
+        }
         // 修改点：CAS 抢占推进（院长审批 APPROVAL → 入住配置 CONFIG），阻断并发/重复提交导致的状态回退
         casFlowStatusOrThrow(checkIn, CheckIn.FlowStatus.CONFIG.getCode());
         //设置流程状态
@@ -94,6 +98,10 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     public ResponseResult<CheckInVo> auditReject(Long id, String reject, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：入住单不存在时直接拦截，避免 NPE
+        if (checkIn == null) {
+            throw new BaseException("入住单不存在");
+        }
         //设置流程状态
         checkIn.setStatus(CheckIn.Status.CLOSED.getCode());
         checkInMapper.updateByPrimaryKeySelective(checkIn);
@@ -122,6 +130,10 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     public ResponseResult<CheckInVo> revocation(Long id, Integer flowStatus, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：入住单不存在时直接拦截，避免 NPE
+        if (checkIn == null) {
+            throw new BaseException("入住单不存在");
+        }
         // 修改点：撤回前守卫——① 已完成（FINISHED）入住单禁止撤回，避免已签约/已入住状态被回退；
         // ② 已是最初状态（APPLY=0）时 flowStatus-1 会越界为 -1 污染状态码，直接拦截。
         if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())) {
@@ -178,6 +190,10 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     public ResponseResult<CheckInVo> disapprove(Long id, String message, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：入住单不存在时直接拦截，避免 NPE
+        if (checkIn == null) {
+            throw new BaseException("入住单不存在");
+        }
         // 修改点：驳回前终态校验——已完成（FINISHED）入住单禁止驳回回退；
         // 已进入签约办理（SIGN=4，法务节点）后状态已接近落定，同样禁止驳回回退到申请态。
         if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())) {
@@ -216,6 +232,10 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     public ResponseResult<CheckInVo> cancel(Long id, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
+        // 修改点：入住单不存在时直接拦截，避免 NPE
+        if (checkIn == null) {
+            throw new BaseException("入住单不存在");
+        }
         //设置流程状态
         checkIn.setFlowStatus(checkIn.getFlowStatus() - 1);
         checkIn.setStatus(CheckIn.Status.CLOSED.getCode());
@@ -243,6 +263,10 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     @Transactional
     public ResponseResult<CheckInVo> review(CheckInDto checkInDto) {
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(checkInDto.getId());
+        // 修改点：入住单不存在时直接拦截，避免 NPE
+        if (checkIn == null) {
+            throw new BaseException("入住单不存在");
+        }
         JSONObject jsonObject = JSON.parseObject(checkInDto.getReviewInfo(), JSONObject.class);
         jsonObject.put("r1", checkInDto.getReviewInfo1());
         jsonObject.put("r2", checkInDto.getReviewInfo2());
