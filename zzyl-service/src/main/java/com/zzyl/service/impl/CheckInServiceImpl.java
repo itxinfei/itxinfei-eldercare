@@ -1,7 +1,6 @@
 package com.zzyl.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.util.EnumUtil;
 import cn.hutool.json.JSONUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
@@ -16,7 +15,6 @@ import com.zzyl.dto.CheckInDto;
 import com.zzyl.dto.CheckInOtherDto;
 import com.zzyl.dto.ElderDto;
 import com.zzyl.entity.*;
-import com.zzyl.enums.CareGrade;
 import com.zzyl.exception.BaseException;
 import com.zzyl.mapper.*;
 import com.zzyl.service.*;
@@ -33,7 +31,6 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
@@ -75,8 +72,11 @@ public class CheckInServiceImpl implements CheckInService {
     @Autowired
     private NursingLevelService nursingLevelService;
 
+    // 修改点：入住审批/状态流转域（submitCheckIn/auditReject/revocation/disapprove/cancel/review
+    // 及 CAS 推进、自动定级联动辅助逻辑）已拆分至 CheckInApprovalService，
+    // CheckInService 接口签名与调用方保持不变，此处委托实现，降低本类体积。
     @Autowired
-    private BedMapper bedMapper;
+    private CheckInApprovalService checkInApprovalService;
 
     @Transactional
     @Override
@@ -210,9 +210,7 @@ public class CheckInServiceImpl implements CheckInService {
     /**
      * 查询入住信息
      *
-     * @param *    @param status
-     * @param code
-     * @return
+     * @param code 入住编码
      */
     @Override
     public ResponseResult<TasVo> getCheckIn(String code, String assigneeId, Integer flowStatus, String taskId) {
@@ -292,9 +290,6 @@ public class CheckInServiceImpl implements CheckInService {
             isShow = 1;
         }
 
-        //如果flowStatus是第3步：养老顾问-入住配置
-
-
         // 默认显示入住申请基本信息数据
         checkInVo.setIsShow(isShow);
         tasVo.setCheckIn(checkInVo);
@@ -315,206 +310,43 @@ public class CheckInServiceImpl implements CheckInService {
     }
 
     /**
-     * 同意入住申请
+     * 同意入住申请（委托 CheckInApprovalService）
      *
-     * @param id
-     * @return
+     * @param id 入住单ID
      */
     @Transactional
     @Override
     public ResponseResult<CheckInVo> submitCheckIn(Long id, String info, String taskId) {
-        // 流程状态 操作记录
-        CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
-        // 修改点：CAS 抢占推进（院长审批 APPROVAL → 入住配置 CONFIG），阻断并发/重复提交导致的状态回退
-        casFlowStatusOrThrow(checkIn, CheckIn.FlowStatus.CONFIG.getCode());
-        //设置流程状态
-        checkIn.setFlowStatus(CheckIn.FlowStatus.CONFIG.getCode());
-        checkInMapper.updateByPrimaryKeySelective(checkIn);
-        //  操作记录
-        //从当前线程中获取用户数据
-        String subject = UserThreadLocal.getSubject();
-        User user = JSON.parseObject(subject, User.class);
-        //完成任务
-        actFlowCommService.completeProcess("", taskId, user.getId().toString(), 1, null);
-
-        // 养老顾问
-        CheckIn checkIn1 = checkInMapper.selectByPrimaryKey(checkIn.getId());
-        Long userId = checkIn1.getApplicatId();
-        RecoreVo recoreVo = getRecoreVo(checkIn,
-                user,
-                AccraditationRecordConstant.AUDIT_STATUS_PASS,
-                info,
-                "院长处理-入住审批",
-                "养老顾问处理-入住配置",
-                userId,
-                AccraditationRecordConstant.RECORD_HANDLE_TYPE_AUDIT);
-        accraditationRecordService.insert(recoreVo);
-        return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
+        return checkInApprovalService.submitCheckIn(id, info, taskId);
     }
 
     /**
-     * 审核拒绝
+     * 审核拒绝（委托 CheckInApprovalService）
      *
-     * @param id     入住单code
-     * @param reject 拒绝原因
-     * @return
+     * @param id 入住单code
      */
     @Transactional
     @Override
     public ResponseResult<CheckInVo> auditReject(Long id, String reject, String taskId) {
-        // 流程状态 操作记录
-        CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
-        //设置流程状态
-        checkIn.setStatus(CheckIn.Status.CLOSED.getCode());
-        checkInMapper.updateByPrimaryKeySelective(checkIn);
-        close(checkIn);
-        //  操作记录
-        //从当前线程中获取用户数据
-        String subject = UserThreadLocal.getSubject();
-        User user = JSON.parseObject(subject, User.class);
-        actFlowCommService.completeProcess("", taskId, user.getId().toString(), 2, CheckIn.Status.CLOSED.getCode());
-        //记录操作记录
-        RecoreVo recoreVo = getRecoreVo(checkIn,
-                user,
-                AccraditationRecordConstant.AUDIT_STATUS_REJECT,
-                reject,
-                "院长处理-入住审批",
-                "",
-                null,
-                AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
-        accraditationRecordService.insert(recoreVo);
-
-        return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
+        return checkInApprovalService.auditReject(id, reject, taskId);
     }
 
     /**
-     * 关闭入住申请：释放床位并删除老人档案
-     *
-     * @param checkIn 入住申请
-     */
-    private void close(CheckIn checkIn) {
-        // 修改点：必须先按老人ID查出入住配置并释放床位，再删除老人数据。
-        // 原顺序先删老人，若删除级联清理了入住配置则床位永远无法释放（床位泄漏）。
-        CheckInConfig checkInConfig = checkInConfigService.findCurrentConfigByElderId(checkIn.getElderId());
-        if (ObjectUtil.isNotEmpty(checkInConfig)) {
-            // 床位状态置为空闲
-            Bed bedByNum = bedMapper.getBedByNum(checkInConfig.getBedNo());
-            if (ObjectUtil.isNotEmpty(bedByNum)) {
-                bedByNum.setBedStatus(0);
-                bedMapper.updateBed(bedByNum);
-            } else {
-                log.warn("关闭入住申请时未找到床位, elderId={}, bedNo={}", checkIn.getElderId(), checkInConfig.getBedNo());
-            }
-        }
-        //删除老人数据
-        elderService.deleteByPrimaryKey(checkIn.getElderId());
-    }
-
-    /**
-     * 撤回
-     *
-     * @param id
-     * @param flowStatus
-     * @return
+     * 撤回（委托 CheckInApprovalService）
      */
     @Transactional
     @Override
     public ResponseResult<CheckInVo> revocation(Long id, Integer flowStatus, String taskId) {
-        // 流程状态 操作记录
-        CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
-        // 修改点：撤回前守卫——① 已完成（FINISHED）入住单禁止撤回，避免已签约/已入住状态被回退；
-        // ② 已是最初状态（APPLY=0）时 flowStatus-1 会越界为 -1 污染状态码，直接拦截。
-        if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())) {
-            throw new BaseException("已完成入住流程，不可撤回");
-        }
-        if (CheckIn.FlowStatus.APPLY.getCode().equals(checkIn.getFlowStatus())) {
-            throw new BaseException("已是入住申请状态，不可撤回");
-        }
-        //设置流程状态
-        checkIn.setFlowStatus(checkIn.getFlowStatus() - 1);
-
-        if (checkIn.getFlowStatus() <= (CheckIn.FlowStatus.CONFIG.getCode())) {
-            // 删除床位配置
-            CheckInConfig checkInConfig = checkInConfigService.findCurrentConfigByElderId(checkIn.getElderId());
-            if (ObjectUtil.isNotEmpty(checkInConfig)) {
-                // 床位状态
-                Bed bedByNum = bedMapper.getBedByNum(checkInConfig.getBedNo());
-                bedByNum.setBedStatus(0);
-                bedMapper.updateBed(bedByNum);
-                //bedElderMapper.deleteByElderId(checkIn.getElderId());
-                //清除老人床位编号和id
-                elderService.clearBedNum(checkIn.getElderId());
-            }
-        }
-
-        if (checkIn.getFlowStatus().equals(CheckIn.FlowStatus.APPLY.getCode())) {
-            // 删除数据
-            checkIn.setReviewInfo("");
-        }
-        checkInMapper.updateByPrimaryKeySelective(checkIn);
-
-        //  操作记录
-        //从当前线程中获取用户数据
-        String subject = UserThreadLocal.getSubject();
-        User user = JSON.parseObject(subject, User.class);
-        //记录操作记录
-        String name = EnumUtil.getBy(CheckIn.FlowStatus::getCode, checkIn.getFlowStatus()).getName();
-
-        RecoreVo recoreVo = getRecoreVo(checkIn,
-                user,
-                AccraditationRecordConstant.AUDIT_STATUS_WITHDRAWS,
-                "撤回",
-                "撤回申请-" + name, "",
-                user.getId(),
-                AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
-        accraditationRecordService.insert(recoreVo);
-
-        actFlowCommService.withdrawTask(taskId, false);
-        return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
+        return checkInApprovalService.revocation(id, flowStatus, taskId);
     }
 
     /**
-     * 驳回
-     *
-     * @param id
-     * @return
+     * 驳回（委托 CheckInApprovalService）
      */
     @Transactional
     @Override
     public ResponseResult<CheckInVo> disapprove(Long id, String message, String taskId) {
-        // 流程状态 操作记录
-        CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
-        // 修改点：驳回前终态校验——已完成（FINISHED）入住单禁止驳回回退；
-        // 已进入签约办理（SIGN=4，法务节点）后状态已接近落定，同样禁止驳回回退到申请态。
-        if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())) {
-            throw new BaseException("已完成入住流程，不可驳回");
-        }
-        if (CheckIn.FlowStatus.SIGN.getCode().equals(checkIn.getFlowStatus())) {
-            throw new BaseException("已进入签约办理，不可驳回");
-        }
-        //设置流程状态
-        checkIn.setFlowStatus(CheckIn.FlowStatus.APPLY.getCode());
-        checkIn.setReviewInfo(null);
-        //
-        checkInMapper.updateByPrimaryKeySelective(checkIn);
-        //  操作记录
-        //从当前线程中获取用户数据
-        String subject = UserThreadLocal.getSubject();
-        User user = JSON.parseObject(subject, User.class);
-
-        //完成任务
-        actFlowCommService.completeProcess("", taskId, user.getId().toString(), 3, null);
-
-        //保存审核记录
-        RecoreVo recoreVo = getRecoreVo(checkIn,
-                user,
-                AccraditationRecordConstant.AUDIT_STATUS_DISAPPROVE,
-                message, "驳回申请-入住审批", "养老顾问处理-入住申请",
-                checkIn.getApplicatId(),
-                AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
-        accraditationRecordService.insert(recoreVo);
-
-        return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
+        return checkInApprovalService.disapprove(id, message, taskId);
     }
 
     @Override
@@ -525,153 +357,23 @@ public class CheckInServiceImpl implements CheckInService {
     }
 
     /**
-     * 撤销
+     * 撤销（委托 CheckInApprovalService）
      *
      * @param id 入住编码
-     * @return
      */
     @Transactional
     @Override
     public ResponseResult<CheckInVo> cancel(Long id, String taskId) {
-        // 流程状态 操作记录
-        CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
-        //设置流程状态
-        checkIn.setFlowStatus(checkIn.getFlowStatus() - 1);
-        checkIn.setStatus(CheckIn.Status.CLOSED.getCode());
-        checkInMapper.updateByPrimaryKeySelective(checkIn);
-
-        //删除老人数据
-        close(checkIn);
-        //  操作记录
-        //从当前线程中获取用户数据
-        String subject = UserThreadLocal.getSubject();
-        User user = JSON.parseObject(subject, User.class);
-
-        //记录操作记录
-        RecoreVo recoreVo = getRecoreVo(checkIn, user,
-                AccraditationRecordConstant.AUDIT_STATUS_CANCEL, "撤销",
-                "撤销申请-入住申请", "",
-                null, AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
-        accraditationRecordService.insert(recoreVo);
-
-        actFlowCommService.closeProcess(taskId, CheckIn.Status.CLOSED.getCode());
-        return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
+        return checkInApprovalService.cancel(id, taskId);
     }
 
-    @Autowired
-    private UserMapper userMapper;
-
+    /**
+     * 入住评估（委托 CheckInApprovalService）
+     */
     @Transactional
     @Override
     public ResponseResult<CheckInVo> review(CheckInDto checkInDto) {
-        CheckIn checkIn = checkInMapper.selectByPrimaryKey(checkInDto.getId());
-        JSONObject jsonObject = JSON.parseObject(checkInDto.getReviewInfo(), JSONObject.class);
-        jsonObject.put("r1", checkInDto.getReviewInfo1());
-        jsonObject.put("r2", checkInDto.getReviewInfo2());
-        checkIn.setReviewInfo(JSONUtil.toJsonStr(jsonObject));
-        // 修改点：CAS 抢占推进（入住评估 REVIEW → 入住审核 APPROVAL），阻断并发/重复提交导致的状态回退
-        casFlowStatusOrThrow(checkIn, CheckIn.FlowStatus.APPROVAL.getCode());
-        //设置流程状态
-        checkIn.setFlowStatus(CheckIn.FlowStatus.APPROVAL.getCode());
-        checkInMapper.updateByPrimaryKeySelective(checkIn);
-
-        if (ObjectUtil.isNotEmpty(checkInDto.getSave()) && checkInDto.getSave().equals(1)) {
-            return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
-        }
-
-        //  操作记录
-        //从当前线程中获取用户数据
-        String subject = UserThreadLocal.getSubject();
-        User user = JSON.parseObject(subject, User.class);
-
-        //完成流程
-        actFlowCommService.completeProcess("", checkInDto.getTaskId(), user.getId().toString(), 1, null);
-
-        //记录操作记录
-        Long nextAssignee = actFlowCommService.getNextAssignee("checkIn", "checkIn:" + checkIn.getId());
-
-        RecoreVo recoreVo = getRecoreVo(checkIn, user, AccraditationRecordConstant.AUDIT_STATUS_PASS,
-                "同意", "护理部组长处理-入住评估",
-                "院长处理-入住审批", nextAssignee
-                , AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED);
-        accraditationRecordService.insert(recoreVo);
-
-        // 修改点：评估通过后自动定级联动（评估分→护理等级→入住配置）。
-        // 解析评估报告 reviewInfo2.lastGrade（最终等级名），匹配护理等级并写入老人入住配置，
-        // 使养老顾问在入住配置步骤直接带出护理等级，进而自动关联对应护理计划。
-        applyAssessmentGrade(checkIn);
-
-        return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
-    }
-
-    /**
-     * 评估结论自动定级联动。
-     * <p>
-     * 解析评估报告中的最终护理等级名称（lastGrade），匹配 nursing_level 种子数据，
-     * 通过 {@link CheckInConfigService#applyNursingLevel} 写入/预建老人入住配置的护理等级。
-     * </p>
-     *
-     * @param checkIn 入住申请
-     */
-    private void applyAssessmentGrade(CheckIn checkIn) {
-        try {
-            String reviewInfo2 = checkInDtoReviewInfo2(checkIn);
-            if (reviewInfo2 == null) {
-                return;
-            }
-            JSONObject review = JSON.parseObject(reviewInfo2, JSONObject.class);
-            String lastGrade = review.getString("lastGrade");
-            if (lastGrade == null || lastGrade.trim().isEmpty()) {
-                log.warn("评估自动定级跳过：评估报告缺少 lastGrade, checkInId={}", checkIn.getId());
-                return;
-            }
-            // 修改点：若评估报告含评估总分(assessmentTotal)，用 CareGrade.ofTotal 反算等级做交叉校验，
-            // 防止前端传错的等级名导致定级偏差；以总分反算结果为准更可信。
-            String targetGradeName = lastGrade.trim();
-            if (review.containsKey("assessmentTotal")) {
-                try {
-                    int total = review.getInteger("assessmentTotal");
-                    CareGrade computed = CareGrade.ofTotal(total);
-                    if (computed != null && !computed.getName().equals(lastGrade.trim())) {
-                        log.info("评估定级交叉校验不一致：前端等级[{}]与总分反算[{}](total={})不符，以总分反算为准, checkInId={}",
-                                lastGrade, computed.getName(), total, checkIn.getId());
-                        targetGradeName = computed.getName();
-                    }
-                } catch (Exception e) {
-                    log.warn("评估总分反算失败，沿用前端等级名, checkInId={}", checkIn.getId(), e);
-                }
-            }
-            NursingLevel nursingLevel = nursingLevelService.findByName(targetGradeName);
-            if (nursingLevel == null) {
-                log.warn("评估自动定级跳过：未匹配到护理等级, lastGrade={}, checkInId={}", lastGrade, checkIn.getId());
-                return;
-            }
-            if (nursingLevel.getPlanId() == null) {
-                // 修改点：等级已匹配但缺少关联护理计划，属配置断点，告警提示业务先完善 NursingLevel.planId，
-                // 避免"定级成功却无护理计划"的静默断点。仍写入护理等级，保证入住配置可见。
-                log.warn("评估自动定级告警：护理等级[{}]未配置关联护理计划(planId为空)，将导致后续无法生成护理任务, checkInId={}",
-                        lastGrade, checkIn.getId());
-            }
-            checkInConfigService.applyNursingLevel(checkIn.getElderId(), nursingLevel.getId());
-        } catch (Exception e) {
-            // 定级联动失败不应阻断主流程（评估已审批通过），仅记录日志人工跟进
-            log.error("评估自动定级联动异常, checkInId={}, elderId={}", checkIn.getId(), checkIn.getElderId(), e);
-        }
-    }
-
-    /**
-     * 从入住申请取出评估报告（reviewInfo2）字符串。
-     *
-     * @param checkIn 入住申请
-     * @return reviewInfo2 字符串，不存在时返回 null
-     */
-    private String checkInDtoReviewInfo2(CheckIn checkIn) {
-        String reviewInfo = checkIn.getReviewInfo();
-        if (reviewInfo == null || reviewInfo.trim().isEmpty()) {
-            return null;
-        }
-        JSONObject jsonObject = JSON.parseObject(reviewInfo, JSONObject.class);
-        return jsonObject.getString("r2");
+        return checkInApprovalService.review(checkInDto);
     }
 
     @Override
@@ -719,6 +421,9 @@ public class CheckInServiceImpl implements CheckInService {
         return variables;
     }
 
+    @Autowired
+    private UserMapper userMapper;
+
     /**
      * 安全获取部门人员列表中的第一个用户ID
      *
@@ -762,21 +467,5 @@ public class CheckInServiceImpl implements CheckInService {
             return null;
         }
         return dept.getLeaderId();
-    }
-
-    /**
-     * 修改点：CAS 状态推进守卫——仅当 flow_status 仍为期望值时更新为目标值，
-     * 影响行数为 0 说明并发/重复操作已变更状态，阻断状态回退（参照 Retreat 模式）。
-     *
-     * @param checkIn      入住单（其 flowStatus 为期望的当前状态）
-     * @param targetStatus 目标状态
-     */
-    private void casFlowStatusOrThrow(CheckIn checkIn, Integer targetStatus) {
-        int rows = checkInMapper.casFlowStatus(checkIn.getId(), checkIn.getFlowStatus(), targetStatus);
-        if (rows == 0) {
-            log.warn("入住审批并发拦截：流程状态已变更。checkInId={}, expectFlowStatus={}, targetFlowStatus={}",
-                    checkIn.getId(), checkIn.getFlowStatus(), targetStatus);
-            throw new BaseException("该入住单已被其他人处理，请刷新后重试");
-        }
     }
 }
