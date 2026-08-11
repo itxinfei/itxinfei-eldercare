@@ -50,6 +50,10 @@ public class RoomTypeServiceImpl implements RoomTypeService {
 
         //先删除图片
         RoomType roomType = roomTypeMapper.findRoomTypeById(id);
+        // 修改点：房间类型不存在时直接返回，避免 NPE
+        if (roomType == null) {
+            return;
+        }
         fileStorageService.delete(roomType.getPhoto());
         //删除房间类型
         roomTypeMapper.removeRoomType(id);

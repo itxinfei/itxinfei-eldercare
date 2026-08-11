@@ -53,6 +53,10 @@ public class ReservationServiceImpl implements ReservationService {
     public void add(ReservationDto dto) {
         if (dto.getType().equals(1)) {
             ElderVo elderVo = elderService.selectByPrimaryKey(dto.getElderId());
+            // 修改点：老人信息不存在时直接拦截，避免后续 NPE
+            if (elderVo == null) {
+                throw new BaseException("老人信息不存在");
+            }
             if (elderVo.getStatus() == 3) {
                 throw new BaseException("退住中，不可预约");
             }
