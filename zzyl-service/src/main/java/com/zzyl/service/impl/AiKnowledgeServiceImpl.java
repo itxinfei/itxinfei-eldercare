@@ -8,6 +8,7 @@ import com.zzyl.dto.AiKnowledgeDto;
 import com.zzyl.entity.AiKnowledge;
 import com.zzyl.mapper.AiKnowledgeMapper;
 import com.zzyl.service.AiKnowledgeService;
+import com.zzyl.utils.DefaultValueUtil;
 import com.zzyl.vo.AiKnowledgeVo;
 import org.springframework.stereotype.Service;
 
@@ -32,7 +33,7 @@ public class AiKnowledgeServiceImpl implements AiKnowledgeService {
     @Override
     public void insert(AiKnowledgeDto aiKnowledgeDto) {
         AiKnowledge aiKnowledge = BeanUtil.toBean(aiKnowledgeDto, AiKnowledge.class);
-        aiKnowledge.setStatus(defaultStatus(aiKnowledge.getStatus()));
+        aiKnowledge.setStatus(DefaultValueUtil.defaultStatus(aiKnowledge.getStatus()));
         aiKnowledgeMapper.insert(aiKnowledge);
     }
 
@@ -53,15 +54,5 @@ public class AiKnowledgeServiceImpl implements AiKnowledgeService {
     public AiKnowledgeVo detail(Long id) {
         AiKnowledge aiKnowledge = aiKnowledgeMapper.selectById(id);
         return BeanUtil.toBean(aiKnowledge, AiKnowledgeVo.class);
-    }
-
-    /**
-     * 状态默认值：新增时未传则启用。
-     *
-     * @param status 传入状态
-     * @return 默认 1（启用）
-     */
-    private Integer defaultStatus(Integer status) {
-        return status == null ? 1 : status;
     }
 }

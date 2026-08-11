@@ -122,13 +122,4 @@ public class SnowflakeIdWorker {
     }
 
     //==============================Test=============================================
-    /** 测试 */
-    public static void main(String[] args) throws InterruptedException {
-        SnowflakeIdWorker idWorker = new SnowflakeIdWorker(1, 1);
-        for (int i = 0; i < 1000; i++) {
-            long id = idWorker.nextId();
-            Thread.sleep(1);
-            System.out.println(id);
-        }
-    }
 }

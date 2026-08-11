@@ -20,6 +20,7 @@ import com.zzyl.service.ActFlowCommService;
 import com.zzyl.service.LeaveService;
 import com.zzyl.utils.CodeUtil;
 import com.zzyl.utils.ObjectUtil;
+import com.zzyl.utils.RecoreVoBuilder;
 import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.LeaveVo;
 import com.zzyl.vo.RecoreVo;
@@ -176,19 +177,8 @@ public class LeaveServiceImpl implements LeaveService {
      */
     private RecoreVo getRecoreVo(Leave leave, User user, Integer status, String option,
                                  String step, String nextStep, Long nextAssignee, Integer handleType) {
-        RecoreVo recoreVo = new RecoreVo();
-        recoreVo.setId(leave.getId());
-        recoreVo.setType(PendingTasksConstant.TASK_TYPE_LEAVE);
-        recoreVo.setFlowStatus(leave.getFlowStatus());
-        recoreVo.setStatus(status);
-        recoreVo.setOption(option);
-        recoreVo.setNextStep(nextStep);
-        recoreVo.setNextAssignee(nextAssignee);
-        recoreVo.setUserId(user.getId());
-        recoreVo.setRealName(user.getRealName());
-        recoreVo.setHandleType(handleType);
-        recoreVo.setStep(step);
-        return recoreVo;
+        return RecoreVoBuilder.buildRecoreVo(leave.getId(), PendingTasksConstant.TASK_TYPE_LEAVE,
+                leave.getFlowStatus(), user, status, option, step, nextStep, nextAssignee, handleType);
     }
 
     /**

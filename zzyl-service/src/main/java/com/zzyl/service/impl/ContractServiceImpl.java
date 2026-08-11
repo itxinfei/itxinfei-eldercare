@@ -20,6 +20,7 @@ import com.zzyl.mapper.BedMapper;
 import com.zzyl.mapper.CheckInMapper;
 import com.zzyl.mapper.ContractMapper;
 import com.zzyl.service.*;
+import com.zzyl.utils.RecoreVoBuilder;
 import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.ContractVo;
 import com.zzyl.vo.RecoreVo;
@@ -208,20 +209,9 @@ public class ContractServiceImpl implements ContractService {
      * @param nextAssignee  下一个审核人
      * @return
      */
-    private RecoreVo getRecoreVo(CheckIn checkIn,User user,Integer status,String option,String step,String nextStep,Long nextAssignee,Integer handleType){
-        RecoreVo recoreVo = new RecoreVo();
-        recoreVo.setId(checkIn.getId());
-        recoreVo.setType(AccraditationRecordConstant.RECORD_TYPE_CHECK_IN);
-        recoreVo.setFlowStatus(checkIn.getFlowStatus());
-        recoreVo.setStatus(status);
-        recoreVo.setOption(option);
-        recoreVo.setNextStep(nextStep);
-        recoreVo.setNextAssignee(nextAssignee);
-        recoreVo.setUserId(user.getId());
-        recoreVo.setRealName(user.getRealName());
-        recoreVo.setHandleType(handleType);
-        recoreVo.setStep(step);
-        return recoreVo;
+    private RecoreVo getRecoreVo(CheckIn checkIn, User user, Integer status, String option, String step, String nextStep, Long nextAssignee, Integer handleType) {
+        return RecoreVoBuilder.buildRecoreVo(checkIn.getId(), AccraditationRecordConstant.RECORD_TYPE_CHECK_IN,
+                checkIn.getFlowStatus(), user, status, option, step, nextStep, nextAssignee, handleType);
     }
 
     /**

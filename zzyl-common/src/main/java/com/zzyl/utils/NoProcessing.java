@@ -29,13 +29,6 @@ public class NoProcessing {
         return input;
     }
 
-    public static void main(String[] args) {
-//        String input = "100001001001000";
-        String input = "100000000000000";
-        String processedString = createNo(input,false);
-        System.out.println(processedString);
-    }
-
     /***
      *  生产层级编号
      * @param input 输入编号

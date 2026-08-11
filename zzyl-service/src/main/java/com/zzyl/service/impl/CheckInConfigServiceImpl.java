@@ -19,6 +19,7 @@ import com.zzyl.service.BedService;
 import com.zzyl.service.CheckInConfigService;
 import com.zzyl.utils.CodeUtil;
 import com.zzyl.utils.ObjectUtil;
+import com.zzyl.utils.RecoreVoBuilder;
 import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.BedVo;
 import com.zzyl.vo.RecoreVo;
@@ -155,20 +156,9 @@ public class CheckInConfigServiceImpl implements CheckInConfigService {
      * @param nextAssignee  下一个审核人
      * @return
      */
-    private RecoreVo getRecoreVo(CheckIn checkIn,User user,Integer status,String option,String step,String nextStep,Long nextAssignee,Integer handleType){
-        RecoreVo recoreVo = new RecoreVo();
-        recoreVo.setId(checkIn.getId());
-        recoreVo.setType(AccraditationRecordConstant.RECORD_TYPE_CHECK_IN);
-        recoreVo.setFlowStatus(checkIn.getFlowStatus());
-        recoreVo.setStatus(status);
-        recoreVo.setOption(option);
-        recoreVo.setNextStep(nextStep);
-        recoreVo.setNextAssignee(nextAssignee);
-        recoreVo.setUserId(user.getId());
-        recoreVo.setRealName(user.getRealName());
-        recoreVo.setHandleType(handleType);
-        recoreVo.setStep(step);
-        return recoreVo;
+    private RecoreVo getRecoreVo(CheckIn checkIn, User user, Integer status, String option, String step, String nextStep, Long nextAssignee, Integer handleType) {
+        return RecoreVoBuilder.buildRecoreVo(checkIn.getId(), AccraditationRecordConstant.RECORD_TYPE_CHECK_IN,
+                checkIn.getFlowStatus(), user, status, option, step, nextStep, nextAssignee, handleType);
     }
 
     /**

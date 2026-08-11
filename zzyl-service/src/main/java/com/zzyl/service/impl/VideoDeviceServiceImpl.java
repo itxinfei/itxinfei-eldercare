@@ -8,6 +8,7 @@ import com.zzyl.dto.VideoDeviceDto;
 import com.zzyl.entity.VideoDevice;
 import com.zzyl.mapper.VideoDeviceMapper;
 import com.zzyl.service.VideoDeviceService;
+import com.zzyl.utils.DefaultValueUtil;
 import com.zzyl.vo.VideoDeviceVo;
 import org.springframework.stereotype.Service;
 
@@ -32,8 +33,8 @@ public class VideoDeviceServiceImpl implements VideoDeviceService {
     @Override
     public void insert(VideoDeviceDto videoDeviceDto) {
         VideoDevice videoDevice = BeanUtil.toBean(videoDeviceDto, VideoDevice.class);
-        videoDevice.setStatus(defaultStatus(videoDevice.getStatus()));
-        videoDevice.setOnlineStatus(defaultOnlineStatus(videoDevice.getOnlineStatus()));
+        videoDevice.setStatus(DefaultValueUtil.defaultStatus(videoDevice.getStatus()));
+        videoDevice.setOnlineStatus(DefaultValueUtil.defaultOnlineStatus(videoDevice.getOnlineStatus()));
         videoDeviceMapper.insert(videoDevice);
     }
 
@@ -54,25 +55,5 @@ public class VideoDeviceServiceImpl implements VideoDeviceService {
     public VideoDeviceVo detail(Long id) {
         VideoDevice videoDevice = videoDeviceMapper.selectById(id);
         return BeanUtil.toBean(videoDevice, VideoDeviceVo.class);
-    }
-
-    /**
-     * 启用状态默认值：新增时未传则启用。
-     *
-     * @param status 传入状态
-     * @return 默认 1（启用）
-     */
-    private Integer defaultStatus(Integer status) {
-        return status == null ? 1 : status;
-    }
-
-    /**
-     * 在线状态默认值：新增时未传则离线。
-     *
-     * @param onlineStatus 传入在线状态
-     * @return 默认 0（离线）
-     */
-    private Integer defaultOnlineStatus(Integer onlineStatus) {
-        return onlineStatus == null ? 0 : onlineStatus;
     }
 }

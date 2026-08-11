@@ -23,6 +23,7 @@ import com.zzyl.service.*;
 import com.zzyl.utils.BillAmountCalc;
 import com.zzyl.utils.CodeUtil;
 import com.zzyl.utils.ObjectUtil;
+import com.zzyl.utils.RecoreVoBuilder;
 import com.zzyl.utils.StringUtils;
 import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.BalanceVo;
@@ -227,20 +228,9 @@ public class RetreatServiceImpl implements RetreatService {
      * @param nextAssignee  下一个审核人
      * @return
      */
-    private RecoreVo getRecoreVo(Retreat retreat, User user, Integer status, String option, String step, String nextStep, Long nextAssignee,Integer handleType){
-        RecoreVo recoreVo = new RecoreVo();
-        recoreVo.setId(retreat.getId());
-        recoreVo.setType(AccraditationRecordConstant.RECORD_TYPE_RETREAT);
-        recoreVo.setFlowStatus(retreat.getFlowStatus());
-        recoreVo.setStatus(status);
-        recoreVo.setOption(option);
-        recoreVo.setNextStep(nextStep);
-        recoreVo.setNextAssignee(nextAssignee);
-        recoreVo.setUserId(user.getId());
-        recoreVo.setRealName(user.getRealName());
-        recoreVo.setHandleType(handleType);
-        recoreVo.setStep(step);
-        return recoreVo;
+    private RecoreVo getRecoreVo(Retreat retreat, User user, Integer status, String option, String step, String nextStep, Long nextAssignee, Integer handleType) {
+        return RecoreVoBuilder.buildRecoreVo(retreat.getId(), AccraditationRecordConstant.RECORD_TYPE_RETREAT,
+                retreat.getFlowStatus(), user, status, option, step, nextStep, nextAssignee, handleType);
     }
 
 
