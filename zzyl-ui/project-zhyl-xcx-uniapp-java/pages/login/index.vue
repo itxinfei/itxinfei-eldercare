@@ -95,12 +95,12 @@
 										// store.commit('user/setToken', res.token);
 										//登录成功后跳转到首页
 										// uni.navigateBack()
-										
-										if (router.value) {
-											uni.redirectTo({
-												url: '/' + router.value
-											});
-										}
+
+										// 修改点：router 为空时默认跳首页，避免直接进入登录页的用户登录成功后停留在登录页
+										const targetUrl = router.value ? '/' + router.value : '/pages/index/index'
+										uni.redirectTo({
+										 url: targetUrl
+										});
 
 
 									}
