@@ -21,6 +21,8 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -149,7 +151,9 @@ public class RoomServiceImpl implements RoomService {
         // 修改点：P1-10 N+1 优化——原实现在每个设备上逐个 opsForHash().get()（房间×床位×设备 = 数百次 Redis 往返）。
         // 先收集本楼层全部设备 ID，用 multiGet 一次性批量拉取，再按 deviceId 回填，将 N 次往返降为 1 次。
         // 注意：DeviceVo.deviceId 为 String（IoT 设备 ID），Hash field 与之对应。
-        List<String> allDeviceIds = new ArrayList<>();
+        // HashOperations.multiGet 的 HK 泛型由调用侧推断，RedisTemplate.opsForHash() 无显式类型时退化为 Object，
+        // 故此处用 List<Object>/Map<Object, ...> 以匹配 multiGet(Collection<Object>) 签名。
+        List<Object> allDeviceIds = new ArrayList<>();
         roomVos.forEach(roomVo -> {
             if (CollUtil.isNotEmpty(roomVo.getDeviceVos())) {
                 roomVo.getDeviceVos().forEach(d -> allDeviceIds.add(d.getDeviceId()));
@@ -166,7 +170,7 @@ public class RoomServiceImpl implements RoomService {
         List<Object> lastDataList = CollUtil.isEmpty(allDeviceIds)
                 ? Collections.emptyList()
                 : redisTemplate.opsForHash().multiGet(Constants.DEVICE_LASTDATA_CACHE_KEY, allDeviceIds);
-        Map<String, List<DeviceDataVo>> lastDataMap = new HashMap<>();
+        Map<Object, List<DeviceDataVo>> lastDataMap = new HashMap<>();
         for (int i = 0; i < allDeviceIds.size(); i++) {
             Object json = lastDataList.get(i);
             if (json != null && StringUtils.isNotEmpty(String.valueOf(json))) {
