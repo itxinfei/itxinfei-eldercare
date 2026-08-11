@@ -103,8 +103,8 @@ const getNewData = async (type) => {
 
         const items = data.records == null ? [] : data.records;
         moreStatus.value = items.length < 10 ? 'no-more' : 'more';
-        // 从第一页请求 清空之前的数据
-        params.page == 1 ? (itemData.value = undefined) : null;
+        // 从第一页请求 清空之前的数据（修改点：params 为 reactive 对象，应比较 pageNum 而非不存在的 page 字段）
+        params.pageNum === 1 ? (itemData.value = undefined) : null;
         // 下拉数据合并
         itemData.value = itemData.value ? [...itemData.value, ...items] : items;
         // 如果 当前页面的数据已经全部数据了 那么停止拿数据
@@ -129,7 +129,8 @@ const getNewData = async (type) => {
 };
 // 断网刷新
 const handleToRefresh = () => {
-  params.value.pageNum = 1;
+  // 修改点：params 为 reactive 对象，直接改属性，原 params.value.pageNum 为 undefined 导致断网刷新无效
+  params.pageNum = 1;
   getNewData();
 };
 // 上拉更多数据
@@ -152,7 +153,8 @@ const subUnbind = async () => {
       tostTip('解绑成功');
       setTimeout(() => {
         operate.value.popup.close();
-				params.page = 1
+        // 修改点：params 为 reactive 对象，应重置 pageNum（原写 params.page 为不存在字段，刷新后仍停留在旧页码）
+        params.pageNum = 1;
         getNewData();
         clearTimeout();
       }, 1000);

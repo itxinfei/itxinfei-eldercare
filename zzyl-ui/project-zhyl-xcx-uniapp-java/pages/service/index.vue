@@ -122,7 +122,7 @@
 	};
 	// 断网刷新
 	const handleToRefresh = () => {
-		params.value.pageNum = 1
+		params.pageNum = 1
 		getNewData()
 	}
 	// 上拉更多数据
