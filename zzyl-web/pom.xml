@@ -21,6 +21,11 @@
             <groupId>com.zzyl</groupId>
             <artifactId>zzyl-service</artifactId>
         </dependency>
+        <!-- 系统监控：OSHI 采集 CPU/内存/磁盘/JVM 指标（版本由根 pom dependencyManagement 管理） -->
+        <dependency>
+            <groupId>com.github.oshi</groupId>
+            <artifactId>oshi-core</artifactId>
+        </dependency>
     </dependencies>
     <build>
         <finalName>zzyl-web</finalName>
