@@ -1,7 +1,7 @@
 package com.zzyl.controller;
 
 import com.zzyl.base.ResponseResult;
-import com.zzyl.config.OSSAliyunFileStorageService;
+import com.zzyl.storage.StorageService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
@@ -30,7 +30,7 @@ import java.util.UUID;
 public class CommonController {
 
     @Autowired
-    private OSSAliyunFileStorageService fileStorageService;
+    private StorageService fileStorageService;
 
     /**
      * 允许上传的图片扩展名白名单（不含 svg：svg 在浏览器可直接执行脚本，存在存储型 XSS 风险）
@@ -86,7 +86,7 @@ public class CommonController {
         String filePath;
         // 修改点：store 可能抛出 IOException，显式捕获并返回错误，避免未处理异常导致 500
         try (InputStream storeStream = file.getInputStream()) {
-            filePath = fileStorageService.store(fileName, storeStream);
+            filePath = fileStorageService.upload(storeStream, fileName);
         } catch (IOException e) {
             log.error("文件存储失败, fileName={}", fileName, e);
             return ResponseResult.error("文件上传失败");

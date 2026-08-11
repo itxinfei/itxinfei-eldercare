@@ -1,11 +1,11 @@
 package com.zzyl.service.impl;
 
-import com.zzyl.config.OSSAliyunFileStorageService;
 import com.zzyl.dto.RoomTypeDto;
 import com.zzyl.entity.RoomType;
 import com.zzyl.mapper.RoomTypeMapper;
 import com.zzyl.service.RoomService;
 import com.zzyl.service.RoomTypeService;
+import com.zzyl.storage.StorageService;
 import com.zzyl.utils.ObjectUtil;
 import com.zzyl.vo.RoomTypeVo;
 import org.springframework.beans.BeanUtils;
@@ -28,7 +28,7 @@ public class RoomTypeServiceImpl implements RoomTypeService {
     private RoomService roomService;
 
     @Autowired
-    private OSSAliyunFileStorageService fileStorageService;
+    private StorageService fileStorageService;
 
     /**
      * 添加房间类型
