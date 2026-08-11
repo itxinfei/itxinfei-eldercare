@@ -335,7 +335,26 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）。
 3. 超大 Service 拆分已全部完成（Bill/Retreat/CheckIn 三大主流程 Service 均拆离）；OrderServiceImpl（377 行）/NursingTaskServiceImpl（434 行）规模可控，无需再拆。
 
-### 9.20 关键命令备忘（构建基线）
+### 9.21 第十一轮会话记录（2026-08-11：质量收口，已提交待 push）
+
+> 本轮（65 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 65 | 质量收口：Reservation/Visit convertToVO 重复样板归 BeanConv.toBean/toBeanList；enterQuit/synergy 历史页面清理多余 `const res: any`（25 处 TS 自动推断），对 API 返回类型标注缺失的响应桥接点保留显式 any（避免 TS2339） | 422713ed |
+| — | 审查文档 REVIEW_ROUND54（质量收口专项）+ 汇总更新 | 59d41857 |
+
+**本轮审查结论（第十一轮）**：
+- 护理任务分页 N+1：`selectByParams` 已是单条 LEFT JOIN（elder/member/project/bed/nursing_elder 全 JOIN），`getTasksByPage` 经 PageHelper 一次查询 + `PageResponse.of` 纯内存转换，**无 N+1**，前序批次已修复，无需改动
+- convertToVO 样板：Reservation/Visit 纯 BeanUtil 样板已收口至 `BeanConv`（RoomType 版含统计逻辑保留）
+- 历史页面 TS 债：`const res: any = await` 中可推断的 25 处已收口；API 返回类型标注缺失的响应桥接点（res.data/res.code）保留显式 any 并注释说明
+
+**下次会话剩余待办**：
+1. push `59d41857`（65 批 + 文档，用户确认后 push）。
+2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）——用户已明确跳过此项。
+3. 可继续方向（非安全）：前端 dashboard MiddleChart 演示数据接真实接口、uniapp 页面体验优化、性能压测与慢查询治理（非强制）。
+
+### 9.22 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
