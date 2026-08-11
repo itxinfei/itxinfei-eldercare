@@ -3,7 +3,7 @@
 > 审查时间：2026-08-11
 > 审查范围：`D:\MyCode\zzyl`（zzyl-common / zzyl-framework / zzyl-security / zzyl-pay / zzyl-service / zzyl-web / zzyl-ui / zzyl-uniapp）
 > 审查方式：main agent 直接读取代码 + Grep 批量扫描 + 子 agent 辅助（部分因 API 参数错误失败）
-> 审查轮次：19 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议）
+> 审查轮次：23 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理）
 
 ---
 
@@ -24,20 +24,17 @@
 
 ## 二、发现项汇总（按严重级别）
 
-### P1（高优先级，3 项）
+### P1（高优先级，5 项）
 
 | # | 问题 | 文件 | 风险 | 建议 |
 |---|---|---|---|---|
 | 1 | smartBed WebSocket 组件销毁时未关闭 | `smartBed/index.vue:54` | 连接泄漏、内存泄漏、Vue 响应式更新已销毁组件 | `onUnmounted` 中调用 `socket.value.close()` |
 | 2 | request 重试逻辑失效（`return response` 直接返回错误） | `request/index.ts:193` | 网络波动时请求直接失败，无重试 | 恢复 `backoff.then(...)` 或移除 retry 配置 |
 | 3 | JWT 密钥长度/格式待部署验证（当前是 BCrypt 哈希） | `application.yml:91` | 部署时可能触发 `WeakKeyException` | 运行 `JwtUtilTest` 验证，确保 ≥ 32 字节 |
+| 4 | MonitorController 无认证，暴露服务器/JVM/Redis 信息 | `MonitorController.java` | 服务器架构、Redis 部署信息泄露，被用于漏洞扫描 | IP 白名单或 Spring Security 保护 |
+| 5 | GlobalExceptionHandler 返回完整堆栈 | `GlobalExceptionHandler.java:128` | 暴露内部类名/方法名/SQL/路径 | 仅记录日志，返回通用错误信息 |
 
 ### P2（中优先级，54 项）
-
-| # | 问题 | 文件 | 建议 |
-|---|---|---|---|
-| 1 | AI 助手 UI 仍显示"mock"模式 | `ai/assistant/index.vue:75` | 动态显示实际来源或移除 mock 标识 |
-| 2 | uniapp `wx.login` 应改为 `uni.login` | `login/index.vue:75` | 改为 `uni.login({ provider: 'weixin', ... })` |
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -116,6 +113,16 @@
 | 4 | 无限流机制 | 需引入 Redis + Lua 或 Sentinel |
 | 5 | 无 CORS 显式配置 | 需确认 Nginx 或增加 CorsFilter |
 | 6 | 通知系统最小化 | 仅 TradeJob 有通知调用 |
+| 7 | 无密钥管理服务 | 建议引入 KMS/Vault |
+| 8 | 无配置中心 | 当前使用本地 YAML，后期可引入 Nacos/Apollo |
+| 9 | 无性能基准测试 | 建议引入 JMeter/Gatling |
+| 10 | 无 APM 监控 | 建议引入 SkyWalking/Pinpoint |
+| 11 | 无 JaCoCo 覆盖率配置 | 建议添加覆盖率报告 |
+| 12 | 无 H2 内存数据库配置 | Mapper 层测试需要 |
+| 13 | 无 Spring Boot Actuator | 缺少标准化健康检查与指标端点 |
+| 14 | 无 ELK 日志收集 | 日志分散在本地，无法集中检索 |
+| 15 | 无前端错误监控 | 建议引入 Sentry/ARMS |
+| 16 | 无告警通知渠道 | 无邮件/短信/钉钉/企业微信告警 |
 
 ---
 
@@ -220,6 +227,9 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 ### 立即处理（部署前必须）
 1. **JWT 密钥验证**：运行 `JwtUtilTest`，确认密钥长度 ≥ 32 字节
 2. **smartBed WebSocket 修复**：避免生产环境连接泄漏
+3. **MonitorController 认证加固**：防止服务器信息泄露（🆕）
+4. **GlobalExceptionHandler 堆栈泄露修复**：防止内部实现泄露（🆕）
+5. **SQL 日志生产环境关闭**：防止性能下降和敏感数据泄露（🆕）
 
 ### 短期（1-2 周）
 3. request 重试逻辑修复
@@ -231,57 +241,67 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 9. **错误处理模式统一**（try/catch + 兜底文案）
 10. **MonitorController redisTemplate.keys() → SCAN**（生产性能）
 11. **CheckInController 补 @Valid`**（核心入口校验）
-12. **GlobalExceptionHandler 堆栈泄露修复**（安全）
-13. **HTTP 状态码一致性修复**（FileNotFound/DuplicateKey）
-14. **前端事件监听器泄漏修复**（scroll 未移除）
+12. **HTTP 状态码一致性修复**（FileNotFound/DuplicateKey）
+13. **前端事件监听器泄漏修复**（scroll 未移除）
+14. **引入 Spring Boot Actuator**（标准化健康检查）（🆕）
+15. **定时任务失败告警**（🆕）
+16. **WebSocket 心跳与连接数限制**（🆕）
+17. **Druid 监控配置**（🆕）
 
 ### 中期（1-2 月）
-15. Dashboard 假数据治理（后端聚合接口）
-16. 后端重复代码抽取（getRecoreVo / defaultStatus / convertToVO）
-17. Service 层单元测试补充
-18. 密钥外置（环境变量注入）
-19. fastjson 升级/替换评估
-20. **前端组件重复治理**（TableList/SearchFormBox）
-21. **前端测试脚本补充**（Vitest）
-22. **WebSocketServer 异步广播 + 超时控制**
-23. **permission.ts 死代码清理**
-24. **前端 composables 抽取**（useTableList 等）
-25. **RoomServiceImpl Redis N+1 查询优化**（Pipeline 批量查询）
-26. **老人状态魔法数字治理**（抽取 ElderStatus 枚举）
-27. **请假时间冲突检测**（业务规则完整性）
-28. **事务注解统一**（rollbackFor = Exception.class）
-29. **cancelOrder 补偿机制**（外部调用失败补偿）
-30. **OssStorageServiceImpl setBucketAcl 优化**（启动时设置一次）
-31. **BigDecimal 弃用 API 替换**（RoundingMode.HALF_UP）
-32. **new BigDecimal(0) 替换为 BigDecimal.ZERO**
-33. **枚举设计风格统一**（code 字段 + LOOKUP map）
-34. **前端 API 参数编码修复**（orderCancel/checkin/appointment 等）
-35. **定时任务框架统一**（@Scheduled → @XxlJob）
-36. **前端组件重复治理**（SearchFormBox/TableList/DialogFrom）
-37. **错误处理模式统一**（try/catch + 兜底文案）
-38. **try/finally 添加 catch 块**（错误提示）
-39. **表单校验补充**（必填项校验）
-40. **dish_ids 关联表拆分**（违反 1NF）
-41. **elder_name 冗余清理**（关联查询）
-42. **设备数据 Hash TTL**（内存管理）
-43. **前端字典结构统一**（id/value vs label/value）
-44. **SQL 日志生产环境关闭**（性能 + 安全）
-45. **BillServiceImpl 拆分**（1202行 → 6个 Service）
-46. **RetreatServiceImpl 拆分**（997行 → 3个 Service）
-47. **BillAmountCalc 完善**（抽取所有金额计算逻辑）
+18. Dashboard 假数据治理（后端聚合接口）
+19. 后端重复代码抽取（getRecoreVo / defaultStatus / convertToVO）
+20. Service 层单元测试补充
+21. 密钥外置（环境变量注入）
+22. fastjson 升级/替换评估
+23. **前端组件重复治理**（TableList/SearchFormBox）
+24. **前端测试脚本补充**（Vitest）
+25. **WebSocketServer 异步广播 + 超时控制**
+26. **permission.ts 死代码清理**
+27. **前端 composables 抽取**（useTableList 等）
+28. **RoomServiceImpl Redis N+1 查询优化**（Pipeline 批量查询）
+29. **老人状态魔法数字治理**（抽取 ElderStatus 枚举）
+30. **请假时间冲突检测**（业务规则完整性）
+31. **事务注解统一**（rollbackFor = Exception.class）
+32. **cancelOrder 补偿机制**（外部调用失败补偿）
+33. **OssStorageServiceImpl setBucketAcl 优化**（启动时设置一次）
+34. **BigDecimal 弃用 API 替换**（RoundingMode.HALF_UP）
+35. **new BigDecimal(0) 替换为 BigDecimal.ZERO**
+36. **枚举设计风格统一**（code 字段 + LOOKUP map）
+37. **前端 API 参数编码修复**（orderCancel/checkin/appointment 等）
+38. **定时任务框架统一**（@Scheduled → @XxlJob）
+39. **前端组件重复治理**（SearchFormBox/TableList/DialogFrom）
+40. **错误处理模式统一**（try/catch + 兜底文案）
+41. **try/finally 添加 catch 块**（错误提示）
+42. **表单校验补充**（必填项校验）
+43. **dish_ids 关联表拆分**（违反 1NF）
+44. **elder_name 冗余清理**（关联查询）
+45. **设备数据 Hash TTL**（内存管理）
+46. **前端字典结构统一**（id/value vs label/value）
+47. **SQL 日志生产环境关闭**（性能 + 安全）
+48. **BillServiceImpl 拆分**（1202行 → 6个 Service）
+49. **RetreatServiceImpl 拆分**（997行 → 3个 Service）
+50. **BillAmountCalc 完善**（抽取所有金额计算逻辑）
+51. **ELK 日志收集**（🆕）
+52. **Prometheus + Grafana 监控**（🆕）
+53. **日志脱敏**（🆕）
+54. **异步日志**（🆕）
 
 ### 长期
-48. Controller 层接口测试
-49. `@PreAuthorize` 声明式安全纵深防御
-50. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
-51. BillServiceImpl.prepaidAmountToArrearage 大方法重构
-52. **switchBar 组件合并**
-53. **前端依赖升级**（TDesign/TypeScript/Vite）
-54. **导出导入功能实现**
-55. **限流机制引入**
-56. **CORS 显式配置**
-57. **统一日志风格**（全部使用 SLF4J 参数化）
-58. **统一异常处理**（考虑全局异常枚举）
+55. Controller 层接口测试
+56. `@PreAuthorize` 声明式安全纵深防御
+57. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
+58. BillServiceImpl.prepaidAmountToArrearage 大方法重构
+59. **switchBar 组件合并**
+60. **前端依赖升级**（TDesign/TypeScript/Vite）
+61. **导出导入功能实现**
+62. **限流机制引入**
+63. **CORS 显式配置**
+64. **统一日志风格**（全部使用 SLF4J 参数化）
+65. **统一异常处理**（考虑全局异常枚举）
+66. **SkyWalking 链路追踪**（🆕）
+67. **Sentry 前端监控**（🆕）
+68. **Alertmanager 告警通知**（🆕）
 
 ---
 
@@ -308,7 +328,11 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND17.md` | 第十七轮（uniapp小程序端深度 + Vuex Store设计 + 请求拦截器 + 健康数据模块 + 工具函数规范） | 待提交 |
 | `docs/REVIEW_ROUND18.md` | 第十八轮（Activiti工作流引擎 + 护理任务模块 + 设备数据消费 + IoT集成） | 待提交 |
 | `docs/REVIEW_ROUND19.md` | 第十九轮（代码复杂度与可维护性分析 + 退住流程深度 + 账单服务重构建议） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第19轮） | 待提交 |
+| `docs/REVIEW_ROUND20.md` | 第二十轮（配置中心与密钥治理 + 部署安全 + 前端构建优化 + 数据库连接池 + 日志配置） | 待提交 |
+| `docs/REVIEW_ROUND21.md` | 第二十一轮（性能优化与查询效率 + SQL索引分析 + N+1查询 + 缓存策略 + 前端懒加载） | 待提交 |
+| `docs/REVIEW_ROUND22.md` | 第二十二轮（测试覆盖率与质量保障 + 单元测试 + 集成测试 + Mock策略 + 测试最佳实践） | 待提交 |
+| `docs/REVIEW_ROUND23.md` | 第二十三轮（监控告警与可观测性体系 + 日志治理 + 定时任务监控 + WebSocket健康 + 前端错误处理） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第23轮） | 待提交 |
 
 ---
 
@@ -326,35 +350,47 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **前端质量** | ⭐⭐⭐⭐⭐ | TDesign 规范使用，组件复用良好 |
 | **架构设计** | ⭐⭐⭐⭐ | 分层清晰，模块职责明确，部分 Service 过大 |
 | **可维护性** | ⭐⭐⭐⭐ | 注释质量优秀，修改点标记清晰，空值防御完善 |
+| **配置管理** | ⭐⭐⭐⭐⭐ | 环境变量化完善，Properties 类规范 |
+| **部署安全** | ⭐⭐⭐ | 需加固 Docker/Nginx，补充连接池配置 |
+| **性能优化** | ⭐⭐⭐ | N+1 查询待优化，索引待补充，缓存策略待完善 |
+| **测试覆盖** | ⭐⭐ | 工具类覆盖高，Service/Controller/Mapper 缺失 |
+| **监控告警** | ⭐⭐ | 有自定义 MonitorController，但无 Actuator/Prometheus/ELK/告警 |
 
 ### 关键数据
 
-- **审查轮次**：19 轮
+- **审查轮次**：23 轮
+- **覆盖配置项**：20+ 个环境变量
+- **覆盖 Properties 类**：7 个
+- **覆盖 SQL 脚本**：7 个
+- **覆盖 XML Mapper**：41 个
+- **覆盖索引建议**：9 个
+- **覆盖测试文件**：19 个
 - **覆盖 Service**：18+ 个
 - **覆盖 Controller**：38 个（含 8 个 C 端控制器）
 - **覆盖前端页面**：17+ 个管理端 + 15+ 个uniapp页面
 - **覆盖 uniapp 页面**：9 个主包 + 13 个子包
 - **覆盖 XML Mapper**：34 个
-- **覆盖定时任务**：7 个
+- **覆盖定时任务**：6 个
 - **覆盖 SQL 脚本**：11 个
 - **覆盖 Activiti 工作流**：1 个核心服务
 - **覆盖 AMQP 消费**：1 个消费者
-- **发现 P1 问题**：3 项
-- **发现 P2 问题**：54 项
+- **覆盖 WebSocket 服务**：1 个
+- **发现 P1 问题**：5 项（新增：MonitorController 无认证、GlobalExceptionHandler 堆栈泄露）
+- **发现 P2 问题**：66 项（新增 12 项监控告警相关）
 - **发现 Bug**：1 项
-- **架构建议**：4 项（BillServiceImpl/RetreatServiceImpl 拆分、大方法重构）
+- **架构建议**：16 项（新增：Actuator/Prometheus/Grafana/ELK/SkyWalking/Sentry/Alertmanager 引入）
 - **已修复验证**：8 项
-- **产出文档**：20 份（含第19轮）
+- **产出文档**：24 份（含第23轮）
 
 ### 核心建议
 
-1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket
-2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login
-3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置
-4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分
+1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket、修改 MySQL/Redis 密码、关闭 Swagger/SQL 日志、配置 HTTPS、**MonitorController 添加认证**、**GlobalExceptionHandler 关闭堆栈返回**
+2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**
+3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**
+4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分、**SkyWalking 链路追踪**、**Sentry 前端监控**、**Alertmanager 告警通知**
 
 ---
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_第十九轮审查完成时间：2026-08-11_
+_第二十三轮审查完成时间：2026-08-11_
