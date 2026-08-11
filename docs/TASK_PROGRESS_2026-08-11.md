@@ -187,16 +187,34 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 ### 9.4 下次会话待办（直接继续）
 
-1. **push**：`6956775a`（第五十三/五十四批，用户确认后 push gitee）。
+1. **push**：`6956775a`（第五十三/五十四批，用户确认后 push gitee）。**已 push（2026-08-11 第二轮）**。
 2. **遗留 P2 治理**：
-   - 前端：request/index.ts transformRequestHook 死代码（Axios.ts 从未调用）；EaseRequest.vue 裸 axios；dashboard MiddleChart/notification 假数据；enterQuit/synergy 历史 TS 债；smartBed WebSocket 未 close；scroll 监听未移除。
-   - uniapp：pages.json 组件误注册为页面（Foot/uni-phone）；interceptor.js 死代码；`wx.login`→`uni.login`；manifest 地图 key 入库需移环境变量。
-   - 后端：getRecoreVo 重复 5 处、convertToVO 重复 2 处、defaultStatus 重复；NoProcessing/SnowflakeIdWorker main() 调试输出；BillServiceImpl.prepaidAmountToArrearage 大方法重构。
+   - 前端：request/index.ts transformRequestHook 死代码（Axios.ts 从未调用）；EaseRequest.vue 裸 axios；dashboard MiddleChart/notification 假数据；enterQuit/synergy 历史 TS 债；smartBed WebSocket 未 close；scroll 监听未移除。**已全部完成（第五十六批 `afd86e71`）**——transformRequestHook 生效、retry 恢复、EaseRequest 仅 DEV、notification 清空、WS/scroll 泄漏修复；MiddleChart 因无真实接口保留。
+   - uniapp：pages.json 组件误注册为页面（Foot/uni-phone）；interceptor.js 死代码；`wx.login`→`uni.login`；manifest 地图 key 入库需移环境变量。**前 3 项已完成（第五十七批 `54db9139`）**；manifest 地图 key 移环境变量仍待办。
+   - 后端：getRecoreVo 重复 5 处、convertToVO 重复 2 处、defaultStatus 重复；NoProcessing/SnowflakeIdWorker main() 调试输出；BillServiceImpl.prepaidAmountToArrearage 大方法重构。**已全部完成（第五十五批 `9dd00f7e`）**——RecoreVoBuilder/DefaultValueUtil 抽取、main() 清理、大方法拆分；convertToVO 因返回类型不同保留（合理样板）。
 3. **联网后依赖升级**：先拉取 janino 3.1.10 与 fastjson 1.2.84 到本地仓库，再升 spring-boot 2.7.18 / fastjson 1.2.84（沿用"逐项升级+全量验证"流程）。
 4. **安全提醒**：本地 `zzyl-web/src/main/resources/application.yml` 存在明文密钥（OSS/JWT/微信），虽被 .gitignore 排除不入库，建议改用环境变量并轮换；JWT_SECRET_KEY 需 ≥32 字节（jjwt 0.11 hmacShaKeyFor 要求，否则 WeakKeyException）。
 5. **密钥长度核对**：jjwt 升级后 HS256 要求 secretKey ≥256bit，部署时确认 JWT_SECRET_KEY 长度。
 
-### 9.5 关键命令备忘（离线构建基线）
+### 9.6 第三轮会话记录（2026-08-11：P2 治理批落地，已提交待 push）
+
+> 本节追加：全项目审查修复（53/54 批）+ 依赖升级（54 批）已 push gitee（`b59b8ebc`）；
+> 本轮 P2 治理（55/56/57 批）与审查文档（ROUND16-19）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 55 | 后端 P2 治理：RecoreVoBuilder/DefaultValueUtil 抽取、main() 清理、prepaidAmountToArrearage 拆分 | 9dd00f7e |
+| 56 | 前端管理端 P2：transformRequestHook 生效 + retry 恢复 + EaseRequest 仅 DEV + notification 清空 + WS/scroll 泄漏 | afd86e71 |
+| 57 | uniapp P2：组件误注册移除 + interceptor 恢复 + uni.login 替换 | 54db9139 |
+| — | 审查文档 REVIEW_ROUND16-19 + 汇总更新 | 44e4b12f |
+
+**下次会话剩余待办**：
+1. push `44e4b12f`（55-57 批 + 文档，用户确认后 push）。
+2. uniapp manifest.json 地图 key（高德/腾讯）移环境变量（当前入库，虽非主密钥但建议收敛）。
+3. 联网后：janino 3.1.10 / fastjson 1.2.84 拉取 → spring-boot 2.7.18 / fastjson 1.2.84 升级。
+4. 本地 application.yml 明文密钥轮换 + JWT_SECRET_KEY 长度核对。
+
+### 9.7 关键命令备忘（离线构建基线）
 
 ```bash
 # 全量编译（务必含 clean + 全模块，避免旧 jar 假报错）
