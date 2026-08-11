@@ -166,7 +166,7 @@ const restPasswordHandle = (row) => {
   emit('handleRestPassword', row.id)
 }
 // 选中的行
-const selectedRowKeys = ref([1, 2])
+const selectedRowKeys = ref([])
 const rehandleSelectChange = (val: number[]) => {
   selectedRowKeys.value = val
 }

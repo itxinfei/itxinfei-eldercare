@@ -120,6 +120,9 @@ public class OrderServiceImpl implements OrderService {
 
         TradingVo tradingVo = new TradingVo();
         Member member = memberService.getById(userId);
+        if (member == null) {
+            throw new BaseException("会员信息不存在");
+        }
         tradingVo.setOpenId(member.getOpenId());
         tradingVo.setMemo("服务下单");
         tradingVo.setTradingAmount(order.getAmount());

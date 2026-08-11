@@ -95,7 +95,7 @@
             <t-form-item label="性别：" name="sex">
               <t-radio-group
                 v-model="formData.sex"
-                :default-value="formData.dataState"
+                :default-value="formData.sex"
               >
                 <t-radio :value="'0'">男士</t-radio>
                 <t-radio :value="'1'">女士</t-radio>
