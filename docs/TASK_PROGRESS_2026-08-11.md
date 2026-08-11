@@ -299,11 +299,27 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 **拆分说明**：BillServiceImpl 由 1200+ 行降至约 700 行；退住清算域（高内聚）抽至 `RetreatSettlementService`。委托调用保持事务边界（`@Transactional` 仍在 BillServiceImpl.retreatClearingBill 上，propagation 默认 REQUIRED 会并入新服务同一事务）。行为等价，验证全绿（全量 6 模块 BUILD SUCCESS + common 78/service 12 单测全绿 + vue-tsc 0 错误）。
 
 **下次会话剩余待办**：
-1. push `35ec8af2`（62 批 + 文档，用户确认后 push）。
+1. push `35ec8af2`（62 批 + 文档，用户确认后 push）。**已 push（第九轮会话，`e16339fa`）**。
 2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）。
-3. RetreatServiceImpl（997 行）拆分：可参照 BillServiceImpl 模式，将退住审批/状态流转域抽独立 Service（长期项）。
+3. RetreatServiceImpl（997 行）拆分：可参照 BillServiceImpl 模式，将退住审批/状态流转域抽独立 Service（长期项）。**已完成（第九轮会话，`c99ae6f2`）**。
 
-### 9.16 关键命令备忘（构建基线）
+### 9.17 第九轮会话记录（2026-08-11：RetreatServiceImpl 拆分离地，已提交待 push）
+
+> 本轮（63 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 63 | RetreatServiceImpl 拆分：退住审批/状态流转域（submitRetreat/auditReject/revocation/disapprove/cancel + CAS 推进/终态护栏辅助逻辑）独立 RetreatApprovalService（接口 + 实现），RetreatService 接口与调用点不变、RetreatServiceImpl 委托，删除 9 个已迁移私有方法 | c99ae6f2 |
+| — | 审查文档 REVIEW_ROUND32-50 + 汇总更新 | c4f930cc |
+
+**拆分说明**：RetreatServiceImpl 由 997 行降至约 518 行；退住审批域（多级状态流转 + CAS 并发闸门 + 终态护栏）抽至 `RetreatApprovalService`。委托调用保持事务边界（`@Transactional` 保留在 RetreatServiceImpl 委托方法上）。行为等价，验证全绿（全量 6 模块 BUILD SUCCESS + common 78/service 12 单测全绿 + vue-tsc 0 错误）。
+
+**下次会话剩余待办**：
+1. push `c4f930cc`（63 批 + 文档，用户确认后 push）。
+2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）。
+3. 超大 Service 拆分已全部完成（BillServiceImpl 1202→约700、RetreatServiceImpl 997→约518）；如后续继续治理可评估 OrderServiceImpl/CheckInServiceImpl 等（非强制）。
+
+### 9.18 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
