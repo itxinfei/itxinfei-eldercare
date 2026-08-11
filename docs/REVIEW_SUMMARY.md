@@ -3,7 +3,7 @@
 > 审查时间：2026-08-11
 > 审查范围：`D:\MyCode\zzyl`（zzyl-common / zzyl-framework / zzyl-security / zzyl-pay / zzyl-service / zzyl-web / zzyl-ui / zzyl-uniapp）
 > 审查方式：main agent 直接读取代码 + Grep 批量扫描 + 子 agent 辅助（部分因 API 参数错误失败）
-> 审查轮次：30 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理、接口幂等性与分布式事务/支付安全/并发控制/消息消费幂等/状态机一致性、安全渗透测试OWASP Top 10/注入攻击/认证失效/访问控制/敏感数据泄露/文件上传安全/API安全、缓存一致性与防护策略/缓存穿透击穿雪崩/Redis使用规范/N+1查询优化、数据字典与枚举治理/前后端枚举一致性/魔法数字审计/数据字典管理、API文档规范与Swagger注解完整性/前端表单验证规范/前后端校验一致性、前端路由守卫与权限控制/用户体验与交互设计/响应式适配/国际化支持、前端组件库一致性与设计系统/前端状态管理最佳实践/前端性能优化/前端类型安全）
+> 审查轮次：31 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理、接口幂等性与分布式事务/支付安全/并发控制/消息消费幂等/状态机一致性、安全渗透测试OWASP Top 10/注入攻击/认证失效/访问控制/敏感数据泄露/文件上传安全/API安全、缓存一致性与防护策略/缓存穿透击穿雪崩/Redis使用规范/N+1查询优化、数据字典与枚举治理/前后端枚举一致性/魔法数字审计/数据字典管理、API文档规范与Swagger注解完整性/前端表单验证规范/前后端校验一致性、前端路由守卫与权限控制/用户体验与交互设计/响应式适配/国际化支持、前端组件库一致性与设计系统/前端状态管理最佳实践/前端性能优化/前端类型安全、前端数据流与API调用模式/前端表单与表格设计模式/前端权限控制实现/前端错误处理机制）
 
 ---
 
@@ -41,7 +41,7 @@
 | 11 | 合同状态前后端枚举值完全不一致（后端4个，前端5个，含义全不同） | `ContractStatusEnum.java` / `constants/index.ts` | 状态展示错乱、按钮逻辑错误 | 对齐前后端枚举值 |
 | 12 | Jackson 序列化策略不一致（部分枚举返回 ordinal，部分返回 code，部分返回枚举名） | 全局枚举 | 前端 `===` 比较失败 | 统一添加 `@JsonValue` 标注 |
 
-### P2（中优先级，117 项）
+### P2（中优先级，125 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -54,7 +54,7 @@
 | 12 | `transformRequestHook` 中 500 返回 data 而非抛错 | `request/index.ts:48` | 改为抛错或统一错误结构 |
 | 13 | 老人插入逻辑可疑（同名时修改姓名+更新旧记录） | `ElderServiceImpl.java:53-67` | 身份证号应唯一，不应修改姓名 |
 | 14 | fastjson 仍在多处使用（已知 CVE 风险） | JwtAuthorizationManager / UserThreadLocal / WechatPayHandler / DeviceDataServiceImpl | 联网后升级至 fastjson 1.2.84 或替换为 jackson |
-| 15 | 前端 URL 参数未编码（20+ 处） | `order.ts` / `checkin.ts` / `leave.ts` / `serve.ts` / `appointment.ts` / `oldMan.ts` | 改用 `params` 对象或 `encodeURIComponent` |
+| 15 | 前端 URL 参数未编码（37 处，覆盖 10 个文件） | `order.ts` / `checkin.ts` / `leave.ts` / `serve.ts` / `appointment.ts` / `oldMan.ts` / `synergy.ts` / `liveIn.ts` / `intelligence.ts` / `permission.ts` | 改用 `params` 对象或 `encodeURIComponent` |
 | 16 | TableList/SearchFormBox 组件重复 15+ 份 | `src/pages/*/components/` | 抽取 useTableList composable 或统一配置 |
 | 17 | 错误处理模式不一致（3 种模式并存） | `order/order/index.vue` 等 | 统一为 try/catch + 兜底文案 |
 | 18 | switchBar 组件重复 3 份 | `src/components/switchBar/` | 合并为单一组件 + props 变体 |
@@ -157,6 +157,14 @@
 | 115 | 事件监听清理不完整（5+ 处） | 多个文件 | 内存泄漏 | 添加 removeEventListener |
 | 116 | TDesign 样式大量覆盖 | `czriComponents/index.less` | 升级风险 | 使用 CSS 变量 |
 | 117 | 原子化 CSS 类与 TDesign 功能重复 | `default.less:87-504` | 样式冗余 | 移除重复类 |
+| 118 | URL 参数未编码（37 处，覆盖 10 个文件） | `checkin.ts`/`serve.ts`/`leave.ts`/`synergy.ts`/`appointment.ts`/`liveIn.ts`/`intelligence.ts`/`oldMan.ts`/`order.ts`/`permission.ts` | URL 解析错误、XSS | 改用 `params` 对象或 `encodeURIComponent` |
+| 119 | API 函数参数类型缺失（`params` 无类型） | `api/order.ts`、`api/user.ts` 等 | 类型不安全 | 添加参数类型注解 |
+| 120 | 重试机制对 401/403 也会重试 | `utils/request/index.ts` | 无意义重试 | 添加状态码判断，401/403 不重试 |
+| 121 | PUT/PATCH 响应直接返回 res 而非 res.data | `utils/request/index.ts:25-27` | 调用方无法获取 data | 返回 res.data |
+| 122 | 并发 401 去重标志分散在两处 | `Axios.ts`、`index.ts` | 维护困难 | 合并为单一标志统一管理 |
+| 123 | localStorage 读取未缓存（每次请求都读取） | `utils/request/index.ts:128` | 性能损耗 | 从 Pinia Store 读取 token |
+| 124 | 按钮权限码硬编码在模板中 | 多个页面 | 维护困难 | 抽取为常量 `PERMISSIONS` |
+| 125 | 无错误边界组件（Vue ErrorBoundary） | 全局 | 组件渲染错误无法捕获、白屏 | 添加 ErrorBoundary 组件 |
 
 ### 安全专项发现（OWASP Top 10）
 
@@ -430,7 +438,8 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND28.md` | 第二十八轮（API文档规范与Swagger注解完整性 + 前端表单验证规范 + 前后端校验一致性） | 待提交 |
 | `docs/REVIEW_ROUND29.md` | 第二十九轮（前端路由守卫与权限控制 + 用户体验与交互设计 + 响应式适配 + 国际化支持） | 待提交 |
 | `docs/REVIEW_ROUND30.md` | 第三十轮（前端组件库一致性与设计系统 + 前端状态管理最佳实践 + 前端性能优化 + 前端类型安全） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第30轮） | 待提交 |
+| `docs/REVIEW_ROUND31.md` | 第三十一轮（前端数据流与API调用模式 + 前端表单与表格设计模式 + 前端权限控制实现 + 前端错误处理机制） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第31轮） | 待提交 |
 
 ---
 
@@ -445,7 +454,8 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **数据一致性** | ⭐⭐⭐⭐ | 事务边界基本完整，少数待补 |
 | **错误处理** | ⭐⭐⭐⭐ | 统一异常处理，日志完善 |
 | **测试覆盖** | ⭐⭐⭐ | 工具类有测试，Service/Controller 缺失 |
-| **前端质量** | ⭐⭐⭐⭐ | TDesign 规范使用，组件复用良好，但无 i18n/a11y、类型覆盖率低 |
+| **前端质量** | ⭐⭐⭐⭐ | TDesign 规范使用，组件复用良好，Axios 封装完善，但无 i18n/a11y、类型覆盖率低、URL 参数编码缺失 |
+| **API 架构** | ⭐⭐⭐⭐ | Axios 封装清晰、拦截器完善、重试与取消机制齐备，但 URL 参数编码、PUT/PATCH 响应、并发标志分散待修 |
 | **架构设计** | ⭐⭐⭐⭐ | 分层清晰，模块职责明确，部分 Service 过大 |
 | **可维护性** | ⭐⭐⭐⭐ | 注释质量优秀，修改点标记清晰，空值防御完善 |
 | **配置管理** | ⭐⭐⭐⭐⭐ | 环境变量化完善，Properties 类规范 |
@@ -461,7 +471,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 ### 关键数据
 
-- **审查轮次**：30 轮
+- **审查轮次**：31 轮
 - **覆盖配置项**：20+ 个环境变量
 - **覆盖 Properties 类**：7 个
 - **覆盖 SQL 脚本**：7 个
@@ -482,20 +492,22 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖 OWASP Top 10 安全维度**：10 个（新增）
 - **覆盖 IDOR 风险服务**：13 个（10 个无防护、3 个已修复）
 - **覆盖缓存使用场景**：10+ 个（新增）
+- **覆盖 API 函数**：272 个（19 个文件）
+- **覆盖 URL 参数编码问题**：37 处（10 个文件）
 - **发现 P1 问题**：10 项（新增 5 项：IDOR、Swagger、明文密钥、设备数据TTL、N+1查询）
-- **发现 P2 问题**：97 项（新增 11 项前端架构相关）
+- **发现 P2 问题**：125 项（新增 11 项前端数据流与架构相关）
 - **发现安全专项**：5 项（OWASP Top 10）
 - **发现缓存专项**：6 项（新增）
 - **发现 Bug**：1 项
 - **架构建议**：17 项（新增：本地消息表/Seata/Canal 引入）
 - **已修复验证**：8 项
-- **产出文档**：30 份（含第30轮）
+- **产出文档**：31 份（含第31轮）
 
 ### 核心建议
 
 1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket、修改 MySQL/Redis 密码、关闭 Swagger/SQL 日志、配置 HTTPS、**MonitorController 添加认证**、**GlobalExceptionHandler 关闭堆栈返回**、**取消订单补充事务**、**IDOR 防护补全**、**密钥外置**、**设备数据 Hash 添加 TTL**、**RoomServiceImpl N+1 修复**
-2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**、**设备数据消费幂等去重**、**护理任务唯一索引**、**响应体脱敏**、**fastjson 升级**、**频率限制启用**、**缓存穿透/击穿/雪崩防护**、**Redis 连接池配置**、**initRoutes 调用优化**、**路由权限校验补充**、**死代码清理**、**消息文案规范**、**标签页数量限制**、**主题切换媒体查询修复**、**userStore async 移除**、**事件监听泄漏清理**、**SearchForm/TableList 组件统一**、**DialogFrom/DialogForm 命名统一**
-3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**、**日志脱敏**、**异步日志**、**退款补偿任务**、**HTTP 安全头配置**、**操作日志审计**、**缓存预热机制**、**布隆过滤器**、**RedisTemplate 统一配置**、**前端骨架屏引入**、**响应式断点统一**、**国际化框架搭建**、**无障碍支持**、**TypeScript 类型覆盖率提升至 90%+**、**路由懒加载**、**图片懒加载**、**组件文档站点**
+2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**、**设备数据消费幂等去重**、**护理任务唯一索引**、**响应体脱敏**、**fastjson 升级**、**频率限制启用**、**缓存穿透/击穿/雪崩防护**、**Redis 连接池配置**、**initRoutes 调用优化**、**路由权限校验补充**、**死代码清理**、**消息文案规范**、**标签页数量限制**、**主题切换媒体查询修复**、**userStore async 移除**、**事件监听泄漏清理**、**SearchForm/TableList 组件统一**、**DialogFrom/DialogForm 命名统一**、**URL 参数编码修复（37 处）**、**重试机制修复（401/403 不重试）**、**PUT/PATCH 响应修复（返回 res.data）**、**并发去重标志统一**、**按钮权限码常量化**、**API 参数类型补充**
+3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**、**日志脱敏**、**异步日志**、**退款补偿任务**、**HTTP 安全头配置**、**操作日志审计**、**缓存预热机制**、**布隆过滤器**、**RedisTemplate 统一配置**、**前端骨架屏引入**、**响应式断点统一**、**国际化框架搭建**、**无障碍支持**、**TypeScript 类型覆盖率提升至 90%+**、**路由懒加载**、**图片懒加载**、**组件文档站点**、**错误边界组件引入**
 4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分、**SkyWalking 链路追踪**、**Sentry 前端监控**、**Alertmanager 告警通知**、**Seata 分布式事务**、**KMS 密钥管理**、**定期渗透测试**、**Redis 集群**、**缓存治理平台**
 
 ---
@@ -504,3 +516,4 @@ _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
 _第二十九轮审查完成时间：2026-08-11_
 _第三十轮审查完成时间：2026-08-11_
+_第三十一轮审查完成时间：2026-08-11_
