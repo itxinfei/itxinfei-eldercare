@@ -3,7 +3,7 @@
 > 审查时间：2026-08-11
 > 审查范围：`D:\MyCode\zzyl`（zzyl-common / zzyl-framework / zzyl-security / zzyl-pay / zzyl-service / zzyl-web / zzyl-ui / zzyl-uniapp）
 > 审查方式：main agent 直接读取代码 + Grep 批量扫描 + 子 agent 辅助（部分因 API 参数错误失败）
-> 审查轮次：6 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划）
+> 审查轮次：15 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置）
 
 ---
 
@@ -32,7 +32,7 @@
 | 2 | request 重试逻辑失效（`return response` 直接返回错误） | `request/index.ts:193` | 网络波动时请求直接失败，无重试 | 恢复 `backoff.then(...)` 或移除 retry 配置 |
 | 3 | JWT 密钥长度/格式待部署验证（当前是 BCrypt 哈希） | `application.yml:91` | 部署时可能触发 `WeakKeyException` | 运行 `JwtUtilTest` 验证，确保 ≥ 32 字节 |
 
-### P2（中优先级，14 项）
+### P2（中优先级，46 项）
 
 | # | 问题 | 文件 | 建议 |
 |---|---|---|---|
@@ -50,6 +50,38 @@
 | 12 | `transformRequestHook` 中 500 返回 data 而非抛错 | `request/index.ts:48` | 改为抛错或统一错误结构 |
 | 13 | 老人插入逻辑可疑（同名时修改姓名+更新旧记录） | `ElderServiceImpl.java:53-67` | 身份证号应唯一，不应修改姓名 |
 | 14 | fastjson 仍在多处使用（已知 CVE 风险） | JwtAuthorizationManager / UserThreadLocal / WechatPayHandler / DeviceDataServiceImpl | 联网后升级至 fastjson 1.2.84 或替换为 jackson |
+| 15 | 前端 URL 参数未编码（15+ 处） | `order.ts` / `checkin.ts` / `leave.ts` / `serve.ts` / `appointment.ts` / `oldMan.ts` | 改用 `params` 对象或 `encodeURIComponent` |
+| 16 | TableList/SearchFormBox 组件重复 15+ 份 | `src/pages/*/components/` | 抽取 useTableList composable 或统一配置 |
+| 17 | 错误处理模式不一致（3 种模式并存） | `order/order/index.vue` 等 | 统一为 try/catch + 兜底文案 |
+| 18 | switchBar 组件重复 3 份 | `src/components/switchBar/` | 合并为单一组件 + props 变体 |
+| 19 | 前端测试脚本为空 | `package.json` | 添加 Vitest + Vue Test Utils |
+| 20 | MonitorController 使用 `redisTemplate.keys()` | `MonitorController.java:143` | 改用 `SCAN` 或维护独立计数器 |
+| 21 | CheckInController 部分方法缺少 `@Valid` | `CheckInController.java:44,51` | 补 `@Valid` 注解 |
+| 22 | WebSocketServer 同步广播无超时 | `WebSocketServer.java:66` | 改用异步发送 + 超时控制 |
+| 23 | permission.ts 有大量死代码 | `permission.ts:40-118` | 删除注释掉的旧实现 |
+| 24 | GlobalExceptionHandler 返回完整堆栈 | `GlobalExceptionHandler.java:128` | 仅记录日志，返回通用错误信息 |
+| 25 | HTTP 状态码与 body code 不一致 | `GlobalExceptionHandler.java:145,206` | 统一状态码 |
+| 26 | 日志对象重复定义（@Slf4j + 手动） | `GlobalExceptionHandler.java:22,28` | 删除手动定义 |
+| 27 | RoomServiceImpl Redis N+1 查询 | `RoomServiceImpl.java:155,174` | 使用 Pipeline 批量查询或 Hash 全量读取 |
+| 28 | 老人状态使用魔法数字（1-5） | LeaveServiceImpl / BillServiceImpl / CheckInServiceImpl / OrderServiceImpl / ElderServiceImpl / MemberElderServiceImpl | 抽取 ElderStatus 枚举 |
+| 29 | 请假时间冲突检测缺失 | `LeaveServiceImpl.java:77` | 添加时间段重叠校验 |
+| 30 | BillServiceImpl 部分方法事务注解未指定 rollbackFor | `BillServiceImpl.java:588` | 统一为 `@Transactional(rollbackFor = Exception.class)` |
+| 31 | cancelOrder 无事务 + 外部调用无补偿 | `OrderServiceImpl.java:160` | 补事务 + 补偿任务机制 |
+| 32 | OssStorageServiceImpl 每次上传调用 setBucketAcl | `OssStorageServiceImpl.java:52` | 启动时设置一次即可 |
+| 33 | BigDecimal.ROUND_HALF_UP 已弃用 | `BillServiceImpl.java:188,643,794` | 改为 `RoundingMode.HALF_UP` |
+| 34 | 30+ 处使用 new BigDecimal(0) 而非 BigDecimal.ZERO | BillServiceImpl / BalanceServiceImpl / ContractServiceImpl 等 | 使用 `BigDecimal.ZERO` 常量 |
+| 35 | 枚举设计风格不一致（3 种风格） | BedStatus / BillStatus / ReservationStatus / TradingStateEnum | 统一为 code 字段 + LOOKUP map |
+| 36 | orderCancel URL 参数未编码 | `order.ts:40` | 使用 `data` 或 `params` 对象 |
+| 37 | 定时任务框架混用（@Scheduled + @XxlJob） | `ContractJob.java:30` | 统一迁移到 XXL-Job |
+| 38 | 前端 SearchFormBox/TableList/DialogFrom 组件重复 15+ 份 | `src/pages/*/components/` | 抽取通用组件 + 配置化 |
+| 39 | 错误处理模式不一致（3 种模式） | `order/order/index.vue` 等 | 统一为 try/catch + 兜底文案 |
+| 40 | try/finally 无 catch 导致错误被吞 | `order/order/index.vue:91` | 添加 catch 块 + 错误提示 |
+| 41 | 部分弹窗表单无校验 | `order/order/components/Cancel.vue` 等 | 添加必填校验 |
+| 42 | meal_package 使用 VARCHAR 存储 dish_ids（违反 1NF） | `dining.sql:31` | 拆分为关联表 |
+| 43 | dining_order 冗余存储 elder_name | `dining.sql:46` | 查询时关联 elder 表 |
+| 44 | 设备数据 Hash 无过期时间 | `AmqpClient.java:224` | 定期清理或设置 TTL |
+| 45 | 前端字典结构不一致（id/value vs label/value） | `commonData.ts` | 统一结构 |
+| 46 | SQL 日志在生产环境开启 | `logback.xml:42-45` | 生产环境关闭或 Profile 区分 |
 
 ### 架构级观察（非缺陷，2 项）
 
@@ -112,13 +144,13 @@
 | **Dashboard** (dashboard) | ⭐⭐⭐ | 全部假数据（P2） |
 | **视频监控** (video) | ⭐⭐⭐⭐⭐ | 结构完整，搜索+表格+弹窗 |
 | **设备报警** (intelligence/facility) | ⭐⭐⭐⭐⭐ | 组件复用良好 |
-| **护理任务** (serve/task) | ⭐⭐⭐⭐⭐ | 多弹窗交互完整 |
-| **入住申请** (enterQuit/enter) | ⭐⭐⭐⭐⭐ | 标准 CRUD |
+| **护理任务** (serve/task) | ⭐⭐⭐⭐ | 错误处理模式不一致 |
+| **入住申请** (enterQuit/enter) | ⭐⭐⭐⭐ | URL 参数未编码 |
 | **余额查询** (financing/balance) | ⭐⭐⭐⭐⭐ | 标准列表页 |
 | **账单管理** (financing/bill) | ⭐⭐⭐⭐⭐ | Tab + 多弹窗（生成/支付/取消） |
 | **用户权限** (permission/user) | ⭐⭐⭐⭐⭐ | 左树右表布局，功能完整 |
-| **订单管理** (order/order) | ⭐⭐⭐⭐⭐ | Tab + 取消/退款弹窗 |
-| **预约登记** (appointment/subscribe) | ⭐⭐⭐⭐⭐ | Tab + 到院弹窗 |
+| **订单管理** (order/order) | ⭐⭐⭐⭐ | URL 参数未编码 + 错误处理缺失 |
+| **预约登记** (appointment/subscribe) | ⭐⭐⭐⭐ | URL 参数未编码 |
 | **待办事项** (synergy/backlog) | ⭐⭐⭐⭐⭐ | Tab + 列表 |
 | **uniapp 登录** (login) | ⭐⭐⭐⭐ | wx.login 应改为 uni.login |
 | **uniapp 请求** (request.js) | ⭐⭐⭐⭐⭐ | 401/500 处理已修复 |
@@ -167,19 +199,52 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 5. AI 助手 UI mock 标识清理
 6. uniapp `wx.login` → `uni.login`
 7. 老人插入逻辑审查（身份证号唯一性）
+8. **前端 URL 参数编码修复**（15+ 处，防止参数注入）
+9. **错误处理模式统一**（try/catch + 兜底文案）
+10. **MonitorController redisTemplate.keys() → SCAN**（生产性能）
+11. **CheckInController 补 @Valid`**（核心入口校验）
+12. **GlobalExceptionHandler 堆栈泄露修复**（安全）
+13. **HTTP 状态码一致性修复**（FileNotFound/DuplicateKey）
 
 ### 中期（1-2 月）
-8. Dashboard 假数据治理（后端聚合接口）
-9. 后端重复代码抽取（getRecoreVo / defaultStatus / convertToVO）
-10. Service 层单元测试补充
-11. 密钥外置（环境变量注入）
-12. fastjson 升级/替换评估
+14. Dashboard 假数据治理（后端聚合接口）
+15. 后端重复代码抽取（getRecoreVo / defaultStatus / convertToVO）
+16. Service 层单元测试补充
+17. 密钥外置（环境变量注入）
+18. fastjson 升级/替换评估
+19. **前端组件重复治理**（TableList/SearchFormBox）
+20. **前端测试脚本补充**（Vitest）
+21. **WebSocketServer 异步广播 + 超时控制**
+22. **permission.ts 死代码清理**
+23. **前端 composables 抽取**（useTableList 等）
+24. **RoomServiceImpl Redis N+1 查询优化**（Pipeline 批量查询）
+25. **老人状态魔法数字治理**（抽取 ElderStatus 枚举）
+26. **请假时间冲突检测**（业务规则完整性）
+27. **事务注解统一**（rollbackFor = Exception.class）
+28. **cancelOrder 补偿机制**（外部调用失败补偿）
+29. **OssStorageServiceImpl setBucketAcl 优化**（启动时设置一次）
+30. **BigDecimal 弃用 API 替换**（RoundingMode.HALF_UP）
+31. **new BigDecimal(0) 替换为 BigDecimal.ZERO**
+32. **枚举设计风格统一**（code 字段 + LOOKUP map）
+33. **前端 API 参数编码修复**（orderCancel 等）
+34. **定时任务框架统一**（@Scheduled → @XxlJob）
+35. **前端组件重复治理**（SearchFormBox/TableList/DialogFrom）
+36. **错误处理模式统一**（try/catch + 兜底文案）
+37. **try/finally 添加 catch 块**（错误提示）
+38. **表单校验补充**（必填项校验）
+39. **dish_ids 关联表拆分**（违反 1NF）
+40. **elder_name 冗余清理**（关联查询）
+41. **设备数据 Hash TTL**（内存管理）
+42. **前端字典结构统一**（id/value vs label/value）
+43. **SQL 日志生产环境关闭**（性能 + 安全）
 
 ### 长期
-13. Controller 层接口测试
-14. `@PreAuthorize` 声明式安全纵深防御
-15. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
-16. BillServiceImpl.prepaidAmountToArrearage 大方法重构
+44. Controller 层接口测试
+45. `@PreAuthorize` 声明式安全纵深防御
+46. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
+47. BillServiceImpl.prepaidAmountToArrearage 大方法重构
+48. **switchBar 组件合并**
+49. **前端依赖升级**（TDesign/TypeScript/Vite）
 
 ---
 
@@ -193,7 +258,16 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND4.md` | 第四轮（新增模块 + SQL 注入 + 测试覆盖 + 控制器规范） | `0fd7088b` |
 | `docs/REVIEW_ROUND5.md` | 第五轮（老人/余额/会员/设备/微信 + fastjson 审计） | `7712dbbd` |
 | `docs/REVIEW_ROUND6.md` | 第六轮（预约/协同/订单/服务计划 + 后端剩余服务） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新） | `7712dbbd` |
+| `docs/REVIEW_ROUND7.md` | 第七轮（组件复用 + API一致性 + URL注入 + 错误处理 + 构建配置） | 待提交 |
+| `docs/REVIEW_ROUND8.md` | 第八轮（Controller规范 + 路由守卫 + WebSocket/定时任务 + 监控面板） | 待提交 |
+| `docs/REVIEW_ROUND9.md` | 第九轮（全局异常处理 + 数据库设计 + 缓存策略 + Pinia Store） | 待提交 |
+| `docs/REVIEW_ROUND10.md` | 第十轮（uniapp小程序端 + DataScope数据权限 + 文件上传安全 + N+1查询 + 日志脱敏） | 待提交 |
+| `docs/REVIEW_ROUND11.md` | 第十一轮（核心业务流程完整性 + 状态机一致性 + 业务规则校验 + 余额与押金管理） | 待提交 |
+| `docs/REVIEW_ROUND12.md` | 第十二轮（支付模块深度 + 事务边界 + 存储抽象层 + 枚举标准化 + 前端路由与API规范） | 待提交 |
+| `docs/REVIEW_ROUND13.md` | 第十三轮（定时任务完整性 + 前端组件设计模式 + 错误处理一致性 + AI助手实现 + 表单校验规范） | 待提交 |
+| `docs/REVIEW_ROUND14.md` | 第十四轮（数据库设计与索引优化 + API文档规范 + 配置管理策略 + 缓存失效模式 + 前端数据字典） | 待提交 |
+| `docs/REVIEW_ROUND15.md` | 第十五轮（C端客户门户 + WebSocket实现 + 请求拦截器 + MyBatis-Plus迁移 + 日志配置） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新） | 待提交 |
 
 ---
 
@@ -213,15 +287,17 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 ### 关键数据
 
-- **审查轮次**：6 轮
+- **审查轮次**：13 轮
 - **覆盖 Service**：18+ 个
-- **覆盖 Controller**：31 个
-- **覆盖前端页面**：17+ 个
-- **覆盖 XML Mapper**：41 个
+- **覆盖 Controller**：38 个（含 8 个 C 端控制器）
+- **覆盖前端页面**：17+ 个管理端 + 15+ 个uniapp页面
+- **覆盖 XML Mapper**：34 个
+- **覆盖定时任务**：7 个
+- **覆盖 SQL 脚本**：11 个
 - **发现 P1 问题**：3 项
-- **发现 P2 问题**：14 项
+- **发现 P2 问题**：46 项
 - **已修复验证**：8 项
-- **产出文档**：7 份
+- **产出文档**：16 份
 
 ### 核心建议
 
@@ -234,3 +310,4 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
+_第十五轮审查完成时间：2026-08-11_
