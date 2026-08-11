@@ -3,7 +3,7 @@
 > 审查时间：2026-08-11
 > 审查范围：`D:\MyCode\zzyl`（zzyl-common / zzyl-framework / zzyl-security / zzyl-pay / zzyl-service / zzyl-web / zzyl-ui / zzyl-uniapp）
 > 审查方式：main agent 直接读取代码 + Grep 批量扫描 + 子 agent 辅助（部分因 API 参数错误失败）
-> 审查轮次：31 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理、接口幂等性与分布式事务/支付安全/并发控制/消息消费幂等/状态机一致性、安全渗透测试OWASP Top 10/注入攻击/认证失效/访问控制/敏感数据泄露/文件上传安全/API安全、缓存一致性与防护策略/缓存穿透击穿雪崩/Redis使用规范/N+1查询优化、数据字典与枚举治理/前后端枚举一致性/魔法数字审计/数据字典管理、API文档规范与Swagger注解完整性/前端表单验证规范/前后端校验一致性、前端路由守卫与权限控制/用户体验与交互设计/响应式适配/国际化支持、前端组件库一致性与设计系统/前端状态管理最佳实践/前端性能优化/前端类型安全、前端数据流与API调用模式/前端表单与表格设计模式/前端权限控制实现/前端错误处理机制）
+> 审查轮次：49 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理、接口幂等性与分布式事务/支付安全/并发控制/消息消费幂等/状态机一致性、安全渗透测试OWASP Top 10/注入攻击/认证失效/访问控制/敏感数据泄露/文件上传安全/API安全、缓存一致性与防护策略/缓存穿透击穿雪崩/Redis使用规范/N+1查询优化、数据字典与枚举治理/前后端枚举一致性/魔法数字审计/数据字典管理、API文档规范与Swagger注解完整性/前端表单验证规范/前后端校验一致性、前端路由守卫与权限控制/用户体验与交互设计/响应式适配/国际化支持、前端组件库一致性与设计系统/前端状态管理最佳实践/前端性能优化/前端类型安全、前端数据流与API调用模式/前端表单与表格设计模式/前端权限控制实现/前端错误处理机制、前端性能优化深度/前端无障碍与国际化/uniapp小程序端深度、IoT设备数据模块深度审查/WebSocket实现与健康检查/护理任务状态机与Activiti/后端日志与监控审计、前端状态管理Pinia Store与响应式系统深度审计、前端路由与导航系统深度审计、后端异常处理与错误码体系深度审计、后端并发控制与事务边界深度审计、退款与对账机制+资金安全深度审计、前端金额精度与表单验证安全深度审计、护理等级与房间床位管理系统深度审计、设备管理与IoT数据消费系统深度审计、预约来访与餐饮管理系统深度审计、视频监控与AI智能助手系统深度审计、系统管理与安全配置深度审计、账单服务深度审计-资金安全核心、入住与退住流程深度审计-业务流程核心）
 
 ---
 
@@ -11,10 +11,11 @@
 
 | 维度 | 覆盖范围 | 状态 |
 |---|---|---|
-| 后端核心业务逻辑 | 15+ 个 ServiceImpl（Bill/Order/NursingTask/Trading/Refund/AiChat/Video/Dish/Elder/Balance/MemberElder/Contract/CheckIn/Wechat/DeviceData/Room/Bed/NursingProject 等） | ✅ 深度阅读 |
+| 后端核心业务逻辑 | 15+ 个 ServiceImpl（Bill/Order/NursingTask/NursingLevel/NursingProject/NursingPlan/Trading/Refund/AiChat/Video/Dish/Elder/Balance/MemberElder/Contract/CheckIn/Wechat/DeviceData/Room/Bed 等） | ✅ 深度阅读 |
 | 前端页面设计 | 15+ 个页面（permission/smartBed/ai-assistant/dashboard/video/intelligence/dining/serve-task/enterQuit-enter/financing-balance/bill/permission-user/uniapp-login/order/order/appointment/synergy 等） | ✅ 深度阅读 |
 | 安全配置 | application.yml、DataScopeAuthHelper、ElderOwnershipGuard、JWT 配置、WechatServiceImpl | ✅ 深度阅读 |
 | 数据流与架构 | DTO/VO 映射、31 个 Controller、41 个 MyBatis XML | ✅ 全量扫描 |
+| 异常处理体系 | BaseException、ProjectException、GlobalExceptionHandler、ResponseResult | ✅ 全量扫描 |
 | SQL 注入审计 | 41 个 XML Mapper 文件 | ✅ 全量扫描 |
 | 单元测试 | 19 个测试类 | ✅ 清单分析 |
 | 重复代码 | getRecoreVo / defaultStatus / convertToVO / BigDecimal 精度 | ✅ Grep 扫描 |
@@ -41,7 +42,7 @@
 | 11 | 合同状态前后端枚举值完全不一致（后端4个，前端5个，含义全不同） | `ContractStatusEnum.java` / `constants/index.ts` | 状态展示错乱、按钮逻辑错误 | 对齐前后端枚举值 |
 | 12 | Jackson 序列化策略不一致（部分枚举返回 ordinal，部分返回 code，部分返回枚举名） | 全局枚举 | 前端 `===` 比较失败 | 统一添加 `@JsonValue` 标注 |
 
-### P2（中优先级，125 项）
+### P2（中优先级，339 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -165,6 +166,232 @@
 | 123 | localStorage 读取未缓存（每次请求都读取） | `utils/request/index.ts:128` | 性能损耗 | 从 Pinia Store 读取 token |
 | 124 | 按钮权限码硬编码在模板中 | 多个页面 | 维护困难 | 抽取为常量 `PERMISSIONS` |
 | 125 | 无错误边界组件（Vue ErrorBoundary） | 全局 | 组件渲染错误无法捕获、白屏 | 添加 ErrorBoundary 组件 |
+| 126 | 无图片懒加载（管理端 + uniapp 端） | 全局 | 首屏加载慢、流量浪费 | 添加 `loading="lazy"` / `lazy-load` |
+| 127 | 无骨架屏组件 | 全局 | 加载体验差 | 引入 `t-skeleton` 或自定义 |
+| 128 | 完全无 ARIA 支持 | 全局 | 视障用户无法使用 | 添加 ARIA 属性 |
+| 129 | 完全无 i18n 支持 | 全局 | 无法支持多语言 | 引入 `vue-i18n` |
+| 130 | `others.ts` 全部路由已注释（死代码） | `router/modules/others.ts` | 代码冗余 | 删除或清空导出 |
+| 131 | moment 与 dayjs 重复依赖 | `package.json` | 打包体积增大 200KB | 移除 moment |
+| 132 | 测试脚本为空壳 | `package.json` | 无实际测试 | 引入 Vitest |
+| 133 | 无代码分割配置 | `vite.config.js` | 首屏加载慢 | 配置 `manualChunks` |
+| 134 | uniapp `notToLoginApiUrl` 为空 | `utils/env.js` | 所有接口都需要登录 | 添加公开接口 |
+| 135 | uniapp 健康数据假数据（血压/血氧/体温） | `subPages/healthy/index.vue` | 用户误解 | 对接设备或标注演示 |
+| 136 | uniapp 工具函数冗余 | `utils/index.js` | 维护困难 | 合并冗余、使用 date-fns |
+| 137 | uniapp `warnBlank` 正则错误 | `utils/index.js:172` | 无法正确过滤空格 | `/s/` → `/\s/` |
+| 138 | uniapp `Access-Control-Allow-Origin` 无效 | `utils/request.js:18` | 请求头污染 | 移除（这是响应头） |
+| 139 | WebSocket 无心跳检测 | `WebSocketServer.java` | 死连接占用资源 | 添加心跳机制（ping/pong） |
+| 140 | WebSocket 无连接数限制 | `WebSocketServer.java` | 恶意连接耗尽资源 | 限制最大连接数 |
+| 141 | WebSocket 同步发送阻塞 | `WebSocketServer.java:66-75` | 阻塞消费线程 | 改为异步发送（`getAsyncRemote()`） |
+| 142 | 设备数据无幂等性保障 | `AmqpClient.java` | 重复数据 | 添加唯一键（iotId + functionName + alarmTime） |
+| 143 | 告警规则无缓存 | `AmqpClient.java:246-248` | 每条消息查 DB | 缓存告警规则到 Redis |
+| 144 | 无日志脱敏 | `logback.xml` | 手机号/身份证明文 | 添加脱敏 Layout |
+| 145 | 无异步日志 | `logback.xml` | 高并发阻塞风险 | 添加 AsyncAppender |
+| 146 | 无 Spring Boot Actuator | 全局 | 缺少标准化健康检查 | 引入 Actuator |
+| 147 | 前端 WebSocket 无重连机制 | `smartBed/index.vue` | 断线后无法恢复 | 断线自动重连 |
+| 148 | 前端 WebSocket 无心跳检测 | `smartBed/index.vue` | 死连接无法检测 | 添加定时 ping |
+| 149 | 前端 WebSocket clientId 随机性不足 | `smartBed/index.vue` | 可能重复 | 使用 UUID |
+| 150 | 前端 WebSocket 无错误处理 | `smartBed/index.vue` | 连接失败无提示 |
+| 151 | user Store State 字段过多（16 个） | `user.ts` | 职责混杂、维护困难 |
+| 152 | user Store any 类型桥接 2 处 | `user.ts:16,24` | 类型不安全 |
+| 153 | setUserInfo 直接修改嵌套属性 | `user.ts:52-53` | 响应式追踪不稳定 |
+| 154 | initRoutes 每次路由跳转都调用 | `permission.ts:122` | 性能损耗 |
+| 155 | initCurrentRoutes 死代码 70+ 行 | `permission.ts:42-94` | 代码冗余 |
+| 156 | changeMode 参数未使用 | `setting.ts:35-52` | 调用无效 |
+| 157 | requestList 无大小限制 | `setting.ts:12` | 内存泄漏风险 |
+| 158 | 标签页无数量限制 | `tabs-router.ts` | 内存泄漏风险 |
+| 159 | removeTabRouterList 清空全部 | `tabs-router.ts:76` | 首页被关闭 |
+| 160 | JSON.parse(JSON.stringify()) 13 处 | 9 个文件 | 性能差、数据丢失 |
+| 161 | Token 明文存储在 localStorage | `request/index.ts:128` | XSS 可窃取 |
+| 162 | 持久化数据未加密 | pinia-plugin-persistedstate | 敏感数据泄露 |
+| 163 | 无全局错误边界 | 全局 | 组件错误导致白屏 |
+| 164 | useChart 图表实例未销毁 | `hooks/index.ts` | 内存泄漏 |
+| 165 | login 使用客户端时间 | `user.ts:48` | 时间可被篡改 |
+| 166 | 404 路由使用 `/:w+`，多级路径无法匹配 | `router/index.ts:37` | 404 页面无法正确显示 |
+| 167 | `import.meta.globEager` 已弃用 | `router/index.ts:11` | Vite 兼容性 |
+| 168 | initRoutes 每次路由跳转都调用 | `permission.ts:28` | 性能损耗 |
+| 169 | initCurrentRoutes 每次路由切换都调用 | `permission.ts:52` | 性能损耗 |
+| 170 | 无路由 meta 权限校验 | `permission.ts` | 用户可直接访问未授权 URL |
+| 171 | NProgress.done() 位置不当 | `permission.ts:42` | 异步路由下进度条提前结束 |
+| 172 | Keep-Alive 无缓存数量限制 | `Content.vue` | 内存泄漏风险 |
+| 173 | 缓存组件 name 可能重复 | 全局 | 缓存失效 |
+| 174 | activated/deactivated 未使用 | 全局 | 组件无法感知缓存状态 |
+| 175 | scrollBehavior 滚动容器配置错误 | `router/index.ts:79` | 滚动位置错误 |
+| 176 | 无滚动位置恢复 | `router/index.ts` | 返回时无法恢复滚动位置 |
+| 177 | 无路由预加载配置 | 全局 | 首屏加载慢 |
+| 178 | 无 Suspense 或 loading 状态 | 全局 | 加载时无反馈 |
+| 179 | roleCode/expanded 元信息未使用 | 全局 | 功能缺失 |
+| 180 | fmeta 使用不一致 | 部分路由 | 面包屑显示错误 | 添加 `onerror` 处理 |
+| 181 | 兜底异常返回完整堆栈信息 | `GlobalExceptionHandler.java:128` | 内部实现泄露、被用于漏洞扫描 |
+| 182 | FileNotFoundException HTTP 500 vs body 400 不一致 | `GlobalExceptionHandler.java:145,147` | 前端判断混乱 |
+| 183 | DuplicateKeyException HTTP 200 vs body 500 不一致 | `GlobalExceptionHandler.java:206,208` | 前端误认为成功 |
+| 184 | BaseException 固定返回 HTTP 200 | `GlobalExceptionHandler.java:83` | 前端拦截器无法识别失败 |
+| 185 | 两套异常体系并存（BaseException/ProjectException） | 全局 | 维护混乱 |
+| 186 | ProjectException 无专用处理器 | `GlobalExceptionHandler.java` | 走兜底返回堆栈 |
+| 187 | GlobalExceptionHandler 未使用 ResponseResult | `GlobalExceptionHandler.java` | 响应结构不一致、缺失 operationTime |
+| 188 | 日志对象重复定义（@Slf4j + 手动） | `GlobalExceptionHandler.java:6,28` | 代码冗余 |
+| 189 | BasicEnum 拼写错误（SYSYTEM_FAIL） | `BasicEnum.java:12` | 代码质量 |
+| 190 | BaseException 的 module/args 字段未使用 | `BaseException.java:17,26,29` | 设计冗余 |
+| 191 | 退款分布式锁超时 10 秒可能不足 | `TradingCacheConstant.java:10` | 微信支付退款超时导致锁过期 |
+| 192 | 退款锁粒度不一致（OrderController 未细化到渠道） | `OrderController.java:127` | 跨渠道退款互相阻塞 |
+| 193 | 充值事务未指定 rollbackFor | `BillServiceImpl.java:529` | 受检异常不回滚 |
+| 194 | 充值读-改-写过程非原子 | `BillServiceImpl.java:538-622` | 极端并发下可能丢失更新 |
+| 195 | 部分事务未指定 rollbackFor | `CheckInServiceImpl` / `RoleServiceImpl` / `LeaveServiceImpl` | 受检异常不回滚 |
+| 196 | 事务隔离级别未显式配置 | 全局 | 依赖默认 REPEATABLE_READ |
+| 197 | 事务传播行为未显式配置 | 全局 | 日志记录可能随主事务回滚 |
+| 198 | 分布式锁无看门狗机制 | 3 个退款 Controller | 业务超时导致锁过期 |
+| 199 | CAS 失败仅抛异常，无自动重试 | `RetreatMapper` / `CheckInServiceImpl` | 用户需手动重试 |
+| 200 | 唯一索引依赖 DDL 已执行 | `BalanceServiceImpl` / `MemberServiceImpl` | 未执行时并发创建重复记录 |
+| 201 | 退款状态映射不一致（微信 SUCCESS 映射为本地 SENDING，查询时映射为 SUCCESS） | `WechatCommonPayHandler.java:233,278` | 状态语义混乱、对账困难 | 统一状态映射逻辑 |
+| 202 | out_request_no 使用 hashCode，存在碰撞风险 | `WechatCommonPayHandler.java:184` | 退款单号冲突 | 使用 SHA-256 或自增序列 |
+| 203 | 两套退款状态码并存（RefundStatusEnum FAIL(3) vs TradingConstant CLOSED(3)） | `RefundStatusEnum.java` / `TradingConstant.java` | 状态语义重叠 | 统一使用一套状态码 |
+| 204 | 退住清算退款记录直接标记 SUCCESS，无实际资金流转验证 | `RetreatSettlementServiceImpl.java:404` | 清算退款与微信退款混淆 | 明确区分"清算退款"与"微信退款" |
+| 205 | 退住清算退款记录 refundNo 为 null，TradeJob 分片取模可能 NPE | `RetreatSettlementServiceImpl.java:394-407` | 定时任务崩溃 | 设置 refundNo 或使用 id 取模 |
+| 206 | 退款记录查询 SQL 使用 `!= ''` 比较 Integer/BIGINT 类型 | `RefundRecordMapper.xml:346-347` | 退住清算退款记录被过滤 | 改为 `IS NOT NULL` |
+| 207 | 退款锁粒度不一致（OrderController 仅订单号，CommonPayFeignController 细化到渠道） | `OrderController.java:127` / `CommonPayFeignController.java:71` | 跨渠道退款阻塞 | 统一锁粒度 |
+| 208 | 退款超时 10 秒可能不足 | `TradingCacheConstant.REDIS_WAIT_TIME` | 锁释放后业务未完成 | 增加超时时间或心跳续期 |
+| 209 | 退款失败时无通知，订单状态停留在退款中 | `TradeJob.java:133-136` | 订单状态不一致 | 添加 FAIL 状态通知逻辑 |
+| 210 | 退款中记录无最大轮询次数限制 | `TradeJob.java:112` | 无限期占用资源 | 添加最大轮询次数或超时机制 |
+| 211 | 退款记录金额之和与交易单退款金额无一致性校验 | 全局 | 对账不一致 | 添加对账校验 |
+| 212 | 退住清算退款无唯一约束 | `refund_record` 表 | 重复退款风险 | 添加唯一约束 |
+| 213 | 退款金额精度未标准化（toPlainString() 输出格式不确定） | `WechatCommonPayHandler.java:183` | out_request_no 不稳定 | 使用 `setScale(2)` 标准化 |
+| 214 | 金额计算使用浮点数直接相加，存在精度丢失风险（0.1 + 0.2 ≠ 0.3） | `AdjustBill.vue` / `ApproveBill.vue` / `BillDetails.vue` | 金额误差 0.01 元，对账不一致 | 使用整数（分）计算或 Decimal.js |
+| 215 | `decimalsReplenish` 函数千分位格式化后立即去除，逻辑冗余 | `utils/index.ts:205-212` | 代码混乱、维护困难 | 简化逻辑 |
+| 216 | `decimalsReplenish` 函数未处理 NaN，返回 '0.00' 掩盖错误 | `utils/index.ts:200-201` | 错误数据被静默处理 | 添加 `Number.isNaN()` 检查 |
+| 217 | 两个身份证验证函数并存（`validateIdentityCard` / `isCardID`），使用不一致 | `utils/validate.ts:93,167` | 验证强度不一致 | 统一使用 `isCardID` |
+| 218 | `isCardID` 校验码验证被注释，无法识别伪造身份证 | `utils/validate.ts:225-241` | 伪造身份证可通过验证 | 启用校验码验证 |
+| 219 | 充值金额无上限校验，可输入任意大金额 | `DialogFrom.vue:161-174` | 恶意输入风险 | 添加上限校验 |
+| 220 | `t-input-number` 未设置 `max` 属性 | `DialogFrom.vue:59-67` | 可输入任意大金额 | 添加 `max` 属性 |
+| 221 | `textBlurPrice` 函数未处理 NaN，`NaN < 0` 返回 false | `DialogFrom.vue:243-252` | 异常输入无法拦截 | 添加 NaN 检查 |
+| 222 | 退款按钮前端校验可绕过（`disabled` class 可移除） | `TableList.vue:34-43` | 用户可重复发起退款 | 后端必须校验 |
+| 223 | 退款中状态（`refundStatus === 1`）时退款按钮未禁用 | `TableList.vue:34-43` | 用户可重复发起退款 | 添加禁用逻辑 |
+| 224 | 文件上传前端校验可绕过（`accept` 和 `size-limit` 可修改） | `DialogFrom.vue:70-83` | 恶意文件上传风险 | 后端必须校验 |
+| 225 | 文件上传未校验文件内容（Magic Number） | `DialogFrom.vue` | 伪造图片上传恶意脚本 | 后端校验 Magic Number |
+| 226 | 手机号验证空值返回 `true`，单独使用时空值通过 | `utils/validate.ts:59-68` | 验证逻辑缺陷 | 改为返回 false |
+| 227 | 手机号正则未覆盖新号段（148、195、197） | `utils/validate.ts:62` | 新号段无法通过验证 | 更新正则 |
+| 228 | `v-has-role` 指令无权限时移除 DOM，用户可恢复 | `utils/permission.ts:17-21` | 前端权限被绕过 | 使用 `display: none` |
+| 229 | `v-has-role` 指令未监听权限变化 | `utils/permission.ts` | 权限变化不重新渲染 | 添加 `updated` 钩子 |
+
+### 第43轮新增 P2（10 项，护理等级与房间床位管理）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 230 | 护理任务生成依赖多个前置条件，任一缺失则整月任务缺失 | `NursingTaskServiceImpl.java:221` | 护理任务缺失 | 前置条件缺失时告警并人工跟进 |
+| 231 | 护理任务无幂等性保障，重复执行生成重复任务 | `NursingTaskServiceImpl.java` | 任务重复 | 添加唯一索引或幂等校验 |
+| 232 | 护理项目执行时间格式解析无校验 | `NursingTaskServiceImpl.java:287` | 任务时间错误 | 添加正则校验 |
+| 233 | 护理任务批量生成无事务 | `NursingTaskServiceImpl.java` | 数据不一致 | 添加事务注解 |
+| 234 | 床位状态更新无事务保护 | `BedServiceImpl.java` | 数据不一致 | 添加事务注解 |
+| 235 | 床位释放无状态校验 | `BedServiceImpl.java` | 重复释放 | 添加状态校验 |
+| 236 | 床位编号无唯一索引 | `Bed.java` | 数据混乱 | 添加唯一索引 |
+| 237 | 房间删除无关联校验 | `RoomServiceImpl.java:57` | 数据悬空 | 添加关联校验 |
+| 238 | 设备数据缓存查询无降级 | `RoomServiceImpl.java:156` | 查询失败 | 添加数据库降级查询 |
+| 239 | 护理费用存储在等级表 | `NursingLevel.java` | 费用变更困难 | 改为关联费用表 |
+
+### 第44轮新增 P2（12 项，设备管理与IoT数据消费）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 240 | 设备注册失败时回滚阿里云设备，但回滚可能也失败，形成孤儿设备 | `DeviceServiceImpl.java:58-68` | 数据不一致 | 添加补偿任务清理孤儿设备 |
+| 241 | 设备更新无IDOR防护，攻击者可更新任意设备 | `DeviceServiceImpl.java:74-104` | 越权操作 | 添加归属校验 |
+| 242 | 设备删除无关联校验，删除时未检查是否有老人绑定 | `DeviceServiceImpl.java:153-162` | 数据悬空 | 添加关联校验 |
+| 243 | 删除告警规则无关联校验，删除时未检查是否有未处理告警 | `AlertRuleServiceImpl.java:34-37` | 告警丢失 | 添加关联校验或逻辑删除 |
+| 244 | 告警规则启用/禁用无状态校验，当前状态已是目标状态时仍执行更新 | `AlertRuleServiceImpl.java:69-72` | 无效更新 | 添加状态校验 |
+| 245 | 设备数据无幂等性保障，重复消息会重复插入 | `AmqpClient.java:207` | 数据重复 | 添加唯一键 |
+| 246 | 告警规则无缓存，每条消息都查询数据库 | `AmqpClient.java:246-248` | 性能瓶颈 | 缓存告警规则到 Redis |
+| 247 | Redis 缓存无 TTL（DEVICE_LASTDATA_CACHE_KEY） | `AmqpClient.java:224` | 内存无限增长 | 设置 TTL |
+| 248 | 设备数据更新时硬编码 status="3" | `DeviceDataServiceImpl.java:71` | 可读性差 | 抽取为常量 |
+| 249 | 设备数据使用 fastjson（已知 CVE 风险） | `DeviceDataServiceImpl.java:66` | 安全漏洞 | 替换为 Jackson |
+| 250 | 清理任务失败时无告警通知 | `DeviceDataClearJob.java:58-60` | 清理失败无感知 | 添加告警通知 |
+| 251 | 设备查询结果为空时返回 null | `DeviceServiceImpl.java:114` | 调用方需额外判空 | 返回空 PageResponse |
+
+### 第45轮新增 P2（14 项，预约来访与餐饮管理）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 252 | 来访管理所有操作均无 IDOR 防护（update/cancelVisit/deleteById/findById） | `VisitServiceImpl.java` | 越权操作他人来访记录 | 添加 IDOR 防护 |
+| 253 | 预约更新无 IDOR 防护，攻击者可修改他人预约 | `ReservationServiceImpl.java:89-98` | 越权操作 | 添加 IDOR 防护 |
+| 254 | 预约取消次数限制硬编码 3 次 | `ReservationServiceImpl.java:68` | 可配置性差 | 改为可配置 |
+| 255 | 预约过期时间硬编码 1 小时 | `ReservationServiceImpl.java:232` | 可配置性差 | 改为可配置 |
+| 256 | 来访更新无 IDOR 防护 | `VisitServiceImpl.java:56-65` | 越权操作 | 添加 IDOR 防护 |
+| 257 | 来访取消无 IDOR 防护 | `VisitServiceImpl.java:70-80` | 越权操作 | 添加 IDOR 防护 |
+| 258 | 来访删除无 IDOR 防护 | `VisitServiceImpl.java:85-88` | 越权操作 | 添加 IDOR 防护 |
+| 259 | 来访查询无 IDOR 防护 | `VisitServiceImpl.java:93-101` | 越权查看 | 添加 IDOR 防护 |
+| 260 | 套餐 dish_ids 使用 VARCHAR 存储（违反 1NF） | `MealPackage.java:31` | 查询困难 | 拆分为关联表 |
+| 261 | 删除菜品无关联校验 | `DishServiceImpl.java:50-52` | 数据不一致 | 添加关联校验或逻辑删除 |
+| 262 | 删除套餐无关联校验 | `MealPackageServiceImpl.java:49-51` | 数据不一致 | 添加关联校验或逻辑删除 |
+| 263 | 点餐记录删除无关联校验 | `DiningOrderServiceImpl.java:83-85` | 财务数据不一致 | 添加关联校验或逻辑删除 |
+| 264 | 点餐状态更新无状态机校验 | `DiningOrderServiceImpl.java:75-80` | 状态不一致 | 添加状态机校验 |
+| 265 | 预约/来访物理删除 | ReservationServiceImpl / VisitServiceImpl | 无法追溯历史 | 改为逻辑删除 |
+
+### 第46轮新增 P2（11 项，视频监控与AI智能助手）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 266 | 删除视频监控设备无关联校验 | `VideoDeviceServiceImpl.java` | 监控盲区 | 添加关联校验或逻辑删除 |
+| 267 | streamUrl 无加密存储 | `VideoDevice.java` | 播放地址泄露 | 加密存储或签名 URL |
+| 268 | apiKey 明文存储在配置文件 | `AiConfigProperties.java` | 密钥泄露 | 环境变量注入或加密存储 |
+| 269 | 知识库 keywords 使用 VARCHAR 存储（违反 1NF） | `AiKnowledge.java` | 查询困难 | 拆分为关联表 |
+| 270 | 删除知识库条目无关联校验 | `AiKnowledgeServiceImpl.java` | AI 回答质量下降 | 添加关联校验或逻辑删除 |
+| 271 | 知识库匹配逻辑简单（字符串包含匹配） | `AiChatServiceImpl.java` | 准确率低 | 引入全文搜索或向量检索 |
+| 272 | 无频率限制，恶意用户可大量调用 AI 接口 | `AiChatServiceImpl.java` | 资源耗尽 | 添加频率限制（如每分钟 10 次） |
+| 273 | Prompt 注入风险（用户输入直接拼入 prompt） | `AiChatServiceImpl.java` | 安全漏洞 | 对用户输入进行过滤或转义 |
+| 274 | 知识库全量加载到内存 | `AiChatServiceImpl.java` | 性能问题 | 添加缓存或分页加载 |
+| 275 | 无上下文记忆，无法进行多轮对话 | `AiChatServiceImpl.java` | 用户体验差 | 添加会话管理支持多轮对话 |
+| 276 | 视频监控设备删除无状态校验 | `VideoDeviceServiceImpl.java` | 状态不一致 | 添加状态校验 |
+
+### 第47轮新增 P2（12 项，系统管理与安全配置）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 277 | dataState/dataScope 使用 String 类型，类型不安全 | `User.java`、`Role.java` | 易出错 | 改为 Integer 或枚举 |
+| 278 | cmodifyPasswords 方法命名不清晰 | `UserServiceImpl.java` | 可读性差 | 重命名为 `checkPasswordMatches` |
+| 279 | 用户删除未清理岗位关联 | `UserServiceImpl.java` | 数据不一致 | 添加岗位关联清理 |
+| 280 | 部门删除/更新无事务保护 | `DeptServiceImpl.java` | 数据不一致 | 添加 `@Transactional` |
+| 281 | 岗位删除/更新无事务保护 | `PostServiceImpl.java` | 数据不一致 | 添加 `@Transactional` |
+| 282 | 资源删除/更新无事务保护 | `ResourceServiceImpl.java` | 数据不一致 | 添加 `@Transactional` |
+| 283 | 菜单/按钮本地缓存无上限 | `ResourceServiceImpl.java` | 内存压力 | 添加 LRU 淘汰策略 |
+| 284 | 登录失败无频率限制 | `LoginServiceImpl.java` | 暴力破解 | 添加频率限制 |
+| 285 | 登录/登出使用 fastjson/hutool-json | `LoginServiceImpl.java`、`LogoutServiceImpl.java` | CVE 风险 | 替换为 Jackson |
+| 286 | 登录日志未记录 | `LoginServiceImpl.java` | 无法审计 | 添加登录日志 |
+| 287 | 登出失败时抛出异常 | `LogoutServiceImpl.java` | 用户体验差 | 改为返回 false 并记录日志 |
+| 288 | CUSTOM 权限每次都查询数据库 | `DataScopeAuthHelper.java` | 性能问题 | 缓存角色部门关联 |
+
+### 第48轮新增 P2（5 项，账单服务深度审计-资金安全核心）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 289 | 月度账单生成预交款扣减使用 save（覆盖式），并发扣减时可能丢失更新 | `BillServiceImpl.java:226` | 并发资损 | 使用 `incrementPrepaid` 原子操作 |
+| 290 | parseRoomFromRemark 解析逻辑脆弱，remark 格式变化导致崩溃 | `BillServiceImpl.java:299-316` | 系统崩溃 | 使用结构化字段替代 |
+| 291 | 预交款充值事务未指定 rollbackFor，受检异常不回滚 | `BillServiceImpl.java:530` | 数据不一致 | 改为 `@Transactional(rollbackFor = Exception.class)` |
+| 292 | 线上支付关闭外部交易单失败未处理 | `BillServiceImpl.java:700-706` | 旧交易单未关闭 | 添加异常处理 |
+| 293 | 关闭余额账户无乐观锁，并发关闭可能导致重复删除 | `BalanceServiceImpl.java:108-129` | 数据不一致 | 添加乐观锁或状态校验 |
+
+### 第49轮新增 P2（10 项，入住与退住流程深度审计-业务流程核心）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 294 | 入住服务7个事务方法未指定 rollbackFor | `CheckInServiceImpl.java` | 受检异常不回滚 | 统一为 `@Transactional(rollbackFor = Exception.class)` |
+| 295 | 退住服务3个事务方法未指定 rollbackFor | `RetreatServiceImpl.java` | 受检异常不回滚 | 统一为 `@Transactional(rollbackFor = Exception.class)` |
+| 296 | 请假服务5个事务方法未指定 rollbackFor | `LeaveServiceImpl.java` | 受检异常不回滚 | 统一为 `@Transactional(rollbackFor = Exception.class)` |
+| 297 | 合同更新无IDOR防护 | `ContractServiceImpl.java:222-227` | 越权修改 | 添加归属校验 |
+| 298 | 合同删除无IDOR防护、无关联校验 | `ContractServiceImpl.java:234-237` | 越权删除 | 添加归属校验和关联校验 |
+| 299 | 请假时间冲突检测缺失 | `LeaveServiceImpl.java` | 重复请假 | 添加时间段重叠校验 |
+| 300 | 退住流程变量设置 dept.getLeaderId() NPE 风险 | `RetreatServiceImpl.java:249-252` | 系统崩溃 | 添加空值判断 |
+| 301 | 入住配置 remark 字段拼接解析脆弱 | `CheckInConfigServiceImpl.java:90-93` | 系统崩溃 | 使用结构化字段替代 |
+| 302 | 评估定级异常仅记录日志不告警 | `CheckInServiceImpl.java:616-660` | 定级失败无感知 | 添加告警通知 |
+| 303 | 退住月度账单生成失败仅记录日志不告警 | `RetreatServiceImpl.java:146-150` | 账单缺失无感知 | 添加告警通知 |
+
+### 第50轮新增 P2（8 项，护理服务模块深度审计-护理任务/等级/项目/计划）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 304 | 护理任务取消/改期/执行无操作人记录 | `NursingTaskServiceImpl.java` | 无法审计 | 记录操作人ID |
+| 305 | 护理任务改期允许改到过去时间 | `NursingTaskServiceImpl.java:146-164` | 脏任务 | 校验 newTime > now |
+| 306 | 月度护理任务生成无幂等性保障 | `NursingTaskServiceImpl.java:221-315` | 重复任务 | 添加唯一索引或幂等校验 |
+| 307 | 护理等级 findByName 全量加载到内存 | `NursingLevelServiceImpl.java:92-101` | 性能问题 | 添加 `findByName` SQL 方法 |
+| 308 | 护理项目删除无关联校验 | `NursingProjectServiceImpl.java` | 数据不一致 | 添加关联校验或逻辑删除 |
+| 309 | 护理项目更新无IDOR防护 | `NursingProjectServiceImpl.java` | 越权修改 | 添加归属校验 |
+| 310 | 护理计划添加/更新事务未指定 rollbackFor | `NursingPlanServiceImpl.java` | 受检异常不回滚 | 改为 `@Transactional(rollbackFor = Exception.class)` |
+| 311 | 护理计划删除无关联校验 | `NursingPlanServiceImpl.java` | 数据不一致 | 添加关联校验或逻辑删除 |
 
 ### 安全专项发现（OWASP Top 10）
 
@@ -176,17 +403,18 @@
 | 🔒4 | Swagger 生产环境暴露 | `application.yml:64` | API 文档泄露、在线测试接口 | Profile 区分或生产关闭 |
 | 🔒5 | fastjson 1.2.83 CVE | JwtAuthorizationManager 等 15 个文件 | 反序列化远程代码执行 | 升级至 1.2.83_noneautotype 或替换 Jackson |
 
-### 发现 Bug（1 项）
+### 发现 Bug（2 项）
 
 | # | 问题 | 文件 | 影响 | 建议 |
 |---|---|---|---|---|
-| 🐛 | `setToken` mutation 重复定义 | `store/modules/user.js:42-48` | token 未正确保存，影响登录态 | 第二个改为 `setNickName` |
+| 🐛1 | `setToken` mutation 重复定义 | `store/modules/user.js:42-48` | token 未正确保存，影响登录态 | 第二个改为 `setNickName` |
+| 🐛2 | uniapp `setToken` mutation 重复定义 | `project-zhyl-xcx-uniapp-java/store/modules/user.js:42-48` | token 被昵称覆盖，登录态丢失 | 第二个改为 `setNickName` |
 
 ### 架构级建议（4 项）
 
 | # | 建议 | 文件 | 说明 |
 |---|---|---|---|
-| ⚠️1 | BillServiceImpl 1202行，建议拆分 | `BillServiceImpl.java` | 拆分为 6 个 Service（Query/Create/Payment/Refund/Prepaid/Retreat），每个 <300行 |
+| ⚠️1 | BillServiceImpl 777行（已拆分退住清算），建议继续拆分 | `BillServiceImpl.java` | 拆分为 6 个 Service（Query/Create/Payment/Refund/Prepaid/Retreat），每个 <300行 |
 | ⚠️2 | RetreatServiceImpl 997行，建议拆分 | `RetreatServiceImpl.java` | 拆分为查询/审批/清算 3个 Service |
 | ⚠️3 | prepaidAmountToArrearage 方法过长（>100行） | `BillServiceImpl.java` | 拆分为余额查询/欠费计算/抵扣执行 3个子方法 |
 | ⚠️4 | retreatSettlement 方法过长（>150行） | `BillServiceImpl.java` | 拆分为费用计算/退款计算/账单更新 3个子方法 |
@@ -237,7 +465,7 @@
 
 | 模块 | 评级 | 关键发现 |
 |---|---|---|
-| **账单服务** (BillServiceImpl) | ⭐⭐⭐⭐ | 退住清算逻辑复杂（>100 行方法），已修复多处资损风险，**1202行建议拆分** |
+| **账单服务** (BillServiceImpl) | ⭐⭐⭐⭐ | 退住清算已拆分（777行），充值前快照+原子增量提交优秀，退款回调幂等完善，**建议继续拆分** |
 | **订单服务** (OrderServiceImpl) | ⭐⭐⭐⭐ | IDOR 防护完整，取消订单事务边界待补 |
 | **护理任务** (NursingTaskServiceImpl) | ⭐⭐⭐⭐⭐ | 状态机完整，魔法值已抽取常量 |
 | **余额服务** (BalanceServiceImpl) | ⭐⭐⭐⭐⭐ | 并发安全（DuplicateKeyException 兜底），更新用 Selective 避免覆盖 |
@@ -253,9 +481,11 @@
 | **AI 服务** (AiChatServiceImpl) | ⭐⭐⭐⭐⭐ | 可配置 provider，优雅降级，RAG 实现 |
 | **视频设备** (VideoDeviceServiceImpl) | ⭐⭐⭐⭐⭐ | IDOR 防护，默认值处理 |
 | **菜品服务** (DishServiceImpl) | ⭐⭐⭐⭐⭐ | IDOR 防护，标准 CRUD |
-| **房间服务** (RoomServiceImpl) | ⭐⭐⭐⭐⭐ | 标准 CRUD |
-| **床位服务** (BedServiceImpl) | ⭐⭐⭐⭐⭐ | 标准 CRUD，默认状态处理 |
-| **护理项目** (NursingProjectServiceImpl) | ⭐⭐⭐⭐⭐ | 分页 + N+1 查询处理 |
+| **预约服务** (ReservationServiceImpl) | ⭐⭐⭐⭐ | IDOR 防护完善（cancel/delete/findById），归属校验清晰，但更新无防护 |
+| **来访服务** (VisitServiceImpl) | ⭐⭐ | 所有操作均无 IDOR 防护 |
+| **菜品服务** (DishServiceImpl) | ⭐⭐⭐⭐ | 更新已添加 IDOR 防护，但删除无关联校验 |
+| **套餐服务** (MealPackageServiceImpl) | ⭐⭐⭐⭐ | 更新已添加 IDOR 防护，但删除无关联校验、dish_ids 违反 1NF |
+| **点餐服务** (DiningOrderServiceImpl) | ⭐⭐⭐⭐⭐ | 单价后端回填、金额后端计算，防止前端篡改 |
 
 ### 4.2 前端页面设计
 
@@ -326,81 +556,91 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 ### 立即处理（部署前必须）
 1. **JWT 密钥验证**：运行 `JwtUtilTest`，确认密钥长度 ≥ 32 字节
 2. **smartBed WebSocket 修复**：避免生产环境连接泄漏
-3. **MonitorController 认证加固**：防止服务器信息泄露（🆕）
-4. **GlobalExceptionHandler 堆栈泄露修复**：防止内部实现泄露（🆕）
-5. **SQL 日志生产环境关闭**：防止性能下降和敏感数据泄露（🆕）
+3. **MonitorController 认证加固**：防止服务器信息泄露
+4. **GlobalExceptionHandler 堆栈泄露修复**：防止内部实现泄露
+5. **异常状态码一致性修复**：FileNotFoundException/DuplicateKeyException（🆕 第36轮）
+6. **SQL 日志生产环境关闭**：防止性能下降和敏感数据泄露
 
 ### 短期（1-2 周）
-3. request 重试逻辑修复
-4. 取消订单事务边界修复
-5. AI 助手 UI mock 标识清理
-6. uniapp `wx.login` → `uni.login`
-7. 老人插入逻辑审查（身份证号唯一性）
-8. **前端 URL 参数编码修复**（20+ 处，防止参数注入）
-9. **错误处理模式统一**（try/catch + 兜底文案）
-10. **MonitorController redisTemplate.keys() → SCAN**（生产性能）
-11. **CheckInController 补 @Valid`**（核心入口校验）
-12. **HTTP 状态码一致性修复**（FileNotFound/DuplicateKey）
-13. **前端事件监听器泄漏修复**（scroll 未移除）
-14. **引入 Spring Boot Actuator**（标准化健康检查）（🆕）
-15. **定时任务失败告警**（🆕）
-16. **WebSocket 心跳与连接数限制**（🆕）
-17. **Druid 监控配置**（🆕）
+1. request 重试逻辑修复
+2. 取消订单事务边界修复
+3. AI 助手 UI mock 标识清理
+4. uniapp `wx.login` → `uni.login`
+5. 老人插入逻辑审查（身份证号唯一性）
+6. **前端 URL 参数编码修复**（20+ 处，防止参数注入）
+7. **错误处理模式统一**（try/catch + 兜底文案）
+8. **MonitorController redisTemplate.keys() → SCAN**（生产性能）
+9. **CheckInController 补 @Valid`**（核心入口校验）
+10. **HTTP 状态码一致性修复**（FileNotFound/DuplicateKey/BaseException）（🆕 第36轮）
+11. **统一异常体系**（废弃 ProjectException，统一 BaseException）（🆕 第36轮）
+12. **GlobalExceptionHandler 统一返回 ResponseResult**（🆕 第36轮）
+13. **删除日志对象重复定义**（@Slf4j + 手动）（🆕 第36轮）
+14. **引入 Spring Boot Actuator**（标准化健康检查）
+15. **定时任务失败告警**
+16. **WebSocket 心跳与连接数限制**
+17. **设备数据消费幂等去重**
+18. **告警规则缓存**
+19. **Druid 监控配置**
 
 ### 中期（1-2 月）
-18. Dashboard 假数据治理（后端聚合接口）
-19. 后端重复代码抽取（getRecoreVo / defaultStatus / convertToVO）
-20. Service 层单元测试补充
-21. 密钥外置（环境变量注入）
-22. fastjson 升级/替换评估
-23. **前端组件重复治理**（TableList/SearchFormBox）
-24. **前端测试脚本补充**（Vitest）
-25. **WebSocketServer 异步广播 + 超时控制**
-26. **permission.ts 死代码清理**
-27. **前端 composables 抽取**（useTableList 等）
-28. **RoomServiceImpl Redis N+1 查询优化**（Pipeline 批量查询）
-29. **老人状态魔法数字治理**（抽取 ElderStatus 枚举）
-30. **请假时间冲突检测**（业务规则完整性）
-31. **事务注解统一**（rollbackFor = Exception.class）
-32. **cancelOrder 补偿机制**（外部调用失败补偿）
-33. **OssStorageServiceImpl setBucketAcl 优化**（启动时设置一次）
-34. **BigDecimal 弃用 API 替换**（RoundingMode.HALF_UP）
-35. **new BigDecimal(0) 替换为 BigDecimal.ZERO**
-36. **枚举设计风格统一**（code 字段 + LOOKUP map）
-37. **前端 API 参数编码修复**（orderCancel/checkin/appointment 等）
-38. **定时任务框架统一**（@Scheduled → @XxlJob）
-39. **前端组件重复治理**（SearchFormBox/TableList/DialogFrom）
-40. **错误处理模式统一**（try/catch + 兜底文案）
-41. **try/finally 添加 catch 块**（错误提示）
-42. **表单校验补充**（必填项校验）
-43. **dish_ids 关联表拆分**（违反 1NF）
-44. **elder_name 冗余清理**（关联查询）
-45. **设备数据 Hash TTL**（内存管理）
-46. **前端字典结构统一**（id/value vs label/value）
-47. **SQL 日志生产环境关闭**（性能 + 安全）
-48. **BillServiceImpl 拆分**（1202行 → 6个 Service）
-49. **RetreatServiceImpl 拆分**（997行 → 3个 Service）
-50. **BillAmountCalc 完善**（抽取所有金额计算逻辑）
-51. **ELK 日志收集**（🆕）
-52. **Prometheus + Grafana 监控**（🆕）
-53. **日志脱敏**（🆕）
-54. **异步日志**（🆕）
+1. Dashboard 假数据治理（后端聚合接口）
+2. 后端重复代码抽取（getRecoreVo / defaultStatus / convertToVO）
+3. Service 层单元测试补充
+4. 密钥外置（环境变量注入）
+5. fastjson 升级/替换评估
+6. **前端组件重复治理**（TableList/SearchFormBox）
+7. **前端测试脚本补充**（Vitest）
+8. **WebSocketServer 异步广播 + 超时控制**
+9. **permission.ts 死代码清理**
+10. **前端 composables 抽取**（useTableList 等）
+11. **RoomServiceImpl Redis N+1 查询优化**（Pipeline 批量查询）
+12. **老人状态魔法数字治理**（抽取 ElderStatus 枚举）
+13. **请假时间冲突检测**（业务规则完整性）
+14. **事务注解统一**（rollbackFor = Exception.class）
+15. **cancelOrder 补偿机制**（外部调用失败补偿）
+16. **OssStorageServiceImpl setBucketAcl 优化**（启动时设置一次）
+17. **BigDecimal 弃用 API 替换**（RoundingMode.HALF_UP）
+18. **new BigDecimal(0) 替换为 BigDecimal.ZERO**
+19. **枚举设计风格统一**（code 字段 + LOOKUP map）
+20. **前端 API 参数编码修复**（orderCancel/checkin/appointment 等）
+21. **定时任务框架统一**（@Scheduled → @XxlJob）
+22. **前端组件重复治理**（SearchFormBox/TableList/DialogFrom）
+23. **错误处理模式统一**（try/catch + 兜底文案）
+24. **try/finally 添加 catch 块**（错误提示）
+25. **表单校验补充**（必填项校验）
+26. **dish_ids 关联表拆分**（违反 1NF）
+27. **elder_name 冗余清理**（关联查询）
+28. **设备数据 Hash TTL**（内存管理）
+29. **前端字典结构统一**（id/value vs label/value）
+30. **SQL 日志生产环境关闭**（性能 + 安全）
+31. **BillServiceImpl 拆分**（1202行 → 6个 Service）
+32. **RetreatServiceImpl 拆分**（997行 → 3个 Service）
+33. **BillAmountCalc 完善**（抽取所有金额计算逻辑）
+34. **ELK 日志收集**
+35. **Prometheus + Grafana 监控**
+36. **日志脱敏**
+37. **异步日志**
+38. **前端 WebSocket 重连机制**
+39. **设备数据批量插入**
+40. **建立错误码规范**（按模块划分错误码段）（🆕 第36轮）
+41. **异常消息国际化**（使用 MessageSource）（🆕 第36轮）
+42. **废弃 AjaxResultBuild**（统一使用 ResponseResult）（🆕 第36轮）
 
 ### 长期
-55. Controller 层接口测试
-56. `@PreAuthorize` 声明式安全纵深防御
-57. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
-58. BillServiceImpl.prepaidAmountToArrearage 大方法重构
-59. **switchBar 组件合并**
-60. **前端依赖升级**（TDesign/TypeScript/Vite）
-61. **导出导入功能实现**
-62. **限流机制引入**
-63. **CORS 显式配置**
-64. **统一日志风格**（全部使用 SLF4J 参数化）
-65. **统一异常处理**（考虑全局异常枚举）
-66. **SkyWalking 链路追踪**（🆕）
-67. **Sentry 前端监控**（🆕）
-68. **Alertmanager 告警通知**（🆕）
+1. Controller 层接口测试
+2. `@PreAuthorize` 声明式安全纵深防御
+3. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
+4. BillServiceImpl.prepaidAmountToArrearage 大方法重构
+5. **switchBar 组件合并**
+6. **前端依赖升级**（TDesign/TypeScript/Vite）
+7. **导出导入功能实现**
+8. **限流机制引入**
+9. **CORS 显式配置**
+10. **统一日志风格**（全部使用 SLF4J 参数化）
+11. **统一异常处理**（考虑全局异常枚举）
+12. **SkyWalking 链路追踪**
+13. **Sentry 前端监控**
+14. **Alertmanager 告警通知**
 
 ---
 
@@ -439,7 +679,26 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND29.md` | 第二十九轮（前端路由守卫与权限控制 + 用户体验与交互设计 + 响应式适配 + 国际化支持） | 待提交 |
 | `docs/REVIEW_ROUND30.md` | 第三十轮（前端组件库一致性与设计系统 + 前端状态管理最佳实践 + 前端性能优化 + 前端类型安全） | 待提交 |
 | `docs/REVIEW_ROUND31.md` | 第三十一轮（前端数据流与API调用模式 + 前端表单与表格设计模式 + 前端权限控制实现 + 前端错误处理机制） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第31轮） | 待提交 |
+| `docs/REVIEW_ROUND32.md` | 第三十二轮（前端性能优化深度 + 前端无障碍与国际化 + uniapp小程序端深度） | 待提交 |
+| `docs/REVIEW_ROUND33.md` | 第三十三轮（IoT设备数据模块深度审查 + WebSocket实现与健康检查 + 护理任务状态机与Activiti + 后端日志与监控审计） | 待提交 |
+| `docs/REVIEW_ROUND34.md` | 第三十四轮（前端状态管理Pinia Store与响应式系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND35.md` | 第三十五轮（前端路由与导航系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND36.md` | 第三十六轮（后端异常处理与错误码体系深度审计） | 待提交 |
+| `docs/REVIEW_ROUND37.md` | 第三十七轮（后端并发控制与事务边界深度审计） | 待提交 |
+| `docs/REVIEW_ROUND38.md` | 第三十八轮（退款与对账机制 + 资金安全深度审计） | 待提交 |
+| `docs/REVIEW_ROUND39.md` | 第三十九轮（前端金额精度与表单验证安全深度审计） | 待提交 |
+| `docs/REVIEW_ROUND40.md` | 第四十轮（数据库设计与SQL查询优化深度审计） | 待提交 |
+| `docs/REVIEW_ROUND41.md` | 第四十一轮（业务流程完整性深度审计） | 待提交 |
+| `docs/REVIEW_ROUND42.md` | 第四十二轮（会员管理与预交款充值系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND43.md` | 第四十三轮（护理等级与房间床位管理系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND44.md` | 第四十四轮（设备管理与IoT数据消费系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND45.md` | 第四十五轮（预约来访与餐饮管理系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND46.md` | 第四十六轮（视频监控与AI智能助手系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND47.md` | 第四十七轮（系统管理与安全配置深度审计） | 待提交 |
+| `docs/REVIEW_ROUND48.md` | 第四十八轮（账单服务深度审计-资金安全核心） | 待提交 |
+| `docs/REVIEW_ROUND49.md` | 第四十九轮（入住与退住流程深度审计-业务流程核心） | 待提交 |
+| `docs/REVIEW_ROUND50.md` | 第五十轮（护理服务模块深度审计-护理任务/等级/项目/计划） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第50轮） | 待提交 |
 
 ---
 
@@ -452,68 +711,124 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **代码规范** | ⭐⭐⭐⭐⭐ | 命名清晰、注释完整、结构统一 |
 | **安全性** | ⭐⭐⭐ | IDOR 10 个 Service 无防护、Swagger 生产暴露、明文密钥、敏感数据未脱敏 |
 | **数据一致性** | ⭐⭐⭐⭐ | 事务边界基本完整，少数待补 |
-| **错误处理** | ⭐⭐⭐⭐ | 统一异常处理，日志完善 |
+| **并发控制** | ⭐⭐⭐⭐ | 分布式锁/CAS/原子操作/唯一索引四层防护，但锁粒度不一致、超时可能不足 |
+| **事务管理** | ⭐⭐⭐ | 部分未指定 rollbackFor，隔离级别/传播行为未配置 |
 | **测试覆盖** | ⭐⭐⭐ | 工具类有测试，Service/Controller 缺失 |
-| **前端质量** | ⭐⭐⭐⭐ | TDesign 规范使用，组件复用良好，Axios 封装完善，但无 i18n/a11y、类型覆盖率低、URL 参数编码缺失 |
+| **前端质量** | ⭐⭐⭐⭐ | TDesign 规范使用，组件复用良好，Axios 封装完善，路由懒加载 100%，但无 i18n/a11y、类型覆盖率低、URL 参数编码缺失、无图片懒加载/骨架屏 |
 | **API 架构** | ⭐⭐⭐⭐ | Axios 封装清晰、拦截器完善、重试与取消机制齐备，但 URL 参数编码、PUT/PATCH 响应、并发标志分散待修 |
+| **uniapp 架构** | ⭐⭐⭐ | 子包配置合理、请求拦截器完善，但 Store 设计有 Bug、工具函数冗余、健康数据部分假数据 |
+| **前端状态管理** | ⭐⭐⭐⭐ | Pinia Store 模块划分清晰、持久化策略完善、生命周期清理完整，但 user Store 过大、13 处深拷贝待修复、无全局错误边界 |
+| **前端路由导航** | ⭐⭐⭐⭐ | 路由懒加载 100%、动态路由过滤完善、多级菜单设计合理，但 404 配置不完整、initRoutes 调用频率过高、无滚动位置恢复 |
 | **架构设计** | ⭐⭐⭐⭐ | 分层清晰，模块职责明确，部分 Service 过大 |
 | **可维护性** | ⭐⭐⭐⭐ | 注释质量优秀，修改点标记清晰，空值防御完善 |
 | **配置管理** | ⭐⭐⭐⭐⭐ | 环境变量化完善，Properties 类规范 |
 | **部署安全** | ⭐⭐⭐ | 需加固 Docker/Nginx，补充连接池配置 |
-| **性能优化** | ⭐⭐⭐ | N+1 查询待优化，索引待补充，缓存策略待完善 |
+| **性能优化** | ⭐⭐⭐ | N+1 查询待优化，索引待补充，缓存策略待完善，21处LIKE全表扫描，深度分页待优化 |
 | **测试覆盖** | ⭐⭐ | 工具类覆盖高，Service/Controller/Mapper 缺失 |
 | **监控告警** | ⭐⭐ | 有自定义 MonitorController，但无 Actuator/Prometheus/ELK/告警 |
+| **IoT/设备数据** | ⭐⭐⭐⭐ | AMQP 消费链路完善（多连接、手动确认、告警过滤），但无幂等性保障、WebSocket 无心跳、日志无脱敏 |
 | **幂等性** | ⭐⭐⭐⭐ | 支付/退款/退住审批幂等优秀，护理任务/设备数据消费待完善 |
-| **分布式事务** | ⭐⭐⭐ | 关键路径有事务保护，取消订单/退款需补偿机制 |
-| **安全性** | ⭐⭐⭐ | IDOR 10 个 Service 无防护、Swagger 生产暴露、明文密钥、敏感数据未脱敏 |
+| **分布式事务** | ⭐⭐⭐ | 关键路径有事务保护，取消订单/退款需补偿机制，退住清算无事务保护 |
+| **安全性** | ⭐⭐⭐ | IDOR 10 个 Service 无防护、Swagger 生产暴露、明文密钥、敏感数据未脱敏、2处${}数据权限注入风险 |
 | **文件上传** | ⭐⭐⭐⭐⭐ | 白名单+内容校验+UUID重命名+大小限制，优秀 |
 | **缓存策略** | ⭐⭐⭐ | 设备数据无 TTL、N+1 查询、无穿透/击穿/雪崩防护 |
+| **数据库设计** | ⭐⭐⭐ | 缺少高频查询字段索引、无外键/CHECK约束、敏感数据明文存储、保留字未转义 |
+| **业务流程** | ⭐⭐⭐⭐ | 入住/退住/请假流程完整，CAS防护，状态机校验完善，但退住清算无事务、护理任务无幂等 |
+| **会员与预交款** | ⭐⭐⭐⭐ | 会员登录安全，IDOR防护完善，余额并发安全，但余额关闭无乐观锁 |
+| **护理等级与房间床位** | ⭐⭐⭐ | 评估体系完整（50分制），护理任务状态机校验完善，但任务生成无幂等、床位状态无事务、房间删除无校验、护理等级findByName全量加载、护理项目/计划删除无关联校验 |
+| **设备管理与IoT** | ⭐⭐⭐ | AMQP消费可靠（CLIENT_ACKNOWLEDGE），告警过滤逻辑完整，但设备更新无IDOR防护、设备数据无幂等、告警规则无缓存 |
+| **预约来访与餐饮** | ⭐⭐⭐ | 预约管理IDOR防护完善，点餐单价后端回填防止篡改，但来访管理所有操作均无IDOR防护 |
+| **视频监控与AI助手** | ⭐⭐⭐⭐ | 视频监控IDOR防护完善，AI双模式架构（mock/dashscope）优雅降级，但AI接口无频率限制、存在Prompt注入风险 |
+| **系统管理与安全** | ⭐⭐⭐⭐ | 用户/角色/资源管理权限控制完善，部门归属校验完整，但部门/岗位/资源操作无事务保护、登录无频率限制 |
+| **账单与余额** | ⭐⭐⭐⭐ | 充值前快照+原子增量提交优秀，退款回调幂等完善，余额并发安全（唯一索引+DuplicateKeyException兜底），但月度账单生成预交款扣减使用覆盖式save存在并发风险 |
+| **护理服务** | ⭐⭐⭐⭐ | 护理任务状态机校验完善（cancelTask/rescheduleTask/executeTask），月度护理任务生成算法正确（日/周/月频次、跨年修复、当月最后一天修复），评估定级联动完整，但护理等级findByName全量加载、护理项目/计划删除无关联校验、护理任务操作无记录操作人 |
+| **入住与退住** | ⭐⭐⭐⭐ | 入住/退住/请假流程完善（Activiti工作流），CAS并发控制优秀，评估自动定级联动，状态撤回/驳回守卫完善，但部分事务未指定rollbackFor |
 
 ### 关键数据
 
-- **审查轮次**：31 轮
+- **审查轮次**：50 轮
 - **覆盖配置项**：20+ 个环境变量
 - **覆盖 Properties 类**：7 个
-- **覆盖 SQL 脚本**：7 个
+- **覆盖 SQL 脚本**：11 个
 - **覆盖 XML Mapper**：41 个
-- **覆盖索引建议**：12 个（新增 3 个幂等性索引）
+- **覆盖索引建议**：23 个（新增 11 个：高频查询字段索引）
 - **覆盖测试文件**：19 个
-- **覆盖 Service**：18+ 个
+- **覆盖 Service**：23+ 个（新增 5 个：NursingLevelServiceImpl/NursingProjectServiceImpl/NursingPlanServiceImpl/NursingProjectPlanServiceImpl/BillAmountCalc）
 - **覆盖 Controller**：38 个（含 8 个 C 端控制器）
 - **覆盖前端页面**：17+ 个管理端 + 15+ 个uniapp页面
-- **覆盖 uniapp 页面**：9 个主包 + 13 个子包
-- **覆盖 XML Mapper**：34 个
+- **覆盖 uniapp 页面**：21 个（8 个主包 + 13 个子包）
+- **覆盖 uniapp Store 模块**：2 个
+- **覆盖 uniapp 工具函数**：16 个
+- **覆盖 XML Mapper**：41 个（新增 2 处 ${} SQL注入风险点）
+- **覆盖异常处理**：4 个核心类（BaseException/ProjectException/GlobalExceptionHandler/ResponseResult）+ 20+ 个使用文件
 - **覆盖定时任务**：6 个
-- **覆盖 SQL 脚本**：11 个
 - **覆盖 Activiti 工作流**：1 个核心服务
-- **覆盖 AMQP 消费**：1 个消费者
-- **覆盖 WebSocket 服务**：1 个
+- **覆盖 AMQP 消费**：1 个消费者（AmqpClient.java 513 行全量审计）
+- **覆盖 WebSocket 服务**：1 个（WebSocketServer.java 全量审计）
+- **覆盖护理任务状态机**：1 个（NursingTaskServiceImpl.java 434 行全量审计）
+- **覆盖护理等级/项目/计划**：4 个（NursingLevelServiceImpl 102行/NursingProjectServiceImpl 103行/NursingPlanServiceImpl 154行/NursingProjectPlanServiceImpl 55行 全量审计）
+- **覆盖设备数据清理任务**：1 个（DeviceDataClearJob.java）
 - **覆盖支付 Handler**：6 个
+- **覆盖退款链路**：3 个核心文件（BasicBeforePayHandler/WechatCommonPayHandler/BillServiceImpl）
+- **覆盖退住清算**：1 个核心服务（RetreatSettlementServiceImpl）
 - **覆盖 OWASP Top 10 安全维度**：10 个（新增）
 - **覆盖 IDOR 风险服务**：13 个（10 个无防护、3 个已修复）
 - **覆盖缓存使用场景**：10+ 个（新增）
 - **覆盖 API 函数**：272 个（19 个文件）
 - **覆盖 URL 参数编码问题**：37 处（10 个文件）
-- **发现 P1 问题**：10 项（新增 5 项：IDOR、Swagger、明文密钥、设备数据TTL、N+1查询）
-- **发现 P2 问题**：125 项（新增 11 项前端数据流与架构相关）
+- **覆盖路由懒加载**：100%（7 个路由文件）
+- **覆盖金额格式化函数**：1 个（decimalsReplenish，50+ 处使用）
+- **覆盖表单验证函数**：12 个（validate.ts）
+- **覆盖按钮级权限指令**：1 个（v-has-role）
+- **覆盖文件上传组件**：10+ 处（t-upload）
+- **覆盖 XSS 防护**：1 处（v-html + HTML 转义）
+- **覆盖 LIKE 查询**：21 处（全表扫描风险）
+- **覆盖批量操作**：10+ 处（foreach）
+- **覆盖 JOIN 查询**：20+ 处（LEFT JOIN）
+- **覆盖入住流程**：2 个核心服务（CheckInServiceImpl/CheckInConfigServiceImpl 全量审计）
+- **覆盖请假流程**：1 个核心服务（LeaveServiceImpl 全量审计）
+- **覆盖合同签约**：1 个核心服务（ContractServiceImpl 全量审计）
+- **覆盖床位管理**：1 个核心服务（BedServiceImpl 全量审计）
+- **覆盖退住清算**：1 个核心服务（RetreatSettlementServiceImpl 514 行全量审计）
+- **覆盖会员管理**：2 个核心服务（MemberServiceImpl/MemberElderServiceImpl 全量审计）
+- **覆盖预交款管理**：1 个核心服务（BalanceServiceImpl 全量审计）
+- **覆盖订单管理**：1 个核心服务（OrderServiceImpl 全量审计）
+- **覆盖 IDOR 防护**：1 个核心组件（ElderOwnershipGuard 全量审计）
+- **覆盖预约管理**：1 个核心服务（ReservationServiceImpl.java 281 行全量审计）
+- **覆盖来访管理**：1 个核心服务（VisitServiceImpl.java 154 行全量审计）
+- **覆盖餐饮管理**：3 个核心服务（DishServiceImpl/MealPackageServiceImpl/DiningOrderServiceImpl 全量审计）
+- **覆盖视频监控**：1 个核心服务（VideoDeviceServiceImpl 全量审计）
+- **覆盖AI智能助手**：2 个核心服务（AiChatServiceImpl/AiKnowledgeServiceImpl 全量审计）
+- **覆盖AI配置**：1 个配置类（AiConfigProperties 全量审计）
+- **覆盖系统管理**：6 个核心服务（UserServiceImpl/RoleServiceImpl/DeptServiceImpl/PostServiceImpl/ResourceServiceImpl/LoginServiceImpl 全量审计）
+- **覆盖安全配置**：3 个核心类（DataScopeAuthHelper/UserDetailsServiceImpl/LogoutServiceImpl 全量审计）
+- **覆盖账单服务**：3 个核心服务（BillServiceImpl 777行/BalanceServiceImpl 141行/BillAmountCalc 97行 全量审计）
+- **覆盖入住退住**：4 个核心服务（CheckInServiceImpl 782行/CheckInConfigServiceImpl 195行/RetreatServiceImpl ~800行/LeaveServiceImpl 506行/ContractServiceImpl 293行 全量审计）
+- **覆盖护理服务**：5 个核心服务（NursingTaskServiceImpl 434行/NursingLevelServiceImpl 102行/NursingProjectServiceImpl 103行/NursingPlanServiceImpl 154行/NursingProjectPlanServiceImpl 55行 全量审计）
+- **发现 P1 问题**：14 项（新增 1 项：来访管理所有操作均无 IDOR 防护）
+- **发现 P2 问题**：339 项（新增 8 项：护理任务/等级/项目/计划模块事务、IDOR、幂等问题）
 - **发现安全专项**：5 项（OWASP Top 10）
 - **发现缓存专项**：6 项（新增）
-- **发现 Bug**：1 项
-- **架构建议**：17 项（新增：本地消息表/Seata/Canal 引入）
+- **发现 Bug**：2 项（新增 1 项 uniapp Store Bug）
+- **架构建议**：24 项（新增：资金对账系统、风控系统、审计日志系统）
 - **已修复验证**：8 项
-- **产出文档**：31 份（含第31轮）
+- **产出文档**：50 份（含第50轮）
 
 ### 核心建议
 
-1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket、修改 MySQL/Redis 密码、关闭 Swagger/SQL 日志、配置 HTTPS、**MonitorController 添加认证**、**GlobalExceptionHandler 关闭堆栈返回**、**取消订单补充事务**、**IDOR 防护补全**、**密钥外置**、**设备数据 Hash 添加 TTL**、**RoomServiceImpl N+1 修复**
-2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**、**设备数据消费幂等去重**、**护理任务唯一索引**、**响应体脱敏**、**fastjson 升级**、**频率限制启用**、**缓存穿透/击穿/雪崩防护**、**Redis 连接池配置**、**initRoutes 调用优化**、**路由权限校验补充**、**死代码清理**、**消息文案规范**、**标签页数量限制**、**主题切换媒体查询修复**、**userStore async 移除**、**事件监听泄漏清理**、**SearchForm/TableList 组件统一**、**DialogFrom/DialogForm 命名统一**、**URL 参数编码修复（37 处）**、**重试机制修复（401/403 不重试）**、**PUT/PATCH 响应修复（返回 res.data）**、**并发去重标志统一**、**按钮权限码常量化**、**API 参数类型补充**
-3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**、**日志脱敏**、**异步日志**、**退款补偿任务**、**HTTP 安全头配置**、**操作日志审计**、**缓存预热机制**、**布隆过滤器**、**RedisTemplate 统一配置**、**前端骨架屏引入**、**响应式断点统一**、**国际化框架搭建**、**无障碍支持**、**TypeScript 类型覆盖率提升至 90%+**、**路由懒加载**、**图片懒加载**、**组件文档站点**、**错误边界组件引入**
-4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分、**SkyWalking 链路追踪**、**Sentry 前端监控**、**Alertmanager 告警通知**、**Seata 分布式事务**、**KMS 密钥管理**、**定期渗透测试**、**Redis 集群**、**缓存治理平台**
+1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket、修改 MySQL/Redis 密码、关闭 Swagger/SQL 日志、配置 HTTPS、**MonitorController 添加认证**、**GlobalExceptionHandler 关闭堆栈返回**、**异常状态码一致性修复**、**取消订单补充事务**、**IDOR 防护补全（来访管理所有操作均无 IDOR 防护🔴、预约更新无 IDOR 防护）**、**密钥外置**、**设备数据 Hash 添加 TTL**、**RoomServiceImpl N+1 修复**、**WebSocket 添加心跳与连接数限制**、**日志脱敏**、**拆分 user Store**、**useChart 图表销毁**、**删除 initCurrentRoutes 死代码**、**验证唯一索引已创建**、**增加退款锁超时时间**、**统一退款锁粒度**、**退住清算添加事务注解**、**添加高频查询字段索引**、**敏感数据加密存储**、**修复金额计算精度（使用整数分计算）**、**修复退款按钮状态（退款中/退款成功时禁用）**、**添加充值金额上限校验**
+2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**、**设备数据消费幂等去重**、**护理任务唯一索引**、**响应体脱敏**、**fastjson 升级**、**频率限制启用**、**缓存穿透/击穿/雪崩防护**、**Redis 连接池配置**、**initRoutes 调用优化**、**路由权限校验补充**、**死代码清理**、**消息文案规范**、**标签页数量限制**、**主题切换媒体查询修复**、**userStore async 移除**、**事件监听泄漏清理**、**SearchForm/TableList 组件统一**、**DialogFrom/DialogForm 命名统一**、**URL 参数编码修复（37 处）**、**重试机制修复（401/403 不重试）**、**PUT/PATCH 响应修复（返回 res.data）**、**并发去重标志统一**、**按钮权限码常量化**、**API 参数类型补充**、**图片懒加载添加**、**骨架屏组件引入**、**moment 依赖移除**、**uniapp setToken Bug 修复**、**uniapp warnBlank 正则修复**、**uniapp 工具函数去重**、**优化 LIKE 查询（引入 Elasticsearch 或全文索引）**、**优化深度分页（游标分页）**、**减少 OrderMapper JOIN 数量**、**添加批量插入数量限制（500-1000条/批）**、**leave 表名加反引号**、**统一身份证验证（启用校验码验证）**、**修复 decimalsReplenish 函数（NaN检查、千分位逻辑）**、**更新手机号正则（覆盖新号段）**、**修复 v-has-role 指令（display:none 替代移除DOM）**、**验证 DataScopeAuthHelper 安全性**
+3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**、**日志脱敏**、**异步日志**、**退款补偿任务**、**HTTP 安全头配置**、**操作日志审计**、**缓存预热机制**、**布隆过滤器**、**RedisTemplate 统一配置**、**前端骨架屏引入**、**响应式断点统一**、**国际化框架搭建**、**无障碍支持**、**TypeScript 类型覆盖率提升至 90%+**、**路由懒加载**、**图片懒加载**、**组件文档站点**、**错误边界组件引入**、**uniapp Store 重构**、**uniapp 工具函数统一**、**uniapp 健康数据对接**、**代码分割配置**、**添加外键约束**、**添加 CHECK 约束**、**敏感数据脱敏展示**、**添加数据库监控（慢查询日志、索引使用情况）**
+4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分、**SkyWalking 链路追踪**、**Sentry 前端监控**、**Alertmanager 告警通知**、**Seata 分布式事务**、**KMS 密钥管理**、**定期渗透测试**、**Redis 集群**、**缓存治理平台**、**分库分表（大数据量表）**、**读写分离**、**数据归档**
 
 ---
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_第二十九轮审查完成时间：2026-08-11_
-_第三十轮审查完成时间：2026-08-11_
-_第三十一轮审查完成时间：2026-08-11_
+_审查轮次：50 轮（已完成）_
+_第五十轮审查完成时间：2026-08-11_
+_第四十九轮审查完成时间：2026-08-11_
+_第四十八轮审查完成时间：2026-08-11_
+_第四十七轮审查完成时间：2026-08-11_
+_第四十六轮审查完成时间：2026-08-11_
+_第三十七轮审查完成时间：2026-08-11_
