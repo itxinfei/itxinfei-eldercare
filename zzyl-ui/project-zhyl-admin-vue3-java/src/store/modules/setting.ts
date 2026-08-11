@@ -21,9 +21,10 @@ export const useSettingStore = defineStore('setting', {
     showHeaderLogo: (state) => state.layout !== 'side', // 顶部栏logo
     displayMode: (state) => {
       if (state.mode === 'auto') {
-        const media = window.matchMedia('(prefers-color-scheme:black)')
+        // 修复点：原 prefers-color-scheme:black 语法错误，应为 prefers-color-scheme:dark
+        const media = window.matchMedia('(prefers-color-scheme: dark)')
         if (media.matches) {
-          return 'black'
+          return 'dark'
         }
         return 'light'
       }
@@ -31,19 +32,20 @@ export const useSettingStore = defineStore('setting', {
     }
   },
   actions: {
-    async changeMode(mode: 'black' | 'light') {
+    changeMode(mode: 'dark' | 'light') {
       let theme = mode
-      const media = window.matchMedia('(prefers-color-scheme:black)')
+      // 修复点：原 prefers-color-scheme:black 语法错误，应为 prefers-color-scheme:dark
+      const media = window.matchMedia('(prefers-color-scheme: dark)')
       if (media.matches) {
-        theme = 'black'
+        theme = 'dark'
       } else {
         theme = 'light'
       }
-      const isDarkMode = theme === 'black'
+      const isDarkMode = theme === 'dark'
 
       document.documentElement.setAttribute(
         'theme-mode',
-        isDarkMode ? 'black' : ''
+        isDarkMode ? 'dark' : ''
       )
       // 图表颜色
       this.chartColors = isDarkMode ? DARK_CHART_COLORS : LIGHT_CHART_COLORS
