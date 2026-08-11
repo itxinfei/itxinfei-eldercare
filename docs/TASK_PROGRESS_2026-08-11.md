@@ -369,10 +369,28 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - 后端性能：主要分页 SQL（Bill/Member/Retreat/CheckIn）均带 ORDER BY，分页稳定；`select *` 均为按主键单行查询，无性能缺陷
 
 **下次会话剩余待办**：
-1. push `a6843b84`（66 批 + 文档，用户确认后 push）。
-2. 可继续方向（非安全）：dashboard MiddleChart 接真实统计接口（需先建后端聚合接口）、uniapp 页面体验优化续、性能压测（非强制）。
+1. push `a6843b84`（66 批 + 文档，用户确认后 push）。**已 push（第十三轮会话，`2cceed36`）**。
+2. 可继续方向（非安全）：dashboard MiddleChart 接真实统计接口（需先建后端聚合接口）、uniapp 页面体验优化续、性能压测（非强制）。**dashboard 真实统计接口已完成（第十三轮会话，`c0485e08`）**。
 
-### 9.24 关键命令备忘（构建基线）
+### 9.25 第十三轮会话记录（2026-08-11：dashboard 真实统计接口落地，已提交待 push）
+
+> 本轮（67 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 67 | dashboard 真实统计接口：DashboardMapper（10 个聚合查询：trading 收益/refund_record 退款/check_in 入住/retreat 退住/nursing_task 服务，按小时与按天分组）+ DashboardService/Impl（今日 24 点/本周 7 点/本月天数三个时间窗填充定长点位，缺失补 0）+ DashboardController（/dashboard/statistics 管理端）；前端 api/dashboard.ts + MiddleChart onMounted 优先拉取真实统计，失败回退演示数据 | c0485e08 |
+| — | 审查文档 REVIEW_ROUND57（dashboard 统计接口专项）+ ROUND58（uniapp 体验续扫/性能核查）+ 汇总更新 | a816af8f |
+
+**本轮说明（第十三轮）**：
+- dashboard MiddleChart 演示数据 → 已接入真实聚合统计：收益取 trading 成功状态(1006)、退款取 refund_record、入退取 check_in/retreat 申请数、服务取 nursing_task 任务数，按 今日/周/月 三个时间窗返回与前端常量一致的 {incomeData, refundData} 结构与纯数组
+- 前端 MiddleChart onMounted 优先拉真实接口，失败回退原有 3 套演示数据轮换（fail-open 兜底）
+- uniapp 体验续扫：assistant/service/details/binding/my 页面加载态/错误 toast/断网刷新兜底均健全，无新增缺陷
+
+**下次会话剩余待办**：
+1. push `a816af8f`（67 批 + 文档，用户确认后 push）。
+2. 可继续方向（非强制）：uniapp 页面体验优化续、性能压测与慢查询治理、dashboard 统计接口联调验证（需真实数据环境）。
+
+### 9.26 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
