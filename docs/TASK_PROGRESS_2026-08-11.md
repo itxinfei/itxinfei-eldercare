@@ -244,12 +244,32 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - 修复方案参照 Retreat 既有模式，行为等价，验证全绿
 
 **下次会话剩余待办**：
-1. push `877f3571`（59 批 + 文档，用户确认后 push）。
+1. push `877f3571`（59 批 + 文档，用户确认后 push）。**已 push（第六轮会话，`228dc717`）**。
 2. 联网后依赖升级：janino 3.1.10 / fastjson 1.2.84 → spring-boot 2.7.18 / fastjson 1.2.84。
-3. 本地 application.yml 明文密钥轮换 + JWT_SECRET_KEY ≥32 字节核对。
+3. 本地 application.yml 明文密钥轮换 + JWT_SECRET_KEY ≥32 字节核对。**已核对：JWT 密钥 60 字符（UTF-8 ≥32 字节满足 jjwt 0.11 要求）；明文密钥已被 .gitignore 排除不入库，轮换需用户自行执行**。
 4. 超大 Service 拆分（长期项）。
 
-### 9.11 关键命令备忘（离线构建基线）
+### 9.11 第六轮会话记录（2026-08-11：定时任务统一 + 缓存 key 修复，已提交待 push）
+
+> 本轮（60 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 60 | 定时任务统一 xxl-job（ContractJob/OrderJob @Scheduled→@XxlJob，全项目无 @Scheduled）+ 缓存 key 修复（DeptServiceImpl hashCode→toString、RoomServiceImpl 硬编码 key 统一常量）+ JWT 密钥长度核对 | f64954b5 |
+| — | 审查文档 REVIEW_ROUND27-28 + 汇总更新 | fb2a23ae |
+
+**本轮审查/修复结论（第六轮）**：
+- 定时任务：6 个 Job 已全部统一 @XxlJob，cron 由 xxl-job-admin 配置，失败可由调度中心告警，消除框架混用
+- 缓存：DeptServiceImpl 缓存 key 从 hashCode()（32 位 int 碰撞面大）改为 toString()；RoomServiceImpl 硬编码 "deviceLastData" 统一为常量
+- 密钥：本地 JWT 密钥 60 字符满足 HS256 ≥32 字节要求；本地 application.yml 明文密钥不入库但建议用户轮换（OSS/微信/高德等）
+
+**下次会话剩余待办**：
+1. push `fb2a23ae`（60 批 + 文档，用户确认后 push）。
+2. 联网后依赖升级：janino 3.1.10 / fastjson 1.2.84 → spring-boot 2.7.18 / fastjson 1.2.84。
+3. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret / 高德地图 key 已清空，需用户平台侧重新生成）。
+4. 超大 Service 拆分（长期项，需集成测试环境）。
+
+### 9.12 关键命令备忘（离线构建基线）
 
 ```bash
 # 全量编译（务必含 clean + 全模块，避免旧 jar 假报错）
