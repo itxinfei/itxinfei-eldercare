@@ -135,6 +135,7 @@ import {
   MONTH_SERVE_NUM_C
 } from '../constants'
 import { useSettingStore } from '@/store'
+import { getDashboardStatistics } from '@/api/dashboard'
 
 import {
   getLineChartDataSet,
@@ -240,7 +241,34 @@ const renderCharts = () => {
 }
 
 onMounted(() => {
-  nextTick(() => {
+  nextTick(async () => {
+    // 修改点：优先拉取真实看板统计（收益/入退/服务 今日/周/月），接口失败时回退原有 3 套演示数据轮换
+    try {
+      const res = await getDashboardStatistics()
+      if (res.code === 200 && res.data) {
+        const { income, earning, serve } = res.data
+        if (income && income.today && income.week && income.month) {
+          todayNumData.value = income.today
+          weekNumData.value = income.week
+          monNumData.value = income.month
+        }
+        if (earning && earning.today && earning.week && earning.month) {
+          todayEarningData.value = earning.today
+          weekEarningData.value = earning.week
+          montyEarningData.value = earning.month
+        }
+        if (serve && serve.today && serve.week && serve.month) {
+          todayServeData.value = serve.today
+          weekServeData.value = serve.week
+          montyServeData.value = serve.month
+        }
+        renderCharts()
+        return
+      }
+    } catch (e) {
+      // 接口异常回退演示数据
+      console.warn('看板统计接口获取失败，使用演示数据', e)
+    }
     // 3套数据3天出现一次
     const date = getMonthInfo(new Date())
     const num = (date.surplusDay + 1) % 3

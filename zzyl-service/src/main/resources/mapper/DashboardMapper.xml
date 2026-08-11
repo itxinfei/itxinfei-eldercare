@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzyl.mapper.DashboardMapper">
+
+    <!-- 按小时聚合收益金额（当日交易，成功状态） -->
+    <select id="selectIncomeByHour" resultType="java.util.Map">
+        SELECT HOUR(t.create_time) AS hour, COALESCE(SUM(t.trading_amount), 0) AS amount
+        FROM trading t
+        WHERE t.create_time &gt;= #{start}
+          AND t.create_time &lt; #{end}
+          AND t.trading_state = 1006
+        GROUP BY HOUR(t.create_time)
+    </select>
+
+    <!-- 按天聚合收益金额（周/月维度） -->
+    <select id="selectIncomeByDay" resultType="java.util.Map">
+        SELECT DAY(t.create_time) AS day, COALESCE(SUM(t.trading_amount), 0) AS amount
+        FROM trading t
+        WHERE t.create_time &gt;= #{start}
+          AND t.create_time &lt; #{end}
+          AND t.trading_state = 1006
+        GROUP BY DAY(t.create_time)
+    </select>
+
+    <!-- 按小时聚合退款金额（当日） -->
+    <select id="selectRefundByHour" resultType="java.util.Map">
+        SELECT HOUR(r.create_time) AS hour, COALESCE(SUM(r.refund_amount), 0) AS amount
+        FROM refund_record r
+        WHERE r.create_time &gt;= #{start}
+          AND r.create_time &lt; #{end}
+        GROUP BY HOUR(r.create_time)
+    </select>
+
+    <!-- 按天聚合退款金额（周/月维度） -->
+    <select id="selectRefundByDay" resultType="java.util.Map">
+        SELECT DAY(r.create_time) AS day, COALESCE(SUM(r.refund_amount), 0) AS amount
+        FROM refund_record r
+        WHERE r.create_time &gt;= #{start}
+          AND r.create_time &lt; #{end}
+        GROUP BY DAY(r.create_time)
+    </select>
+
+    <!-- 按小时统计入住申请数（当日） -->
+    <select id="selectCheckInByHour" resultType="java.util.Map">
+        SELECT HOUR(c.create_time) AS hour, COUNT(1) AS cnt
+        FROM check_in c
+        WHERE c.create_time &gt;= #{start}
+          AND c.create_time &lt; #{end}
+        GROUP BY HOUR(c.create_time)
+    </select>
+
+    <!-- 按天统计入住申请数（周/月维度） -->
+    <select id="selectCheckInByDay" resultType="java.util.Map">
+        SELECT DAY(c.create_time) AS day, COUNT(1) AS cnt
+        FROM check_in c
+        WHERE c.create_time &gt;= #{start}
+          AND c.create_time &lt; #{end}
+        GROUP BY DAY(c.create_time)
+    </select>
+
+    <!-- 按小时统计退住申请数（当日） -->
+    <select id="selectRetreatByHour" resultType="java.util.Map">
+        SELECT HOUR(r.create_time) AS hour, COUNT(1) AS cnt
+        FROM retreat r
+        WHERE r.create_time &gt;= #{start}
+          AND r.create_time &lt; #{end}
+        GROUP BY HOUR(r.create_time)
+    </select>
+
+    <!-- 按天统计退住申请数（周/月维度） -->
+    <select id="selectRetreatByDay" resultType="java.util.Map">
+        SELECT DAY(r.create_time) AS day, COUNT(1) AS cnt
+        FROM retreat r
+        WHERE r.create_time &gt;= #{start}
+          AND r.create_time &lt; #{end}
+        GROUP BY DAY(r.create_time)
+    </select>
+
+    <!-- 按小时统计服务任务数（当日） -->
+    <select id="selectTaskByHour" resultType="java.util.Map">
+        SELECT HOUR(t.create_time) AS hour, COUNT(1) AS cnt
+        FROM nursing_task t
+        WHERE t.create_time &gt;= #{start}
+          AND t.create_time &lt; #{end}
+        GROUP BY HOUR(t.create_time)
+    </select>
+
+    <!-- 按天统计服务任务数（周/月维度） -->
+    <select id="selectTaskByDay" resultType="java.util.Map">
+        SELECT DAY(t.create_time) AS day, COUNT(1) AS cnt
+        FROM nursing_task t
+        WHERE t.create_time &gt;= #{start}
+          AND t.create_time &lt; #{end}
+        GROUP BY DAY(t.create_time)
+    </select>
+
+</mapper>
