@@ -293,7 +293,16 @@ export class VAxios {
               if (data.code && data.code !== 200) {
                 MessagePlugin.error(data.msg)
               }
-              resolve(data)
+              // 修改点：原代码仅做 requestList 拼装后直接 resolve(data)，transformRequestHook 从未被调用（死代码），
+              // 业务错误（非 200/500）被当成功 resolve、调用方须自查 code。
+              // 现真正调用 transformRequestHook：200/500 返回 data（行为不变），非 200/500 抛错转 reject（错误不再当成功）；
+              // 204/put/patch/isReturnNativeResponse 场景返回 res，此处兼容回退为 data，保持既有调用方语义。
+              try {
+                const hookResult = transformRequestHook(res, opt)
+                resolve(hookResult === res ? data : hookResult)
+              } catch (err) {
+                reject(err || new Error('请求错误!'))
+              }
             } catch (err) {
               reject(err || new Error('请求错误!'))
             }

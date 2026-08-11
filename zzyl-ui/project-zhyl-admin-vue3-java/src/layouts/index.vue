@@ -1,7 +1,7 @@
 <!-- 架构首页 -->
 <template>
   <div class="appBox" :class="settingStore.isSidebarCompact ? 'compact' : ''">
-    <EaseRequest v-if="settingStore.showApiModal"></EaseRequest>
+    <EaseRequest v-if="import.meta.env.DEV && settingStore.showApiModal"></EaseRequest>
     <div :class="`${setting.style.value} ${setting.layout.value}`">
       <!-- 上左右 -->
       <template v-if="setting.layout.value === 'top'">

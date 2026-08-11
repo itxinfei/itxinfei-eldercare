@@ -53,6 +53,11 @@ const socket = ref(null)
 
 onUnmounted(() => {
   clearInterval(timerId.value)
+  // 修改点：组件卸载时关闭 WebSocket，原实现仅 clearInterval，socket 连接泄漏导致资源不释放
+  if (socket.value) {
+    socket.value.close()
+    socket.value = null
+  }
 })
 // 默认加载数据
 onMounted(() => {

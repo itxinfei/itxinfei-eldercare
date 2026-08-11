@@ -319,7 +319,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { MessagePlugin } from 'tdesign-vue-next'
 import dayjs from 'dayjs'
@@ -418,6 +418,10 @@ onMounted(() => {
   nextTick(() => {
     window.addEventListener('scroll', scrollToTop, true) // 添加页面滚动事件
   })
+})
+// 修改点：组件卸载时移除全局 scroll 监听，避免路由切换后残留监听导致内存泄漏与重复触发
+onUnmounted(() => {
+  window.removeEventListener('scroll', scrollToTop, true)
 })
 // TODO根据元素的高度判断是否显示 版权
 const height = () => {

@@ -186,15 +186,11 @@ const transform: AxiosTransform = {
         resolve(config)
       }, config.requestOptions.retry.delay || 1)
     })
-    config.headers = {
-      ...config.headers,
-      'Content-Type': 'application/json;charset=UTF-8'
-    }
-    return response
-    // return backoff.then((config) => {
-    //   // console.log(config, '------------')
-    //   return request.request(config)
-    // })
+    // 修改点：原 return response 在 rejected 分支中为 undefined（死代码），重试实际从未发生；
+    // 恢复 backoff 延时后重新发起请求（request 为 index.ts 导出的实例，闭包可引用）。
+    return backoff.then((conf) => {
+      return request.request(conf)
+    })
   }
 }
 
