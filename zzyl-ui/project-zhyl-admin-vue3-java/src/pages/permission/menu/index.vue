@@ -258,7 +258,8 @@ const handleBulid = (val?: any) => {
   title.value = '新增菜单'
   visible.value = true
   if (val) {
-    DialogFormdata.value = JSON.parse(JSON.stringify(val))
+    // 修复点：使用对象展开替代 JSON.parse(JSON.stringify()) 深拷贝
+    DialogFormdata.value = Array.isArray(val) ? [...val] : { ...val }
   } else {
     DialogFormdata.value = []
   }
@@ -271,14 +272,15 @@ const handleBulidBtn = () => {
 
 // 按钮编辑
 const handleSetupContractBtn = (val) => {
-  DialogFormBtndata.value = JSON.parse(JSON.stringify(val))
+  // 修复点：使用对象展开替代 JSON.parse(JSON.stringify()) 深拷贝
+  DialogFormBtndata.value = { ...val }
   visibleBtn.value = true
   title.value = '编辑按钮'
 }
 // 点击编辑
 const handleSetupContract = (val) => {
-  // 深拷贝
-  DialogFormdata.value = JSON.parse(JSON.stringify(val))
+  // 修复点：使用对象展开替代 JSON.parse(JSON.stringify()) 深拷贝
+  DialogFormdata.value = { ...val }
   // 显示新建弹窗
   visible.value = true
   // 将弹窗的标题改为新建

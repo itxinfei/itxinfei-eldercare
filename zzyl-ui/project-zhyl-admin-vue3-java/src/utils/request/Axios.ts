@@ -209,8 +209,11 @@ export class VAxios {
         config.url.indexOf('?') !== -1 ? config.url.split('?')[0] : config.url
     })
     // 处理掉参数中出现undefined的选项
+    // 修复点：使用 structuredClone 替代 JSON.parse(JSON.stringify())，性能更优
     config.params = config.params
-      ? JSON.parse(JSON.stringify(config.params))
+      ? (typeof structuredClone === 'function'
+        ? structuredClone(config.params)
+        : JSON.parse(JSON.stringify(config.params)))
       : config.params
     let conf: CreateAxiosOptions = cloneDeep(config)
     const transform = this.getTransform()
