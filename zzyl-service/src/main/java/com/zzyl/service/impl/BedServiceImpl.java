@@ -71,11 +71,14 @@ public class BedServiceImpl implements BedService {
         BedVo bedVo = new BedVo();
         List<DeviceVo> devices = deviceMapper.selectByLocation(Lists.newArrayList(id.toString()), type);
         devices.forEach(deviceVo -> {
-            deviceVo.getDeviceDataVos().forEach(deviceDataVo -> {
-                if (deviceDataVo.getStatus() > 0) {
-                    bedVo.setStatus(2);
-                }
-            });
+            // 修改点：deviceDataVos 可能为 null，增加空值判断避免 NPE
+            if (ObjectUtil.isNotEmpty(deviceVo.getDeviceDataVos())) {
+                deviceVo.getDeviceDataVos().forEach(deviceDataVo -> {
+                    if (deviceDataVo.getStatus() > 0) {
+                        bedVo.setStatus(2);
+                    }
+                });
+            }
         });
         bedVo.setDeviceVos(devices);
         return bedVo;
