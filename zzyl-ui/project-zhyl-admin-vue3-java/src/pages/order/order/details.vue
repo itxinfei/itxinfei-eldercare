@@ -46,7 +46,7 @@
         <t-step-item
           v-else-if="baseData.status === 5"
           title="已退款"
-          :content="baseData.refundRecordVo.updateTime"
+          :content="baseData.refundRecordVo?.updateTime"
         />
         <t-step-item v-else title="已完成">
           <template #content>
@@ -62,12 +62,12 @@
     <!-- end -->
     <div class="bg-wt min-steph">
       <!-- 申请信息 -->
-      <div v-if="defaultCurrent === 0 && !baseData.refundRecordVo.refundStatus">
+      <div v-if="defaultCurrent === 0 && !baseData.refundRecordVo?.refundStatus">
         <BaseInfo :data="baseData"></BaseInfo>
         <RecordPay :data="baseData"></RecordPay>
       </div>
       <!-- end -->
-      <div v-if="defaultCurrent === 1 && !baseData.refundRecordVo.refundStatus">
+      <div v-if="defaultCurrent === 1 && !baseData.refundRecordVo?.refundStatus">
         <BaseInfo :data="baseData"></BaseInfo>
         <RecordPay :data="baseData"></RecordPay>
       </div>
@@ -75,7 +75,7 @@
       <div
         v-if="
           (defaultCurrent === 2 || defaultCurrent === 3) &&
-          !baseData.refundRecordVo.refundStatus
+          !baseData.refundRecordVo?.refundStatus
         "
       >
         <BaseInfo :data="baseData"></BaseInfo>
@@ -84,7 +84,7 @@
       </div>
       <!-- end -->
       <!-- 已关闭 -->
-      <div v-if="defaultCurrent === 4 && !baseData.refundRecordVo.refundStatus">
+      <div v-if="defaultCurrent === 4 && !baseData.refundRecordVo?.refundStatus">
         <BaseInfo :data="baseData"></BaseInfo>
         <RecordPay :data="baseData"></RecordPay>
         <RecordCancel
@@ -101,8 +101,8 @@
       <div
         v-if="
           ((baseData.status === 1 || baseData.status === 2) &&
-            baseData.refundRecordVo.refundStatus === 1) ||
-          (baseData.status === 5 && baseData.refundRecordVo.refundStatus === 2)
+            baseData.refundRecordVo?.refundStatus === 1) ||
+          (baseData.status === 5 && baseData.refundRecordVo?.refundStatus === 2)
         "
       >
         <BaseInfo :data="baseData"></BaseInfo>
