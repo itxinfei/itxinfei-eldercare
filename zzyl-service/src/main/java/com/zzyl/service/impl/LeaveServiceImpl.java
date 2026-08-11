@@ -213,6 +213,10 @@ public class LeaveServiceImpl implements LeaveService {
     public ResponseResult<LeaveVo> getLeave(String leaveCode, String assigneeId, Integer flowStatus, String taskId) {
 
         Leave leave = leaveMapper.getLeaveByCode(leaveCode);
+        // 修改点：请假单不存在时直接返回错误，避免后续 NPE
+        if (leave == null) {
+            return ResponseResult.error("请假单不存在");
+        }
         List<AccraditationRecord> accraditationRecordList = accraditationRecordMapper
                 .getAccraditationRecordByBuisId(leave.getId(), PendingTasksConstant.TASK_TYPE_LEAVE);
 
