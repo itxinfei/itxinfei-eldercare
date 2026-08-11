@@ -118,10 +118,8 @@ export const usePermissionStore = defineStore('permission', {
       this.childrenRoutes = noHaveParent
     },
     // 根据后端菜单（/resource/menus 返回的树）动态过滤本地路由
-    // 修改点：原实现接收 roles 且硬编码 roles.includes('all') 全量放行，任何登录用户可见全部菜单。
-    // 现改为无参：以登录时已存入 this.dynamic 的后端菜单树为准，仅保留菜单中存在的本地路由；
-    // 兼容旧调用（传 roles 时忽略，persist 恢复走 userStore.roles 分支）。
-    async initRoutes(_roles?: Array<unknown>) {
+    // 修复点：移除无 await 的 async _roles 参数未使用
+    initRoutes(_roles?: Array<unknown>) {
       const routeStore = useUserStore()
       // 后端菜单树：Login.vue 登录成功后 setRouters(res.data) 存入；persist 恢复时兜底取 userStore.roles
       const menuTree: Array<any> =
@@ -184,7 +182,7 @@ export const usePermissionStore = defineStore('permission', {
         }
       })
     },
-    async restore() {
+    restore() {
       this.removeRoutes.forEach((item: RouteRecordRaw) => {
         router.addRoute(item)
       })

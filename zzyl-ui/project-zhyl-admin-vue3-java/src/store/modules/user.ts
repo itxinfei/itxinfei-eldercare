@@ -33,63 +33,64 @@ export const useUserStore = defineStore('user', {
     }
   },
   actions: {
-    async deleteUnusualFloorId(data) {
+    // 修复点：移除无 await 的 async，避免误导开发者
+    deleteUnusualFloorId(data) {
       this.unusualFloorId = this.unusualFloorId.filter((item) => item !== data)
     },
-    async setUnusualFloorId(data: any) {
+    setUnusualFloorId(data: any) {
       const arr = []
       arr.push(data)
       this.unusualFloorId = [...arr]
     },
-    async login(token: string) {
+    login(token: string) {
       this.token = `${token}`
       // 修改点：记录 token 前端过期时间（与后端 3 天 TTL 对齐），作为请求拦截器兜底校验
       this.tokenExpireAt = Date.now() + 3 * 24 * 3600 * 1000
     },
-    async setUserInfo(data: any) {
+    setUserInfo(data: any) {
       this.userInfo = data
       this.userAvatar.avatar = data.avatar
       this.userAvatar.realName = data.realName
     },
-    async setUserAvatar(data: any) {
+    setUserAvatar(data: any) {
       this.userAvatar = data
     },
-    async logout() {
+    logout() {
       // 修改点：TOKEN_NAME 已统一为 persist key 'user'，此处真正清除含 token 的本地登录态
       localStorage.removeItem(TOKEN_NAME)
       this.$reset()
     },
-    async removeToken() {
+    removeToken() {
       this.token = ''
     },
     // 设置楼层信息
-    async setFloorInfo(data: any) {
+    setFloorInfo(data: any) {
       this.floorInfo = data
     },
     // 动态路由存储 - 权限
-    async setRoute(data: any) {
+    setRoute(data: any) {
       this.trendsRoute = data
     },
     // 动态路由存储 - 权限按钮
-    async setRouteButton(data: any) {
+    setRouteButton(data: any) {
       this.trendsRouteButton = data
     },
     // 路由的菜单权限和数据权限的数据
-    async setRoleData(data: any) {
+    setRoleData(data: any) {
       this.roleSubmitData = data
     },
     // 权限给配置的按钮
-    async setRouteNewButton(data: any) {
+    setRouteNewButton(data: any) {
       this.routeNewButton = data
     },
-    async setLeftRoutes(data: any) {
+    setLeftRoutes(data: any) {
       this.leftRoutes = data
     },
     // 存储入住基本信息到本地
-    async setEnterBaseData(data: any) {
+    setEnterBaseData(data: any) {
       this.enterBaseData = data
     },
-    async setIsShowTab(data: any) {
+    setIsShowTab(data: any) {
       this.isShowTab3 = data
     },
     initCurrentRoutes() {
