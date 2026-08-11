@@ -354,7 +354,25 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）——用户已明确跳过此项。
 3. 可继续方向（非安全）：前端 dashboard MiddleChart 演示数据接真实接口、uniapp 页面体验优化、性能压测与慢查询治理（非强制）。
 
-### 9.22 关键命令备忘（构建基线）
+### 9.23 第十二轮会话记录（2026-08-11：uniapp 分页参数误用修复，已提交待 push）
+
+> 本轮（66 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 66 | uniapp 分页参数误用修复：family/index.vue 3 处 + service/index.vue 1 处——reactive 对象误用 `.value`、访问不存在的 `params.page` 字段，导致断网刷新/首屏清空/解绑刷新失效；统一改为 `params.pageNum` | bcdf6d3d |
+| — | 审查文档 REVIEW_ROUND55（dashboard 演示数据/uniapp 分页参数/性能核查）+ ROUND56（质量收口续）+ 汇总更新 | a6843b84 |
+
+**本轮审查结论（第十二轮）**：
+- dashboard MiddleChart 演示数据：后端无统计接口（getpersonal 仅用户信息），接真实接口需新建后端聚合统计接口（属功能开发非修复），演示数据保留
+- uniapp 体验：family/service 两页 4 处 `params.value`/`params.page` 误用已修复（reactive 对象误用 .value、不存在的 page 字段），修复后断网刷新/首屏清空/解绑刷新均正确回到第一页
+- 后端性能：主要分页 SQL（Bill/Member/Retreat/CheckIn）均带 ORDER BY，分页稳定；`select *` 均为按主键单行查询，无性能缺陷
+
+**下次会话剩余待办**：
+1. push `a6843b84`（66 批 + 文档，用户确认后 push）。
+2. 可继续方向（非安全）：dashboard MiddleChart 接真实统计接口（需先建后端聚合接口）、uniapp 页面体验优化续、性能压测（非强制）。
+
+### 9.24 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
