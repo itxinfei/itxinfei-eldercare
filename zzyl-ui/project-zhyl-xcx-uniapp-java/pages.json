@@ -36,6 +36,18 @@
 				// }
 			}
 		},
+		// AI 智能助手
+		{
+			"path": "pages/family/assistant",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "智能助手",
+				"enablePullDownRefresh": false
+				// "app-plus": {
+				// 	"bounce": "none"
+				// }
+			}
+		},
 		// 全部服务
 		{
 			"path": "pages/service/index",
