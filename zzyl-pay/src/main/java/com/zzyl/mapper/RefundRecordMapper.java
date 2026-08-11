@@ -72,6 +72,6 @@ public interface RefundRecordMapper {
      */
     List<RefundRecord> selectListByRefundStatus(@Param("refundStatus")Integer refundStatus, @Param("count")Integer count);
 
-    Page<List<RefundRecordVo>> queryRefundRecord(RefundRecordVo refundRecordVo);
+    Page<RefundRecordVo> queryRefundRecord(RefundRecordVo refundRecordVo);
 }
 

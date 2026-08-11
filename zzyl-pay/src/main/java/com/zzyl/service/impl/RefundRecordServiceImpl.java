@@ -123,8 +123,9 @@ public class RefundRecordServiceImpl implements RefundRecordService {
             return PageResponse.of(new Page<>(), RefundRecordVo.class);
         }
         PageHelper.startPage(refundRecordVo.getPageNum(), refundRecordVo.getPageSize());
+        // 修改点：mapper 返回 Page<List<RefundRecordVo>>（XML 为多表联查），局部变量泛型必须与之匹配
         Page<List<RefundRecordVo>> lists = refundRecordMapper.queryRefundRecord(refundRecordVo);
-        return PageResponse.of(lists,RefundRecordVo.class);
+        return PageResponse.of(lists, RefundRecordVo.class);
     }
 }
 

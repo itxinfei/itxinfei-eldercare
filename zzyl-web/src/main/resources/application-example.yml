@@ -76,7 +76,8 @@ logging:
   level:
     org.springframework.web.socket: debug
 knife4j:
-  enable: true
+  # 修改点：生产环境通过 KNIFE4J_ENABLE=false 关闭 API 文档暴露，避免接口文档被外部扫描利用
+  enable: ${KNIFE4J_ENABLE:true}
 zzyl:
   framework:
     security:

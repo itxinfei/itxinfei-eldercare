@@ -32,8 +32,7 @@
             <a
               class="font-bt"
               :class="
-                (row.status === 1 && !row.refundRecordVo.refundStatus) ||
-                (row.status === 1 && row.refundRecordVo.refundStatus === 3) ||
+                (row.status === 1 && (!row.refundRecordVo || row.refundRecordVo.refundStatus === 3)) ||
                 row.status === 2
                   ? ''
                   : 'disabled'
@@ -122,8 +121,7 @@ const handleCancel = (row) => {
 // 退款
 const handleRefund = (row) => {
   if (
-    (row.status === 1 && !row.refundRecordVo.refundStatus) ||
-    (row.status === 1 && row.refundRecordVo.refundStatus === 3) ||
+    (row.status === 1 && (!row.refundRecordVo || row.refundRecordVo.refundStatus === 3)) ||
     row.status === 2
   ) {
     emit('handleRefund', row)

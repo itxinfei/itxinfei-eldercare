@@ -222,6 +222,9 @@ public class AmqpClient implements ApplicationRunner {
                 list.add(deviceDataVo);
             });
             redisTemplate.opsForHash().put(Constants.DEVICE_LASTDATA_CACHE_KEY, c.getIotId(), JSONUtil.toJsonStr(list));
+            // 修改点：设备最后数据 Hash 设置整体 TTL（如 24 小时），避免离线/下线设备的历史数据永久占用 Redis 内存导致 OOM；
+            // 每次写入刷新过期时间，活跃设备数据持续可用。
+            redisTemplate.expire(Constants.DEVICE_LASTDATA_CACHE_KEY, 24, java.util.concurrent.TimeUnit.HOURS);
             // 修改点：业务处理成功后手动确认消息；若上述任一步抛异常则不确认，触发重投（CLIENT_ACKNOWLEDGE 模式）
             message.acknowledge();
         } catch (Exception e) {

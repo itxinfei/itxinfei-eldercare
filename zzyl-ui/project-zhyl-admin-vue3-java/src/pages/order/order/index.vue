@@ -87,7 +87,7 @@ onMounted(() => {
 // ------定义方法------
 // 获取列表数据
 const getList = async () => {
-  dataLoading.value = false
+  dataLoading.value = true
   try {
     const res: any = await getOrderList(pagination.value) // 获取列表数据
     listData.value = res.data.records

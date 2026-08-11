@@ -109,10 +109,10 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理其他未知异常。
-     * 返回HTTP响应状态码500，包含错误代码和异常堆栈信息。
+     * 返回HTTP响应状态码500，包含错误代码和通用错误信息。
      *
      * @param exception 未知异常
-     * @return 响应数据，包含错误代码和异常堆栈信息
+     * @return 响应数据，包含错误代码和通用错误信息
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleUnknownException(Exception exception) {
@@ -121,11 +121,13 @@ public class GlobalExceptionHandler {
             log.error("其他未知异常 -> ", exception);
         }
 
-
+        // 修改点：原实现将完整堆栈 ExceptionUtil.stacktraceToString(exception) 返回给前端，
+        // 泄露内部类名/方法名/SQL/文件路径等敏感信息，被用于漏洞扫描。
+        // 改为仅记录日志、返回通用错误信息（具体排查依赖服务端日志）。
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(MapUtil.<String, Object>builder()
                         .put("code", HttpStatus.INTERNAL_SERVER_ERROR.value())
-                        .put("msg", ExceptionUtil.stacktraceToString(exception))
+                        .put("msg", "系统繁忙，请稍后重试")
                         .build());
     }
 
