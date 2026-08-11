@@ -71,9 +71,10 @@
 	};
 	// 去授权登录
 	const decryptPhoneNumber = e => {
-		// handleClose();
-		wx.login({
-			success(res) {
+	 // handleClose();
+	 // 修改点：wx.login 为微信专有 API，改用 uni.login 跨端兼容（H5/App 亦可运行）
+	 uni.login({
+	  success(res) {
 				//允许授权
 				if (e.detail.errMsg === 'getPhoneNumber:ok' && e.target.errMsg === 'getPhoneNumber:ok') {
 					uni.getUserInfo({

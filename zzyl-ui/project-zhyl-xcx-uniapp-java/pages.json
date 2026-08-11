@@ -107,23 +107,7 @@
 				// 	"disableSwipeBack": true
 				// }
 			}
-		}, {
-			"path": "components/Foot/index",
-			"style": {
-				"navigationBarTitleText": "",
-				"enablePullDownRefresh": false
-			}
-
 		}
-        ,{
-            "path" : "components/uni-phone/index",
-            "style" :                                                                                    
-            {
-                "navigationBarTitleText": "",
-                "enablePullDownRefresh": false
-            }
-            
-        }
     ],
   "subPackages":[{
     "root":"subPages", //子包的根目录
