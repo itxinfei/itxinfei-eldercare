@@ -53,6 +53,10 @@ public class AiKnowledgeServiceImpl implements AiKnowledgeService {
     @Override
     public AiKnowledgeVo detail(Long id) {
         AiKnowledge aiKnowledge = aiKnowledgeMapper.selectById(id);
+        // 修改点：知识不存在时返回 null，避免 NPE
+        if (aiKnowledge == null) {
+            return null;
+        }
         return BeanUtil.toBean(aiKnowledge, AiKnowledgeVo.class);
     }
 }

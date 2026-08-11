@@ -62,6 +62,10 @@ public class FloorServiceImpl implements FloorService {
     @Override
     public FloorVo getFloor(Long id) {
         Floor floor = floorMapper.selectById(id);
+        // 修改点：楼层不存在时返回 null，避免 NPE
+        if (floor == null) {
+            return null;
+        }
         FloorVo floorVo = new FloorVo();
         BeanUtils.copyProperties(floor, floorVo);
         return floorVo;

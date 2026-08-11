@@ -87,6 +87,10 @@ public class DiningOrderServiceImpl implements DiningOrderService {
     @Override
     public DiningOrderVo detail(Long id) {
         DiningOrder diningOrder = diningOrderMapper.selectById(id);
+        // 修改点：点餐记录不存在时返回 null，避免 NPE
+        if (diningOrder == null) {
+            return null;
+        }
         return BeanUtil.toBean(diningOrder, DiningOrderVo.class);
     }
 

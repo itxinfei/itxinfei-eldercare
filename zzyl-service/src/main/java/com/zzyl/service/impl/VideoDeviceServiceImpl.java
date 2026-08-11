@@ -54,6 +54,10 @@ public class VideoDeviceServiceImpl implements VideoDeviceService {
     @Override
     public VideoDeviceVo detail(Long id) {
         VideoDevice videoDevice = videoDeviceMapper.selectById(id);
+        // 修改点：视频设备不存在时返回 null，避免 NPE
+        if (videoDevice == null) {
+            return null;
+        }
         return BeanUtil.toBean(videoDevice, VideoDeviceVo.class);
     }
 }
