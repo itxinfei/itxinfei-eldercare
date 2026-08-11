@@ -209,12 +209,27 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | — | 审查文档 REVIEW_ROUND16-19 + 汇总更新 | 44e4b12f |
 
 **下次会话剩余待办**：
-1. push `44e4b12f`（55-57 批 + 文档，用户确认后 push）。
-2. uniapp manifest.json 地图 key（高德/腾讯）移环境变量（当前入库，虽非主密钥但建议收敛）。
+1. push `44e4b12f`（55-57 批 + 文档，用户确认后 push）。**已 push（第四轮会话，`e6d3455a`）**。
+2. uniapp manifest.json 地图 key（高德/腾讯）移环境变量（当前入库，虽非主密钥但建议收敛）。**已处理（第五十八批，key 清空由 HBuilderX 填写）**。
 3. 联网后：janino 3.1.10 / fastjson 1.2.84 拉取 → spring-boot 2.7.18 / fastjson 1.2.84 升级。
 4. 本地 application.yml 明文密钥轮换 + JWT_SECRET_KEY 长度核对。
 
-### 9.7 关键命令备忘（离线构建基线）
+### 9.8 第四轮会话记录（2026-08-11：CORS/限流/金额收口，已提交待 push）
+
+> 本轮（58 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 58 | CORS 显式化（origins 配置）+ RateLimitInterceptor 限流（默认关）+ BillAmountCalc 收口×3 + parseRoomFromRemark 防御 + manifest 地图 key 清空 | 7c4fd8d7 |
+| — | 审查文档 REVIEW_ROUND20-23 + 汇总更新 | ecbf6cd3 |
+
+**下次会话剩余待办**：
+1. push `ecbf6cd3`（58 批 + 文档，用户确认后 push）。
+2. 联网后依赖升级：janino 3.1.10 / fastjson 1.2.84 → spring-boot 2.7.18 / fastjson 1.2.84。
+3. 本地 application.yml 明文密钥轮换 + JWT_SECRET_KEY ≥32 字节核对。
+4. 超大 Service 拆分（BillServiceImpl 1202 行 / RetreatServiceImpl 997 行）为长期治理项：需集成测试保障事务边界，REVIEW_SUMMARY 已记录拆分方案，不建议本地门禁环境强行执行。
+
+### 9.9 关键命令备忘（离线构建基线）
 
 ```bash
 # 全量编译（务必含 clean + 全模块，避免旧 jar 假报错）
