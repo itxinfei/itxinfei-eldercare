@@ -484,6 +484,74 @@
 | 376 | 点餐金额计算未指定舍入模式 | `DiningOrderServiceImpl.java:68` | 精度丢失 | 使用setScale(2, RoundingMode.HALF_UP) |
 | 377 | 设备数据服务无IDOR防护（readDeviceData） | `DeviceDataServiceImpl.java:51-57` | 越权查看 | 添加归属校验 |
 
+### 第67轮新增 P2（29 项，护理任务服务+订单服务+前端护理任务详情页+前端用户权限页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `nursingElderMapper` 未添加依赖注入注解 | `NursingTaskServiceImpl.java:194` | 运行时 NPE |
+| 2 | `userService` 未添加依赖注入注解 | `NursingTaskServiceImpl.java:197` | 运行时 NPE |
+| 3 | `nursingTaskMapper` 未添加依赖注入注解 | `NursingTaskServiceImpl.java:312` | 运行时 NPE |
+| 4 | 依赖注入注解不统一 | `NursingTaskServiceImpl.java` | 代码风格不统一 |
+| 5 | 护理任务服务所有方法无 IDOR 防护 | `NursingTaskServiceImpl.java` | 越权操作 |
+| 6 | `createOrder` 事务注解缺少 rollbackFor | `OrderServiceImpl.java:95` | 受检异常不回滚 |
+| 7 | `createOrder` 调用微信支付非事务方法 | `OrderServiceImpl.java:128` | 数据不一致 |
+| 8 | `searchOrders` 分页参数类型不安全 | `OrderServiceImpl.java:251` | ClassCastException |
+| 9 | `cancelOrder` 无事务注解 | `OrderServiceImpl.java:160-191` | 数据不一致 |
+| 10 | `delete` 无关联校验 | `OrderServiceImpl.java:344-352` | 数据不一致 |
+| 11 | `doOrder(String)` 无状态校验 | `OrderServiceImpl.java:193-196` | 状态错乱 |
+| 12 | `getById` 无 IDOR 防护 | `OrderServiceImpl.java:230-233` | 越权查看 |
+| 13 | 魔法数字 paymentStatus=1 | `OrderServiceImpl.java:117` | 可读性差 |
+| 14 | `route.query.id as string` 类型断言不安全 | `serve/task/details.vue:58` | 页面崩溃 |
+| 15 | `getBaseData` 无错误处理 | `serve/task/details.vue:63-68` | 用户无感知 |
+| 16 | `handleForbiddenSub` 失败无提示 | `serve/task/index.vue:203-214` | 用户无感知 |
+| 17 | `dialogDeleteVisible` 无对应模板 | `serve/task/index.vue:270-273` | 点击删除无反应 |
+| 18 | `handleReset` 冗余 delete 操作 | `serve/task/index.vue:226-245` | 代码冗余 |
+| 19 | `estimatedServerTime` 初始化类型不匹配 | `DialogFormExecute.vue:143` | 时间显示异常 |
+| 20 | `dataLoading` 重复赋值 | `permission/user/index.vue:145,162` | 代码冗余 |
+| 21 | `getTableData` 错误处理为空 catch | `permission/user/index.vue:172-173` | 用户无感知 |
+| 22 | `getTreeData` 无错误处理 | `permission/user/index.vue:177-186` | 用户无感知 |
+| 23 | `addUserDeta` 无错误处理 | `permission/user/index.vue:202-211` | 用户无感知 |
+| 24 | `delUserHandle` 无错误处理 | `permission/user/index.vue:316-323` | 用户无感知 |
+| 25 | `selectedRowKeys` 默认值异常 | `permission/user/components/TableList.vue:169` | 默认选中异常 |
+| 26 | `rowKey="index"` | `permission/user/components/TableList.vue:133` | 渲染异常 |
+| 27 | `watch(props, ...)` 整个 props 监听 | `permission/user/components/TableList.vue:115-119` | 性能问题 |
+| 28 | `sex` 单选框默认值绑定错误 | `permission/user/components/DialogForm.vue:98` | 性别默认值异常 |
+| 29 | 依赖注入注解不统一 | `NursingTaskServiceImpl.java` | 代码风格不统一 |
+
+### 第66轮新增 P2（29 项，告警规则服务+设备数据服务+前端设备设施与设备管理页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `readAlertRule` 无空值判断 | `AlertRuleServiceImpl.java:52-58` | NPE |
+| 2 | `deleteAlertRule` 无关联校验 | `AlertRuleServiceImpl.java:35-37` | 数据不一致 |
+| 3 | `createAlertRule` 无参数校验 | `AlertRuleServiceImpl.java:62-67` | 脏数据 |
+| 4 | `enableOrDisable` 无状态校验 | `AlertRuleServiceImpl.java:70-72` | 重复操作 |
+| 5 | 告警规则服务 delete/read 无 IDOR 防护 | `AlertRuleServiceImpl.java` | 越权操作 |
+| 6 | `getAlertRulePage` 中 `setProductKey` 疑似冗余 | `AlertRuleServiceImpl.java:27` | 代码冗余 |
+| 7 | `readDeviceData` 返回 null 未处理 | `DeviceDataServiceImpl.java:51-57` | 前端 NPE |
+| 8 | `updateDeviceData` 使用 fastjson | `DeviceDataServiceImpl.java:66` | 安全漏洞 |
+| 9 | `updateDeviceData` 使用魔法数字 "3" | `DeviceDataServiceImpl.java:71` | 可读性差 |
+| 10 | `deleteDeviceData` 无关联校验 | `DeviceDataServiceImpl.java:77-79` | 数据不一致 |
+| 11 | 设备数据服务所有方法无 IDOR 防护 | `DeviceDataServiceImpl.java` | 越权操作 |
+| 12 | `createDeviceData` 无参数校验 | `DeviceDataServiceImpl.java:42-48` | 脏数据 |
+| 13 | 分页参数未使用常量 | `DeviceDataServiceImpl.java:82-93` | 可优化 |
+| 14 | `dataLoading` 初始化为 false（设施） | `facility/index.vue:77,83` | loading 失效 |
+| 15 | `handleSub` 失败无提示 | `facility/index.vue:88-100` | 用户无感知 |
+| 16 | `dataLoading` 未绑定到模板 | `facility/index.vue:21-27` | loading 无效 |
+| 17 | `rowKey="index"`（设施） | `facility/components/TableList.vue:95` | 渲染异常 |
+| 18 | `handleOpen` 按钮样式与逻辑不一致 | `facility/components/TableList.vue:38` | 重复处理 |
+| 19 | `dataLoading` 初始化为 false（设备） | `equipment/index.vue:159,170` | loading 失效 |
+| 20 | `setTime` 定时器逻辑错误 | `equipment/index.vue:210-216` | 列表不刷新 |
+| 21 | `handleAdd`/`handleEditForm` 失败无提示 | `equipment/index.vue:189-207` | 用户无感知 |
+| 22 | `handleDelete` 失败无提示 | `equipment/index.vue:254-265` | 用户无感知 |
+| 23 | `getProduct` 失败无处理 + productData[0] 可能 NPE | `equipment/index.vue:120-127` | 页面崩溃 |
+| 24 | `getDetails` 失败无处理 | `equipment/index.vue:174-187` | 用户无感知 |
+| 25 | `handleRadio` 重置表单数据 | `DialogFrom.vue:375-399` | 表单异常 |
+| 26 | `getStrArr` 无空值判断 | `DialogFrom.vue:368-373` | 页面崩溃 |
+| 27 | `rowKey="index"`（设备） | `equipment/components/TableList.vue:136` | 渲染异常 |
+| 28 | URL 参数未编码 | `equipment/components/TableList.vue:155-158` | URL 异常 |
+| 29 | `watch(props, ...)` 整个 props 监听 | `equipment/components/TableList.vue:129-131` | 性能问题 |
+
 ### 第65轮新增 P2（29 项，护理等级服务+护理项目服务+护理计划服务+护理项目计划服务+前端护理等级页面深度审计）
 
 | # | 问题 | 文件 | 风险 |
@@ -879,7 +947,10 @@
 | **点餐服务** (DiningOrderServiceImpl) | ⭐⭐⭐⭐⭐ | 单价后端回填、金额后端计算，防止前端篡改，但无IDOR防护 |
 | **请假服务** (LeaveServiceImpl) | ⭐⭐⭐⭐ | createLeave事务完整、换老人状态恢复完善，但5个事务方法未指定rollbackFor、NPE风险 |
 | **设备服务** (DeviceServiceImpl) | ⭐⭐⭐⭐ | 注册失败回滚阿里云设备，但update/delete/detail无IDOR防护 |
-| **告警规则服务** (AlertRuleServiceImpl) | ⭐⭐⭐⭐ | update已修复IDOR，但delete无关联校验、enableOrDisable无状态校验 |
+| **告警规则服务** (AlertRuleServiceImpl) | ⭐⭐⭐⭐ | update已修复IDOR，但delete/read无关联校验、enableOrDisable无状态校验 |
+| **设备数据服务** (DeviceDataServiceImpl) | ⭐⭐⭐ | createDeviceData null防御/updateDeviceData处理人回填优秀，但使用fastjson（安全漏洞）、所有方法无IDOR防护、返回null未处理 |
+| **护理任务服务** (NursingTaskServiceImpl) | ⭐⭐⭐⭐ | 状态机完整（cancel/reschedule/execute均校验）、createMonthTask多重防空+时间计算修正优秀，但3个Mapper未注入（运行时NPE）、所有方法无IDOR防护 |
+| **订单服务** (OrderServiceImpl) | ⭐⭐⭐⭐ | IDOR防护完整（elderOwnershipGuard+assertOwnedByCurrentMember）、订单状态机清晰、payOrder/refundOrder幂等保护优秀，但createOrder事务未指定rollbackFor、cancelOrder无事务、searchOrders分页类型不安全 |
 | **护理项目计划** (NursingProjectPlanServiceImpl) | ⭐⭐⭐ | 所有操作无IDOR防护，addList批量操作无事务 |
 | **护理等级/项目/计划服务** (NursingLevel/NursingProject/NursingPlan) | ⭐⭐⭐ | 护理计划事务保护/update字段补全/评估定级联动优秀，但事务未指定rollbackFor、所有方法无IDOR防护、findByName全表扫描、依赖注入重复 |
 | **退住账单** (RetreatBillServiceImpl) | ⭐⭐⭐ | 无事务保护、无IDOR防护 |
@@ -911,6 +982,10 @@
 | **来访登记** (appointment/comeVisit) | ⭐⭐⭐⭐ | 手机号未脱敏、loading 失效 |
 | **预约登记** (appointment/subscribe) | ⭐⭐⭐⭐ | URL 参数未编码 |
 | **护理等级** (serve/plan/grade) | ⭐⭐⭐ | 标准列表页模式、多弹窗分离，但 dataLoading 失效、无错误处理、statusList 可能 undefined |
+| **设备报警** (intelligence/facility) | ⭐⭐⭐ | 标准列表页、Tab 状态筛选，但 dataLoading 未绑定模板、handleSub 失败无提示 |
+| **设备管理** (intelligence/equipment) | ⭐⭐⭐⭐ | 产品筛选、接入类别切换、楼层房间床位级联、表单校验完整，但 setTime 定时器逻辑错误、多个操作失败无提示 |
+| **护理任务** (serve/task) | ⭐⭐⭐⭐ | 组件化拆分、条件渲染、dataLoading初始化正确、多弹窗分离，但 dialogDeleteVisible 无对应模板、handleForbiddenSub 失败无提示 |
+| **用户权限** (permission/user) | ⭐⭐⭐⭐ | 左树右表布局、多弹窗分离、表单校验完整、禁用当前用户自动登出，但多个方法无错误处理、sex 默认值绑定错误 |
 | **余额查询** (financing/balance) | ⭐⭐⭐⭐⭐ | 标准列表页 |
 | **账单管理** (financing/bill) | ⭐⭐⭐⭐⭐ | Tab + 多弹窗（生成/支付/取消） |
 | **用户权限** (permission/user) | ⭐⭐⭐⭐⭐ | 左树右表布局，功能完整 |
@@ -1103,6 +1178,8 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND52.md` | 第五十二轮（前端性能优化深度审查+WebSocket健康检查+深拷贝优化） | 待提交 |
 | `docs/REVIEW_ROUND55.md` | 第五十五轮（设备管理与IoT数据消费系统+预约来访与餐饮管理系统深度审计） | 待提交 |
 | `docs/REVIEW_ROUND65.md` | 第六十五轮（护理等级服务+护理项目服务+护理计划服务+护理项目计划服务+前端护理等级页面深度审计） | 待提交 |
+| `docs/REVIEW_ROUND67.md` | 第六十七轮（护理任务服务+订单服务+前端护理任务详情页+前端用户权限页面深度审计） | 待提交 |
+| `docs/REVIEW_ROUND66.md` | 第六十六轮（告警规则服务+设备数据服务+前端设备设施与设备管理页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND64.md` | 第六十四轮（房间服务+设备服务+来访服务+预约服务+前端预约来访页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND63.md` | 第六十三轮（入住配置服务+床位服务+楼层服务+前端入住申请与退住申请页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND62.md` | 第六十二轮（余额服务+老人服务资金安全核心+前端余额查询与房间类型管理页面深度审计） | 待提交 |
@@ -1112,7 +1189,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND58.md` | 第五十八轮（入住退住流程核心服务+合同/护理等级/护理计划/护理项目服务+前端客户与合同页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND57.md` | 第五十七轮（Activiti工作流与审批模块+房间类型管理深度审计） | 待提交 |
 | `docs/REVIEW_ROUND56.md` | 第五十六轮（请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第65轮） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第67轮） | 待提交 |
 
 ---
 
@@ -1232,14 +1309,16 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖房间管理**：1 个核心服务（RoomServiceImpl 全量审计）
 - **覆盖设备管理**：1 个核心服务（DeviceServiceImpl 全量审计）
 - **覆盖护理等级项目计划**：4 个核心服务（NursingLevelServiceImpl/NursingProjectServiceImpl/NursingPlanServiceImpl/NursingProjectPlanServiceImpl 全量审计）
+- **覆盖告警规则与设备数据**：2 个核心服务（AlertRuleServiceImpl/DeviceDataServiceImpl 全量审计）+ 2 个核心页面（intelligence/facility + intelligence/equipment 全量审计）
+- **覆盖护理任务与订单**：2 个核心服务（NursingTaskServiceImpl/OrderServiceImpl 全量审计）+ 2 个核心页面（serve/task + permission/user 全量审计）
 - **发现 P1 问题**：14 项（新增 1 项：来访管理所有操作均无 IDOR 防护）
-- **发现 P2 问题**：620 项（新增 29 项：护理等级服务+护理项目服务+护理计划服务+护理项目计划服务+前端护理等级页面深度审计）
+- **发现 P2 问题**：678 项（新增 29 项：护理任务服务+订单服务+前端护理任务详情页+前端用户权限页面深度审计）
 - **发现安全专项**：5 项（OWASP Top 10）
 - **发现缓存专项**：6 项（新增）
 - **发现 Bug**：2 项（新增 1 项 uniapp Store Bug）
 - **架构建议**：24 项（新增：资金对账系统、风控系统、审计日志系统）
 - **已修复验证**：8 项
-- **产出文档**：58 份（含第65轮）
+- **产出文档**：60 份（含第67轮）
 
 ### 核心建议
 
