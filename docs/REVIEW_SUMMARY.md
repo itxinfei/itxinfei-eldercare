@@ -1,9 +1,9 @@
-# 全项目业务逻辑与页面设计审查汇总报告
+# 全项目业务逻辑与页面设计审查汇总报告（最终版）
 
 > 审查时间：2026-08-11
 > 审查范围：`D:\MyCode\zzyl`（zzyl-common / zzyl-framework / zzyl-security / zzyl-pay / zzyl-service / zzyl-web / zzyl-ui / zzyl-uniapp）
 > 审查方式：main agent 直接读取代码 + Grep 批量扫描 + 子 agent 辅助（部分因 API 参数错误失败）
-> 审查轮次：4 轮（覆盖后端核心 Service、前端页面、安全配置、新增模块、SQL 注入、测试覆盖）
+> 审查轮次：5 轮（覆盖后端核心 Service、前端页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信）
 
 ---
 
@@ -11,13 +11,14 @@
 
 | 维度 | 覆盖范围 | 状态 |
 |---|---|---|
-| 后端核心业务逻辑 | BillServiceImpl、OrderServiceImpl、NursingTaskServiceImpl、TradingServiceImpl、RefundRecordServiceImpl、AiChatServiceImpl、VideoDeviceServiceImpl、DishServiceImpl | ✅ 深度阅读 |
-| 前端页面设计 | permission.ts、smartBed、ai/assistant、dashboard、video、intelligence、dining、uniapp login/env/request | ✅ 深度阅读 |
-| 安全配置 | application.yml、DataScopeAuthHelper、ElderOwnershipGuard、JWT 配置 | ✅ 深度阅读 |
-| 数据流与架构 | DTO/VO 映射、Controller 规范、MyBatis XML | ✅ 全量扫描 |
+| 后端核心业务逻辑 | BillServiceImpl、OrderServiceImpl、NursingTaskServiceImpl、TradingServiceImpl、RefundRecordServiceImpl、AiChatServiceImpl、VideoDeviceServiceImpl、DishServiceImpl、ElderServiceImpl、BalanceServiceImpl、MemberElderServiceImpl、ContractServiceImpl、CheckInServiceImpl、WechatServiceImpl、DeviceDataServiceImpl | ✅ 深度阅读 |
+| 前端页面设计 | permission.ts、smartBed、ai/assistant、dashboard、video、intelligence、dining、serve/task、enterQuit/enter、financing/balance、financing/bill、permission/user、uniapp login/env/request | ✅ 深度阅读 |
+| 安全配置 | application.yml、DataScopeAuthHelper、ElderOwnershipGuard、JWT 配置、WechatServiceImpl | ✅ 深度阅读 |
+| 数据流与架构 | DTO/VO 映射、Controller 规范（31 个）、MyBatis XML（41 个） | ✅ 全量扫描 |
 | SQL 注入审计 | 41 个 XML Mapper 文件 | ✅ 全量扫描 |
 | 单元测试 | 19 个测试类 | ✅ 清单分析 |
 | 重复代码 | getRecoreVo / defaultStatus / convertToVO / BigDecimal 精度 | ✅ Grep 扫描 |
+| 第三方依赖 | fastjson 使用情况 | ✅ Grep 扫描 |
 
 ---
 
@@ -31,7 +32,7 @@
 | 2 | request 重试逻辑失效（`return response` 直接返回错误） | `request/index.ts:193` | 网络波动时请求直接失败，无重试 | 恢复 `backoff.then(...)` 或移除 retry 配置 |
 | 3 | JWT 密钥长度/格式待部署验证（当前是 BCrypt 哈希） | `application.yml:91` | 部署时可能触发 `WeakKeyException` | 运行 `JwtUtilTest` 验证，确保 ≥ 32 字节 |
 
-### P2（中优先级，12 项）
+### P2（中优先级，14 项）
 
 | # | 问题 | 文件 | 建议 |
 |---|---|---|---|
@@ -47,6 +48,8 @@
 | 10 | Service 层核心业务逻辑无单元测试 | BillServiceImpl 等 | 添加 H2 内存数据库测试 |
 | 11 | Controller 层无接口测试 | 31 个 Controller | 添加 MockMvc 测试 |
 | 12 | `transformRequestHook` 中 500 返回 data 而非抛错 | `request/index.ts:48` | 改为抛错或统一错误结构 |
+| 13 | 老人插入逻辑可疑（同名时修改姓名+更新旧记录） | `ElderServiceImpl.java:53-67` | 身份证号应唯一，不应修改姓名 |
+| 14 | fastjson 仍在多处使用（已知 CVE 风险） | JwtAuthorizationManager / UserThreadLocal / WechatPayHandler / DeviceDataServiceImpl | 联网后升级至 fastjson 1.2.84 或替换为 jackson |
 
 ### 架构级观察（非缺陷，2 项）
 
@@ -84,7 +87,50 @@
 
 ---
 
-## 五、关键命令备忘
+## 五、各模块审查结论
+
+### 5.1 后端核心业务逻辑
+
+| 模块 | 评级 | 关键发现 |
+|---|---|---|
+| **账单服务** (BillServiceImpl) | ⭐⭐⭐⭐ | 退住清算逻辑复杂（>100 行方法），已修复多处资损风险，建议后续拆分 |
+| **订单服务** (OrderServiceImpl) | ⭐⭐⭐⭐ | IDOR 防护完整，取消订单事务边界待补 |
+| **护理任务** (NursingTaskServiceImpl) | ⭐⭐⭐⭐⭐ | 状态机完整，魔法值已抽取常量 |
+| **余额服务** (BalanceServiceImpl) | ⭐⭐⭐⭐⭐ | 并发安全（DuplicateKeyException 兜底），更新用 Selective 避免覆盖 |
+| **老人服务** (ElderServiceImpl) | ⭐⭐⭐ | 插入逻辑可疑（同名时修改姓名），建议改为身份证号唯一校验 |
+| **合同服务** (ContractServiceImpl) | ⭐⭐⭐⭐ | 混合使用 BeanUtils/BeanUtil，事务完整 |
+| **入住服务** (CheckInServiceImpl) | ⭐⭐⭐⭐ | 混合 fastjson/hutool-json，防空处理完善 |
+| **会员绑定** (MemberElderServiceImpl) | ⭐⭐⭐⭐⭐ | 显式判重 + 唯一索引兜底，IDOR 防护完整 |
+| **设备数据** (DeviceDataServiceImpl) | ⭐⭐⭐⭐ | 使用 fastjson，status 硬编码"3"应改为常量 |
+| **微信服务** (WechatServiceImpl) | ⭐⭐⭐⭐⭐ | 配置外置，日志脱敏（不打印 token） |
+| **交易服务** (TradingServiceImpl) | ⭐⭐⭐⭐⭐ | 简洁清晰，count 上限保护 |
+| **退款服务** (RefundRecordServiceImpl) | ⭐⭐⭐⭐⭐ | 幂等校验已修复 |
+| **AI 服务** (AiChatServiceImpl) | ⭐⭐⭐⭐⭐ | 可配置 provider，优雅降级，RAG 实现 |
+| **视频设备** (VideoDeviceServiceImpl) | ⭐⭐⭐⭐⭐ | IDOR 防护，默认值处理 |
+| **菜品服务** (DishServiceImpl) | ⭐⭐⭐⭐⭐ | IDOR 防护，标准 CRUD |
+
+### 5.2 前端页面设计
+
+| 页面 | 评级 | 关键发现 |
+|---|---|---|
+| **权限控制** (permission.ts) | ⭐⭐⭐⭐⭐ | 已修复，动态路由过滤 |
+| **智能床** (smartBed) | ⭐⭐⭐ | WebSocket 未关闭（P1） |
+| **AI 助手** (ai/assistant) | ⭐⭐⭐⭐ | UI 显示 mock 标识 |
+| **Dashboard** (dashboard) | ⭐⭐⭐ | 全部假数据（P2） |
+| **视频监控** (video) | ⭐⭐⭐⭐⭐ | 结构完整，搜索+表格+弹窗 |
+| **设备报警** (intelligence/facility) | ⭐⭐⭐⭐⭐ | 组件复用良好 |
+| **护理任务** (serve/task) | ⭐⭐⭐⭐⭐ | 多弹窗交互完整 |
+| **入住申请** (enterQuit/enter) | ⭐⭐⭐⭐⭐ | 标准 CRUD |
+| **余额查询** (financing/balance) | ⭐⭐⭐⭐⭐ | 标准列表页 |
+| **账单管理** (financing/bill) | ⭐⭐⭐⭐⭐ | Tab + 多弹窗（生成/支付/取消） |
+| **用户权限** (permission/user) | ⭐⭐⭐⭐⭐ | 左树右表布局，功能完整 |
+| **uniapp 登录** (login) | ⭐⭐⭐⭐ | wx.login 应改为 uni.login |
+| **uniapp 请求** (request.js) | ⭐⭐⭐⭐⭐ | 401/500 处理已修复 |
+| **uniapp 配置** (env.js) | ⭐⭐⭐⭐⭐ | 动态 setBaseUrl 已修复 |
+
+---
+
+## 六、关键命令备忘
 
 ```bash
 # 全量编译
@@ -103,7 +149,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 ---
 
-## 六、建议优先级排序
+## 七、建议优先级排序
 
 ### 立即处理（部署前必须）
 1. **JWT 密钥验证**：运行 `JwtUtilTest`，确认密钥长度 ≥ 32 字节
@@ -114,23 +160,35 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 4. 取消订单事务边界修复
 5. AI 助手 UI mock 标识清理
 6. uniapp `wx.login` → `uni.login`
+7. 老人插入逻辑审查（身份证号唯一性）
 
 ### 中期（1-2 月）
-7. Dashboard 假数据治理（后端聚合接口）
-8. 后端重复代码抽取（getRecoreVo / defaultStatus / convertToVO）
-9. Service 层单元测试补充
-10. 密钥外置（环境变量注入）
+8. Dashboard 假数据治理（后端聚合接口）
+9. 后端重复代码抽取（getRecoreVo / defaultStatus / convertToVO）
+10. Service 层单元测试补充
+11. 密钥外置（环境变量注入）
+12. fastjson 升级/替换评估
 
 ### 长期
-11. Controller 层接口测试
-12. `@PreAuthorize` 声明式安全纵深防御
-13. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
+13. Controller 层接口测试
+14. `@PreAuthorize` 声明式安全纵深防御
+15. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
+16. BillServiceImpl.prepaidAmountToArrearage 大方法重构
 
 ---
 
-_审查产出文档：_
-- _`docs/REVIEW_ROUND1.md` — 第一轮（业务逻辑 + 页面设计 + 数据流 + 安全配置）_
-- _`docs/REVIEW_ROUND2.md` — 第二轮（前端验证 + 重复代码 + 安全配置）_
-- _`docs/REVIEW_ROUND3.md` — 第三轮（安全机制 + 支付模块 + Dashboard 假数据）_
-- _`docs/REVIEW_ROUND4.md` — 第四轮（新增模块 + SQL 注入 + 测试覆盖 + 控制器规范）_
-- _`docs/REVIEW_SUMMARY.md` — 本文档（汇总）_
+## 八、审查产出文档
+
+| 文档 | 内容 | 提交 |
+|---|---|---|
+| `docs/REVIEW_ROUND1.md` | 第一轮（业务逻辑 + 页面设计 + 数据流 + 安全配置） | `adb46fc0` |
+| `docs/REVIEW_ROUND2.md` | 第二轮（前端验证 + 重复代码 + 安全配置） | `b5eff94f` |
+| `docs/REVIEW_ROUND3.md` | 第三轮（安全机制 + 支付模块 + Dashboard 假数据） | `9d5f9bff` |
+| `docs/REVIEW_ROUND4.md` | 第四轮（新增模块 + SQL 注入 + 测试覆盖 + 控制器规范） | `0fd7088b` |
+| `docs/REVIEW_ROUND5.md` | 第五轮（老人/余额/会员/设备/微信 + fastjson 审计） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新） | `fac00e3b` |
+
+---
+
+_审查人：Claude Opus 4.8_
+_审查完成时间：2026-08-11_
