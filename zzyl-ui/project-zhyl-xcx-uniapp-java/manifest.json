@@ -191,14 +191,16 @@
                 "maps" : {
                     "amap" : {
                         "appkey_ios" : "",
-                        "appkey_android" : "284498fab56133330077ceb92ff5b7d4"
+                        /* 修改点：原硬编码高德 Android key 入库，现清空——部署时在 HBuilderX 中填入自己的 key，勿提交真实密钥 */
+                        "appkey_android" : ""
                     }
                 },
                 "geolocation" : {
                     "amap" : {
                         "__platform__" : [ "android" ],
                         "appkey_ios" : "",
-                        "appkey_android" : "284498fab56133330077ceb92ff5b7d4"
+                        /* 修改点：同上，清除硬编码高德 key */
+                        "appkey_android" : ""
                     },
                     "system" : {
                         "__platform__" : [ "android" ]
@@ -249,7 +251,8 @@
         "sdkConfigs" : {
             "maps" : {
                 "qqmap" : {
-                    "key" : "6FFBZ-JMPW2-DJVU2-CEO6V-FCJF6-AJFNX"
+                    /* 修改点：原硬编码腾讯地图 key 入库，现清空——部署时填入自己的 key，勿提交真实密钥 */
+                    "key" : ""
                 }
             }
         }

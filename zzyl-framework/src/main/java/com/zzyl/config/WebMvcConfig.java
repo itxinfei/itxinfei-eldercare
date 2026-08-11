@@ -7,13 +7,16 @@ import com.fasterxml.jackson.datatype.jsr310.deser.LocalTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalTimeSerializer;
+import com.zzyl.intercept.RateLimitInterceptor;
 import com.zzyl.intercept.UserInterceptor;
 import com.zzyl.intercept.UserTokenIntercept;
+import com.zzyl.properties.SecurityConfigProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -23,6 +26,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 /**
  *  webMvc高级配置
@@ -36,6 +40,12 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Autowired
    UserInterceptor userInterceptor;
+
+    @Autowired
+    RateLimitInterceptor rateLimitInterceptor;
+
+    @Autowired
+    SecurityConfigProperties securityConfigProperties;
 
     //拦截的时候过滤掉swagger相关路径和登录相关接口
     private static final String[] EXCLUDE_PATH_PATTERNS = new String[]{"/swagger-ui.html",
@@ -58,6 +68,26 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addInterceptor(userTokenIntercept).excludePathPatterns(ADMIN_EXCLUDE_PATH_PATTERNS);
         // 小程序端接口鉴权拦截器
         registry.addInterceptor(userInterceptor).excludePathPatterns(EXCLUDE_PATH_PATTERNS).addPathPatterns("/customer/**");
+        // 修改点：新增接口限流拦截器（默认关闭，通过 zzyl.framework.rate-limit.enabled 开启）
+        registry.addInterceptor(rateLimitInterceptor);
+    }
+
+    /**
+     * 修改点：CORS 跨域显式配置——origin 白名单从 SecurityConfigProperties.origins 读取
+     * （原实现依赖 SecurityConfig 的默认行为，未显式声明 allowedOrigins，跨域策略不透明）。
+     * origins 为空时保持默认（不允许跨域），由 Nginx/网关同源转发承担。
+     */
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        List<String> origins = securityConfigProperties.getOrigins();
+        if (origins != null && !origins.isEmpty()) {
+            registry.addMapping("/**")
+                    .allowedOrigins(origins.toArray(new String[0]))
+                    .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                    .allowedHeaders("*")
+                    .allowCredentials(true)
+                    .maxAge(3600);
+        }
     }
 
     //拦截的时候过滤掉swagger相关路径和登录相关接口

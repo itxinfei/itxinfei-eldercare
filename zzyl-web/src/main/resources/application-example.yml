@@ -96,6 +96,15 @@ zzyl:
         - /ws/**
       # 修改点：默认密码通过环境变量注入
       defaule-password: ${DEFAULT_PASSWORD:}
+      # 修改点：CORS 跨域白名单（空则不开启跨域，由 Nginx 同源转发承担）
+      origins:
+        - ${CORS_ORIGINS:https://your-admin-domain.com}
+    rate-limit:
+      # 修改点：接口限流开关（Redisson 分布式限流，按 IP+URI 维度）
+      enabled: ${RATE_LIMIT_ENABLED:false}
+      # 每 interval 秒允许 rate 次请求
+      rate: 10
+      interval: 1
     swagger:
       swagger-path: com.zzyl.controller
       title: 智慧养老服务

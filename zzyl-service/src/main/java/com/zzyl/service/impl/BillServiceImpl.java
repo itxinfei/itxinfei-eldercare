@@ -184,8 +184,8 @@ public class BillServiceImpl implements BillService {
         // 修改点：当月天数直接取该月实际长度，原写法在月份长度不同的情况下会算错
         int days = firstDayOfMonth.toLocalDate().lengthOfMonth();
         // 本期应付 = （每月应付 / 当月天数）* 共计天数
-        // 首月和最后一个月需要扣减
-        BigDecimal currentCost = cost.divide(new BigDecimal(days), 60, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(i));
+        // 首月和最后一个月需要扣减；复用 BillAmountCalc.monthlyProratedCost 固化公式（含防除零）
+        BigDecimal currentCost = BillAmountCalc.monthlyProratedCost(cost, days, i);
         bill.setCurrentCost(currentCost);
         // 账单金额 = 本期应付 + 押金
         BigDecimal billAmount = currentCost.add(depositAmount);
@@ -299,7 +299,14 @@ public class BillServiceImpl implements BillService {
         if (parts.length < 2) {
             throw new BaseException("入住配置格式异常，无法解析房间信息");
         }
-        Long roomId = Long.parseLong(parts[1]);
+        Long roomId;
+        try {
+            roomId = Long.parseLong(parts[1]);
+        } catch (NumberFormatException e) {
+            // 修改点：remark 格式为 "xxx:roomId"，roomId 段非数字时解析崩溃会 500，
+            // 转为明确业务异常，避免月度账单生成被脏数据中断
+            throw new BaseException("入住配置房间编号异常，无法解析房间信息");
+        }
         return roomService.getRoom(roomId);
     }
 
@@ -661,7 +668,7 @@ public class BillServiceImpl implements BillService {
             // 本期应付 = （每月应付 / 费用天数）* 扣款天数
             // 首月和最后一个月需要扣减
 
-            BigDecimal currentCost = bill.getCurrentCost().divide(new BigDecimal(bill.getTotalDays()), 60, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(days));
+            BigDecimal currentCost = BillAmountCalc.monthlyProratedCost(bill.getCurrentCost(), bill.getTotalDays(), days);
             bill.setCurrentCost(currentCost);
             BigDecimal oldCost = bill.getBillAmount();
             bill.setBillAmount(currentCost);
@@ -802,8 +809,8 @@ public class BillServiceImpl implements BillService {
                 // 入住天数（真实间隔天数，避免跨月 getDayOfMonth() 相减为负）
                 int days = (int) ChronoUnit.DAYS.between(bill.getBillStartTime().toLocalDate(), retreatClearingBillDto.getLocalDateTime().toLocalDate());
                 // 本期应付 = （每月应付 / 费用天数）* 扣款天数
-                // 首月和最后一个月需要扣减
-                BigDecimal currentCost = bill.getCurrentCost().divide(new BigDecimal(bill.getTotalDays()), 60, BigDecimal.ROUND_HALF_UP).multiply(new BigDecimal(days));
+                // 首月和最后一个月需要扣减；复用 BillAmountCalc.monthlyProratedCost 固化公式（含防除零）
+                BigDecimal currentCost = BillAmountCalc.monthlyProratedCost(bill.getCurrentCost(), bill.getTotalDays(), days);
                 bill.setCurrentCost(currentCost);
 
                 bill.setBillAmount(bill.getDepositAmount().add(currentCost));
