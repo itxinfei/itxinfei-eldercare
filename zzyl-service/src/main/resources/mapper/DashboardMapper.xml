@@ -22,21 +22,23 @@
         GROUP BY DAY(t.create_time)
     </select>
 
-    <!-- 按小时聚合退款金额（当日） -->
+    <!-- 按小时聚合退款金额（当日，仅成功退款） -->
     <select id="selectRefundByHour" resultType="java.util.Map">
         SELECT HOUR(r.create_time) AS hour, COALESCE(SUM(r.refund_amount), 0) AS amount
         FROM refund_record r
         WHERE r.create_time &gt;= #{start}
           AND r.create_time &lt; #{end}
+          AND r.refund_status = 2
         GROUP BY HOUR(r.create_time)
     </select>
 
-    <!-- 按天聚合退款金额（周/月维度） -->
+    <!-- 按天聚合退款金额（周/月维度，仅成功退款） -->
     <select id="selectRefundByDay" resultType="java.util.Map">
         SELECT DAY(r.create_time) AS day, COALESCE(SUM(r.refund_amount), 0) AS amount
         FROM refund_record r
         WHERE r.create_time &gt;= #{start}
           AND r.create_time &lt; #{end}
+          AND r.refund_status = 2
         GROUP BY DAY(r.create_time)
     </select>
 
