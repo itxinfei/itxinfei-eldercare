@@ -483,7 +483,26 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 1. 无待 push 提交（工作区已清空）。
 2. 可继续方向（非强制，均需业务/架构决策）：dashboard 入退口径改完成数、大表姓名搜索 FULLTEXT/ES、真实数据环境联调。
 
-### 9.36 关键命令备忘（构建基线）
+### 9.37 第十九轮会话记录（2026-08-12：dashboard 入退口径优化落地，已提交待 push）
+
+> 本轮（70 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 70 | dashboard 入退口径优化：入退聚合（selectCheckInByHour/ByDay、selectRetreatByHour/ByDay）加 `AND status != 3`（CLOSED）过滤，排除已关闭申请，入退统计更准确（前序观察项落地）；CheckInApprovalServiceImpl submitCheckIn/auditReject/revocation/disapprove/cancel 增加入住单空值拦截避免 NPE（并行会话改动一并提交） | 315741f7 |
+
+**本轮完成**：
+1. **push**：master 含 18 轮交接文档已推送（`3f1a1095`）✅
+2. **dashboard 入退口径优化**（观察项落地）：入退统计排除 CLOSED 已关闭申请，口径由"全部申请数"收敛为"有效申请数"
+3. **uniapp 体验续扫**（审查结论）：my/index.vue onShow 仅读本地 storage、onLoad 仅取系统信息，无重复网络请求；family/index.vue 加载更多状态机完整；assistant 有 loading+catch——无新增缺陷
+
+**验证**：全量 6 模块在线 `clean install` BUILD SUCCESS + common 78/service 12 单测全绿 + vue-tsc 0 错误。
+
+**下次会话剩余待办**：
+1. push `315741f7`（70 批 + 文档，用户确认后 push）。
+2. 可继续方向（非强制，均需业务/架构决策）：dashboard 收益回调窗口延迟口径、大表姓名搜索 FULLTEXT/ES、真实数据环境联调。
+
+### 9.38 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
