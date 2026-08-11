@@ -12,21 +12,21 @@
       <div
         v-if="
           baseData.payableAmount < baseData.billAmount ||
-          baseData.refundRecordVo.refundStatus !== undefined
+          baseData.refundRecordVo?.refundStatus !== undefined
         "
       >
         <RecordPay :base-data="baseData"></RecordPay>
       </div>
       <!-- end -->
       <!-- 退款记录 -->
-      <div v-if="baseData.refundRecordVo.refundStatus !== undefined">
+      <div v-if="baseData.refundRecordVo?.refundStatus !== undefined">
         <RecordRefund :data="baseData"></RecordRefund>
       </div>
       <!-- end -->
       <!-- 取消记录 -->
       <div>
         <RecordCancel
-          v-if="!baseData.refundRecordVo.refundStatus"
+          v-if="!baseData.refundRecordVo?.refundStatus"
           :base-data="baseData"
           :order-data="orderBaseData"
         ></RecordCancel>
