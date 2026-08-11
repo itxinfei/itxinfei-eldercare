@@ -132,3 +132,83 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
   - 修改：根 pom、common/framework/service 三个 pom、MybatisConfig、application-example.yml、uniapp pages.json
   - 新增：约 57 个文件（AI/视频/餐饮 后端 entity/dto/vo/mapper/service/controller + 前端 api/pages/router + SQL）
 - **未提交内容尚未验证前端类型检查，尚未 push**（明天任务 9 统一收尾）
+
+---
+
+## 九、后续会话记录（2026-08-11 第二轮：六大任务收尾 + 全项目审查修复 + 依赖升级）
+
+> 本节为跨会话交接追加：前面章节是"六大任务"阶段的记录；本节及之后是"全项目审查/修复/依赖升级"阶段。
+> 已提交：第四十七~五十二批（`a7c0a608`，已 push gitee）+ 第五十三/五十四批（`6956775a`，**尚未 push**）。
+
+### 9.1 六大任务收尾（第四十七~五十二批，已 push）
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 47 | AI 智能助手落地（可配置框架+Mock+知识库 RAG） | c065d43c |
+| 48 | 视频监控框架（设备+播放地址管理） | 2ea810b3 |
+| 49 | 餐饮管理（菜品/套餐/点餐） | 5405a0d5 |
+| 50 | MyBatis-Plus 化收口（5 模块 BaseMapper + 循环依赖修复 + PageHelper 共存） | 98f09a58 |
+| 51 | 对象存储抽象化（StorageService + OssStorageServiceImpl） | e281b2c0 |
+| 52 | 系统监控面板（Redis/服务器/在线用户） | 354b1315 + a7c0a608(文档) |
+
+- 循环依赖确认是**预存缺陷**（非 MP 引入），UserServiceImpl 构造器 RoleService 加 @Lazy 修复；surefire 补 JDK17 --add-opens。
+- zzyl-web 集成测试确属环境依赖类（需 DB/Redis/阿里云凭证），不作为本地门禁；本地可跑门禁 = 全量 clean install + common 78/service 12 单测。
+
+### 9.2 全项目审查修复（第五十三批 `457a4244`，尚未 push）
+
+对前后端全面审查后修复（详见上轮报告）：
+
+| 级别 | 修复项 |
+|---|---|
+| P0 | 首充余额静默丢失（incrementPrepaid 改 INSERT...ON DUPLICATE KEY UPDATE 原子 upsert，**create_time 为 NOT NULL 列必须显式提供**） |
+| P0 | BillJob 账单已存在时护理任务漏生成（拆独立 try） |
+| P0 | 退住退款不幂等（outRequestNo 改 tradingOrderNo+金额稳定派生，微信侧幂等返回） |
+| P0 | 前端权限形同虚设（permission.ts 去硬编码 roles=['all']；initRoutes 按后端 /resource/menus 过滤路由） |
+| P1 | PageHelper 分页泄漏 ×2（Bill/Contract startPage 后移到最后一次 DB 查询前） |
+| P1 | Controller 直连 Mapper ×2（OrderService.getById / DeviceDataService 设备归属查询） |
+| P1 | 账单支付回调加 transaction_status=0 护栏（防已关闭账单被改回 PAY） |
+| P1 | 步骤号 Redis key 加业务类型（RECORD:{type}:{id}） |
+| P1 | uniapp baseUrl 去 localhost 硬编码 + setBaseUrl 写入入口 |
+| P2 | 缺事务多步写补 @Transactional ×4（Bill cancelById/pay、Balance close、Elder insert） |
+| P2 | 企业号硬编码入配置 TradeConfigProperties（OrderJob/Bill/Order 三处） |
+
+验证：全量 6 模块 BUILD SUCCESS + common 78/service 12 单测全绿 + vue-tsc 0 错误。
+
+### 9.3 依赖升级（第五十四批 `6956775a`，尚未 push）
+
+| 依赖 | 变更 | 结果 |
+|---|---|---|
+| commons-fileupload | 1.3.3 → 1.5 | ✅ CVE-2023-24998 |
+| commons-io | 2.5 → 2.15.1 | ✅ CVE-2024-47554 |
+| jjwt | 0.9.1 → 0.11.5 | ✅ 拆 api/impl/jackson 三依赖；JwtUtil 适配（parser→parserBuilder、signWith 需 Key、SignatureException 移 security 包）；JwtUtilTest 6/6 |
+| hutool | 5.8.0.M3 → 5.8.21 | ✅ 正式稳定版 |
+| spring-boot | 2.7.4 → 2.7.18 | ⛔ **回退**：离线缺 janino 3.1.10（本地仅 3.1.8） |
+| fastjson | 1.2.83 → 1.2.84 | ⛔ **保持**：本地仅有 .lastUpdated 无 jar |
+
+### 9.4 下次会话待办（直接继续）
+
+1. **push**：`6956775a`（第五十三/五十四批，用户确认后 push gitee）。
+2. **遗留 P2 治理**：
+   - 前端：request/index.ts transformRequestHook 死代码（Axios.ts 从未调用）；EaseRequest.vue 裸 axios；dashboard MiddleChart/notification 假数据；enterQuit/synergy 历史 TS 债；smartBed WebSocket 未 close；scroll 监听未移除。
+   - uniapp：pages.json 组件误注册为页面（Foot/uni-phone）；interceptor.js 死代码；`wx.login`→`uni.login`；manifest 地图 key 入库需移环境变量。
+   - 后端：getRecoreVo 重复 5 处、convertToVO 重复 2 处、defaultStatus 重复；NoProcessing/SnowflakeIdWorker main() 调试输出；BillServiceImpl.prepaidAmountToArrearage 大方法重构。
+3. **联网后依赖升级**：先拉取 janino 3.1.10 与 fastjson 1.2.84 到本地仓库，再升 spring-boot 2.7.18 / fastjson 1.2.84（沿用"逐项升级+全量验证"流程）。
+4. **安全提醒**：本地 `zzyl-web/src/main/resources/application.yml` 存在明文密钥（OSS/JWT/微信），虽被 .gitignore 排除不入库，建议改用环境变量并轮换；JWT_SECRET_KEY 需 ≥32 字节（jjwt 0.11 hmacShaKeyFor 要求，否则 WeakKeyException）。
+5. **密钥长度核对**：jjwt 升级后 HS256 要求 secretKey ≥256bit，部署时确认 JWT_SECRET_KEY 长度。
+
+### 9.5 关键命令备忘（离线构建基线）
+
+```bash
+# 全量编译（务必含 clean + 全模块，避免旧 jar 假报错）
+export JAVA_HOME="/d/Program Files/Java/jdk-17.0.19"
+mvn -o -s "D:/devops/apache-maven-3.9.1/conf/settings.xml" \
+  -pl zzyl-common,zzyl-framework,zzyl-security,zzyl-pay,zzyl-service,zzyl-web \
+  clean install -DskipTests
+
+# 单测（纯逻辑，不依赖外部环境）
+mvn -o -s "D:/devops/apache-maven-3.9.1/conf/settings.xml" \
+  -pl zzyl-common,zzyl-service test -DskipTests=false
+
+# 前端类型检查（管理端）
+cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
+```
