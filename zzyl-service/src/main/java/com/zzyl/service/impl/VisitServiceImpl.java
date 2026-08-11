@@ -10,6 +10,7 @@ import com.zzyl.enums.ReservationStatus;
 import com.zzyl.exception.BaseException;
 import com.zzyl.mapper.VisitMapper;
 import com.zzyl.service.VisitService;
+import com.zzyl.utils.BeanConv;
 import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.VisitVo;
 import lombok.extern.slf4j.Slf4j;
@@ -94,7 +95,7 @@ public class VisitServiceImpl implements VisitService {
     public VisitVo findById(Long id) {
         Visit visit = visitMapper.findById(id);
         if (visit != null) {
-            return convertToVO(visit);
+            return BeanConv.toBean(visit, VisitVo.class);
         }
         return null;
     }
@@ -111,7 +112,7 @@ public class VisitServiceImpl implements VisitService {
         LocalDateTime endTime = time.plusHours(24);
         // 根据mobile和时间范围查询来访
         List<Visit> visits = visitMapper.findAll(mobile, time, endTime);
-        return convertToVOList(visits);
+        return BeanConv.toBeanList(visits, VisitVo.class);
     }
 
 
@@ -136,20 +137,6 @@ public class VisitServiceImpl implements VisitService {
         return PageResponse.of(byPage, VisitVo.class);
     }
 
-
-    /**
-     * 将Visit转换为VisitVO
-     */
-    private VisitVo convertToVO(Visit visit) {
-        return BeanUtil.toBean(visit, VisitVo.class);
-    }
-
-    /**
-     * 将List<Visit>转换为List<VisitVO>
-     */
-    private List<VisitVo> convertToVOList(List<Visit> visits) {
-        return visits.stream().map(this::convertToVO).collect(Collectors.toList());
-    }
 
 }
 

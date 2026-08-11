@@ -196,7 +196,7 @@ const getUpload = async () => {
   const params = {
     retreatId: props.baseData.retreat.id
   }
-  const res: any = await getUploadRefund(params)
+  const res = await getUploadRefund(params)
   if (res.code === 200) {
     uploadData.value = res.data
     if (uploadData.value.refundVoucherUrl) {

@@ -341,7 +341,7 @@ const userStore = useUserStore()
 // 校验老人是否入住
 const validateIsCard = async (val) => {
   if (val !== undefined) {
-    const res: any = await getIsCard({ idCard: val })
+    const res = await getIsCard({ idCard: val })
     if (res.code === 200) {
       if (res.data !== undefined && val === res.data.idCardNo) {
         return false

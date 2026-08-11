@@ -14,6 +14,7 @@ import com.zzyl.mapper.ReservationMapper;
 import com.zzyl.service.ElderService;
 import com.zzyl.service.ReservationService;
 import com.zzyl.service.VisitService;
+import com.zzyl.utils.BeanConv;
 import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.ReservationVo;
 import com.zzyl.vo.TimeCountVo;
@@ -130,7 +131,8 @@ public class ReservationServiceImpl implements ReservationService {
         Reservation reservation = reservationMapper.findById(id);
         if (reservation != null) {
             assertOwnedByCurrentMember(reservation);
-            return convertToVO(reservation);
+            // 修改点：收口重复样板，复用 BeanConv.toBean
+            return BeanConv.toBean(reservation, ReservationVo.class);
         }
         return null;
     }
@@ -170,7 +172,8 @@ public class ReservationServiceImpl implements ReservationService {
         LocalDateTime endTime = time.plusHours(24); // 计算24小时后的时间
         Long userId = UserThreadLocal.getUserId();
         List<Reservation> reservations = reservationMapper.findAll(userId, mobile, time, endTime); // 根据mobile和时间范围查询预约
-        return convertToVOList(reservations);
+        // 修改点：收口重复样板，复用 BeanConv.toBeanList
+        return BeanConv.toBeanList(reservations, ReservationVo.class);
     }
 
 
@@ -195,20 +198,6 @@ public class ReservationServiceImpl implements ReservationService {
         return PageResponse.of(byPage, ReservationVo.class);
     }
 
-
-    /**
-     * 将Reservation转换为ReservationVO
-     */
-    private ReservationVo convertToVO(Reservation reservation) {
-        return BeanUtil.toBean(reservation, ReservationVo.class);
-    }
-
-    /**
-     * 将List<Reservation>转换为List<ReservationVO>
-     */
-    private List<ReservationVo> convertToVOList(List<Reservation> reservations) {
-        return reservations.stream().map(this::convertToVO).collect(Collectors.toList());
-    }
 
     /**
      * 将时间戳转换为字符串

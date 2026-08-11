@@ -526,7 +526,7 @@ const getFromData = async () => {
     flowStatus: defaultActive.value,
     taskId: taskId.value
   }
-  const res: any = await getCheckInfo(parent)
+  const res = await getCheckInfo(parent)
   if (res.code === 200) {
     approveData.value = res.data
     approveData.value.retreat = res.data.checkIn
@@ -868,7 +868,7 @@ const approveSub = () => {
 }
 // 申请审批通过提交
 const applyApproval = async (parent) => {
-  const res: any = await checkInSubmit(parent)
+  const res = await checkInSubmit(parent)
   if (res.code === 200) {
     MessagePlugin.success('操作成功')
     handleIsChick()
@@ -884,7 +884,7 @@ const refuseSub = async () => {
     message: rightApply.value.formData.opinion,
     taskId: taskId.value
   }
-  const res: any = await rejectSubmit(parent)
+  const res = await rejectSubmit(parent)
   if (res.code === 200) {
     MessagePlugin.success('操作成功')
     handleIsChick()
@@ -900,7 +900,7 @@ const turnSub = async () => {
     message: rightApply.value.formData.opinion,
     taskId: taskId.value
   }
-  const res: any = await turnSubmit(parent)
+  const res = await turnSubmit(parent)
   if (res.code === 200) {
     MessagePlugin.success('操作成功')
     handleIsChick()
@@ -917,7 +917,7 @@ const handleRevocationSub = async () => {
     taskId: taskId.value,
     flowStatus: approveData.value.retreat.flowStatus
   }
-  const res: any = await revocationSubmit(parent)
+  const res = await revocationSubmit(parent)
   if (res.code === 200) {
     MessagePlugin.success('操作成功')
     handleIsChick()
@@ -972,7 +972,7 @@ const handleOperateClose = () => {
 }
 // 评估提交
 const assessmentSub = async (parent) => {
-  const res: any = await assessmentCheckIn(parent)
+  const res = await assessmentCheckIn(parent)
   if (res.code === 200) {
     MessagePlugin.success('操作成功')
     handleIsChick()
