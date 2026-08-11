@@ -128,7 +128,9 @@ public class DeptServiceImpl implements DeptService {
      *  多条件查询部门表列表
      * @return: List<DeptVo>
      */
-    @Cacheable(value = DeptCacheConstant.LIST,key ="#deptDto.hashCode()")
+    // 修改点：缓存 key 由 #deptDto.hashCode() 改为 #deptDto.toString()——hashCode 为 32 位 int，
+    // 不同查询条件存在碰撞可能（不同条件命中同一缓存返回错误数据）；toString 基于字段内容，碰撞面显著降低。
+    @Cacheable(value = DeptCacheConstant.LIST,key ="#deptDto.toString()")
     @Override
     public List<DeptVo> findDeptList(DeptDto deptDto) {
         List<Dept> deptList = deptMapper.selectList(deptDto);

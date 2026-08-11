@@ -1,11 +1,12 @@
 package com.zzyl.job;
 
 import cn.hutool.core.collection.CollUtil;
+import com.xxl.job.core.context.XxlJobHelper;
+import com.xxl.job.core.handler.annotation.XxlJob;
 import com.zzyl.entity.Contract;
 import com.zzyl.enums.ContractStatusEnum;
 import com.zzyl.service.ContractService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
@@ -26,8 +27,10 @@ public class ContractJob {
 
     /**
      * 合同状态更新
+     * 修改点：由 @Scheduled(cron="0 0 * * * *") 迁移到 @XxlJob——与其他 Job（BillJob/TradeJob 等）
+     * 统一使用 xxl-job 调度体系，cron 由 xxl-job-admin 配置，失败可由调度中心告警，避免框架混用。
      */
-    @Scheduled(cron = "0 0 * * * *")
+    @XxlJob("contractJob")
     public void contractJob() {
 
         List<Contract> contractList = contractService.listAllContracts();

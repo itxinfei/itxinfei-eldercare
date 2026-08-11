@@ -1,6 +1,7 @@
 package com.zzyl.job;
 
 import cn.hutool.core.collection.CollUtil;
+import com.xxl.job.core.handler.annotation.XxlJob;
 import com.zzyl.entity.Order;
 import com.zzyl.enums.OrderStatus;
 import com.zzyl.handler.CommonPayHandler;
@@ -10,7 +11,6 @@ import com.zzyl.service.OrderService;
 import com.zzyl.vo.TradingVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
@@ -41,8 +41,10 @@ public class OrderJob {
     /**
      * 定时任务查询所有订单 判断下单时间过了15分钟还未付款 改为已关闭
      * 过了3个月 改成已完成
+     * 修改点：由 @Scheduled(cron="0 * * * * ?") 迁移到 @XxlJob——与其他 Job（BillJob/TradeJob 等）
+     * 统一使用 xxl-job 调度体系，cron 由 xxl-job-admin 配置，失败可由调度中心告警，避免框架混用。
      */
-    @Scheduled(cron = "0 * * * * ?")
+    @XxlJob("orderJob")
     public void orderJob() {
         List<Order> orders = orderService.selectByStatus(OrderStatus.PENDING_PAY.getCode());
         List<Long> tradingOrderNos = new ArrayList<>();

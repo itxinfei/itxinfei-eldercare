@@ -152,7 +152,8 @@ public class RoomServiceImpl implements RoomService {
             if (CollUtil.isNotEmpty(devices)) {
                 devices.forEach(deviceVo -> {
                     //根据设备ID查询缓存
-                    String deviceLastDataJson = (String) redisTemplate.opsForHash().get("deviceLastData", deviceVo.getDeviceId());
+                    // 修改点：硬编码 key 统一为 Constants.DEVICE_LASTDATA_CACHE_KEY 常量（与下方 174 行一致），避免两处字符串分叉
+                    String deviceLastDataJson = (String) redisTemplate.opsForHash().get(Constants.DEVICE_LASTDATA_CACHE_KEY, deviceVo.getDeviceId());
                     if (StringUtils.isEmpty(deviceLastDataJson)) {
                         return;
                     }
