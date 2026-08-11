@@ -42,7 +42,7 @@
 | 11 | 合同状态前后端枚举值完全不一致（后端4个，前端5个，含义全不同） | `ContractStatusEnum.java` / `constants/index.ts` | 状态展示错乱、按钮逻辑错误 | 对齐前后端枚举值 |
 | 12 | Jackson 序列化策略不一致（部分枚举返回 ordinal，部分返回 code，部分返回枚举名） | 全局枚举 | 前端 `===` 比较失败 | 统一添加 `@JsonValue` 标注 |
 
-### P2（中优先级，339 项）
+### P2（中优先级，361 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -393,6 +393,38 @@
 | 310 | 护理计划添加/更新事务未指定 rollbackFor | `NursingPlanServiceImpl.java` | 受检异常不回滚 | 改为 `@Transactional(rollbackFor = Exception.class)` |
 | 311 | 护理计划删除无关联校验 | `NursingPlanServiceImpl.java` | 数据不一致 | 添加关联校验或逻辑删除 |
 
+### 第51轮新增 P2（10 项，前端组件库一致性与设计系统+权限控制+错误处理）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 312 | switchBar 组件重复 3 份（含页面级 2 份） | `src/components/switchBar/` + 页面级 | 维护困难、样式不一致 | 合并为单一组件 + props 变体 |
+| 313 | DialogFrom/DialogForm 命名不一致 | 15+ 个页面 | 混淆开发者 | 统一命名为 `DialogForm` |
+| 314 | SearchFormBox 组件重复 10+ 份 | `src/pages/*/components/` | 维护困难 | 抽取通用组件 + 配置化 |
+| 315 | TableList 组件重复 15+ 份 | `src/pages/*/components/` | 维护困难 | 抽取 useTableList composable 或统一配置 |
+| 316 | v-has-role 权限码硬编码在模板中 | `serve/plan/project/TableList.vue` | 维护困难 | 抽取为常量 `PERMISSIONS` |
+| 317 | v-has-role 仅在一处使用 | `serve/plan/project/TableList.vue` | 其他页面无按钮权限控制 | 推广到所有需要权限控制的按钮 |
+| 318 | try/finally 无 catch 错误被吞 | `order/order/index.vue` 等 5+ 处 | 用户无法感知失败 | 统一为 try/catch + 兜底文案 |
+| 319 | 消息提示文案不一致（9 种风格） | 20+ 个文件 | 用户体验不统一 | 制定文案规范 |
+| 320 | 登录失败无频率限制 | `Login.vue` | 暴力破解 | 添加频率限制 |
+| 321 | 登录日志未记录 | `Login.vue` | 无法审计 | 添加登录日志记录 |
+
+### 第52轮新增 P2（12 项，前端性能优化深度审查+WebSocket健康检查+深拷贝优化）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 322 | `import.meta.globEager` 已弃用 | `src/router/index.ts` | Vite 5+ 兼容性 | 改用 `import.meta.glob(..., { eager: true })` |
+| 323 | 404 路由使用 `/:w+` | `src/router/index.ts` | 多级路径无法匹配 | 改为 `/:pathMatch(.*)*` |
+| 324 | 图片无懒加载 | 全局 | 首屏加载慢、流量浪费 | 表格外图片添加 `loading="lazy"` |
+| 325 | 无骨架屏组件 | 全局 | 加载体验差 | 引入 TDesign `t-skeleton` |
+| 326 | WebSocket 无心跳检测 | `smartBed/index.vue` | 死连接无法检测 | 添加定时 ping/pong 心跳机制 |
+| 327 | WebSocket 无重连机制 | `smartBed/index.vue` | 断线后无法恢复 | 添加断线自动重连（指数退避） |
+| 328 | WebSocket clientId 随机性不足 | `smartBed/index.vue` | 可能重复 | 使用 UUID |
+| 329 | WebSocket 无错误处理 | `smartBed/index.vue` | 连接失败无提示 | 添加 `onerror` 事件处理 |
+| 330 | 12+ 处仍使用 JSON.parse(JSON.stringify()) | 多个文件 | 性能差、不支持复杂类型 | 统一使用 structuredClone |
+| 331 | token 明文存储在 localStorage | `utils/request/index.ts` | XSS 可窃取 | 加密存储或 HttpOnly Cookie |
+| 332 | localStorage 读取未缓存 | `utils/request/index.ts` | 性能损耗 | 从 Pinia Store 读取 token |
+| 333 | WebSocket 无连接超时 | `smartBed/index.vue` | 连接超时无提示 | 添加连接超时检测 |
+
 ### 安全专项发现（OWASP Top 10）
 
 | # | 问题 | 文件 | 风险 | 建议 |
@@ -698,7 +730,9 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND48.md` | 第四十八轮（账单服务深度审计-资金安全核心） | 待提交 |
 | `docs/REVIEW_ROUND49.md` | 第四十九轮（入住与退住流程深度审计-业务流程核心） | 待提交 |
 | `docs/REVIEW_ROUND50.md` | 第五十轮（护理服务模块深度审计-护理任务/等级/项目/计划） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第50轮） | 待提交 |
+| `docs/REVIEW_ROUND51.md` | 第五十一轮（前端组件库一致性与设计系统+权限控制+错误处理） | 待提交 |
+| `docs/REVIEW_ROUND52.md` | 第五十二轮（前端性能优化深度审查+WebSocket健康检查+深拷贝优化） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第52轮） | 待提交 |
 
 ---
 
@@ -714,7 +748,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **并发控制** | ⭐⭐⭐⭐ | 分布式锁/CAS/原子操作/唯一索引四层防护，但锁粒度不一致、超时可能不足 |
 | **事务管理** | ⭐⭐⭐ | 部分未指定 rollbackFor，隔离级别/传播行为未配置 |
 | **测试覆盖** | ⭐⭐⭐ | 工具类有测试，Service/Controller 缺失 |
-| **前端质量** | ⭐⭐⭐⭐ | TDesign 规范使用，组件复用良好，Axios 封装完善，路由懒加载 100%，但无 i18n/a11y、类型覆盖率低、URL 参数编码缺失、无图片懒加载/骨架屏 |
+| **前端质量** | ⭐⭐⭐ | TDesign 规范使用，组件复用良好，Axios 封装完善，路由懒加载 100%，但 switchBar/Dialog/SearchForm/TableList 大量重复（15+ 份）、3 种错误处理模式并存、try/finally 无 catch 错误被吞、消息提示文案 9 种风格、v-has-role 仅一处使用、图片无懒加载、无骨架屏、WebSocket 无心跳/重连、12+ 处仍使用 JSON 深拷贝 |
 | **API 架构** | ⭐⭐⭐⭐ | Axios 封装清晰、拦截器完善、重试与取消机制齐备，但 URL 参数编码、PUT/PATCH 响应、并发标志分散待修 |
 | **uniapp 架构** | ⭐⭐⭐ | 子包配置合理、请求拦截器完善，但 Store 设计有 Bug、工具函数冗余、健康数据部分假数据 |
 | **前端状态管理** | ⭐⭐⭐⭐ | Pinia Store 模块划分清晰、持久化策略完善、生命周期清理完整，但 user Store 过大、13 处深拷贝待修复、无全局错误边界 |
@@ -746,7 +780,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 ### 关键数据
 
-- **审查轮次**：50 轮
+- **审查轮次**：52 轮
 - **覆盖配置项**：20+ 个环境变量
 - **覆盖 Properties 类**：7 个
 - **覆盖 SQL 脚本**：11 个
@@ -806,13 +840,13 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖入住退住**：4 个核心服务（CheckInServiceImpl 782行/CheckInConfigServiceImpl 195行/RetreatServiceImpl ~800行/LeaveServiceImpl 506行/ContractServiceImpl 293行 全量审计）
 - **覆盖护理服务**：5 个核心服务（NursingTaskServiceImpl 434行/NursingLevelServiceImpl 102行/NursingProjectServiceImpl 103行/NursingPlanServiceImpl 154行/NursingProjectPlanServiceImpl 55行 全量审计）
 - **发现 P1 问题**：14 项（新增 1 项：来访管理所有操作均无 IDOR 防护）
-- **发现 P2 问题**：339 项（新增 8 项：护理任务/等级/项目/计划模块事务、IDOR、幂等问题）
+- **发现 P2 问题**：361 项（新增 12 项：前端性能优化、WebSocket 健康检查、深拷贝优化）
 - **发现安全专项**：5 项（OWASP Top 10）
 - **发现缓存专项**：6 项（新增）
 - **发现 Bug**：2 项（新增 1 项 uniapp Store Bug）
 - **架构建议**：24 项（新增：资金对账系统、风控系统、审计日志系统）
 - **已修复验证**：8 项
-- **产出文档**：50 份（含第50轮）
+- **产出文档**：52 份（含第52轮）
 
 ### 核心建议
 
@@ -825,7 +859,9 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_审查轮次：50 轮（已完成）_
+_审查轮次：52 轮（已完成）_
+_第五十二轮审查完成时间：2026-08-11_
+_第五十一轮审查完成时间：2026-08-11_
 _第五十轮审查完成时间：2026-08-11_
 _第四十九轮审查完成时间：2026-08-11_
 _第四十八轮审查完成时间：2026-08-11_
