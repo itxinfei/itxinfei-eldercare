@@ -156,7 +156,7 @@ const getAllFloorList = async () => {
 }
 // 获取列表数据
 const getList = async () => {
-  dataLoading.value = false
+  dataLoading.value = true
   try {
     const res: any = await getDeviceList(pagination.value) // 获取列表数据
     if (res.data !== undefined) {

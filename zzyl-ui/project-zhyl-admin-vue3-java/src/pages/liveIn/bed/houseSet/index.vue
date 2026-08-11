@@ -81,7 +81,7 @@ onMounted(() => {
 // ------定义方法------
 // 获取列表数据
 const getList = async () => {
-  dataLoading.value = false
+  dataLoading.value = true
   try {
     const res: any = await getRoomTypesList() // 获取列表数据
     if (res.code === 200) {

@@ -511,7 +511,7 @@ public class RetreatServiceImpl implements RetreatService {
     @DataScope
     public ResponseResult selectByPage(RetreatReqDto retreatReqDto) {
         PageHelper.startPage(retreatReqDto.getPageNum(), retreatReqDto.getPageSize());
-        Page<Retreat> pages = retreatMapper.selectByPage(retreatReqDto);
+        Page<List<Retreat>> pages = retreatMapper.selectByPage(retreatReqDto);
         PageResponse<Retreat> of = PageResponse.of(pages, Retreat.class);
         return ResponseResult.success(of);
     }
