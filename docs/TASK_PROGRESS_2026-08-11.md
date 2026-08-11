@@ -426,7 +426,24 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 1. push `747e8c10`（审查文档，用户确认后 push）。
 2. 可继续方向（非强制）：dashboard 统计口径业务确认（收益回调窗口延迟/入退申请数口径）、大表 like 前缀查询优化、uniapp 体验优化续、真实数据环境联调。
 
-### 9.30 关键命令备忘（构建基线）
+### 9.31 第十六轮会话记录（2026-08-12：大表 like 优化评估 + uniapp 登录跳转修复，已提交待 push）
+
+> 本轮（69 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 69 | uniapp 登录成功跳转兜底：login/index.vue 原仅当 router.value 存在才跳转，直接进入登录页的用户登录后停留在登录页；修复为 router 为空时默认跳 /pages/index/index | de2a7dc4 |
+| — | 审查文档 REVIEW_ROUND66（大表 like 前缀查询优化评估）+ ROUND67（uniapp 剩余体验扫描）+ 汇总更新 | ff5acd80 |
+
+**优化评估结论（第十六轮）**：
+- 大表 like 前缀查询：20 处 `like concat('%',#{x},'%')` 均为业务必需的双向模糊搜索（分页列表 + 等值条件兜底，数据量可控可接受）；改前缀匹配 `xx%` 会改变搜索结果语义（用户输入中间片段将无结果），不可行；大表（elder/member 姓名搜索）如需进一步优化建议 FULLTEXT 索引或引入 ES（架构级，非本轮范围）
+- uniapp 剩余体验：login 跳转兜底已修复；family onShow 刷新、binding 字段校验+防重复点击、assistant 快速提问、页面加载态/空态/错误 toast 均健全
+
+**下次会话剩余待办**：
+1. push `ff5acd80`（69 批 + 文档，用户确认后 push）。
+2. 可继续方向（非强制）：dashboard 统计口径业务确认（收益回调窗口延迟/入退申请数口径）、大表姓名搜索 FULLTEXT/ES（架构级）、uniapp 体验优化续、真实数据环境联调。
+
+### 9.32 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
