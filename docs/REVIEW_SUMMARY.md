@@ -42,7 +42,7 @@
 | 11 | 合同状态前后端枚举值完全不一致（后端4个，前端5个，含义全不同） | `ContractStatusEnum.java` / `constants/index.ts` | 状态展示错乱、按钮逻辑错误 | 对齐前后端枚举值 |
 | 12 | Jackson 序列化策略不一致（部分枚举返回 ordinal，部分返回 code，部分返回枚举名） | 全局枚举 | 前端 `===` 比较失败 | 统一添加 `@JsonValue` 标注 |
 
-### P2（中优先级，439 项）
+### P2（中优先级，483 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -484,6 +484,60 @@
 | 376 | 点餐金额计算未指定舍入模式 | `DiningOrderServiceImpl.java:68` | 精度丢失 | 使用setScale(2, RoundingMode.HALF_UP) |
 | 377 | 设备数据服务无IDOR防护（readDeviceData） | `DeviceDataServiceImpl.java:51-57` | 越权查看 | 添加归属校验 |
 
+### 第60轮新增 P2（22 项，AI智能助手+微信服务+看板统计+知识库服务+前端AI助手/看板/护理任务详情页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `matchKnowledge` 全表扫描 | `AiChatServiceImpl.java:110` | 性能问题 |
+| 2 | `isHit` 逻辑包含"标题包含问题"误判 | `AiChatServiceImpl.java:128-131` | 匹配精度下降 |
+| 3 | `buildMockAnswer` 重复拼接内容 | `AiChatServiceImpl.java:154-161` | 用户体验 |
+| 4 | `callDashScope` 返回内容未清洗 | `AiChatServiceImpl.java:202` | 回答冗余 |
+| 5 | `HttpUtil.get/post` 未配置超时 | `WechatServiceImpl.java:46,63,92` | 线程阻塞 |
+| 6 | `getOpenid` 返回完整 JSONObject（含 session_key） | `WeChatServiceImpl.java:53` | 敏感信息泄露 |
+| 7 | `getOpenid` 错误码判断不完整 | `WeChatServiceImpl.java:49-51` | 无法区分正常/异常 |
+| 8 | `getToken` 双重解析 JSON | `WeChatServiceImpl.java:65-70` | 性能浪费 |
+| 9 | 每次请求执行 9 次 DB 查询 | `DashboardServiceImpl.java:50-81` | 性能问题 |
+| 10 | `fillPoints` hour/day 解析可能越界无日志 | `DashboardServiceImpl.java:155` | 数据静默丢失 |
+| 11 | 月窗上界语义需确认 | `DashboardServiceImpl.java:56-59` | 数据不一致 |
+| 12 | `delete` 无 IDOR 防护 | `AiKnowledgeServiceImpl.java:49-51` | 越权删除 |
+| 13 | `detail` 可能返回 null NPE | `AiKnowledgeServiceImpl.java:54-57` | 500 |
+| 14 | `messages` 使用 index 作为 key | `ai/assistant/index.vue:29` | 渲染异常 |
+| 15 | 未限制发送频率（连点） | `ai/assistant/index.vue:87-113` | 重复发送 |
+| 16 | 错误处理仅 MessagePlugin | `ai/assistant/index.vue:107-108` | 用户无法感知具体错误 |
+| 17 | `sourceText` 初始值硬编码 | `ai/assistant/index.vue:75` | 模式显示不一致 |
+| 18 | `roleLabels.forEach` 未做空值判断 | `dashboard/base/index.vue:34` | 首页崩溃 |
+| 19 | `constants.ts` 硬编码模拟数据 | `dashboard/base/constants.ts:17-414` | 数据不真实 |
+| 20 | `constants.ts` 手机号明文 | `dashboard/base/constants.ts:486-887` | 敏感信息泄露 |
+| 21 | `route.query.id as string` 类型断言不安全 | `serve/task/details.vue:58` | 页面崩溃 |
+| 22 | 未处理接口调用失败 | `serve/task/details.vue:63-68` | 空白页 |
+
+### 第59轮新增 P2（22 项，订单服务+护理任务服务+前端订单与护理任务页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `createOrder` 事务未指定 rollbackFor | `OrderServiceImpl.java:95` | 数据不一致 |
+| 2 | `cancelOrder` 无事务注解 | `OrderServiceImpl.java:160-191` | 数据不一致 |
+| 3 | `cancelOrder` 微信关闭交易失败无补偿 | `OrderServiceImpl.java:189` | 状态不一致 |
+| 4 | `createOrderCheck` 返回 null | `OrderServiceImpl.java:366-375` | 前端 NPE |
+| 5 | `searchOrders` 未校验权限 | `OrderServiceImpl.java:250` | 潜在越权 |
+| 6 | `selectByPrimaryKey` 护理等级为空时仅日志 | `NursingTaskServiceImpl.java:86-97` | 用户体验 |
+| 7 | `createMonthTask` 执行时间格式校验不完整 | `NursingTaskServiceImpl.java:278-281` | 解析失败 |
+| 8 | `createMonthTask` 执行时间解析可能越界 | `NursingTaskServiceImpl.java:287` | 时间错误 |
+| 9 | `createTaskByMonth` span 计算逻辑复杂 | `NursingTaskServiceImpl.java:322-323` | 可读性差 |
+| 10 | `getTasksByPage` 未确认 status 使用 | `NursingTaskServiceImpl.java:206-211` | 查询不准 |
+| 11 | `dataLoading` 初始化为 false | `order/index.vue:90,96` | loading 失效 |
+| 12 | `handleRefundSubmit` 成功后调用错误关闭方法 | `order/index.vue:176` | 弹窗不关闭 |
+| 13 | `statusList[row.status].label` 可能 undefined | `order/constants.ts:80` | 状态异常 |
+| 14 | `statusList[row.paymentStatus].label` 可能 undefined | `order/constants.ts:106` | 状态异常 |
+| 15 | `baseData.refundRecordVo.refundStatus` 可能 NPE | `details.vue:65,78,104` | 条件异常 |
+| 16 | `baseData.tradingVo.updateTime` 可能 NPE | `details.vue:13` | 时间异常 |
+| 17 | `route.query.id as string` 类型断言不安全 | `details.vue:158` | 页面崩溃 |
+| 18 | 步骤条 current 直接等于 status | `details.vue:167` | 步骤条异常 |
+| 19 | `dataLoading` finally 重复赋值 | `serve/task/index.vue:126,132` | 代码冗余 |
+| 20 | `handleReset` 先赋值再 delete | `serve/task/index.vue:234-241` | 代码冗余 |
+| 21 | `handleSearch` 时间戳格式 | `serve/task/index.vue:219-220` | 格式不匹配 |
+| 22 | 三套 COLUMNS 定义重复 | `serve/task/constants.ts` | 代码重复 |
+
 ### 第58轮新增 P2（30 项，入住退住流程核心服务+合同/护理等级/护理计划/护理项目服务+前端客户与合同页面深度审计）
 
 | # | 问题 | 文件 | 风险 |
@@ -610,7 +664,7 @@
 
 ---
 
-## 三、已修复验证（8 项）
+## 三、已修复验证（15 项）
 
 以下问题已在 `457a4244`（全项目审查修复批）及后续修复中完成，代码可验证：
 
@@ -881,10 +935,12 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND51.md` | 第五十一轮（前端组件库一致性与设计系统+权限控制+错误处理） | 待提交 |
 | `docs/REVIEW_ROUND52.md` | 第五十二轮（前端性能优化深度审查+WebSocket健康检查+深拷贝优化） | 待提交 |
 | `docs/REVIEW_ROUND55.md` | 第五十五轮（设备管理与IoT数据消费系统+预约来访与餐饮管理系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND60.md` | 第六十轮（AI智能助手+微信服务+看板统计+知识库服务+前端AI助手/看板/护理任务详情页面深度审计） | 待提交 |
+| `docs/REVIEW_ROUND59.md` | 第五十九轮（订单服务+护理任务服务+前端订单与护理任务页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND58.md` | 第五十八轮（入住退住流程核心服务+合同/护理等级/护理计划/护理项目服务+前端客户与合同页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND57.md` | 第五十七轮（Activiti工作流与审批模块+房间类型管理深度审计） | 待提交 |
 | `docs/REVIEW_ROUND56.md` | 第五十六轮（请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第56轮） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第60轮） | 待提交 |
 
 ---
 
@@ -924,7 +980,8 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **护理等级与房间床位** | ⭐⭐⭐ | 评估体系完整（50分制），护理任务状态机校验完善，但任务生成无幂等、床位状态无事务、房间删除无校验、护理等级findByName全量加载、护理项目/计划删除无关联校验 |
 | **设备管理与IoT** | ⭐⭐⭐ | AMQP消费可靠（CLIENT_ACKNOWLEDGE），告警过滤逻辑完整，但设备更新无IDOR防护、设备数据无幂等、告警规则无缓存、DeviceDataServiceImpl无IDOR防护 |
 | **预约来访与餐饮** | ⭐⭐⭐ | 预约管理IDOR防护完善，点餐单价后端回填防止篡改，但来访管理所有操作均无IDOR防护、点餐记录无IDOR防护 |
-| **视频监控与AI助手** | ⭐⭐⭐⭐ | 视频监控IDOR防护完善，AI双模式架构（mock/dashscope）优雅降级，但AI接口无频率限制、存在Prompt注入风险 |
+| **视频监控与AI助手** | ⭐⭐⭐⭐ | 视频监控IDOR防护完善，AI双模式架构（mock/dashscope）优雅降级，但AI接口无频率限制、存在Prompt注入风险、知识库匹配全表扫描、微信服务未配置超时 |
+| **微信服务与看板** | ⭐⭐⭐⭐ | 微信服务日志脱敏完善，看板三时间窗设计合理，但微信服务未配置超时、getOpenid返回完整JSON含session_key、看板每次请求9次DB查询 |
 | **请假与退住账单** | ⭐⭐⭐⭐ | 请假createLeave事务完整、换老人状态恢复完善，但5个事务方法未指定rollbackFor；退住账单无事务保护 |
 | **IoT设备与告警** | ⭐⭐⭐ | 设备注册失败回滚完善，告警规则update已修复IDOR，但设备更新/删除/查询无IDOR防护 |
 | **护理项目计划** | ⭐⭐⭐ | 所有操作无IDOR防护，批量操作无事务 |
@@ -936,14 +993,14 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 ### 关键数据
 
-- **审查轮次**：56 轮
+- **审查轮次**：60 轮
 - **覆盖配置项**：20+ 个环境变量
 - **覆盖 Properties 类**：7 个
 - **覆盖 SQL 脚本**：11 个
 - **覆盖 XML Mapper**：41 个
 - **覆盖索引建议**：23 个（新增 11 个：高频查询字段索引）
 - **覆盖测试文件**：19 个
-- **覆盖 Service**：23+ 个（新增 5 个：NursingLevelServiceImpl/NursingProjectServiceImpl/NursingPlanServiceImpl/NursingProjectPlanServiceImpl/BillAmountCalc）
+- **覆盖 Service**：23+ 个（新增 5 个：AiChatServiceImpl/WechatServiceImpl/DashboardServiceImpl/AiKnowledgeServiceImpl/VideoDeviceServiceImpl）
 - **覆盖 Controller**：38 个（含 8 个 C 端控制器）
 - **覆盖前端页面**：17+ 个管理端 + 15+ 个uniapp页面
 - **覆盖 uniapp 页面**：21 个（8 个主包 + 13 个子包）
@@ -1007,13 +1064,13 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖入住退住**：4 个核心服务（CheckInServiceImpl 782行/CheckInConfigServiceImpl 195行/RetreatServiceImpl ~800行/LeaveServiceImpl 506行/ContractServiceImpl 293行 全量审计）
 - **覆盖护理服务**：5 个核心服务（NursingTaskServiceImpl 434行/NursingLevelServiceImpl 102行/NursingProjectServiceImpl 103行/NursingPlanServiceImpl 154行/NursingProjectPlanServiceImpl 55行 全量审计）
 - **发现 P1 问题**：14 项（新增 1 项：来访管理所有操作均无 IDOR 防护）
-- **发现 P2 问题**：391 项（新增 14 项：请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计）
+- **发现 P2 问题**：483 项（新增 22 项：AI智能助手+微信服务+看板统计+知识库服务+前端AI助手/看板/护理任务详情页面深度审计）
 - **发现安全专项**：5 项（OWASP Top 10）
 - **发现缓存专项**：6 项（新增）
 - **发现 Bug**：2 项（新增 1 项 uniapp Store Bug）
 - **架构建议**：24 项（新增：资金对账系统、风控系统、审计日志系统）
 - **已修复验证**：8 项
-- **产出文档**：52 份（含第52轮）
+- **产出文档**：53 份（含第60轮）
 
 ### 核心建议
 
@@ -1026,7 +1083,9 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_审查轮次：56 轮（已完成）_
+_审查轮次：60 轮（已完成）_
+_第六十轮审查完成时间：2026-08-11_
+_第五十九轮审查完成时间：2026-08-11_
 _第五十八轮审查完成时间：2026-08-11_
 _第五十七轮审查完成时间：2026-08-11_
 _第五十六轮审查完成时间：2026-08-11_
