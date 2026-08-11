@@ -387,10 +387,28 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - uniapp 体验续扫：assistant/service/details/binding/my 页面加载态/错误 toast/断网刷新兜底均健全，无新增缺陷
 
 **下次会话剩余待办**：
-1. push `a816af8f`（67 批 + 文档，用户确认后 push）。
+1. push `a816af8f`（67 批 + 文档，用户确认后 push）。**已 push（第十四轮会话，`ba94225b`）**。
 2. 可继续方向（非强制）：uniapp 页面体验优化续、性能压测与慢查询治理、dashboard 统计接口联调验证（需真实数据环境）。
 
-### 9.26 关键命令备忘（构建基线）
+### 9.27 第十四轮会话记录（2026-08-12：业务逻辑深度审查，已提交待 push）
+
+> 本轮（68 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 68 | 业务逻辑审查修复：dashboard 退款聚合加 `refund_status = 2`（成功退款）过滤——原 selectRefundByHour/ByDay 未按状态过滤，退款中/失败记录也计入"退款金额"导致 dashboard 数据虚高 | b1c79c92 |
+| — | 审查文档 REVIEW_ROUND59（核心业务流/护理请假合同预约/C端家属深度审查）+ ROUND60（dashboard 统计与定时任务业务核查）+ 汇总更新 | 0729389a |
+
+**业务逻辑审查结论（第十四轮）**：
+- 新发现问题 1 项（P2，已修复）：dashboard 退款聚合未按 refund_status 过滤
+- 确认健全（前序批次修复已生效，本次复核无新问题）：入住/退住/账单/支付状态机与金额计算（CAS 推进、退款幂等、BillAmountCalc 固化）、护理任务/请假/合同/预约规则（PENDING 前置校验、重复申请防护）、C 端家属归属链（assertOwns/assertDeviceAccessible 等）、定时任务（OrderJob 15 分钟关单/30 分钟完成、全部统一 @XxlJob）
+- 业务观察项（非缺陷，需业务确认）：dashboard 收益口径取交易成功状态(1006)存在回调窗口延迟；入退统计取申请数非完成数
+
+**下次会话剩余待办**：
+1. push `0729389a`（68 批 + 文档，用户确认后 push）。
+2. 可继续方向（非强制）：uniapp 页面体验优化续、性能压测与慢查询治理、dashboard 统计口径业务确认（收益延迟窗口/入退申请数口径）。
+
+### 9.28 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
