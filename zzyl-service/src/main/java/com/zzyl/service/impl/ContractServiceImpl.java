@@ -261,8 +261,6 @@ public class ContractServiceImpl implements ContractService {
     @Override
     public PageResponse<ContractVo> selectByPage(Integer pageNum, Integer pageSize, String contractNo, String elderName,
                                                  Integer status, LocalDateTime startTime, LocalDateTime endTime) {
-        PageHelper.startPage(pageNum, pageSize);
-
         // 通过丙方手机号关联合同
         String phone = null;
         Long userId = UserThreadLocal.getUserId();
@@ -272,6 +270,10 @@ public class ContractServiceImpl implements ContractService {
                 phone = byId.getPhone();
             }
         }
+        // 修改点：PageHelper.startPage 移到最后一次 DB 查询（contractMapper.selectByPage）之前——
+        // 原实现在方法开头 startPage，随后 memberService.getById 的查询会消耗分页参数，
+        // 导致 selectByPage 实际不分页、返回全量数据。
+        PageHelper.startPage(pageNum, pageSize);
         Page<List<Contract>> page = contractMapper.selectByPage(phone, contractNo, elderName, status, startTime, endTime);
         return PageResponse.of(page, ContractVo.class);
     }

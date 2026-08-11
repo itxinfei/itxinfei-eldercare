@@ -19,6 +19,7 @@ import com.zzyl.handler.wechat.WechatWapPayHandler;
 import com.zzyl.mapper.BillMapper;
 import com.zzyl.mapper.NursingTaskMapper;
 import com.zzyl.mapper.OrderMapper;
+import com.zzyl.properties.TradeConfigProperties;
 import com.zzyl.security.ElderOwnershipGuard;
 import com.zzyl.service.*;
 import com.zzyl.utils.CodeUtil;
@@ -58,6 +59,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Resource
     private WechatWapPayHandler wechatWapPayHandler;
+
+    @Resource
+    private TradeConfigProperties tradeConfigProperties;
 
     @Resource
     private MemberService memberService;
@@ -181,7 +185,7 @@ public class OrderServiceImpl implements OrderService {
         TradingVo tradingVo = new TradingVo();
         tradingVo.setProductOrderNo(order1.getId());
         tradingVo.setTradingOrderNo(order1.getTradingOrderNo());
-        tradingVo.setEnterpriseId(1561414331L);
+        tradingVo.setEnterpriseId(tradeConfigProperties.getEnterpriseId());
         wechatWapPayHandler.closeTrading(tradingVo);
         return BeanUtil.toBean(order1, OrderVo.class);
     }
@@ -221,6 +225,11 @@ public class OrderServiceImpl implements OrderService {
         }
         assertOwnedByCurrentMember(order);
         return BeanUtil.toBean(order, OrderVo.class);
+    }
+
+    @Override
+    public Order getById(Long id) {
+        return orderMapper.selectByPrimaryKey(id);
     }
 
     /**

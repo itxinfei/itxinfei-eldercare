@@ -223,11 +223,15 @@
          注意：where 条件仅按 elder_id，若 balance 表存在同一 elder_id 多条记录（save 查-插竞态下可能出现），
          不加 LIMIT 1 会导致一次更新影响多行、余额计算被放大。此处加 LIMIT 1 兜底，
          根本治理需在 balance.elder_id 上建唯一索引（DDL），使 save 的"查-插"转为 INSERT ... ON DUPLICATE KEY UPDATE。 -->
-    <update id="incrementPrepaid">
-        update balance
-        set prepaid_balance = prepaid_balance + #{amount,jdbcType=DECIMAL},
-            update_time     = NOW()
-        where elder_id = #{elderId,jdbcType=BIGINT}
-        LIMIT 1
-    </update>
+    <!-- 修改点：原为纯 UPDATE，余额行不存在（首充）时影响 0 行导致首笔充值静默丢失。
+         改为 INSERT ... ON DUPLICATE KEY UPDATE 原子 upsert（依赖 uk_elder_id 唯一索引）：
+         首充自动插行（elder_id+prepaid_balance+create_time，create_time 为 NOT NULL 列必须显式提供），
+         后续走原子累加，天然防并发丢失更新。 -->
+    <insert id="incrementPrepaid">
+        insert into balance (elder_id, prepaid_balance, create_time, update_time)
+        values (#{elderId,jdbcType=BIGINT}, #{amount,jdbcType=DECIMAL}, NOW(), NOW())
+        on duplicate key update
+        prepaid_balance = prepaid_balance + #{amount,jdbcType=DECIMAL},
+        update_time     = NOW()
+    </insert>
 </mapper>

@@ -18,6 +18,7 @@ import com.zzyl.enums.BillType;
 import com.zzyl.exception.BaseException;
 import com.zzyl.handler.wechat.WechatWapPayHandler;
 import com.zzyl.mapper.*;
+import com.zzyl.properties.TradeConfigProperties;
 import com.zzyl.service.*;
 import com.zzyl.utils.BillAmountCalc;
 import com.zzyl.utils.CodeUtil;
@@ -392,9 +393,13 @@ public class BillServiceImpl implements BillService {
     }
 
     @Resource
+    private TradeConfigProperties tradeConfigProperties;
+
+    @Resource
     private NursingTaskMapper nursingTaskMapper;
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public int cancelById(BillDto billDto) {
         // 修改点：原实现对账单状态无校验、入参 id 查不到时 NPE、且直接用前端 DTO 全字段覆盖（可被篡改金额/老人）。
         // 修复：先查库，仅「未支付(UN_PAY)」账单可取消；已支付/已关闭的账单取消会造成资损与护理服务误作废；
@@ -877,7 +882,6 @@ public class BillServiceImpl implements BillService {
      */
     @Override
     public PageResponse<BillVo> getBillPage(String billNo, String elderName, String elderIdCard, LocalDateTime startTime, LocalDateTime endTime, Integer transactionStatus, Long elderId, Integer pageNum, Integer pageSize) {
-        PageHelper.startPage(pageNum, pageSize);
         List<Long> elderIds = null;
         Long userId = UserThreadLocal.getUserId();
         // C 端：只能查询自己绑定老人的账单
@@ -903,6 +907,10 @@ public class BillServiceImpl implements BillService {
             // 管理端可按老人筛选
             elderIds = Collections.singletonList(elderId);
         }
+        // 修改点：PageHelper.startPage 移到最后一次 DB 查询（billMapper.page）之前——
+        // 原实现在方法开头 startPage，随后 listByMemberId 的查询会消耗分页参数，
+        // 导致 billMapper.page 实际不分页、返回全量数据（C 端账单页泄漏）。
+        PageHelper.startPage(pageNum, pageSize);
         Page<BillVo> page = billMapper.page(billNo, elderName, elderIdCard, startTime, endTime, transactionStatus, elderIds);
         return PageResponse.of(page, BillVo.class);
     }
@@ -1072,6 +1080,7 @@ public class BillServiceImpl implements BillService {
      * @param billDto 仅使用 id
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public TradingVo pay(BillDto billDto) {
         if (billDto == null || ObjectUtil.isEmpty(billDto.getId())) {
             throw new BaseException("账单ID不能为空");
@@ -1105,7 +1114,7 @@ public class BillServiceImpl implements BillService {
         if (ObjectUtil.isNotEmpty(trading)) {
             TradingVo closeVo = new TradingVo();
             closeVo.setTradingOrderNo(trading.getTradingOrderNo());
-            closeVo.setEnterpriseId(1561414331L);
+            closeVo.setEnterpriseId(tradeConfigProperties.getEnterpriseId());
             wechatWapPayHandler.closeTrading(closeVo);
             tradingMapper.deleteByPrimaryKey(trading.getId());
         }

@@ -22,9 +22,10 @@ router.beforeEach(async (to, from, next) => {
       next()
       return
     }
-    // 在路由权限里需要借助roles进行过来 这块先留着后面需要改掉
-    const roles = ['all']
-    await permissionStore.initRoutes(roles)
+    // 修改点：不再硬编码 roles=['all'] 全量放行（原实现任何登录用户可见全部菜单）。
+    // 改由 initRoutes 内部基于登录时后端返回的 /resource/menus 菜单树（permissionStore.dynamic）
+    // 过滤本地路由，实现按后端权限动态渲染菜单与可访问页面。
+    await permissionStore.initRoutes()
     next()
     return
   }

@@ -4,6 +4,7 @@ import cn.hutool.core.collection.CollUtil;
 import com.zzyl.entity.Order;
 import com.zzyl.enums.OrderStatus;
 import com.zzyl.handler.CommonPayHandler;
+import com.zzyl.properties.TradeConfigProperties;
 import com.zzyl.service.BillService;
 import com.zzyl.service.OrderService;
 import com.zzyl.vo.TradingVo;
@@ -34,6 +35,9 @@ public class OrderJob {
     @Resource
     BillService billService;
 
+    @Resource
+    private TradeConfigProperties tradeConfigProperties;
+
     /**
      * 定时任务查询所有订单 判断下单时间过了15分钟还未付款 改为已关闭
      * 过了3个月 改成已完成
@@ -51,7 +55,7 @@ public class OrderJob {
                 // 留待下一轮定时任务重试。
                 TradingVo tradingVo = new TradingVo();
                 tradingVo.setTradingOrderNo(order.getTradingOrderNo());
-                tradingVo.setEnterpriseId(1561414331L);
+                tradingVo.setEnterpriseId(tradeConfigProperties.getEnterpriseId());
                 try {
                     wechatCommonPayHandler.closeTrading(tradingVo);
                 } catch (Exception e) {

@@ -117,21 +117,64 @@ export const usePermissionStore = defineStore('permission', {
       })
       this.childrenRoutes = noHaveParent
     },
-    // 根据roles的角色权限动态处理路由
-    async initRoutes(roles: Array<unknown>) {
-      // 从后端拿到的动态路由信息
+    // 根据后端菜单（/resource/menus 返回的树）动态过滤本地路由
+    // 修改点：原实现接收 roles 且硬编码 roles.includes('all') 全量放行，任何登录用户可见全部菜单。
+    // 现改为无参：以登录时已存入 this.dynamic 的后端菜单树为准，仅保留菜单中存在的本地路由；
+    // 兼容旧调用（传 roles 时忽略，persist 恢复走 userStore.roles 分支）。
+    async initRoutes(_roles?: Array<unknown>) {
       const routeStore = useUserStore()
-      const baseRouter = routerFormat(routeStore.$state.trendsRoute)
-
-      let accessedRouters = []
-      let removeRoutes = []
-      if (roles.includes('all')) {
-        accessedRouters = asyncRouterList // 这里是控制权限菜单 默认asyncRouterList 使用静态菜单
-      } else {
-        const res = filterPermissionsRouters(baseRouter, roles)
-        accessedRouters = res.accessedRouters
-        removeRoutes = res.removeRoutes
+      // 后端菜单树：Login.vue 登录成功后 setRouters(res.data) 存入；persist 恢复时兜底取 userStore.roles
+      const menuTree: Array<any> =
+        (this.dynamic && this.dynamic.length ? this.dynamic : routeStore.roles) || []
+      // 收集后端菜单树中全部叶子（type=C 菜单）的完整路径，用于与本地路由 path 匹配
+      const menuPaths = new Set<string>()
+      const collect = (nodes: Array<any>, parentPath = '') => {
+        nodes.forEach((node: any) => {
+          const nodePath = node && node.path ? node.path : ''
+          // 本地路由 path 形如 /video/device；后端菜单 path 可能带 / 前缀，统一拼接后归一化
+          const fullPath = nodePath.startsWith('/')
+            ? nodePath
+            : parentPath
+              ? `${parentPath}/${nodePath}`
+              : nodePath
+          if (node.type === 'C' || (!node.children || !node.children.length)) {
+            menuPaths.add(fullPath)
+          }
+          if (node.children && node.children.length) {
+            collect(node.children, fullPath)
+          }
+        })
       }
+      collect(menuTree)
+
+      // 本地静态路由（含 component 映射）按后端菜单过滤
+      let accessedRouters: Array<RouteRecordRaw> = []
+      const removeRoutes: Array<RouteRecordRaw> = []
+      asyncRouterList.forEach((route) => {
+        // 有子路由：子路由 path 拼接父 path 与菜单匹配；全部不匹配则整个模块移除
+        if (route.children && route.children.length) {
+          const keptChildren = route.children.filter((child: any) => {
+            const childPath = child.path
+            const fullPath = childPath.startsWith('/')
+              ? childPath
+              : `${route.path}/${childPath}`
+            return menuPaths.has(fullPath)
+          })
+          if (keptChildren.length > 0) {
+            accessedRouters.push({ ...route, children: keptChildren })
+          } else {
+            removeRoutes.push(route)
+          }
+        } else {
+          // 单页路由：path 直接匹配
+          if (menuPaths.has(route.path)) {
+            accessedRouters.push(route)
+          } else {
+            removeRoutes.push(route)
+          }
+        }
+      })
+
       this.routers = accessedRouters
       this.removeRoutes = removeRoutes
 

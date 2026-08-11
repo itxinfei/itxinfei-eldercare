@@ -153,8 +153,6 @@ public class WechatCommonPayHandler implements CommonPayHandler {
 
     @Override
     public TradingVo refundTrading(TradingVo tradingVo) {
-        //1、生成退款请求编号
-        tradingVo.setOutRequestNo(UUID.getSecureRandom().nextLong());
         Trading tradingHandler = tradingService.findTradByTradingOrderNo(tradingVo.getTradingOrderNo());
         // 修改点：交易单不存在直接拦截，避免后续 NPE
         if (EmptyUtil.isNullOrEmpty(tradingHandler)) {
@@ -179,6 +177,11 @@ public class WechatCommonPayHandler implements CommonPayHandler {
             throw new ProjectException(TradingEnum.REFUND_FAIL);
         }
         tradingVo.setOperTionRefund(operTionRefund);
+        // 修改点：退款请求号由「交易单号 + 本次退款金额」稳定派生（原实现每次 UUID 随机）。
+        // 微信退款接口按 out_request_no 幂等返回原结果：退住清算等场景在事务内先发起真实退款，
+        // 事务回滚后重试时相同 out_request_no 可复用微信侧原退款结果，避免重复退款资损。
+        String idempotencyKey = tradingVo.getTradingOrderNo() + "-" + operTionRefund.toPlainString();
+        tradingVo.setOutRequestNo(idempotencyKey.hashCode() & 0x7FFFFFFFL);
         //2、退款前置处理：检测交易单参数
         Boolean flag = beforePayHandler.checkeRefundTrading(tradingVo);
         if (!flag){

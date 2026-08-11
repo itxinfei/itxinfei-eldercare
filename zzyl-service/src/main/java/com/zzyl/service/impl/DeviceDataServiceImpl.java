@@ -9,6 +9,7 @@ import com.zzyl.dto.DeviceDataDto;
 import com.zzyl.entity.DeviceData;
 import com.zzyl.entity.User;
 import com.zzyl.mapper.DeviceDataMapper;
+import com.zzyl.mapper.DeviceMapper;
 import com.zzyl.service.DeviceDataService;
 import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.DeviceDataVo;
@@ -16,12 +17,26 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class DeviceDataServiceImpl implements DeviceDataService {
 
     @Resource
     private DeviceDataMapper deviceDataMapper;
+
+    @Resource
+    private DeviceMapper deviceMapper;
+
+    @Override
+    public List<String> selectDeviceNamesByElderIds(List<Long> elderIds) {
+        return deviceMapper.selectDeviceNamesByElderIds(elderIds);
+    }
+
+    @Override
+    public boolean existByDeviceName(String deviceName) {
+        return deviceMapper.existByDeviceName(deviceName);
+    }
 
     @Override
     public void createDeviceData(DeviceDataDto deviceDataDto) {

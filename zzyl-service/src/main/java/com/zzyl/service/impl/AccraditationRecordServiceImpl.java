@@ -59,7 +59,12 @@ public class AccraditationRecordServiceImpl implements AccraditationRecordServic
         accraditationRecord.setCurrentStep(recoreVo.getStep());
         accraditationRecord.setAuditStatus(recoreVo.getStatus());
         accraditationRecord.setHandleType(recoreVo.getHandleType());
-        accraditationRecord.setStepNo(redisTemplate.boundValueOps(RECORD_STEP_NO_PRE + recoreVo.getId()).increment());
+        // 修改点：Redis 步骤号 key 由 RECORD:{业务id} 改为 RECORD:{业务类型}:{业务id}——
+        // 原 key 不含业务类型，leave/retreat/check_in 三类业务 id 重叠时步骤号互相串号、跳号
+        // （如退住 id=1 与请假 id=1 共用计数器，第二个业务首次操作拿到 stepNo=2）。
+        accraditationRecord.setStepNo(redisTemplate
+                .boundValueOps(RECORD_STEP_NO_PRE + recoreVo.getType() + ":" + recoreVo.getId())
+                .increment());
 
         if (ObjectUtil.isNotEmpty(recoreVo.getNextAssignee())) {
             //查询下一个审核人的姓名和角色

@@ -484,6 +484,8 @@
     </insert>
 
 
+    <!-- 修改点：加 transaction_status = 0（仅未支付）护栏——支付轮询回调时若无状态条件，
+         已关闭/已取消的账单会被改回已支付，造成状态回退（钱退了账还在）。 -->
     <update id="batchUpdateByTradingOrderNoSelective">
         update bill
         <set>
@@ -493,7 +495,8 @@
             </if>
             payable_amount = 0,
         </set>
-        where trading_order_no in
+        where transaction_status = 0
+          and trading_order_no in
         <foreach collection="list" item="item" separator="," open="(" close=")">
             #{item,jdbcType=BIGINT}
         </foreach>

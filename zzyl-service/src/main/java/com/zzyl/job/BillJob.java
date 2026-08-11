@@ -58,15 +58,23 @@ public class BillJob {
                 BillDto billDto = new BillDto();
                 billDto.setElderId(elder.getId());
                 billDto.setBillMonth(format);
+                // 修改点：账单生成与护理任务生成拆为独立 try——原实现同 try 内
+                // createMonthBill 抛「账单已生成」异常会跳过 createMonthTask，
+                // 导致该月护理任务永久漏生成（新签约/补跑场景）。
                 try {
                     billService.createMonthBill(billDto);
+                } catch (Exception e) {
+                    failed++;
+                    log.error("生成月度账单失败, elderId={}, billMonth={}", elder.getId(), format, e);
+                }
+                try {
+                    // 账单失败（非"已存在"）时任务照常尝试，避免账单异常连带任务丢失；
+                    // createMonthTask 自身对已存在任务有幂等保护
                     nursingTaskService.createMonthTask(elder, now, monthStart);
                     success++;
                 } catch (Exception e) {
-                    // 修改点：吞异常改为 SLF4J 记录，避免月度账单/护理任务生成失败被静默忽略；
-                    // 单个老人失败不影响其余老人继续处理。
                     failed++;
-                    log.error("生成月度账单或护理任务失败, elderId={}, billMonth={}", elder.getId(), format, e);
+                    log.error("生成护理任务失败, elderId={}, billMonth={}", elder.getId(), format, e);
                 }
             }
             if (elderVos.size() < pageSize) {

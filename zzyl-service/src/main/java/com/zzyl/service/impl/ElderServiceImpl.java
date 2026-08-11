@@ -17,6 +17,7 @@ import com.zzyl.vo.ChoiceElderVo;
 import com.zzyl.vo.retreat.ElderVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
@@ -48,6 +49,7 @@ public class ElderServiceImpl implements ElderService {
      * @return
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Elder insert(ElderDto elderDto) {
         Elder elder = BeanUtil.toBean(elderDto, Elder.class);
         elder.setStatus(4);

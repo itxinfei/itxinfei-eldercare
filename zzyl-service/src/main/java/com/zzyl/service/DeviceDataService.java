@@ -5,8 +5,25 @@ import com.zzyl.dto.DeviceDataDto;
 import com.zzyl.vo.DeviceDataVo;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public interface DeviceDataService {
+
+    /**
+     * 按老人 id 列表查询其绑定的设备名称（供 C 端健康监测数据归属过滤）
+     *
+     * @param elderIds 老人 id 列表
+     * @return 设备名称列表
+     */
+    List<String> selectDeviceNamesByElderIds(List<Long> elderIds);
+
+    /**
+     * 判断本机构是否存在指定设备
+     *
+     * @param deviceName 设备名称
+     * @return 存在返回 true
+     */
+    boolean existByDeviceName(String deviceName);
 
     /**
      * 创建设备数据

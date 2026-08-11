@@ -51,6 +51,14 @@ public interface OrderService {
     OrderVo getOrderById(Long orderId);
 
     /**
+     * 按主键查询订单实体（供 Controller 层归属校验等使用，避免直连 Mapper）
+     *
+     * @param id 订单主键
+     * @return 订单实体，不存在返回 null
+     */
+    Order getById(Long id);
+
+    /**
      * 搜索订单
      * @param status 订单状态
      * @param orderNo 订单编号

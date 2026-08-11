@@ -9,7 +9,6 @@ import com.zzyl.enums.TradingEnum;
 import com.zzyl.exception.BaseException;
 import com.zzyl.exception.ProjectException;
 import com.zzyl.handler.CommonPayHandler;
-import com.zzyl.mapper.OrderMapper;
 import com.zzyl.service.OrderService;
 import com.zzyl.utils.DataScopeAuthHelper;
 import com.zzyl.utils.ExceptionsUtil;
@@ -40,8 +39,6 @@ public class OrderController {
 
     private final OrderService orderService;
 
-    private final OrderMapper orderMapper;
-
     private final DataScopeAuthHelper dataScopeAuthHelper;
 
     @Autowired
@@ -51,9 +48,8 @@ public class OrderController {
     RedissonClient redissonClient;
 
     @Autowired
-    public OrderController(OrderService orderService, OrderMapper orderMapper, DataScopeAuthHelper dataScopeAuthHelper) {
+    public OrderController(OrderService orderService, DataScopeAuthHelper dataScopeAuthHelper) {
         this.orderService = orderService;
-        this.orderMapper = orderMapper;
         this.dataScopeAuthHelper = dataScopeAuthHelper;
     }
 
@@ -113,8 +109,8 @@ public class OrderController {
             throw new BaseException("用户未登录，无权限发起退款");
         }
         Long productOrderNo = tradingVo.getProductOrderNo();
-        // 订单存在性校验：防止对不存在订单退款
-        com.zzyl.entity.Order order = orderMapper.selectByPrimaryKey(productOrderNo);
+        // 订单存在性校验：防止对不存在订单退款（经 Service 层查询，避免 Controller 直连 Mapper）
+        com.zzyl.entity.Order order = orderService.getById(productOrderNo);
         if (order == null) {
             throw new BaseException("订单不存在，无法退款");
         }

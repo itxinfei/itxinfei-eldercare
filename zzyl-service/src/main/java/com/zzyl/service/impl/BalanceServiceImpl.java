@@ -15,6 +15,7 @@ import com.zzyl.utils.ObjectUtil;
 import com.zzyl.vo.BalanceVo;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.math.BigDecimal;
@@ -103,6 +104,7 @@ public class BalanceServiceImpl implements BalanceService {
      * @throws BaseException 关闭余额账户失败
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void close(Long elderId, BigDecimal deductions) throws BaseException {
         Balance balance = balanceMapper.selectByElderId(elderId);
         if (ObjectUtil.isEmpty(deductions)) {

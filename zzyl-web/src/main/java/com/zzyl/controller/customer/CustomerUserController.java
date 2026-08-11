@@ -44,9 +44,6 @@ public class CustomerUserController extends BaseController {
     @Resource
     private DeviceDataService deviceDataService;
 
-    @Resource
-    private com.zzyl.mapper.DeviceMapper deviceMapper;
-
     /**
      * 修改点：注入老人归属校验器，用于健康监测接口的数据归属过滤
      */
@@ -107,7 +104,7 @@ public class CustomerUserController extends BaseController {
         if (elderIds.isEmpty()) {
             throw new BaseException("您还未绑定家人，无法查看健康监测数据");
         }
-        List<String> accessibleDeviceNames = deviceMapper.selectDeviceNamesByElderIds(elderIds);
+        List<String> accessibleDeviceNames = deviceDataService.selectDeviceNamesByElderIds(elderIds);
         if (accessibleDeviceNames == null || !accessibleDeviceNames.contains(deviceName)) {
             log.warn("拦截越权访问健康监测数据：ownedElderIds={}, 请求 deviceName={}", elderIds, deviceName);
             throw new BaseException("无权查看该设备的健康数据");
@@ -128,7 +125,7 @@ public class CustomerUserController extends BaseController {
         // 修改点：设备属性直查接口原仅校验"设备是否存在"（existByDeviceName），不校验设备是否绑定当前会员家人，
         // 任意登录会员可查询全机构任意设备的实时属性（在线状态/体征），属越权探测。
         // 现复用 assertDeviceAccessible 统一做"设备必须绑定在当前会员的家人身上"的归属校验。
-        if (request.getDeviceName() == null || !deviceMapper.existByDeviceName(request.getDeviceName())) {
+        if (request.getDeviceName() == null || !deviceDataService.existByDeviceName(request.getDeviceName())) {
             throw new BaseException("设备不存在或无权限查询");
         }
         assertDeviceAccessible(request.getDeviceName());
