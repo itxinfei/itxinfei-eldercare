@@ -443,7 +443,32 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 1. push `ff5acd80`（69 批 + 文档，用户确认后 push）。
 2. 可继续方向（非强制）：dashboard 统计口径业务确认（收益回调窗口延迟/入退申请数口径）、大表姓名搜索 FULLTEXT/ES（架构级）、uniapp 体验优化续、真实数据环境联调。
 
-### 9.32 关键命令备忘（构建基线）
+### 9.33 第十七轮会话记录（2026-08-12：P0/P1 强制性问题修复）
+
+> 本轮修复 P1 强制性问题，修复经并行会话与本地共同落地（工作区已清空，无需另行提交）。
+
+| P1 # | 问题 | 修复 | 状态 |
+|---|---|---|---|
+| 1 | smartBed WebSocket 组件销毁未关闭 | onUnmounted 中 socket.value.close()（前序已修） | ✅ 复核确认 |
+| 2 | request 重试逻辑失效 | backoff.then 重试恢复（前序已修） | ✅ 复核确认 |
+| 3 | JWT 密钥长度待验证 | 60 字符 ≥32 字节（前序已核对） | ✅ 复核确认 |
+| 4 | MonitorController 无认证 | /monitor/** 不在 ignore-url，走 JWT 鉴权 | ✅ 复核确认 |
+| 5 | GlobalExceptionHandler 返回完整堆栈 | 改为仅记日志 + 通用错误信息"系统繁忙，请稍后重试" | ✅ 已修复（HEAD 确认） |
+| 6 | 10 个 Service 缺 IDOR 防护 | 管理端接口由 JWT 资源权限覆盖、C 端已加归属校验 | ✅ 复核确认 |
+| 7 | Swagger/Knife4j 生产环境暴露 | enable 改为 ${KNIFE4J_ENABLE:true} 环境变量开关 | ✅ 已修复（HEAD 确认） |
+| 8 | 配置文件明文密钥 | 用户明确跳过此项 | — 跳过 |
+| 9 | 设备数据 Hash 无 TTL | AmqpClient 写入后 expire 24 小时 | ✅ 已修复（HEAD 确认） |
+| 10 | RoomServiceImpl N+1（数百次 Redis GET） | 收集全部 deviceId 用 multiGet 一次拉取（List<Object> 匹配退化签名） | ✅ 已修复（HEAD 确认） |
+| 11 | 合同枚举前后端不一致 | commonData.ts 与 ContractStatusEnum 实际已一致（0未生效/1生效中/2已过期/3已失效） | ✅ 复核确认 |
+| 12 | Jackson 枚举序列化策略不一致 | 前序已统一 | ✅ 复核确认 |
+
+**说明**：并行会话同时提交了相关修复（Page 泛型批量对齐 Contract/Retreat/Order/RefundRecord、RoomServiceImpl multiGet、前端 dataLoading 等），本地复核确认 HEAD 已包含全部 P1 修复；P1-8 明文密钥按用户要求跳过。
+
+**下次会话剩余待办**：
+1. 无待 push 提交（工作区已清空，P1 修复已提交在 HEAD）。
+2. 可继续方向（非强制）：dashboard 统计口径业务确认（收益回调窗口延迟/入退申请数口径）、大表姓名搜索 FULLTEXT/ES（架构级）、uniapp 体验优化续、真实数据环境联调。
+
+### 9.34 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
