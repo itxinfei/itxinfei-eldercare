@@ -29,6 +29,7 @@ import com.zzyl.utils.UserThreadLocal;
 import com.zzyl.vo.RoleVo;
 import com.zzyl.vo.UserVo;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -55,7 +56,7 @@ public class UserServiceImpl implements UserService {
     private final StringRedisTemplate redisTemplate;
     private final DataScopeAuthHelper dataScopeAuthHelper;
 
-    public UserServiceImpl(UserMapper userMapper, RoleService roleService,
+    public UserServiceImpl(UserMapper userMapper, @Lazy RoleService roleService,
                            UserRoleService userRoleService, BCryptPasswordEncoder bCryptPasswordEncoder,
                            SecurityConfigProperties securityConfigProperties, StringRedisTemplate redisTemplate,
                            DataScopeAuthHelper dataScopeAuthHelper) {

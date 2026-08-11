@@ -17,10 +17,11 @@
     </properties>
 
     <dependencies>
-        <!--分页攻击-->
+        <!--分页攻击（使用核心 jar，分页拦截器由 MybatisConfig 手动注册，避免 starter 自动配置引用已移除的 MybatisAutoConfiguration）-->
         <dependency>
             <groupId>com.github.pagehelper</groupId>
-            <artifactId>pagehelper-spring-boot-starter</artifactId>
+            <artifactId>pagehelper</artifactId>
+            <version>5.2.0</version>
         </dependency>
         <!--工具包-->
         <dependency>

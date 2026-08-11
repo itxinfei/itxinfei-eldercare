@@ -57,6 +57,20 @@ mybatis:
     use-generated-keys: true
     default-statement-timeout: 60
     default-fetch-size: 100
+# MyBatis-Plus 配置（渐进引入，兼容原生 XML Mapper）
+mybatis-plus:
+  mapper-locations: classpath*:mapper*/*Mapper.xml
+  type-aliases-package: com.zzyl.entity
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+    use-generated-keys: true
+    default-statement-timeout: 60
+    default-fetch-size: 100
+  global-config:
+    db-config:
+      # 主键策略：数据库自增（与现有表 AUTO_INCREMENT 保持一致）
+      id-type: auto
 logging:
   config: classpath:logback.xml
   level:
@@ -111,6 +125,15 @@ zzyl:
     regionId: cn-shanghai
     iotInstanceId: ${ALIYUN_IOT_INSTANCE_ID:}
     host: ${ALIYUN_IOT_HOST:}
+  ai:
+    # AI 智能助手配置：provider=mock（默认，无需凭证，按知识库关键词匹配）或 dashscope（通义千问，需 api-key）
+    enabled: ${AI_ENABLED:true}
+    provider: ${AI_PROVIDER:mock}
+    apiKey: ${AI_API_KEY:}
+    baseUrl: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    model: ${AI_MODEL:qwen-turbo}
+    maxTokens: 512
+    temperature: 0.7
 
 management:
   health:

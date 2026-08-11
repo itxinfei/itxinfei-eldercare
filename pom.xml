@@ -37,7 +37,7 @@
         <commons.collections.version>3.2.2</commons.collections.version>
         <kaptcha.version>2.3.2</kaptcha.version>
         <fastjson.version>1.2.83</fastjson.version>
-        <oshi.version>5.6.0</oshi.version>
+        <oshi.version>6.6.5</oshi.version>
         <!--jwt版本-->
         <jwt.version>3.8.1</jwt.version>
         <!--jjwt版本-->
@@ -50,6 +50,8 @@
         <xxl-job.version>2.3.0</xxl-job.version>
         <!--orika 拷贝工具 -->
         <orika-core.version>1.5.4</orika-core.version>
+        <!--mybatis-plus 版本-->
+        <mybatis-plus.version>3.5.5</mybatis-plus.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -74,6 +76,12 @@
                 <groupId>org.mybatis.spring.boot</groupId>
                 <artifactId>mybatis-spring-boot-starter</artifactId>
                 <version>${mybatis.spring}</version>
+            </dependency>
+            <!--mybatis-plus 增强工具（渐进替换，兼容原生 XML Mapper）-->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
             </dependency>
             <!--druid与springboot -->
             <dependency>
@@ -246,7 +254,8 @@
                     <skipTests>${skipTests}</skipTests>
                     <!-- 解决测试中文乱码-->
                     <forkMode>once</forkMode>
-                    <argLine>-Dfile.encoding=UTF-8</argLine>
+                    <!-- JDK17 模块化：Redisson 等反射访问 java.base 需显式 opens（否则 zzyl-web 集成测试上下文加载失败） -->
+                    <argLine>-Dfile.encoding=UTF-8 --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.math=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.time=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED</argLine>
                 </configuration>
             </plugin>
         </plugins>
