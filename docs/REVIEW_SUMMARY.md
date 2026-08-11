@@ -42,7 +42,7 @@
 | 11 | 合同状态前后端枚举值完全不一致（后端4个，前端5个，含义全不同） | `ContractStatusEnum.java` / `constants/index.ts` | 状态展示错乱、按钮逻辑错误 | 对齐前后端枚举值 |
 | 12 | Jackson 序列化策略不一致（部分枚举返回 ordinal，部分返回 code，部分返回枚举名） | 全局枚举 | 前端 `===` 比较失败 | 统一添加 `@JsonValue` 标注 |
 
-### P2（中优先级，389 项）
+### P2（中优先级，439 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -484,6 +484,29 @@
 | 376 | 点餐金额计算未指定舍入模式 | `DiningOrderServiceImpl.java:68` | 精度丢失 | 使用setScale(2, RoundingMode.HALF_UP) |
 | 377 | 设备数据服务无IDOR防护（readDeviceData） | `DeviceDataServiceImpl.java:51-57` | 越权查看 | 添加归属校验 |
 
+### 第57轮新增 P2（18 项，Activiti工作流与审批模块+房间类型管理深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `getNextAssignee` 无 null 防御（assignee 可能为 null） | `ActFlowCommServiceImpl.java:67-76` | NPE |
+| 2 | `closeProcess` 取首任务无空判断 | `ActFlowCommServiceImpl.java:407` | IndexOutOfBoundsException |
+| 3 | 删除历史任务使用魔法数字 | `ActFlowCommServiceImpl.java:349-351` | 可读性差 |
+| 4 | 撤回/驳回共用 `anyJump` 但删除节点语义混淆 | `ActFlowCommServiceImpl.java:494-518` | 误删节点 |
+| 5 | `getRejectTargetActivity` first 模式无空判断 | `ActFlowCommServiceImpl.java:666-668` | IndexOutOfBoundsException |
+| 6 | 撤回/驳回操作缺少任务归属校验 | `ActFlowCommServiceImpl.java:494-518` | 越权操作 |
+| 7 | `submitRetreat` taskId 归属权未校验 | `RetreatApprovalServiceImpl.java:84-301` | 越权审批 |
+| 8 | 撤回/驳回/撤销操作缺少任务归属校验 | `RetreatApprovalServiceImpl.java:303-487` | 越权操作 |
+| 9 | `revocation` 删除解除协议 PDF 时机错误 | `RetreatApprovalServiceImpl.java:369-373` | 数据残留 |
+| 10 | 撤回操作释放床位但未删除入住配置 | `CheckInApprovalServiceImpl.java:136-148` | 脏数据 |
+| 11 | 撤回/撤销操作缺少任务归属校验 | `CheckInApprovalServiceImpl.java:122-240` | 越权操作 |
+| 12 | `cancel` 先减状态再置 CLOSED 存在状态错乱风险 | `CheckInApprovalServiceImpl.java:219-222` | 状态不一致 |
+| 13 | `approverNameRole` 字段语义不清（实际存 IP） | `AccraditationRecordServiceImpl.java:65-66` | 语义误解 |
+| 14 | `userRoleVoList.get(0)` 无空判断 | `AccraditationRecordServiceImpl.java:60-63` | IndexOutOfBoundsException |
+| 15 | `removeRoomType` 无关联校验 + 图片删除前置 | `RoomTypeServiceImpl.java:48-56` | 数据不一致 |
+| 16 | `findRoomTypeById` 可能返回 null 导致 NPE | `RoomTypeServiceImpl.java:52-53` | NPE |
+| 17 | `enableOrDisable` 无状态校验 | `RoomTypeServiceImpl.java:117-119` | 状态误操作 |
+| 18 | `convertToVOList` 使用 `==` 比较枚举 | `RoomTypeServiceImpl.java:127` | 潜在比较错误 |
+
 ### 第56轮新增 P2（14 项，请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计）
 
 | # | 问题 | 文件 | 风险 | 建议 |
@@ -823,6 +846,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND51.md` | 第五十一轮（前端组件库一致性与设计系统+权限控制+错误处理） | 待提交 |
 | `docs/REVIEW_ROUND52.md` | 第五十二轮（前端性能优化深度审查+WebSocket健康检查+深拷贝优化） | 待提交 |
 | `docs/REVIEW_ROUND55.md` | 第五十五轮（设备管理与IoT数据消费系统+预约来访与餐饮管理系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND57.md` | 第五十七轮（Activiti工作流与审批模块+房间类型管理深度审计） | 待提交 |
 | `docs/REVIEW_ROUND56.md` | 第五十六轮（请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计） | 待提交 |
 | `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第56轮） | 待提交 |
 
@@ -967,6 +991,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
 _审查轮次：56 轮（已完成）_
+_第五十七轮审查完成时间：2026-08-11_
 _第五十六轮审查完成时间：2026-08-11_
 _第五十一轮审查完成时间：2026-08-11_
 _第五十轮审查完成时间：2026-08-11_
