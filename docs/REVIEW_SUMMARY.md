@@ -154,6 +154,7 @@
 | **微信服务** (WechatServiceImpl) | ⭐⭐⭐⭐⭐ | 配置外置，日志脱敏（不打印 token） |
 | **交易服务** (TradingServiceImpl) | ⭐⭐⭐⭐⭐ | 简洁清晰，count 上限保护 |
 | **退款服务** (RefundRecordServiceImpl) | ⭐⭐⭐⭐⭐ | 幂等校验已修复 |
+| **退住服务** (RetreatServiceImpl) | ⭐⭐⭐⭐ | 7步审批流程完整，状态机完善，操作记录详细，**997行建议拆分** |
 | **AI 服务** (AiChatServiceImpl) | ⭐⭐⭐⭐⭐ | 可配置 provider，优雅降级，RAG 实现 |
 | **视频设备** (VideoDeviceServiceImpl) | ⭐⭐⭐⭐⭐ | IDOR 防护，默认值处理 |
 | **菜品服务** (DishServiceImpl) | ⭐⭐⭐⭐⭐ | IDOR 防护，标准 CRUD |
@@ -265,17 +266,22 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 42. **设备数据 Hash TTL**（内存管理）
 43. **前端字典结构统一**（id/value vs label/value）
 44. **SQL 日志生产环境关闭**（性能 + 安全）
+45. **BillServiceImpl 拆分**（1202行 → 6个 Service）
+46. **RetreatServiceImpl 拆分**（997行 → 3个 Service）
+47. **BillAmountCalc 完善**（抽取所有金额计算逻辑）
 
 ### 长期
-45. Controller 层接口测试
-46. `@PreAuthorize` 声明式安全纵深防御
-47. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
-48. BillServiceImpl.prepaidAmountToArrearage 大方法重构
-49. **switchBar 组件合并**
-50. **前端依赖升级**（TDesign/TypeScript/Vite）
-51. **导出导入功能实现**
-52. **限流机制引入**
-53. **CORS 显式配置**
+48. Controller 层接口测试
+49. `@PreAuthorize` 声明式安全纵深防御
+50. BigDecimal 精度统一（`RoundingMode.HALF_UP`）
+51. BillServiceImpl.prepaidAmountToArrearage 大方法重构
+52. **switchBar 组件合并**
+53. **前端依赖升级**（TDesign/TypeScript/Vite）
+54. **导出导入功能实现**
+55. **限流机制引入**
+56. **CORS 显式配置**
+57. **统一日志风格**（全部使用 SLF4J 参数化）
+58. **统一异常处理**（考虑全局异常枚举）
 
 ---
 
