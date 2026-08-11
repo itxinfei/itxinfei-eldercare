@@ -315,11 +315,27 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 **拆分说明**：RetreatServiceImpl 由 997 行降至约 518 行；退住审批域（多级状态流转 + CAS 并发闸门 + 终态护栏）抽至 `RetreatApprovalService`。委托调用保持事务边界（`@Transactional` 保留在 RetreatServiceImpl 委托方法上）。行为等价，验证全绿（全量 6 模块 BUILD SUCCESS + common 78/service 12 单测全绿 + vue-tsc 0 错误）。
 
 **下次会话剩余待办**：
-1. push `c4f930cc`（63 批 + 文档，用户确认后 push）。
+1. push `c4f930cc`（63 批 + 文档，用户确认后 push）。**已 push（第十轮会话，`0b9cab19`）**。
 2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）。
-3. 超大 Service 拆分已全部完成（BillServiceImpl 1202→约700、RetreatServiceImpl 997→约518）；如后续继续治理可评估 OrderServiceImpl/CheckInServiceImpl 等（非强制）。
+3. 超大 Service 拆分已全部完成（BillServiceImpl 1202→约700、RetreatServiceImpl 997→约518）；如后续继续治理可评估 OrderServiceImpl/CheckInServiceImpl 等（非强制）。**CheckInServiceImpl 拆分已完成（第十轮会话，`4e8f2e25`，782→471）**。
 
-### 9.18 关键命令备忘（构建基线）
+### 9.19 第十轮会话记录（2026-08-11：CheckInServiceImpl 拆分离地，已提交待 push）
+
+> 本轮（64 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 64 | CheckInServiceImpl 拆分：入住审批/状态流转域（submitCheckIn/auditReject/revocation/disapprove/cancel/review + CAS 推进/自动定级联动辅助逻辑）独立 CheckInApprovalService（接口 + 实现），CheckInService 接口与调用点不变、CheckInServiceImpl 委托，删除 6 个已迁移私有方法 | 4e8f2e25 |
+| — | 审查文档 REVIEW_ROUND51-53 + 汇总更新 | 215577af |
+
+**拆分说明**：CheckInServiceImpl 由 782 行降至约 471 行；入住审批域抽至 `CheckInApprovalService`。委托调用保持事务边界（`@Transactional` 保留在 CheckInServiceImpl 委托方法上）。行为等价，验证全绿（全量 6 模块 BUILD SUCCESS + common 78/service 12 单测全绿 + vue-tsc 0 错误）。
+
+**下次会话剩余待办**：
+1. push `215577af`（64 批 + 文档，用户确认后 push）。
+2. 本地 application.yml 明文密钥轮换（OSS accessKey / 微信 appSecret，需平台侧重新生成）。
+3. 超大 Service 拆分已全部完成（Bill/Retreat/CheckIn 三大主流程 Service 均拆离）；OrderServiceImpl（377 行）/NursingTaskServiceImpl（434 行）规模可控，无需再拆。
+
+### 9.20 关键命令备忘（构建基线）
 
 ```bash
 # 联网模式（可拉取新依赖，如首次升级/新增依赖时）
