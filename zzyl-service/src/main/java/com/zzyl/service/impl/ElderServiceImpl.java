@@ -81,6 +81,10 @@ public class ElderServiceImpl implements ElderService {
     @Override
     public ElderVo selectByPrimaryKey(Long id) {
         Elder elder = elderMapper.selectByPrimaryKey(id);
+        // 修改点：老人不存在时返回 null，避免 NPE
+        if (elder == null) {
+            return null;
+        }
         return BeanUtil.toBean(elder, ElderVo.class);
     }
 
@@ -122,6 +126,10 @@ public class ElderServiceImpl implements ElderService {
     @Override
     public ElderVo selectByIdCardAndName(String idCard, String name) {
         Elder elder = elderMapper.selectByIdCardAndName(idCard, name);
+        // 修改点：老人不存在时返回 null，避免 NPE
+        if (elder == null) {
+            return null;
+        }
         return BeanUtil.toBean(elder, ElderVo.class);
     }
 
@@ -190,13 +198,21 @@ public class ElderServiceImpl implements ElderService {
      */
     @Override
     public ElderVo selectByIdCard(String idCard, String name) {
-        Elder elder = elderMapper.selectByIdCardAndName(idCard,name);
+        Elder elder = elderMapper.selectByIdCardAndName(idCard, name);
+        // 修改点：老人不存在时返回 null，避免 NPE
+        if (elder == null) {
+            return null;
+        }
         return BeanUtil.toBean(elder, ElderVo.class);
     }
 
     @Override
     public ElderVo selectByIdCard(String idCard) {
         Elder elder = elderMapper.selectByIdCard(idCard);
+        // 修改点：老人不存在时返回 null，避免 NPE
+        if (elder == null) {
+            return null;
+        }
         return BeanUtil.toBean(elder, ElderVo.class);
     }
 

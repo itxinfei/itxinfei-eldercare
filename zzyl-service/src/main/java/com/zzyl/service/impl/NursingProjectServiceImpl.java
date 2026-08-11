@@ -48,6 +48,10 @@ public class NursingProjectServiceImpl implements NursingProjectService {
     @Override
     public NursingProjectVo getById(Long id) {
         NursingProject nursingProject = nursingProjectMapper.selectById(id);
+        // 修改点：护理项目不存在时返回 null，避免 NPE
+        if (nursingProject == null) {
+            return null;
+        }
         NursingProjectVo nursingProjectVO = new NursingProjectVo();
         BeanUtils.copyProperties(nursingProject, nursingProjectVO);
         return nursingProjectVO;

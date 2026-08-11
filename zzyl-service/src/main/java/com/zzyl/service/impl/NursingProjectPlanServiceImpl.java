@@ -44,6 +44,10 @@ public class NursingProjectPlanServiceImpl implements NursingProjectPlanService 
     @Override
     public NursingProjectPlanVo getById(Long id) {
         NursingProjectPlan byId = nursingProjectPlanMapper.getById(id);
+        // 修改点：护理计划不存在时返回 null，避免 NPE
+        if (byId == null) {
+            return null;
+        }
         return BeanUtil.toBean(byId, NursingProjectPlanVo.class);
     }
 

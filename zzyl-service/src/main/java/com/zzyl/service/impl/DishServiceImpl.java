@@ -54,6 +54,10 @@ public class DishServiceImpl implements DishService {
     @Override
     public DishVo detail(Long id) {
         Dish dish = dishMapper.selectById(id);
+        // 修改点：菜品不存在时返回 null，避免 NPE
+        if (dish == null) {
+            return null;
+        }
         return BeanUtil.toBean(dish, DishVo.class);
     }
 

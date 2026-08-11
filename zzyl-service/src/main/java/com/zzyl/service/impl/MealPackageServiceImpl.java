@@ -54,6 +54,10 @@ public class MealPackageServiceImpl implements MealPackageService {
     @Override
     public MealPackageVo detail(Long id) {
         MealPackage mealPackage = mealPackageMapper.selectById(id);
+        // 修改点：套餐不存在时返回 null，避免 NPE
+        if (mealPackage == null) {
+            return null;
+        }
         return BeanUtil.toBean(mealPackage, MealPackageVo.class);
     }
 

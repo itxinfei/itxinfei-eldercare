@@ -31,9 +31,12 @@ const getpersonalData = async () => {
   const res = await getpersonal()
   baseData.value = res.data
   const arr = []
-  baseData.value.roleLabels.forEach((ele) => {
-    arr.push(ele)
-  })
+  // 修改点：roleLabels 可能为空，增加可选链避免 NPE
+  if (Array.isArray(baseData.value.roleLabels)) {
+    baseData.value.roleLabels.forEach((ele) => {
+      arr.push(ele)
+    })
+  }
   roleListData.value = arr.join(',')
 }
 onMounted(() => {

@@ -37,7 +37,12 @@ public class NursingLevelServiceImpl implements NursingLevelService {
     // 根据id获取护理等级数据
     @Override
     public NursingLevelVo getById(Long id) {
-        return BeanUtil.toBean(nursingLevelMapper.getById(id), NursingLevelVo.class);
+        NursingLevel nursingLevel = nursingLevelMapper.getById(id);
+        // 修改点：护理等级不存在时返回 null，避免 NPE
+        if (nursingLevel == null) {
+            return null;
+        }
+        return BeanUtil.toBean(nursingLevel, NursingLevelVo.class);
     }
 
     // 更新护理等级数据
