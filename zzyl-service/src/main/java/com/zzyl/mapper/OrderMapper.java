@@ -47,7 +47,7 @@ public interface OrderMapper {
      * @param userId
      * @return 订单列表
      */
-    Page<List<Order>> searchOrders(@Param("status") Integer status, @Param("orderNo") String orderNo, @Param("elderlyName") String elderlyName, @Param("creator") String creator, @Param("startTime") LocalDateTime startTime, @Param("endTime") LocalDateTime endTime,  @Param("userId")Long userId);
+    Page<Order> searchOrders(@Param("status") Integer status, @Param("orderNo") String orderNo, @Param("elderlyName") String elderlyName, @Param("creator") String creator, @Param("startTime") LocalDateTime startTime, @Param("endTime") LocalDateTime endTime,  @Param("userId")Long userId);
 
     /**
      * 根据会员ID查询订单
