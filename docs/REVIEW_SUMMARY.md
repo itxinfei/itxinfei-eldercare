@@ -42,7 +42,7 @@
 | 11 | 合同状态前后端枚举值完全不一致（后端4个，前端5个，含义全不同） | `ContractStatusEnum.java` / `constants/index.ts` | 状态展示错乱、按钮逻辑错误 | 对齐前后端枚举值 |
 | 12 | Jackson 序列化策略不一致（部分枚举返回 ordinal，部分返回 code，部分返回枚举名） | 全局枚举 | 前端 `===` 比较失败 | 统一添加 `@JsonValue` 标注 |
 
-### P2（中优先级，483 项）
+### P2（中优先级，591 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -483,6 +483,134 @@
 | 375 | 点餐记录操作无IDOR防护 | `DiningOrderServiceImpl.java:75-91` | 越权操作他人点餐记录 | 添加归属校验 |
 | 376 | 点餐金额计算未指定舍入模式 | `DiningOrderServiceImpl.java:68` | 精度丢失 | 使用setScale(2, RoundingMode.HALF_UP) |
 | 377 | 设备数据服务无IDOR防护（readDeviceData） | `DeviceDataServiceImpl.java:51-57` | 越权查看 | 添加归属校验 |
+
+### 第64轮新增 P2（36 项，房间服务+设备服务+来访服务+预约服务+前端预约来访页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `getRoomsWithDeviceByFloorId` N+1 查询 | `RoomServiceImpl.java:156,175` | 性能灾难 |
+| 2 | `getRoom` 重复计算 `occupiedBeds` | `RoomServiceImpl.java:85-94` | 代码冗余 |
+| 3 | `getRoom` 床位状态使用魔法数字 1 | `RoomServiceImpl.java:85,91` | 可读性差 |
+| 4 | `addRoom` 无参数校验 | `RoomServiceImpl.java:45-49` | 重复数据 |
+| 5 | `deleteRoom` 无关联校验 | `RoomServiceImpl.java:57-59` | 数据不一致 |
+| 6 | 房间服务所有方法无 IDOR 防护 | `RoomServiceImpl.java` | 越权操作 |
+| 7 | `getRoom` 无空值判断 | `RoomServiceImpl.java:79-83` | NPE |
+| 8 | `getRoomsWithDeviceByFloorId` 空值判断缺失 | `RoomServiceImpl.java:171` | NPE |
+| 9 | `registerDevice` 阿里云回滚失败无告警 | `DeviceServiceImpl.java:61-66` | 数据不一致 |
+| 10 | `updateDevice` 无事务注解 | `DeviceServiceImpl.java:75-104` | 数据不一致 |
+| 11 | `updateDevice` 设备不存在时重复设置字段 | `DeviceServiceImpl.java:89,92` | 代码冗余 |
+| 12 | 设备服务所有方法无 IDOR 防护 | `DeviceServiceImpl.java` | 越权操作 |
+| 13 | `queryDevice` 返回 null | `DeviceServiceImpl.java:114` | 前端 NPE |
+| 14 | `deleteDevice` 先删阿里云再删本地 | `DeviceServiceImpl.java:154-162` | 数据不一致 |
+| 15 | 来访服务所有方法无 IDOR 防护 | `VisitServiceImpl.java` | 越权操作 |
+| 16 | `add` 未校验手机号格式 | `VisitServiceImpl.java:38-52` | 脏数据 |
+| 17 | `update` 无状态校验 | `VisitServiceImpl.java:58-66` | 业务逻辑错误 |
+| 18 | `cancelVisit` 无状态校验 | `VisitServiceImpl.java:72-81` | 业务逻辑错误 |
+| 19 | `findById` 返回 null 未处理 | `VisitServiceImpl.java:95-101` | 前端 NPE |
+| 20 | `findAll` 未校验手机号格式 | `VisitServiceImpl.java:110-116` | 查询错误 |
+| 21 | `add` 未校验手机号格式 | `ReservationServiceImpl.java:53-85` | 脏数据 |
+| 22 | `update` 无 IDOR 防护 | `ReservationServiceImpl.java:91-99` | 越权修改 |
+| 23 | `update` 无状态校验 | `ReservationServiceImpl.java:91-99` | 业务逻辑错误 |
+| 24 | `convertTimeToStr` 使用 SimpleDateFormat | `ReservationServiceImpl.java:205-207` | 性能问题 |
+| 25 | `updateVisitReservationStatusToExpiredIfNotCompleted` 时区问题 | `ReservationServiceImpl.java:213-225` | 时间不一致 |
+| 26 | `visit` 无 IDOR 防护 | `ReservationServiceImpl.java:255-264` | 越权操作 |
+| 27 | `dataLoading` 初始化为 false（来访） | `comeVisit/index.vue:83,89` | loading 失效 |
+| 28 | 无错误处理（来访） | `comeVisit/index.vue:82-98` | 用户无感知 |
+| 29 | `statusList[row.type].label` 可能 undefined | `comeVisit/constants.ts:22` | 显示异常 |
+| 30 | `rowKey="index"`（来访） | `comeVisit/components/TableList.vue:72` | 渲染异常 |
+| 31 | `handleRadio` 重置表单数据 | `DialogFrom.vue:240-244` | 表单异常 |
+| 32 | 手机号未脱敏展示（来访） | `comeVisit/constants.ts:32-34` | 敏感信息泄露 |
+| 33 | `dataLoading` 初始化为 false（预约） | `subscribe/index.vue:77,83` | loading 失效 |
+| 34 | 无错误处理（预约） | `subscribe/index.vue:76-85` | 用户无感知 |
+| 35 | 手机号未脱敏展示（预约） | `subscribe/constants.ts` | 敏感信息泄露 |
+| 36 | `handleSubmit` 仅判断 code === 200 | `subscribe/index.vue:87-98` | 扩展性差 |
+
+### 第63轮新增 P2（36 项，入住配置服务+床位服务+楼层服务+前端入住申请与退住申请页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `checkIn` 未指定 rollbackFor | `CheckInConfigServiceImpl.java:76` | 数据不一致 |
+| 2 | `checkIn` 床位信息拼接使用 `:` 分隔 | `CheckInConfigServiceImpl.java:92-93` | 解析困难 |
+| 3 | `bedById.setBedNumber(bedById.getBedNumber())` 自赋值 | `CheckInConfigServiceImpl.java:104` | 代码冗余 |
+| 4 | `checkIn` 无 IDOR 防护 | `CheckInConfigServiceImpl.java:78-146` | 越权操作资金/床位 |
+| 5 | `applyNursingLevel` 预建最小配置无唯一约束保护 | `CheckInConfigServiceImpl.java:187-193` | 重复数据 |
+| 6 | `checkIn` 中 `elderMapper.selectByPrimaryKey` 无空值判断 | `CheckInConfigServiceImpl.java:111-114` | NPE |
+| 7 | `checkIn` 中 `checkInMapper.selectByPrimaryKey` 无空值判断 | `CheckInConfigServiceImpl.java:117-125` | NPE |
+| 8 | `addBed` 使用魔法数字 0 | `BedServiceImpl.java:28` | 可读性差 |
+| 9 | `updateBed` 无 IDOR 防护 | `BedServiceImpl.java:33-42` | 越权修改 |
+| 10 | `deleteBedById` 无 IDOR + 无关联校验 | `BedServiceImpl.java:45-47` | 越权删除 |
+| 11 | `getBedById` 无 IDOR 防护 | `BedServiceImpl.java:51-53` | 越权查看 |
+| 12 | `getDevice` 设备查询范围确认 | `BedServiceImpl.java:72` | 设备查询不完整 |
+| 13 | `getDevice` 设备状态判断逻辑语义不清 | `BedServiceImpl.java:73-79` | 状态含义不明 |
+| 14 | `addFloor` 无参数校验 | `FloorServiceImpl.java:35-39` | 重复数据 |
+| 15 | `deleteFloor` 无关联校验 | `FloorServiceImpl.java:45-47` | 数据不一致 |
+| 16 | `getFloor` 无空值判断 | `FloorServiceImpl.java:63-68` | NPE |
+| 17 | 楼层服务所有方法无 IDOR 防护 | `FloorServiceImpl.java` | 越权操作 |
+| 18 | `dataLoading` 初始化为 false（入住列表） | `enter/index.vue:58,64` | loading 失效 |
+| 19 | 无错误处理（入住列表） | `enter/index.vue:57-66` | 用户无感知 |
+| 20 | `rowKey="index"`（入住 TableList） | `TableList.vue:90` | 渲染异常 |
+| 21 | `route.query.* as string` 类型断言不安全 | `enter/details.vue:409-411` | 页面崩溃 |
+| 22 | `apply.value.clientHeight` 可能 NPE | `RightApply.vue:111` | 页面崩溃 |
+| 23 | `height()` 函数名与变量名冲突 | `enter/details.vue:427-441` | 可读性差 |
+| 24 | scroll 监听器使用 className 判断 | `enter/details.vue:512-519` | 滚动判断失效 |
+| 25 | `approveData.value.retreat.id` 类型转换 | `enter/details.vue:533` | 数据错误 |
+| 26 | 大量 `JSON.parse` 无 try/catch | `enter/details.vue:575,589,603,615` | 页面崩溃 |
+| 27 | `approveData` 初始化导致大量 `retreat?.` 判断 | `enter/details.vue` | 代码冗余 |
+| 28 | `handleIsChick` 定时器逻辑错误 | `enter/details.vue:679-683` | 代码冗余 |
+| 29 | 步骤条点击逻辑判断顺序问题 | `enter/details.vue:950-966` | 逻辑混乱 |
+| 30 | userStore 存储身份证号/手机号明文 | `enter/details.vue` | 敏感数据泄露 |
+| 31 | 状态机复杂（isShowSave/isShowTab3） | `enter/details.vue` | 维护困难 |
+| 32 | `signDate` 格式拼接依赖前端时区 | `enter/details.vue:822-824` | 时间不一致 |
+| 33 | `dataLoading` 初始化为 false（退住列表） | `quit/index.vue:55,61` | loading 失效 |
+| 34 | 无错误处理（退住列表） | `quit/index.vue:54-63` | 用户无感知 |
+| 35 | `handleClear` 赋值为空字符串而非 delete | `quit/index.vue:97-105` | 空字符串传递 |
+| 36 | `rowKey="index"`（退住 TableList） | `quit/components/TableList.vue:84` | 渲染异常 |
+
+### 第62轮新增 P2（19 项，余额服务+老人服务资金安全核心+前端余额查询与房间类型管理页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `save` 无事务注解 | `BalanceServiceImpl.java:55-77` | 并发资损 |
+| 2 | `page` N+1 查询确认 | `BalanceServiceImpl.java:87-97` | 性能问题 |
+| 3 | `selectByElderId` 无 IDOR 防护 | `BalanceServiceImpl.java:36-38` | 越权查看 |
+| 4 | `close` 无 IDOR 防护 | `BalanceServiceImpl.java:108-129` | 越权操作 |
+| 5 | 重名处理逻辑可疑（修改姓名） | `ElderServiceImpl.java:57-64` | 数据混乱 |
+| 6 | `selectByPrimaryKey` 无 IDOR 防护 | `ElderServiceImpl.java:82-85` | 越权查看 |
+| 7 | `updateByPrimaryKey` 无 IDOR 防护 | `ElderServiceImpl.java:113-116` | 越权修改 |
+| 8 | `updateByPrimaryKeySelective` 无 IDOR 防护 | `ElderServiceImpl.java:91-107` | 越权修改 |
+| 9 | `deleteByPrimaryKey` 无 IDOR + 无关联校验 | `ElderServiceImpl.java:43-45` | 越权删除 |
+| 10 | `insert` 状态使用魔法数字 4 | `ElderServiceImpl.java:55` | 可读性差 |
+| 11 | `selectListForJob` 事务边界确认 | `ElderServiceImpl.java:144-148` | 无实际影响 |
+| 12 | `dataLoading` 初始化为 false | `financing/balance/index.vue:47,54` | loading 失效 |
+| 13 | 无错误处理 | `financing/balance/index.vue:46-55` | 用户无感知 |
+| 14 | 金额字段未格式化 | `financing/balance/constants.ts:22-28` | 显示不友好 |
+| 15 | `getFloorId` 调用 `getAllFloorList` 潜在无限循环 | `houseType/index.vue:469-483` | 页面卡死 |
+| 16 | `tabData.value[0].id]` 无空判断 | `houseType/index.vue:256` | 页面崩溃 |
+| 17 | 删除房间/床位失败无提示 | `houseType/index.vue:371-377,420-426` | 用户无感知 |
+| 18 | 楼层删除逻辑复杂 | `houseType/index.vue:321-332` | 维护困难 |
+| 19 | `dataLoading` 未在模板中使用 | `houseType/index.vue:173` | loading 无效 |
+
+### 第61轮新增 P2（17 项，退住结算服务资金安全核心+前端护理计划与护理项目页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `retreatClearingBill` 无事务注解 | `RetreatSettlementServiceImpl.java:119-149` | 资金不一致 |
+| 2 | `prepaidAmountToArrearage` 无事务 | `RetreatSettlementServiceImpl.java:277-289` | 资金不一致 |
+| 3 | `dueBackToPrepaidAmount` 无事务 | `RetreatSettlementServiceImpl.java:415-511` | 资金不一致 |
+| 4 | `retreatSettlement` 无 IDOR 防护 | `RetreatSettlementServiceImpl.java:72-116` | 越权查看财务数据 |
+| 5 | `retreatClearingBill` 无 IDOR 防护 | `RetreatSettlementServiceImpl.java:119-149` | 越权操作资金 |
+| 6 | 删除护理任务在资金操作之后 | `RetreatSettlementServiceImpl.java:142-148` | 数据不一致 |
+| 7 | `balanceService.save` 覆盖式更新 | `RetreatSettlementServiceImpl.java:288,506` | 并发资损 |
+| 8 | `insertBatch` 无幂等校验（退款记录） | `RetreatSettlementServiceImpl.java:285-287,510` | 重复记录 |
+| 9 | `insertBatch` 无幂等校验（交易单） | `RetreatSettlementServiceImpl.java:283-284` | 重复记录 |
+| 10 | `new BigDecimal(0)` 仍存在 | `RetreatSettlementServiceImpl.java:319,335` | 代码不一致 |
+| 11 | `dataLoading` 初始化为 false（护理计划） | `serve/plan/nurse/index.vue:119,125` | loading 失效 |
+| 12 | `getAllProject` 未处理失败 | `serve/plan/nurse/index.vue:130-134` | 用户无感知 |
+| 13 | `handleClose` 重复刷新 | `serve/plan/nurse/index.vue:195-198` | 性能浪费 |
+| 14 | `handleForbiddenSub` 失败无提示（护理计划） | `serve/plan/nurse/index.vue:167-178` | 用户无感知 |
+| 15 | `dataLoading` 初始化为 false（护理项目） | `serve/plan/project/index.vue:103,110` | loading 失效 |
+| 16 | `handleClose` 不刷新列表 | `serve/plan/project/index.vue:171-174` | 数据不刷新 |
+| 17 | `handleForbiddenSub` 失败无提示（护理项目） | `serve/plan/project/index.vue:144-155` | 用户无感知 |
 
 ### 第60轮新增 P2（22 项，AI智能助手+微信服务+看板统计+知识库服务+前端AI助手/看板/护理任务详情页面深度审计）
 
@@ -935,12 +1063,16 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND51.md` | 第五十一轮（前端组件库一致性与设计系统+权限控制+错误处理） | 待提交 |
 | `docs/REVIEW_ROUND52.md` | 第五十二轮（前端性能优化深度审查+WebSocket健康检查+深拷贝优化） | 待提交 |
 | `docs/REVIEW_ROUND55.md` | 第五十五轮（设备管理与IoT数据消费系统+预约来访与餐饮管理系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND64.md` | 第六十四轮（房间服务+设备服务+来访服务+预约服务+前端预约来访页面深度审计） | 待提交 |
+| `docs/REVIEW_ROUND63.md` | 第六十三轮（入住配置服务+床位服务+楼层服务+前端入住申请与退住申请页面深度审计） | 待提交 |
+| `docs/REVIEW_ROUND62.md` | 第六十二轮（余额服务+老人服务资金安全核心+前端余额查询与房间类型管理页面深度审计） | 待提交 |
+| `docs/REVIEW_ROUND61.md` | 第六十一轮（退住结算服务资金安全核心+前端护理计划与护理项目页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND60.md` | 第六十轮（AI智能助手+微信服务+看板统计+知识库服务+前端AI助手/看板/护理任务详情页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND59.md` | 第五十九轮（订单服务+护理任务服务+前端订单与护理任务页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND58.md` | 第五十八轮（入住退住流程核心服务+合同/护理等级/护理计划/护理项目服务+前端客户与合同页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND57.md` | 第五十七轮（Activiti工作流与审批模块+房间类型管理深度审计） | 待提交 |
 | `docs/REVIEW_ROUND56.md` | 第五十六轮（请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第60轮） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第64轮） | 待提交 |
 
 ---
 
@@ -981,7 +1113,12 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **设备管理与IoT** | ⭐⭐⭐ | AMQP消费可靠（CLIENT_ACKNOWLEDGE），告警过滤逻辑完整，但设备更新无IDOR防护、设备数据无幂等、告警规则无缓存、DeviceDataServiceImpl无IDOR防护 |
 | **预约来访与餐饮** | ⭐⭐⭐ | 预约管理IDOR防护完善，点餐单价后端回填防止篡改，但来访管理所有操作均无IDOR防护、点餐记录无IDOR防护 |
 | **视频监控与AI助手** | ⭐⭐⭐⭐ | 视频监控IDOR防护完善，AI双模式架构（mock/dashscope）优雅降级，但AI接口无频率限制、存在Prompt注入风险、知识库匹配全表扫描、微信服务未配置超时 |
-| **微信服务与看板** | ⭐⭐⭐⭐ | 微信服务日志脱敏完善，看板三时间窗设计合理，但微信服务未配置超时、getOpenid返回完整JSON含session_key、看板每次请求9次DB查询 |
+| **微信服务与看板** | ⭐⭐⭐⭐ | 微信服务日志脱敏完善，看板三时间窗设计合理，但微信服务未配置超时、getOpenid 返回完整 JSON 含 session_key、看板每次请求 9 次 DB 查询 |
+| **退住结算** | ⭐⭐⭐⭐ | 负数退款/负净额保护完善，月摊销公式固化，欠费转应退联动，但 3 个核心方法无事务保护、无 IDOR 防护、无幂等校验 |
+| **余额与老人服务** | ⭐⭐⭐⭐ | 余额 save 并发安全（DuplicateKeyException 兜底），incrementPrepaid 原子增量优秀，close 事务保护完善，但老人服务重名处理逻辑可疑、多个方法无 IDOR 防护 |
+| **入住配置与床位楼层服务** | ⭐⭐⭐ | 入住配置时间校验严格、事务保护（未指定 rollbackFor）、评估定级联动优秀、合同编号生成、流程状态自动推进；但 checkIn 无 IDOR 防护、床位/楼层服务多个方法无 IDOR 防护、楼层删除无关联校验、床位状态使用魔法数字 |
+| **来访预约服务** | ⭐⭐⭐⭐ | 预约服务 IDOR 防护优秀（C端/管理端双模式）、取消次数限制、老人状态校验、超时自动过期、到院创建来访联动；但来访服务全部无 IDOR 防护、预约 update/visit 无 IDOR 防护、未校验手机号格式 |
+| **房间与设备服务** | ⭐⭐ | 房间入住率计算、设备数据缓存、设备注册失败回滚；但房间服务 N+1 查询性能灾难、设备服务无事务/无 IDOR 防护、设备删除顺序错误 |
 | **请假与退住账单** | ⭐⭐⭐⭐ | 请假createLeave事务完整、换老人状态恢复完善，但5个事务方法未指定rollbackFor；退住账单无事务保护 |
 | **IoT设备与告警** | ⭐⭐⭐ | 设备注册失败回滚完善，告警规则update已修复IDOR，但设备更新/删除/查询无IDOR防护 |
 | **护理项目计划** | ⭐⭐⭐ | 所有操作无IDOR防护，批量操作无事务 |
@@ -993,7 +1130,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 ### 关键数据
 
-- **审查轮次**：60 轮
+- **审查轮次**：62 轮
 - **覆盖配置项**：20+ 个环境变量
 - **覆盖 Properties 类**：7 个
 - **覆盖 SQL 脚本**：11 个
@@ -1046,31 +1183,22 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖入住流程**：2 个核心服务（CheckInServiceImpl/CheckInConfigServiceImpl 全量审计）
 - **覆盖请假流程**：1 个核心服务（LeaveServiceImpl 全量审计）
 - **覆盖合同签约**：1 个核心服务（ContractServiceImpl 全量审计）
-- **覆盖床位管理**：1 个核心服务（BedServiceImpl 全量审计）
-- **覆盖退住清算**：1 个核心服务（RetreatSettlementServiceImpl 514 行全量审计）
-- **覆盖会员管理**：2 个核心服务（MemberServiceImpl/MemberElderServiceImpl 全量审计）
-- **覆盖预交款管理**：1 个核心服务（BalanceServiceImpl 全量审计）
-- **覆盖订单管理**：1 个核心服务（OrderServiceImpl 全量审计）
-- **覆盖 IDOR 防护**：1 个核心组件（ElderOwnershipGuard 全量审计）
-- **覆盖预约管理**：1 个核心服务（ReservationServiceImpl.java 281 行全量审计）
-- **覆盖来访管理**：1 个核心服务（VisitServiceImpl.java 154 行全量审计）
-- **覆盖餐饮管理**：3 个核心服务（DishServiceImpl/MealPackageServiceImpl/DiningOrderServiceImpl 全量审计）
-- **覆盖视频监控**：1 个核心服务（VideoDeviceServiceImpl 全量审计）
-- **覆盖AI智能助手**：2 个核心服务（AiChatServiceImpl/AiKnowledgeServiceImpl 全量审计）
-- **覆盖AI配置**：1 个配置类（AiConfigProperties 全量审计）
-- **覆盖系统管理**：6 个核心服务（UserServiceImpl/RoleServiceImpl/DeptServiceImpl/PostServiceImpl/ResourceServiceImpl/LoginServiceImpl 全量审计）
-- **覆盖安全配置**：3 个核心类（DataScopeAuthHelper/UserDetailsServiceImpl/LogoutServiceImpl 全量审计）
-- **覆盖账单服务**：3 个核心服务（BillServiceImpl 777行/BalanceServiceImpl 141行/BillAmountCalc 97行 全量审计）
+- **覆盖床位管理**：2 个核心服务（BedServiceImpl 86行/FloorServiceImpl 94行 全量审计）
+- **覆盖入住配置**：1 个核心服务（CheckInConfigServiceImpl 196行 全量审计）
 - **覆盖入住退住**：4 个核心服务（CheckInServiceImpl 782行/CheckInConfigServiceImpl 195行/RetreatServiceImpl ~800行/LeaveServiceImpl 506行/ContractServiceImpl 293行 全量审计）
 - **覆盖护理服务**：5 个核心服务（NursingTaskServiceImpl 434行/NursingLevelServiceImpl 102行/NursingProjectServiceImpl 103行/NursingPlanServiceImpl 154行/NursingProjectPlanServiceImpl 55行 全量审计）
+- **覆盖入住申请流程**：3 个核心页面（enterQuit/enter/index.vue + details.vue + quit/index.vue 全量审计）
+- **覆盖来访预约管理**：2 个核心服务（VisitServiceImpl/ReservationServiceImpl 全量审计）
+- **覆盖房间管理**：1 个核心服务（RoomServiceImpl 全量审计）
+- **覆盖设备管理**：1 个核心服务（DeviceServiceImpl 全量审计）
 - **发现 P1 问题**：14 项（新增 1 项：来访管理所有操作均无 IDOR 防护）
-- **发现 P2 问题**：483 项（新增 22 项：AI智能助手+微信服务+看板统计+知识库服务+前端AI助手/看板/护理任务详情页面深度审计）
+- **发现 P2 问题**：591 项（新增 36 项：房间服务+设备服务+来访服务+预约服务+前端预约来访页面深度审计）
 - **发现安全专项**：5 项（OWASP Top 10）
 - **发现缓存专项**：6 项（新增）
 - **发现 Bug**：2 项（新增 1 项 uniapp Store Bug）
 - **架构建议**：24 项（新增：资金对账系统、风控系统、审计日志系统）
 - **已修复验证**：8 项
-- **产出文档**：53 份（含第60轮）
+- **产出文档**：57 份（含第64轮）
 
 ### 核心建议
 
@@ -1083,7 +1211,11 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_审查轮次：60 轮（已完成）_
+_审查轮次：64 轮（已完成）_
+_第六十四轮审查完成时间：2026-08-12_
+_第六十三轮审查完成时间：2026-08-12_
+_第六十二轮审查完成时间：2026-08-12_
+_第六十一轮审查完成时间：2026-08-11_
 _第六十轮审查完成时间：2026-08-11_
 _第五十九轮审查完成时间：2026-08-11_
 _第五十八轮审查完成时间：2026-08-11_
