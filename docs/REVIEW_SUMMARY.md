@@ -3,7 +3,7 @@
 > 审查时间：2026-08-11
 > 审查范围：`D:\MyCode\zzyl`（zzyl-common / zzyl-framework / zzyl-security / zzyl-pay / zzyl-service / zzyl-web / zzyl-ui / zzyl-uniapp）
 > 审查方式：main agent 直接读取代码 + Grep 批量扫描 + 子 agent 辅助（部分因 API 参数错误失败）
-> 审查轮次：26 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理、接口幂等性与分布式事务/支付安全/并发控制/消息消费幂等/状态机一致性、安全渗透测试OWASP Top 10/注入攻击/认证失效/访问控制/敏感数据泄露/文件上传安全/API安全、缓存一致性与防护策略/缓存穿透击穿雪崩/Redis使用规范/N+1查询优化）
+> 审查轮次：28 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理、接口幂等性与分布式事务/支付安全/并发控制/消息消费幂等/状态机一致性、安全渗透测试OWASP Top 10/注入攻击/认证失效/访问控制/敏感数据泄露/文件上传安全/API安全、缓存一致性与防护策略/缓存穿透击穿雪崩/Redis使用规范/N+1查询优化、数据字典与枚举治理/前后端枚举一致性/魔法数字审计/数据字典管理、API文档规范与Swagger注解完整性/前端表单验证规范/前后端校验一致性）
 
 ---
 
@@ -24,7 +24,7 @@
 
 ## 二、发现项汇总（按严重级别）
 
-### P1（高优先级，10 项）
+### P1（高优先级，12 项）
 
 | # | 问题 | 文件 | 风险 | 建议 |
 |---|---|---|---|---|
@@ -38,8 +38,10 @@
 | 8 | 配置文件明文密钥（数据库/Redis/OSS/微信） | `application.yml:30-107` | 密钥泄露、数据库被访问 | 环境变量注入 |
 | 9 | 设备数据 Hash 无 TTL，内存无限增长 | `AmqpClient.java:224` | Redis OOM | 定期清理或改用 String + TTL |
 | 10 | RoomServiceImpl N+1 查询（1000+ 次 Redis GET） | `RoomServiceImpl.java:155,174` | 性能灾难 | 使用 Pipeline 批量查询 |
+| 11 | 合同状态前后端枚举值完全不一致（后端4个，前端5个，含义全不同） | `ContractStatusEnum.java` / `constants/index.ts` | 状态展示错乱、按钮逻辑错误 | 对齐前后端枚举值 |
+| 12 | Jackson 序列化策略不一致（部分枚举返回 ordinal，部分返回 code，部分返回枚举名） | 全局枚举 | 前端 `===` 比较失败 | 统一添加 `@JsonValue` 标注 |
 
-### P2（中优先级，71 项）
+### P2（中优先级，94 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -114,6 +116,24 @@
 | 74 | 无缓存预热机制 | 全局 | 冷启动穿透 | 启动时预热热点数据 |
 | 75 | 无随机 TTL | DeptServiceImpl 等 | 缓存雪崩风险 | 基础 TTL + 随机偏移 |
 | 76 | 无布隆过滤器 | 全局 | 缓存穿透 | 高频查询添加布隆过滤器 |
+| 77 | 枚举设计风格 4 种并存（code+value/ordinal+name/@JsonValue） | 全部 11 个枚举 | 维护困难 | 统一为 code+value+lookup() |
+| 78 | 老人状态未定义枚举，使用 1-5 魔法数字（19 处） | LeaveServiceImpl/RetreatServiceImpl/OrderServiceImpl 等 | 可读性差、易出错 | 抽取 ElderStatus 枚举 |
+| 79 | 前端未对接 sys_dict 接口，状态标签硬编码 10+ 文件 | `constants/index.ts`/各 list.vue | 状态变更需前端发版 | 对接数据字典接口 |
+| 80 | 护理任务状态使用魔法数字 `1`（6 处） | NursingTaskServiceImpl/BillServiceImpl/OrderServiceImpl | 可读性差 | 抽取 NursingTaskStatus 枚举 |
+| 81 | 床位/房间状态使用魔法数字 `2`（4 处） | BedServiceImpl/RoomServiceImpl | 语义不明 | 统一使用 BedStatus 枚举 |
+| 82 | ContractStatusEnum/TradingStateEnum/RefundStatusEnum 无单元测试 | 测试目录 | 枚举变更无回归保护 | 补充冒烟测试 |
+| 83 | 预约状态前后端标签不一致（待报道 vs 待上门） | `ReservationStatus.java`/`list.vue` | 业务用语不统一 | 统一标签用语 |
+| 84 | 仅 OrderStatus 有 lookup() 静态方法 | 其他 10 个枚举 | 查找需遍历 | 全部添加 lookup() |
+| 85 | ElderDto 缺少后端校验注解（姓名/身份证/手机号无校验） | `ElderDto.java` | 脏数据入库 | 添加 @NotBlank + 格式校验 |
+| 86 | 手机号正则在前端 3+ 文件重复定义 | `DialogForm.vue` 等 | 维护困难 | 抽取到 `utils/validators.ts` |
+| 87 | 部分 @ApiOperation 仅有 value 无 notes | `BillController.java` 等 | Swagger 文档可读性差 | 补充 notes |
+| 88 | 部分 @RequestParam 缺少 @ApiParam 描述 | `BillController.java:86-90` | 调用方无法了解参数 | 补充 @ApiParam |
+| 89 | ElderDto/OrderDto 缺少 @ApiModel 注解 | `ElderDto.java`/`OrderDto.java` | Swagger 模型文档缺失 | 添加 @ApiModel |
+| 90 | 前端表单验证触发时机不一致（blur/change 混用） | 多个表单文件 | 用户体验不统一 | 统一触发时机 |
+| 91 | 前端错误提示文案风格不一致（4 种风格） | 多个表单文件 | 用户体验不统一 | 制定文案规范 |
+| 92 | 无 API 版本管理策略 | 全局 | API 升级无法平滑过渡 | URL 版本 `/api/v1/` |
+| 93 | 取消原因/退款原因校验规则不一致 | `Cancel.vue`/`Refund.vue` | 同类业务规则不统一 | 统一校验规则 |
+| 94 | 邮箱正则复杂度过高且仅一处使用 | `DialogForm.vue:383` | 维护困难 | 抽取到 validators |
 
 ### 安全专项发现（OWASP Top 10）
 
@@ -444,4 +464,4 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_第二十五轮审查完成时间：2026-08-11_
+_第二十六轮审查完成时间：2026-08-11_
