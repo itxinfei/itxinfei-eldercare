@@ -224,12 +224,32 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | — | 审查文档 REVIEW_ROUND20-23 + 汇总更新 | ecbf6cd3 |
 
 **下次会话剩余待办**：
-1. push `ecbf6cd3`（58 批 + 文档，用户确认后 push）。
+1. push `ecbf6cd3`（58 批 + 文档，用户确认后 push）。**已 push（第五轮会话，`30bd3fac`）**。
 2. 联网后依赖升级：janino 3.1.10 / fastjson 1.2.84 → spring-boot 2.7.18 / fastjson 1.2.84。
 3. 本地 application.yml 明文密钥轮换 + JWT_SECRET_KEY ≥32 字节核对。
 4. 超大 Service 拆分（BillServiceImpl 1202 行 / RetreatServiceImpl 997 行）为长期治理项：需集成测试保障事务边界，REVIEW_SUMMARY 已记录拆分方案，不建议本地门禁环境强行执行。
 
-### 9.9 关键命令备忘（离线构建基线）
+### 9.10 第五轮会话记录（2026-08-11：功能代码审查 + 入住状态机加固，已提交待 push）
+
+> 本轮（59 批 + 文档）已提交，**尚未 push**。
+
+| 批次 | 内容 | 提交 |
+|---|---|---|
+| 59 | 入住状态机加固：revocation 下界守卫（FINISHED/APPLY 双守卫）+ 正向推进 CAS（submitCheckIn/review）+ disapprove 终态校验（FINISHED/SIGN） | 6065d43e |
+| — | 审查文档 REVIEW_ROUND24-26 + 汇总更新 | 877f3571 |
+
+**功能代码审查结论（第五轮）**：
+- 新发现问题（P1，已修复）：CheckIn 状态机三处缺陷——revocation `flowStatus-1` 可越界为 -1、正向推进无 CAS、disapprove 无终态校验（对比 Retreat 已有 casFlowStatusOrThrow/assertRollbackable）
+- 确认健全：退住 CAS、护理任务状态机（PENDING 前置校验+防重复执行）、护理计划 update 防 NULL 覆盖、C 端登录/绑定/账单/订单/健康监测归属链全覆盖、支付与账单状态护栏
+- 修复方案参照 Retreat 既有模式，行为等价，验证全绿
+
+**下次会话剩余待办**：
+1. push `877f3571`（59 批 + 文档，用户确认后 push）。
+2. 联网后依赖升级：janino 3.1.10 / fastjson 1.2.84 → spring-boot 2.7.18 / fastjson 1.2.84。
+3. 本地 application.yml 明文密钥轮换 + JWT_SECRET_KEY ≥32 字节核对。
+4. 超大 Service 拆分（长期项）。
+
+### 9.11 关键命令备忘（离线构建基线）
 
 ```bash
 # 全量编译（务必含 clean + 全模块，避免旧 jar 假报错）
