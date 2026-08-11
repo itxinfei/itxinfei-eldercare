@@ -104,6 +104,16 @@
 | 64 | 无异步日志 | `logback.xml` | 高并发阻塞风险 | 添加 AsyncAppender |
 | 65 | 定时任务框架混用 | OrderJob/ContractJob | 统一迁移到 XXL-Job | 迁移 @Scheduled 到 @XxlJob |
 | 66 | 定时任务无失败告警 | 6 个 Job 类 | 任务失败无感知 | 添加告警通知 |
+| 67 | 缓存穿透无防护（遍历 ID 查询） | ElderServiceImpl/OrderServiceImpl 等 | 数据库压力 | 空值缓存或布隆过滤器 |
+| 68 | 缓存击穿无防护（热点 Key 过期） | DeptServiceImpl/ResourceServiceImpl | 数据库瞬时压力 | 互斥锁或逻辑过期 |
+| 69 | 缓存雪崩无防护（大量 Key 同时过期） | DeptServiceImpl | 数据库压力 | 随机 TTL |
+| 70 | Redis 连接池未配置 | `application.yml` | 连接耗尽 | 配置 max-active/max-wait/timeout |
+| 71 | RedisTemplate 未自定义配置 | 全局 | 序列化不统一 | 统一 JSON 序列化 |
+| 72 | 缓存 Key 硬编码 | `RoomServiceImpl.java:155` | 维护困难 | 使用常量 |
+| 73 | 缓存 Key 使用 hashCode | `DeptServiceImpl.java:131` | 哈希碰撞 | 改用 toString() |
+| 74 | 无缓存预热机制 | 全局 | 冷启动穿透 | 启动时预热热点数据 |
+| 75 | 无随机 TTL | DeptServiceImpl 等 | 缓存雪崩风险 | 基础 TTL + 随机偏移 |
+| 76 | 无布隆过滤器 | 全局 | 缓存穿透 | 高频查询添加布隆过滤器 |
 
 ### 安全专项发现（OWASP Top 10）
 
@@ -361,7 +371,8 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND23.md` | 第二十三轮（监控告警与可观测性体系 + 日志治理 + 定时任务监控 + WebSocket健康 + 前端错误处理） | 待提交 |
 | `docs/REVIEW_ROUND24.md` | 第二十四轮（接口幂等性与分布式事务 + 支付安全 + 并发控制 + 消息消费幂等 + 状态机一致性） | 待提交 |
 | `docs/REVIEW_ROUND25.md` | 第二十五轮（安全渗透测试 OWASP Top 10 + 注入攻击 + 认证失效 + 访问控制 + 敏感数据泄露 + 文件上传安全 + API 安全） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第25轮） | 待提交 |
+| `docs/REVIEW_ROUND26.md` | 第二十六轮（缓存一致性与防护策略 + 缓存穿透击穿雪崩 + Redis 使用规范 + N+1 查询优化 + 本地缓存与分布式缓存一致性） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第26轮） | 待提交 |
 
 ---
 
@@ -388,10 +399,11 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **分布式事务** | ⭐⭐⭐ | 关键路径有事务保护，取消订单/退款需补偿机制 |
 | **安全性** | ⭐⭐⭐ | IDOR 10 个 Service 无防护、Swagger 生产暴露、明文密钥、敏感数据未脱敏 |
 | **文件上传** | ⭐⭐⭐⭐⭐ | 白名单+内容校验+UUID重命名+大小限制，优秀 |
+| **缓存策略** | ⭐⭐⭐ | 设备数据无 TTL、N+1 查询、无穿透/击穿/雪崩防护 |
 
 ### 关键数据
 
-- **审查轮次**：25 轮
+- **审查轮次**：26 轮
 - **覆盖配置项**：20+ 个环境变量
 - **覆盖 Properties 类**：7 个
 - **覆盖 SQL 脚本**：7 个
@@ -411,20 +423,22 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖支付 Handler**：6 个
 - **覆盖 OWASP Top 10 安全维度**：10 个（新增）
 - **覆盖 IDOR 风险服务**：13 个（10 个无防护、3 个已修复）
-- **发现 P1 问题**：8 项（新增 3 项：IDOR、Swagger、明文密钥）
-- **发现 P2 问题**：71 项（新增 12 项安全相关）
+- **覆盖缓存使用场景**：10+ 个（新增）
+- **发现 P1 问题**：10 项（新增 5 项：IDOR、Swagger、明文密钥、设备数据TTL、N+1查询）
+- **发现 P2 问题**：76 项（新增 17 项缓存/安全相关）
 - **发现安全专项**：5 项（OWASP Top 10）
+- **发现缓存专项**：6 项（新增）
 - **发现 Bug**：1 项
 - **架构建议**：17 项（新增：本地消息表/Seata/Canal 引入）
 - **已修复验证**：8 项
-- **产出文档**：26 份（含第25轮）
+- **产出文档**：27 份（含第26轮）
 
 ### 核心建议
 
-1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket、修改 MySQL/Redis 密码、关闭 Swagger/SQL 日志、配置 HTTPS、**MonitorController 添加认证**、**GlobalExceptionHandler 关闭堆栈返回**、**取消订单补充事务**、**IDOR 防护补全**、**密钥外置**
-2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**、**设备数据消费幂等去重**、**护理任务唯一索引**、**响应体脱敏**、**fastjson 升级**、**频率限制启用**
-3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**、**日志脱敏**、**异步日志**、**退款补偿任务**、**HTTP 安全头配置**、**操作日志审计**
-4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分、**SkyWalking 链路追踪**、**Sentry 前端监控**、**Alertmanager 告警通知**、**Seata 分布式事务**、**KMS 密钥管理**、**定期渗透测试**
+1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket、修改 MySQL/Redis 密码、关闭 Swagger/SQL 日志、配置 HTTPS、**MonitorController 添加认证**、**GlobalExceptionHandler 关闭堆栈返回**、**取消订单补充事务**、**IDOR 防护补全**、**密钥外置**、**设备数据 Hash 添加 TTL**、**RoomServiceImpl N+1 修复**
+2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**、**设备数据消费幂等去重**、**护理任务唯一索引**、**响应体脱敏**、**fastjson 升级**、**频率限制启用**、**缓存穿透/击穿/雪崩防护**、**Redis 连接池配置**
+3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**、**日志脱敏**、**异步日志**、**退款补偿任务**、**HTTP 安全头配置**、**操作日志审计**、**缓存预热机制**、**布隆过滤器**、**RedisTemplate 统一配置**
+4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分、**SkyWalking 链路追踪**、**Sentry 前端监控**、**Alertmanager 告警通知**、**Seata 分布式事务**、**KMS 密钥管理**、**定期渗透测试**、**Redis 集群**、**缓存治理平台**
 
 ---
 
