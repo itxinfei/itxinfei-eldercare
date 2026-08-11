@@ -6,9 +6,8 @@ import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.MalformedJwtException;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.SignatureException;
 import io.jsonwebtoken.UnsupportedJwtException;
+import io.jsonwebtoken.security.SignatureException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,16 +28,10 @@ public class JwtUtil {
      * @return token
      */
     public static String createJWT(String secretKey, long ttlMillis, Map<String, Object> claims) {
-        // 指定签名的时候使用的签名算法，也就是header那部分
-        SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.HS256;
-
-        // 设置jwt的body
+        // 设置jwt的body（jjwt 0.11.x：signWith 需 Key 对象，HS256 由 hmacShaKeyFor 派生）
         JwtBuilder builder = Jwts.builder()
-                // 如果有私有声明，一定要先设置这个自己创建的私有的声明，这个是给builder的claim赋值，一旦写在标准的声明赋值之后，就是覆盖了那些标准的声明的
                 .setClaims(claims)
-                // 设置签名使用的签名算法和签名使用的秘钥
-                .signWith(signatureAlgorithm, secretKey.getBytes(StandardCharsets.UTF_8))
-                // 设置过期时间（毫秒）
+                .signWith(io.jsonwebtoken.security.Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8)))
                 .setExpiration(new Date(System.currentTimeMillis() + ttlMillis));
 
         return builder.compact();
@@ -54,11 +47,10 @@ public class JwtUtil {
      */
     public static Claims parseJWT(String secretKey, String token) {
         try {
-            // 得到DefaultJwtParser
-            return Jwts.parser()
-                    // 设置签名的秘钥
+            // 得到DefaultJwtParser（jjwt 0.11.x：parser() 已废弃，改用 parserBuilder()）
+            return Jwts.parserBuilder()
                     .setSigningKey(secretKey.getBytes(StandardCharsets.UTF_8))
-                    // 设置需要解析的jwt
+                    .build()
                     .parseClaimsJws(token).getBody();
         } catch (ExpiredJwtException e) {
             // 正常过期，仅记录调试信息，返回 null 由调用方按未登录处理
@@ -85,8 +77,9 @@ public class JwtUtil {
      */
     public static Claims parseJWTOrThrow(String secretKey, String token) {
         try {
-            return Jwts.parser()
+            return Jwts.parserBuilder()
                     .setSigningKey(secretKey.getBytes(StandardCharsets.UTF_8))
+                    .build()
                     .parseClaimsJws(token).getBody();
         } catch (ExpiredJwtException e) {
             throw new BaseException("登录已过期，请重新登录");

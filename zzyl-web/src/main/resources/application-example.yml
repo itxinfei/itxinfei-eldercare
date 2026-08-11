@@ -107,6 +107,9 @@ zzyl:
       # 修改点：JWT 密钥通过环境变量注入，禁止硬编码
       base64-encoded-secret-key: ${JWT_SECRET_KEY:}
       ttl: 3600000
+    trade:
+      # 修改点：企业号（微信支付商户号）收敛为配置项，替换 OrderJob/Bill/Order 三处硬编码
+      enterprise-id: ${TRADE_ENTERPRISE_ID:1561414331}
     oss:
       endpoint: oss-cn-beijing.aliyuncs.com
       # 修改点：阿里云 OSS 密钥通过环境变量注入
