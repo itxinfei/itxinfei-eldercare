@@ -69,6 +69,11 @@ public class AccraditationRecordServiceImpl implements AccraditationRecordServic
         if (ObjectUtil.isNotEmpty(recoreVo.getNextAssignee())) {
             //查询下一个审核人的姓名和角色
             List<UserRoleVo> userRoleVoList = userRoleMapper.selectByUserId(recoreVo.getNextAssignee());
+            // 修改点：用户未配置角色时直接跳过，避免 IndexOutOfBoundsException
+            if (ObjectUtil.isEmpty(userRoleVoList)) {
+                log.warn("用户未配置角色，跳过下一个审核人信息设置，userId={}", recoreVo.getNextAssignee());
+                return;
+            }
             //待办任务，下个节点审核人 设置下个操作人--->护理部主管
             UserRoleVo userRoleVo = userRoleVoList.get(0);
 
