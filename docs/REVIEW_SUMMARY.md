@@ -463,6 +463,46 @@
 | 360 | 入住配置 remark 解析脆弱 | `CheckInConfigServiceImpl.java:90-93` | 解析错误 | 使用结构化字段或 JSON |
 | 361 | 入住期限校验未校验 null | `CheckInConfigServiceImpl.java:80-83` | NPE | 添加 null 判断 |
 
+### 第55轮新增 P2（16 项，设备管理与IoT数据消费系统+预约来访与餐饮管理系统深度审计）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 362 | readDeviceData/updateDeviceData/deleteDeviceData 无IDOR防护 | `DeviceDataServiceImpl.java:50-79` | 越权操作设备数据 | 添加归属校验或管理员权限校验 |
+| 363 | updateDeviceData 硬编码 status="3" | `DeviceDataServiceImpl.java:71` | 可读性差 | 抽取为常量 |
+| 364 | alertFilter 中 AtomicReference 在串行 forEach 中无意义 | `AmqpClient.java:243` | 代码理解成本高 | 改为普通 int 变量 |
+| 365 | 告警阈值比较 float vs double 精度问题 | `AmqpClient.java:290` | 精度损失 | 统一使用 BigDecimal |
+| 366 | 循环内单条插入设备数据 | `AmqpClient.java:207` | 性能瓶颈 | 改为批量插入 |
+| 367 | 循环内调用 WebSocket 推送 | `AmqpClient.java:215` | 多次推送 | 循环结束后统一推送 |
+| 368 | 来访服务所有操作均无IDOR防护 | `VisitServiceImpl.java:57-101` | 越权操作他人来访记录 | 添加归属校验 |
+| 369 | 来访添加异常处理捕获所有Exception | `VisitServiceImpl.java:48-51` | 掩盖真实错误 | 只捕获 DuplicateKeyException |
+| 370 | 来访添加日志不规范 | `VisitServiceImpl.java:49` | 非占位符日志 | 改为占位符格式 |
+| 371 | 来访查询findAll无userId过滤 | `VisitServiceImpl.java:110-116` | 隐私泄露 | 添加用户过滤或管理员权限校验 |
+| 372 | 预约update/visit无IDOR防护 | `ReservationServiceImpl.java:91-98,255-264` | 越权操作 | 添加归属校验 |
+| 373 | 预约取消次数限制硬编码3次 | `ReservationServiceImpl.java:68` | 可配置性差 | 改为可配置 |
+| 374 | 预约过期状态更新无null检查 | `ReservationServiceImpl.java:212-225` | NPE风险 | 添加null判断 |
+| 375 | 点餐记录操作无IDOR防护 | `DiningOrderServiceImpl.java:75-91` | 越权操作他人点餐记录 | 添加归属校验 |
+| 376 | 点餐金额计算未指定舍入模式 | `DiningOrderServiceImpl.java:68` | 精度丢失 | 使用setScale(2, RoundingMode.HALF_UP) |
+| 377 | 设备数据服务无IDOR防护（readDeviceData） | `DeviceDataServiceImpl.java:51-57` | 越权查看 | 添加归属校验 |
+
+### 第56轮新增 P2（14 项，请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 378 | submitLeave/auditReject/revocation/disapprove/cancel 5个事务方法未指定rollbackFor | `LeaveServiceImpl.java:274,333,373,417,449` | Activiti受检异常时不回滚 | 改为@Transactional(rollbackFor=Exception.class) |
+| 379 | setVariables 中 leave/dept 可能为null导致NPE | `LeaveServiceImpl.java:191,198` | 系统崩溃 | 添加null判断 |
+| 380 | 老人状态使用魔法数字（1=在院，2=请假中） | `LeaveServiceImpl.java:106,147` | 可读性差 | 抽取ElderStatus枚举 |
+| 381 | assigneeId 直接 Long.valueOf 无格式校验 | `LeaveServiceImpl.java:229` | 非数字时抛异常 | 添加格式校验 |
+| 382 | updateDevice 无IDOR防护 | `DeviceServiceImpl.java:74-104` | 越权操作 | 添加归属校验 |
+| 383 | deleteDevice 无关联校验 | `DeviceServiceImpl.java:153-162` | 数据悬空 | 添加关联校验或逻辑删除 |
+| 384 | queryDeviceDetail 无IDOR防护 | `DeviceServiceImpl.java:135-151` | 越权查看 | 添加归属校验 |
+| 385 | deleteAlertRule 无关联校验 | `AlertRuleServiceImpl.java:34-37` | 告警丢失 | 添加关联校验或逻辑删除 |
+| 386 | enableOrDisable 无状态校验 | `AlertRuleServiceImpl.java:70-72` | 无效更新 | 添加状态校验 |
+| 387 | delete 无关联校验 | `MealPackageServiceImpl.java:50-52` | 数据不一致 | 添加关联校验或逻辑删除 |
+| 388 | 护理项目计划所有操作无IDOR防护 | `NursingProjectPlanServiceImpl.java:27-54` | 越权操作 | 添加归属校验 |
+| 389 | addList 批量操作无事务 | `NursingProjectPlanServiceImpl.java:51-54` | 数据不一致 | 添加@Transactional |
+| 390 | uploadRefundVoucher 无事务保护 | `RetreatBillServiceImpl.java:33-50` | 数据不一致 | 添加@Transactional |
+| 391 | getRetreatBill 无IDOR防护 | `RetreatBillServiceImpl.java:58-61` | 越权查看 | 添加归属校验 |
+
 ### 安全专项发现（OWASP Top 10）
 
 | # | 问题 | 文件 | 风险 | 建议 |
@@ -550,7 +590,7 @@
 | **合同服务** (ContractServiceImpl) | ⭐⭐⭐⭐ | 混合使用 BeanUtils/BeanUtil，事务完整 |
 | **入住服务** (CheckInServiceImpl) | ⭐⭐⭐⭐ | 混合 fastjson/hutool-json，防空处理完善 |
 | **会员绑定** (MemberElderServiceImpl) | ⭐⭐⭐⭐⭐ | 显式判重 + 唯一索引兜底，IDOR 防护完整 |
-| **设备数据** (DeviceDataServiceImpl) | ⭐⭐⭐⭐ | 使用 fastjson，status 硬编码"3"应改为常量 |
+| **设备数据** (DeviceDataServiceImpl) | ⭐⭐⭐⭐ | 使用 fastjson，status 硬编码"3"应改为常量，无IDOR防护 |
 | **微信服务** (WechatServiceImpl) | ⭐⭐⭐⭐⭐ | 配置外置，日志脱敏（不打印 token） |
 | **交易服务** (TradingServiceImpl) | ⭐⭐⭐⭐⭐ | 简洁清晰，count 上限保护 |
 | **退款服务** (RefundRecordServiceImpl) | ⭐⭐⭐⭐⭐ | 幂等校验已修复 |
@@ -559,10 +599,15 @@
 | **视频设备** (VideoDeviceServiceImpl) | ⭐⭐⭐⭐⭐ | IDOR 防护，默认值处理 |
 | **菜品服务** (DishServiceImpl) | ⭐⭐⭐⭐⭐ | IDOR 防护，标准 CRUD |
 | **预约服务** (ReservationServiceImpl) | ⭐⭐⭐⭐ | IDOR 防护完善（cancel/delete/findById），归属校验清晰，但更新无防护 |
-| **来访服务** (VisitServiceImpl) | ⭐⭐ | 所有操作均无 IDOR 防护 |
+| **来访服务** (VisitServiceImpl) | ⭐⭐ | 所有操作均无 IDOR 防护，异常处理捕获所有Exception |
 | **菜品服务** (DishServiceImpl) | ⭐⭐⭐⭐ | 更新已添加 IDOR 防护，但删除无关联校验 |
 | **套餐服务** (MealPackageServiceImpl) | ⭐⭐⭐⭐ | 更新已添加 IDOR 防护，但删除无关联校验、dish_ids 违反 1NF |
-| **点餐服务** (DiningOrderServiceImpl) | ⭐⭐⭐⭐⭐ | 单价后端回填、金额后端计算，防止前端篡改 |
+| **点餐服务** (DiningOrderServiceImpl) | ⭐⭐⭐⭐⭐ | 单价后端回填、金额后端计算，防止前端篡改，但无IDOR防护 |
+| **请假服务** (LeaveServiceImpl) | ⭐⭐⭐⭐ | createLeave事务完整、换老人状态恢复完善，但5个事务方法未指定rollbackFor、NPE风险 |
+| **设备服务** (DeviceServiceImpl) | ⭐⭐⭐⭐ | 注册失败回滚阿里云设备，但update/delete/detail无IDOR防护 |
+| **告警规则服务** (AlertRuleServiceImpl) | ⭐⭐⭐⭐ | update已修复IDOR，但delete无关联校验、enableOrDisable无状态校验 |
+| **护理项目计划** (NursingProjectPlanServiceImpl) | ⭐⭐⭐ | 所有操作无IDOR防护，addList批量操作无事务 |
+| **退住账单** (RetreatBillServiceImpl) | ⭐⭐⭐ | 无事务保护、无IDOR防护 |
 
 ### 4.2 前端页面设计
 
@@ -777,7 +822,9 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND50.md` | 第五十轮（护理服务模块深度审计-护理任务/等级/项目/计划） | 待提交 |
 | `docs/REVIEW_ROUND51.md` | 第五十一轮（前端组件库一致性与设计系统+权限控制+错误处理） | 待提交 |
 | `docs/REVIEW_ROUND52.md` | 第五十二轮（前端性能优化深度审查+WebSocket健康检查+深拷贝优化） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第52轮） | 待提交 |
+| `docs/REVIEW_ROUND55.md` | 第五十五轮（设备管理与IoT数据消费系统+预约来访与餐饮管理系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND56.md` | 第五十六轮（请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第56轮） | 待提交 |
 
 ---
 
@@ -815,17 +862,21 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **业务流程** | ⭐⭐⭐⭐ | 入住/退住/请假流程完整，CAS防护，状态机校验完善，但退住清算无事务、护理任务无幂等 |
 | **会员与预交款** | ⭐⭐⭐⭐ | 会员登录安全，IDOR防护完善，余额并发安全，但余额关闭无乐观锁 |
 | **护理等级与房间床位** | ⭐⭐⭐ | 评估体系完整（50分制），护理任务状态机校验完善，但任务生成无幂等、床位状态无事务、房间删除无校验、护理等级findByName全量加载、护理项目/计划删除无关联校验 |
-| **设备管理与IoT** | ⭐⭐⭐ | AMQP消费可靠（CLIENT_ACKNOWLEDGE），告警过滤逻辑完整，但设备更新无IDOR防护、设备数据无幂等、告警规则无缓存 |
-| **预约来访与餐饮** | ⭐⭐⭐ | 预约管理IDOR防护完善，点餐单价后端回填防止篡改，但来访管理所有操作均无IDOR防护 |
+| **设备管理与IoT** | ⭐⭐⭐ | AMQP消费可靠（CLIENT_ACKNOWLEDGE），告警过滤逻辑完整，但设备更新无IDOR防护、设备数据无幂等、告警规则无缓存、DeviceDataServiceImpl无IDOR防护 |
+| **预约来访与餐饮** | ⭐⭐⭐ | 预约管理IDOR防护完善，点餐单价后端回填防止篡改，但来访管理所有操作均无IDOR防护、点餐记录无IDOR防护 |
 | **视频监控与AI助手** | ⭐⭐⭐⭐ | 视频监控IDOR防护完善，AI双模式架构（mock/dashscope）优雅降级，但AI接口无频率限制、存在Prompt注入风险 |
+| **请假与退住账单** | ⭐⭐⭐⭐ | 请假createLeave事务完整、换老人状态恢复完善，但5个事务方法未指定rollbackFor；退住账单无事务保护 |
+| **IoT设备与告警** | ⭐⭐⭐ | 设备注册失败回滚完善，告警规则update已修复IDOR，但设备更新/删除/查询无IDOR防护 |
+| **护理项目计划** | ⭐⭐⭐ | 所有操作无IDOR防护，批量操作无事务 |
 | **系统管理与安全** | ⭐⭐⭐⭐ | 用户/角色/资源管理权限控制完善，部门归属校验完整，但部门/岗位/资源操作无事务保护、登录无频率限制 |
 | **账单与余额** | ⭐⭐⭐⭐ | 充值前快照+原子增量提交优秀，退款回调幂等完善，余额并发安全（唯一索引+DuplicateKeyException兜底），但月度账单生成预交款扣减使用覆盖式save存在并发风险 |
 | **护理服务** | ⭐⭐⭐⭐ | 护理任务状态机校验完善（cancelTask/rescheduleTask/executeTask），月度护理任务生成算法正确（日/周/月频次、跨年修复、当月最后一天修复），评估定级联动完整，但护理等级findByName全量加载、护理项目/计划删除无关联校验、护理任务操作无记录操作人 |
 | **入住与退住** | ⭐⭐⭐⭐ | 入住/退住/请假流程完善（Activiti工作流），CAS并发控制优秀，评估自动定级联动，状态撤回/驳回守卫完善，但部分事务未指定rollbackFor |
+| **请假流程** | ⭐⭐⭐⭐ | 请假createLeave事务完整、换老人状态恢复完善，但5个事务方法未指定rollbackFor、setVariables有NPE风险 |
 
 ### 关键数据
 
-- **审查轮次**：52 轮
+- **审查轮次**：56 轮
 - **覆盖配置项**：20+ 个环境变量
 - **覆盖 Properties 类**：7 个
 - **覆盖 SQL 脚本**：11 个
@@ -843,6 +894,17 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖定时任务**：6 个
 - **覆盖 Activiti 工作流**：1 个核心服务
 - **覆盖 AMQP 消费**：1 个消费者（AmqpClient.java 513 行全量审计）
+- **覆盖设备数据服务**：1 个服务（DeviceDataServiceImpl.java 94 行全量审计）
+- **覆盖来访服务**：1 个服务（VisitServiceImpl.java 141 行全量审计）
+- **覆盖预约服务**：1 个服务（ReservationServiceImpl.java 270 行全量审计）
+- **覆盖菜品服务**：1 个服务（DishServiceImpl.java 65 行全量审计）
+- **覆盖请假服务**：1 个服务（LeaveServiceImpl.java 507 行全量审计）
+- **覆盖设备服务**：1 个服务（DeviceServiceImpl.java 163 行全量审计）
+- **覆盖告警规则服务**：1 个服务（AlertRuleServiceImpl.java 73 行全量审计）
+- **覆盖套餐服务**：1 个服务（MealPackageServiceImpl.java 65 行全量审计）
+- **覆盖护理项目计划服务**：1 个服务（NursingProjectPlanServiceImpl.java 55 行全量审计）
+- **覆盖退住账单服务**：1 个服务（RetreatBillServiceImpl.java 62 行全量审计）
+- **覆盖点餐服务**：1 个服务（DiningOrderServiceImpl.java 131 行全量审计）
 - **覆盖 WebSocket 服务**：1 个（WebSocketServer.java 全量审计）
 - **覆盖护理任务状态机**：1 个（NursingTaskServiceImpl.java 434 行全量审计）
 - **覆盖护理等级/项目/计划**：4 个（NursingLevelServiceImpl 102行/NursingProjectServiceImpl 103行/NursingPlanServiceImpl 154行/NursingProjectPlanServiceImpl 55行 全量审计）
@@ -885,7 +947,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖入住退住**：4 个核心服务（CheckInServiceImpl 782行/CheckInConfigServiceImpl 195行/RetreatServiceImpl ~800行/LeaveServiceImpl 506行/ContractServiceImpl 293行 全量审计）
 - **覆盖护理服务**：5 个核心服务（NursingTaskServiceImpl 434行/NursingLevelServiceImpl 102行/NursingProjectServiceImpl 103行/NursingPlanServiceImpl 154行/NursingProjectPlanServiceImpl 55行 全量审计）
 - **发现 P1 问题**：14 项（新增 1 项：来访管理所有操作均无 IDOR 防护）
-- **发现 P2 问题**：361 项（新增 12 项：前端性能优化、WebSocket 健康检查、深拷贝优化）
+- **发现 P2 问题**：391 项（新增 14 项：请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计）
 - **发现安全专项**：5 项（OWASP Top 10）
 - **发现缓存专项**：6 项（新增）
 - **发现 Bug**：2 项（新增 1 项 uniapp Store Bug）
@@ -904,8 +966,8 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_审查轮次：52 轮（已完成）_
-_第五十二轮审查完成时间：2026-08-11_
+_审查轮次：56 轮（已完成）_
+_第五十六轮审查完成时间：2026-08-11_
 _第五十一轮审查完成时间：2026-08-11_
 _第五十轮审查完成时间：2026-08-11_
 _第四十九轮审查完成时间：2026-08-11_
