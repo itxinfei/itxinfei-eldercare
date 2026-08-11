@@ -3,7 +3,7 @@
 > 审查时间：2026-08-11
 > 审查范围：`D:\MyCode\zzyl`（zzyl-common / zzyl-framework / zzyl-security / zzyl-pay / zzyl-service / zzyl-web / zzyl-ui / zzyl-uniapp）
 > 审查方式：main agent 直接读取代码 + Grep 批量扫描 + 子 agent 辅助（部分因 API 参数错误失败）
-> 审查轮次：23 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理）
+> 审查轮次：26 轮（覆盖后端全部核心 Service、前端全部页面、安全配置、新增模块、SQL 注入、测试覆盖、余额/会员/设备/微信、预约/协同/订单/服务计划、组件复用/API一致性/URL注入/错误处理、Controller规范/路由守卫/WebSocket/定时任务/监控面板、全局异常处理/数据库设计/缓存策略/Pinia Store、uniapp小程序端/DataScope数据权限/文件上传安全/N+1查询/日志脱敏、核心业务流程完整性/状态机一致性/业务规则校验/余额与押金管理、支付模块深度/事务边界/存储抽象层/枚举标准化/前端路由与API规范、定时任务完整性/前端组件设计模式/错误处理一致性/AI助手实现/表单校验规范、数据库设计与索引优化/API文档规范/配置管理策略/缓存失效模式/前端数据字典、C端客户门户/WebSocket实现/请求拦截器/MyBatis-Plus迁移/日志配置、前端内存泄漏/声明式安全缺失/功能完整性审计/事务边界复查/BaseController设计、uniapp小程序端深度/Vuex Store设计/请求拦截器/健康数据模块/工具函数规范、Activiti工作流引擎/护理任务模块/设备数据消费/IoT集成、代码复杂度与可维护性分析/退住流程深度/账单服务重构建议、配置中心与密钥治理/部署安全/前端构建优化/数据库连接池/日志配置、性能优化与查询效率/SQL索引分析/N+1查询/缓存策略/前端懒加载、测试覆盖率与质量保障/单元测试/集成测试/Mock策略/测试最佳实践、监控告警与可观测性体系/日志治理/定时任务监控/WebSocket健康/前端错误处理、接口幂等性与分布式事务/支付安全/并发控制/消息消费幂等/状态机一致性、安全渗透测试OWASP Top 10/注入攻击/认证失效/访问控制/敏感数据泄露/文件上传安全/API安全、缓存一致性与防护策略/缓存穿透击穿雪崩/Redis使用规范/N+1查询优化）
 
 ---
 
@@ -24,7 +24,7 @@
 
 ## 二、发现项汇总（按严重级别）
 
-### P1（高优先级，5 项）
+### P1（高优先级，10 项）
 
 | # | 问题 | 文件 | 风险 | 建议 |
 |---|---|---|---|---|
@@ -33,8 +33,13 @@
 | 3 | JWT 密钥长度/格式待部署验证（当前是 BCrypt 哈希） | `application.yml:91` | 部署时可能触发 `WeakKeyException` | 运行 `JwtUtilTest` 验证，确保 ≥ 32 字节 |
 | 4 | MonitorController 无认证，暴露服务器/JVM/Redis 信息 | `MonitorController.java` | 服务器架构、Redis 部署信息泄露，被用于漏洞扫描 | IP 白名单或 Spring Security 保护 |
 | 5 | GlobalExceptionHandler 返回完整堆栈 | `GlobalExceptionHandler.java:128` | 暴露内部类名/方法名/SQL/路径 | 仅记录日志，返回通用错误信息 |
+| 6 | 10 个 Service 缺少 IDOR 防护 | VisitServiceImpl/BedServiceImpl/FloorServiceImpl/AlertRuleServiceImpl/AiKnowledgeServiceImpl/ContractServiceImpl/DeviceServiceImpl/DishServiceImpl/DiningOrderServiceImpl/MealPackageServiceImpl | 越权删除/查看/修改他人数据 | 添加归属校验（参考 OrderServiceImpl） |
+| 7 | Swagger/Knife4j 生产环境暴露 | `application.yml:64` | API 文档泄露、在线测试接口 | Profile 区分或生产关闭 |
+| 8 | 配置文件明文密钥（数据库/Redis/OSS/微信） | `application.yml:30-107` | 密钥泄露、数据库被访问 | 环境变量注入 |
+| 9 | 设备数据 Hash 无 TTL，内存无限增长 | `AmqpClient.java:224` | Redis OOM | 定期清理或改用 String + TTL |
+| 10 | RoomServiceImpl N+1 查询（1000+ 次 Redis GET） | `RoomServiceImpl.java:155,174` | 性能灾难 | 使用 Pipeline 批量查询 |
 
-### P2（中优先级，54 项）
+### P2（中优先级，71 项）
 | 3 | `getRecoreVo` 重复 2 处 | RetreatServiceImpl / LeaveServiceImpl | 抽取 `RecoreVoFactory.create()` |
 | 4 | `defaultStatus` 重复 2 处 | VideoDeviceServiceImpl / AiKnowledgeServiceImpl | 抽取 `StatusDefaultUtil.defaultStatus()` |
 | 5 | `convertToVO` 重复 3+ 处 | Visit / RoomType / Reservation | 使用 `BeanUtil.toBean` + 统一 `VoConverter` |
@@ -87,6 +92,28 @@
 | 52 | 健康数据假数据（血压写死） | `subPages/healthy/index.vue:73` | 对接设备或标注演示 |
 | 53 | order.js cancelOrder URL 参数未编码 | `pages/api/order.js:21` | 使用 `data` 传参 |
 | 54 | login.vue wx.login 应改为 uni.login | `pages/login/index.vue:75` | 改为 `uni.login` |
+| 55 | 响应体敏感数据未脱敏（手机号/身份证） | ChoiceElderVo/MemberVo/ElderVo/ReservationVo/VisitVo | 个人信息泄露 | 添加 `@JsonSerialize` 脱敏 |
+| 56 | fastjson 1.2.83 CVE 风险 | 15 个文件 | 反序列化远程代码执行 | 升级或替换为 Jackson |
+| 57 | 身份证号/手机号查询无频率限制 | ElderController/VisitController | 暴力枚举 | 添加频率限制 |
+| 58 | `/common/upload` 无认证 | `CommonController.java:47` | 图床滥用 | 添加登录态校验 |
+| 59 | JWT 密钥是 BCrypt 哈希 | `application.yml:91` | 密钥推导风险 | 部署前运行 JwtUtilTest |
+| 60 | HTTP 安全头未配置 | `SecurityConfig.java` | XSS/点击劫持 | 添加 CSP/HSTS/X-Frame-Options |
+| 61 | UserTokenIntercept 职责不清 | `UserTokenIntercept.java:51` | 代码可读性 | 添加注释说明职责分离 |
+| 62 | SQL 日志生产环境开启 | `logback.xml:42-45` | 性能下降 + 敏感数据泄露 | 生产环境关闭 |
+| 63 | 无日志脱敏 | `logback.xml` | 手机号/身份证明文 | 添加脱敏 Layout |
+| 64 | 无异步日志 | `logback.xml` | 高并发阻塞风险 | 添加 AsyncAppender |
+| 65 | 定时任务框架混用 | OrderJob/ContractJob | 统一迁移到 XXL-Job | 迁移 @Scheduled 到 @XxlJob |
+| 66 | 定时任务无失败告警 | 6 个 Job 类 | 任务失败无感知 | 添加告警通知 |
+
+### 安全专项发现（OWASP Top 10）
+
+| # | 问题 | 文件 | 风险 | 建议 |
+|---|---|---|---|---|
+| 🔒1 | IDOR 越权（10 个 Service 无归属校验） | Visit/Bed/Floor/AlertRule/AiKnowledge/Contract/Device/Dish/DiningOrder/MealPackage ServiceImpl | 越权删除/查看/修改他人数据 | 添加归属校验（参考 OrderServiceImpl.assertOwnedByCurrentMember） |
+| 🔒2 | 配置文件明文密钥 | `application.yml:30-107` | 数据库/OSS/Redis/微信密钥泄露 | 环境变量注入（`${MYSQL_PASSWORD:}` 模式） |
+| 🔒3 | 响应体敏感数据未脱敏 | ChoiceElderVo/MemberVo/ElderVo | 手机号/身份证泄露 | 添加 `@JsonSerialize` 脱敏序列化器 |
+| 🔒4 | Swagger 生产环境暴露 | `application.yml:64` | API 文档泄露、在线测试接口 | Profile 区分或生产关闭 |
+| 🔒5 | fastjson 1.2.83 CVE | JwtAuthorizationManager 等 15 个文件 | 反序列化远程代码执行 | 升级至 1.2.83_noneautotype 或替换 Jackson |
 
 ### 发现 Bug（1 项）
 
@@ -332,7 +359,9 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND21.md` | 第二十一轮（性能优化与查询效率 + SQL索引分析 + N+1查询 + 缓存策略 + 前端懒加载） | 待提交 |
 | `docs/REVIEW_ROUND22.md` | 第二十二轮（测试覆盖率与质量保障 + 单元测试 + 集成测试 + Mock策略 + 测试最佳实践） | 待提交 |
 | `docs/REVIEW_ROUND23.md` | 第二十三轮（监控告警与可观测性体系 + 日志治理 + 定时任务监控 + WebSocket健康 + 前端错误处理） | 待提交 |
-| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第23轮） | 待提交 |
+| `docs/REVIEW_ROUND24.md` | 第二十四轮（接口幂等性与分布式事务 + 支付安全 + 并发控制 + 消息消费幂等 + 状态机一致性） | 待提交 |
+| `docs/REVIEW_ROUND25.md` | 第二十五轮（安全渗透测试 OWASP Top 10 + 注入攻击 + 认证失效 + 访问控制 + 敏感数据泄露 + 文件上传安全 + API 安全） | 待提交 |
+| `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第25轮） | 待提交 |
 
 ---
 
@@ -343,7 +372,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | 维度 | 评分 | 说明 |
 |---|---|---|
 | **代码规范** | ⭐⭐⭐⭐⭐ | 命名清晰、注释完整、结构统一 |
-| **安全性** | ⭐⭐⭐⭐ | 编程式安全有效，但缺乏声明式注解 |
+| **安全性** | ⭐⭐⭐ | IDOR 10 个 Service 无防护、Swagger 生产暴露、明文密钥、敏感数据未脱敏 |
 | **数据一致性** | ⭐⭐⭐⭐ | 事务边界基本完整，少数待补 |
 | **错误处理** | ⭐⭐⭐⭐ | 统一异常处理，日志完善 |
 | **测试覆盖** | ⭐⭐⭐ | 工具类有测试，Service/Controller 缺失 |
@@ -355,15 +384,19 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | **性能优化** | ⭐⭐⭐ | N+1 查询待优化，索引待补充，缓存策略待完善 |
 | **测试覆盖** | ⭐⭐ | 工具类覆盖高，Service/Controller/Mapper 缺失 |
 | **监控告警** | ⭐⭐ | 有自定义 MonitorController，但无 Actuator/Prometheus/ELK/告警 |
+| **幂等性** | ⭐⭐⭐⭐ | 支付/退款/退住审批幂等优秀，护理任务/设备数据消费待完善 |
+| **分布式事务** | ⭐⭐⭐ | 关键路径有事务保护，取消订单/退款需补偿机制 |
+| **安全性** | ⭐⭐⭐ | IDOR 10 个 Service 无防护、Swagger 生产暴露、明文密钥、敏感数据未脱敏 |
+| **文件上传** | ⭐⭐⭐⭐⭐ | 白名单+内容校验+UUID重命名+大小限制，优秀 |
 
 ### 关键数据
 
-- **审查轮次**：23 轮
+- **审查轮次**：25 轮
 - **覆盖配置项**：20+ 个环境变量
 - **覆盖 Properties 类**：7 个
 - **覆盖 SQL 脚本**：7 个
 - **覆盖 XML Mapper**：41 个
-- **覆盖索引建议**：9 个
+- **覆盖索引建议**：12 个（新增 3 个幂等性索引）
 - **覆盖测试文件**：19 个
 - **覆盖 Service**：18+ 个
 - **覆盖 Controller**：38 个（含 8 个 C 端控制器）
@@ -375,22 +408,26 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 - **覆盖 Activiti 工作流**：1 个核心服务
 - **覆盖 AMQP 消费**：1 个消费者
 - **覆盖 WebSocket 服务**：1 个
-- **发现 P1 问题**：5 项（新增：MonitorController 无认证、GlobalExceptionHandler 堆栈泄露）
-- **发现 P2 问题**：66 项（新增 12 项监控告警相关）
+- **覆盖支付 Handler**：6 个
+- **覆盖 OWASP Top 10 安全维度**：10 个（新增）
+- **覆盖 IDOR 风险服务**：13 个（10 个无防护、3 个已修复）
+- **发现 P1 问题**：8 项（新增 3 项：IDOR、Swagger、明文密钥）
+- **发现 P2 问题**：71 项（新增 12 项安全相关）
+- **发现安全专项**：5 项（OWASP Top 10）
 - **发现 Bug**：1 项
-- **架构建议**：16 项（新增：Actuator/Prometheus/Grafana/ELK/SkyWalking/Sentry/Alertmanager 引入）
+- **架构建议**：17 项（新增：本地消息表/Seata/Canal 引入）
 - **已修复验证**：8 项
-- **产出文档**：24 份（含第23轮）
+- **产出文档**：26 份（含第25轮）
 
 ### 核心建议
 
-1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket、修改 MySQL/Redis 密码、关闭 Swagger/SQL 日志、配置 HTTPS、**MonitorController 添加认证**、**GlobalExceptionHandler 关闭堆栈返回**
-2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**
-3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**
-4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分、**SkyWalking 链路追踪**、**Sentry 前端监控**、**Alertmanager 告警通知**
+1. **部署前必须**：验证 JWT 密钥、修复 smartBed WebSocket、修改 MySQL/Redis 密码、关闭 Swagger/SQL 日志、配置 HTTPS、**MonitorController 添加认证**、**GlobalExceptionHandler 关闭堆栈返回**、**取消订单补充事务**、**IDOR 防护补全**、**密钥外置**
+2. **短期优先**：补事务边界、清理 mock 标识、修复 wx.login、加固 Docker 权限、补充 Nginx 配置、显式配置连接池、**引入 Spring Boot Actuator**、**定时任务失败告警**、**设备数据消费幂等去重**、**护理任务唯一索引**、**响应体脱敏**、**fastjson 升级**、**频率限制启用**
+3. **中期治理**：假数据、重复代码、测试覆盖、密钥外置、**ELK 日志收集**、**Prometheus + Grafana 监控**、**日志脱敏**、**异步日志**、**退款补偿任务**、**HTTP 安全头配置**、**操作日志审计**
+4. **长期优化**：声明式安全、大方法重构、fastjson 替换、BillServiceImpl/RetreatServiceImpl 拆分、**SkyWalking 链路追踪**、**Sentry 前端监控**、**Alertmanager 告警通知**、**Seata 分布式事务**、**KMS 密钥管理**、**定期渗透测试**
 
 ---
 
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
-_第二十三轮审查完成时间：2026-08-11_
+_第二十五轮审查完成时间：2026-08-11_
