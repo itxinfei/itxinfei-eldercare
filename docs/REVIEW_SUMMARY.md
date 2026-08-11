@@ -484,6 +484,41 @@
 | 376 | 点餐金额计算未指定舍入模式 | `DiningOrderServiceImpl.java:68` | 精度丢失 | 使用setScale(2, RoundingMode.HALF_UP) |
 | 377 | 设备数据服务无IDOR防护（readDeviceData） | `DeviceDataServiceImpl.java:51-57` | 越权查看 | 添加归属校验 |
 
+### 第58轮新增 P2（30 项，入住退住流程核心服务+合同/护理等级/护理计划/护理项目服务+前端客户与合同页面深度审计）
+
+| # | 问题 | 文件 | 风险 |
+|---|---|---|---|
+| 1 | `createCheckIn` 事务未指定 rollbackFor | `CheckInServiceImpl.java:81` | 数据不一致 |
+| 2 | `getCheckIn` remark 解析无防护 | `CheckInServiceImpl.java:258-262` | NPE |
+| 3 | `getCheckIn` contract 可能 NPE | `CheckInServiceImpl.java:376-382` | NPE |
+| 4 | 重复 `getRecoreVo` 方法 | `CheckInServiceImpl.java:205-208` | 代码重复 |
+| 5 | `setVariables` dept.getLeaderId() 可能 NPE | `RetreatServiceImpl.java:256-259` | NPE |
+| 6 | `setVariables` jsDept.getLeaderId() 可能 NPE | `RetreatServiceImpl.java:272-275` | NPE |
+| 7 | 重复 `getRecoreVo` 方法 | `RetreatServiceImpl.java:237-240` | 代码重复 |
+| 8 | `selectByPage` 分页后未做数据权限过滤确认 | `RetreatServiceImpl.java:511-517` | 潜在越权 |
+| 9 | `page` 方法 N+1 查询（300 次/100 条） | `MemberServiceImpl.java:226-234` | 性能灾难 |
+| 10 | `login` 新用户 save 无事务 | `MemberServiceImpl.java:65-75` | 孤儿记录 |
+| 11 | `getById` 无 IDOR 防护 | `ContractServiceImpl.java:87-90` | 越权查看 |
+| 12 | `deleteById` 无 IDOR 防护 + 无关联校验 | `ContractServiceImpl.java:234-237` | 越权删除 |
+| 13 | `update` 无 IDOR 防护 | `ContractServiceImpl.java:222-227` | 越权修改 |
+| 14 | `sign` taskId 归属权未校验 | `ContractServiceImpl.java:184` | 越权完成 |
+| 15 | `findByName` 全表扫描 | `NursingLevelServiceImpl.java:97-100` | 性能问题 |
+| 16 | 无 IDOR 防护（护理等级） | `NursingLevelServiceImpl.java` | 越权操作 |
+| 17 | `add` 事务未指定 rollbackFor | `NursingPlanServiceImpl.java:48` | 数据不一致 |
+| 18 | `update` 事务未指定 rollbackFor | `NursingPlanServiceImpl.java:62` | 数据不一致 |
+| 19 | `deleteById` 无关联校验 | `NursingPlanServiceImpl.java:91-94` | 数据不一致 |
+| 20 | `enableOrDisable` 无状态校验 | `NursingPlanServiceImpl.java:150-152` | 状态误操作 |
+| 21 | 无 IDOR 防护（护理项目） | `NursingProjectServiceImpl.java` | 越权操作 |
+| 22 | `enableOrDisable` 无状态校验 | `NursingProjectServiceImpl.java:95-97` | 状态误操作 |
+| 23 | `dataLoading` 初始化为 false | `client/index.vue:47,53` | loading 失效 |
+| 24 | `rowKey` 使用 index | `TableList.vue:88` | 渲染异常 |
+| 25 | 手机号明文展示 | `constants.ts:17-20` | 敏感信息泄露 |
+| 26 | 身份证号明文展示（潜在） | `constants.ts` | 敏感信息泄露 |
+| 27 | `dataLoading` 初始化为 false | `contract/index.vue:48,54` | loading 失效 |
+| 28 | `target="black"` 拼写错误 | `details.vue:75,112` | 用户体验差 |
+| 29 | 身份证号明文展示 | `details.vue:21` | 敏感信息泄露 |
+| 30 | 返回路径硬编码 | `details.vue:165-167` | 路由跳转失败 |
+
 ### 第57轮新增 P2（18 项，Activiti工作流与审批模块+房间类型管理深度审计）
 
 | # | 问题 | 文件 | 风险 |
@@ -846,6 +881,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 | `docs/REVIEW_ROUND51.md` | 第五十一轮（前端组件库一致性与设计系统+权限控制+错误处理） | 待提交 |
 | `docs/REVIEW_ROUND52.md` | 第五十二轮（前端性能优化深度审查+WebSocket健康检查+深拷贝优化） | 待提交 |
 | `docs/REVIEW_ROUND55.md` | 第五十五轮（设备管理与IoT数据消费系统+预约来访与餐饮管理系统深度审计） | 待提交 |
+| `docs/REVIEW_ROUND58.md` | 第五十八轮（入住退住流程核心服务+合同/护理等级/护理计划/护理项目服务+前端客户与合同页面深度审计） | 待提交 |
 | `docs/REVIEW_ROUND57.md` | 第五十七轮（Activiti工作流与审批模块+房间类型管理深度审计） | 待提交 |
 | `docs/REVIEW_ROUND56.md` | 第五十六轮（请假流程与退住账单系统+IoT设备与告警规则系统+护理项目计划系统深度审计） | 待提交 |
 | `docs/REVIEW_SUMMARY.md` | 本文档（汇总，已更新至第56轮） | 待提交 |
@@ -991,6 +1027,7 @@ cd zzyl-ui/project-zhyl-admin-vue3-java && npx vue-tsc --noEmit
 _审查人：Claude Opus 4.8_
 _审查完成时间：2026-08-11_
 _审查轮次：56 轮（已完成）_
+_第五十八轮审查完成时间：2026-08-11_
 _第五十七轮审查完成时间：2026-08-11_
 _第五十六轮审查完成时间：2026-08-11_
 _第五十一轮审查完成时间：2026-08-11_
