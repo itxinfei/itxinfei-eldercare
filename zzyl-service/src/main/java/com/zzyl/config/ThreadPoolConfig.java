@@ -2,6 +2,8 @@ package com.zzyl.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -47,5 +49,27 @@ public class ThreadPoolConfig {
                 // 改为 CallerRunsPolicy 由提交线程执行，反向压低消费速率，杜绝消息无声丢失
                 new ThreadPoolExecutor.CallerRunsPolicy()
         );
+    }
+
+    /**
+     * Activiti 异步任务执行器（Spring TaskExecutor 主候选）：
+     * 主类启用了 @EnableScheduling，Spring Boot 会自动注册 taskScheduler（ThreadPoolTaskScheduler 同时实现 TaskExecutor），
+     * 与 Activiti 自动配置按 @ConditionalOnMissingBean(TaskExecutor.class) 注册的 taskExecutor 形成两个同类型候选，
+     * 导致 Activiti springAsyncExecutor(TaskExecutor) 注入时 NoUniqueBeanDefinitionException 启动失败。
+     * 这里显式声明 @Primary 的 TaskExecutor：本配置类先于自动配置处理，使 Activiti 的 taskExecutor 退避，
+     * 同时给 TaskExecutor 注入点一个唯一的主候选。若不希望 Activiti 使用该线程池，可删除本 Bean 并改用
+     * 排除 TaskSchedulingAutoConfiguration + 自定义 TaskScheduler 的方案。
+     */
+    @Bean
+    @Primary
+    public ThreadPoolTaskExecutor threadPoolTaskExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(CORE_POOL_SIZE);
+        executor.setMaxPoolSize(MAX_POOL_SIZE);
+        executor.setQueueCapacity(QUEUE_CAPACITY);
+        executor.setKeepAliveSeconds(KEEP_ALIVE_SECONDS);
+        executor.setThreadNamePrefix("zzyl-task-");
+        executor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
+        return executor;
     }
 }
