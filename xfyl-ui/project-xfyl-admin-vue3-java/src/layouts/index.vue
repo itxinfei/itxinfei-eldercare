@@ -1,7 +1,7 @@
 <!-- 架构首页 -->
 <template>
   <div class="appBox" :class="settingStore.isSidebarCompact ? 'compact' : ''">
-    <EaseRequest v-if="import.meta.env.DEV && settingStore.showApiModal"></EaseRequest>
+    <EaseRequest v-if="isDev && settingStore.showApiModal"></EaseRequest>
     <div :class="`${setting.style.value} ${setting.layout.value}`">
       <!-- 上左右 -->
       <template v-if="setting.layout.value === 'top'">
@@ -31,6 +31,10 @@ import LayoutSideNav from './components/LayoutSideNav.vue'
 
 import { prefix } from '@/config/global'
 import EaseRequest from './components/EaseRequest.vue'
+
+// 修改点：模板表达式不支持 import.meta（编译期 sourceType 限制），改由 script 计算后传入；
+// 项目 ImportMetaEnv 未声明 DEV，用 MODE 判断（dev 脚本为 mock/development，构建为 test/release）
+const isDev = import.meta.env.MODE === 'mock' || import.meta.env.MODE === 'development'
 
 const route = useRoute()
 const settingStore = useSettingStore()
