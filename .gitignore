@@ -53,6 +53,7 @@ xfyl-sql.zip
 .codebuddy/
 .specify/
 .atomcode/
+.workbuddy/
 settings-linux.xml
 .mvn/maven.config
 
