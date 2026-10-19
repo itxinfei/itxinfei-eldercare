@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo.png" alt="心飞养老院智慧管理系统" width="140"/>
+<img src="docs/images/logo.png" alt="心飞养老院智慧管理系统" width="320"/>
 
 # 心飞养老院智慧管理系统
 
@@ -14,7 +14,7 @@
 <!-- 技术栈徽章 -->
 <p align="center">
   <img alt="Java" src="https://img.shields.io/badge/Java-11-orange"/>
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-2.7.4-brightgreen"/>
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-2.7.18-brightgreen"/>
   <img alt="Spring Security" src="https://img.shields.io/badge/Spring_Security-5.7.3-red"/>
   <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.19-blue"/>
   <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-2.2.0-green"/>
@@ -25,7 +25,7 @@
   <img alt="Activiti" src="https://img.shields.io/badge/Activiti-7.10.0-orange"/>
   <img alt="JWT" src="https://img.shields.io/badge/JWT-3.8.1-lightgrey"/>
   <img alt="Lombok" src="https://img.shields.io/badge/Lombok-1.18.22-yellow"/>
-  <img alt="Hutool" src="https://img.shields.io/badge/Hutool-5.8.0.M3-green"/>
+  <img alt="Hutool" src="https://img.shields.io/badge/Hutool-5.8.21-green"/>
   <img alt="Knife4j" src="https://img.shields.io/badge/Knife4j-3.0.3-green"/>
   <img alt="XXL Job" src="https://img.shields.io/badge/XXL_Job-2.3.0-green"/>
   <img alt="Aliyun OSS" src="https://img.shields.io/badge/Aliyun_OSS-3.10.2-orange"/>
@@ -110,11 +110,11 @@
 
 | 分类 | 技术 |
 |------|------|
-| 核心框架 | Spring Boot 2.7.4、Spring Security 5.7.3 |
+| 核心框架 | Spring Boot 2.7.18、Spring Security 5.7.3 |
 | 持久层 | MyBatis 2.2.0、PageHelper 1.3.0、Druid 1.2.1 |
 | 缓存 / 分布式 | Redis 6.x、Redisson 3.11.2 |
 | 工作流 | Activiti 7.10.0 |
-| 安全 / 工具 | JWT 3.8.1、Lombok 1.18.22、Hutool 5.8.0.M3、Knife4j 3.0.3、Orika 1.5.4、ZXing 3.3.3、Kaptcha 2.3.2、OSHI 5.6.0 |
+| 安全 / 工具 | JWT 3.8.1、Lombok 1.18.22、Hutool 5.8.21、Knife4j 3.0.3、Orika 1.5.4、ZXing 3.3.3、Kaptcha 2.3.2、OSHI 5.6.0 |
 | 任务调度 | XXL-JOB 2.3.0 |
 | 云服务 | 阿里云 OSS 3.10.2、阿里云 IoT（AMQP）、微信支付 0.4.7 |
 
@@ -186,11 +186,13 @@ java -jar xfyl-web/target/xfyl-web-1.0.1.jar
 ### 4. 启动前端
 
 ```bash
-cd xfyl-ui
+cd xfyl-ui/project-xfyl-admin-vue3-java
 npm install
 npm run dev      # 开发模式
 # npm run build  # 生产构建，产物输出到 dist/
 ```
+
+> 家属端小程序（UniApp）位于 `xfyl-ui/project-xfyl-xcx-uniapp-java/`，用 HBuilderX 打开后「发行 → 微信小程序」编译，产物为 `mp-weixin`。
 
 ---
 
@@ -261,7 +263,7 @@ com.xfyl/
 
 ```
 com.xfyl/controller/     # RESTful 接口
-└── ZzylApplication       # 启动入口
+└── XfylApplication       # 启动入口
 ```
 
 ---
