@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Select;
 import java.util.List;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 @Mapper
 public interface AccraditationRecordMapper {

@@ -3,7 +3,7 @@ package com.xfyl.test;
 import java.util.Date;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 public class AppMainTest {
 

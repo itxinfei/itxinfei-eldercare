@@ -102,7 +102,7 @@ const activeTabPath = ref('')
 onMounted(() => {
   // 监听页面滚动事件
   document
-    .querySelector('.czri-layout')
+    .querySelector('.xfyl-layout')
     .addEventListener('scroll', scrolling, true)
 })
 // 页面滚动，根据滚动距离显示隐藏tab

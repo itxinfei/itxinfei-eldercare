@@ -5,7 +5,7 @@ import lombok.Data;
 
 /**
  * BaseException
- * @author itheima
+ * @author xfyl
  **/
 @Data
 public class BaseException extends RuntimeException {

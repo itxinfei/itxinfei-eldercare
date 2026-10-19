@@ -19,7 +19,7 @@ import java.util.function.Function;
 /**
  * 分页结果包装
  *
- * @author itheima
+ * @author xfyl
  */
 @ApiModel(value = "分页数据消息体", description = "分页数据统一对象")
 public class PageResponse<T> implements Serializable {

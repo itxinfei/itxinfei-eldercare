@@ -7,7 +7,7 @@ import com.xfyl.entity.Retreat;
 import com.xfyl.vo.retreat.TasVo;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 public interface RetreatService {
     /**

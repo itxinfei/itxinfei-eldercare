@@ -10,7 +10,7 @@ import com.xfyl.vo.ApplicationsVo;
 * applications Service 接口
 * </p>
 *
-* @author itheima
+* @author xfyl
 */
 public interface ApplicationsService {
 

@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
-* @author itheima
+* @author xfyl
 */
 @Data
 @ApiModel(description = "退住账单实体类")

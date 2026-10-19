@@ -9,7 +9,7 @@ import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 @Data
 @ApiModel("退款凭证DTO")

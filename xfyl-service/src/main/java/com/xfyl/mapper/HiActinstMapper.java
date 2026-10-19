@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Update;
 
 /**
  * 活动信息表
- * @author itheima
+ * @author xfyl
  */
 @Mapper
 public interface HiActinstMapper {

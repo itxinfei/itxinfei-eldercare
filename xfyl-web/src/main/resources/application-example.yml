@@ -120,6 +120,15 @@ xfyl:
     trade:
       # 修改点：企业号（微信支付商户号）收敛为配置项，替换 OrderJob/Bill/Order 三处硬编码
       enterprise-id: ${TRADE_ENTERPRISE_ID:1561414331}
+      # 微信支付 V3 配置（绑定 xfyl.framework.trade.wechatpay，由 WechatPayProperties 读取）
+      wechatpay:
+        appid: ${WECHAT_PAY_APPID:}
+        mch-id: ${WECHAT_PAY_MCH_ID:}
+        private-key: ${WECHAT_PAY_PRIVATE_KEY:}
+        mch-serial-no: ${WECHAT_PAY_MCH_SERIAL_NO:}
+        api-v3-key: ${WECHAT_PAY_API_V3_KEY:}
+        domain: ${WECHAT_PAY_DOMAIN:}
+        notify-url: ${WECHAT_PAY_NOTIFY_URL:}
     oss:
       endpoint: oss-cn-beijing.aliyuncs.com
       # 修改点：阿里云 OSS 密钥通过环境变量注入

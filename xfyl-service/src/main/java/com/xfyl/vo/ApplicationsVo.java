@@ -4,7 +4,7 @@ import com.xfyl.entity.Applications;
 import lombok.Data;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 @Data
 public class ApplicationsVo extends Applications {

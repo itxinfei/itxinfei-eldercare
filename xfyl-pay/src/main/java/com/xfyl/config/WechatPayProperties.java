@@ -7,7 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @ClassName WechatPayProperties.java
  */
 @Data
-@ConfigurationProperties(prefix = "itheima.framework.trade.wechatpay")
+@ConfigurationProperties(prefix = "xfyl.framework.trade.wechatpay")
 public class WechatPayProperties {
 
     //appId

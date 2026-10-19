@@ -15,7 +15,7 @@ import org.apache.ibatis.type.Alias;
 import java.time.LocalDateTime;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 @Data
 @ApiModel(description = "入住实体类")

@@ -509,7 +509,7 @@ const getLocalData = () => {
 // 滚动事件，控制底部按钮距离底部的高度
 const scrollToTop = (e) => {
   e.stopPropagation()
-  if (e.target.className === 't-layout czri-layout') {
+  if (e.target.className === 't-layout xfyl-layout') {
     const { scrollTop, clientHeight, scrollHeight } = e.target
     if (scrollTop + clientHeight === scrollHeight) {
       footFlex.value = true

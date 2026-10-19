@@ -9,7 +9,7 @@ import javax.servlet.http.HttpServletRequest;
 
 /**
  * 请求人的ip
- * @author itheima
+ * @author xfyl
  */
 public class ClientIpUtil {
 

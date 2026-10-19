@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.*;
 * retreat_bill Mapper 接口
 * </p>
 *
-* @author itheima
+* @author xfyl
 */
 @Mapper
 public interface RetreatBillMapper {

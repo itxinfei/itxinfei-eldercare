@@ -9,7 +9,7 @@ import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 @Data
 public class RetreatReqDto extends BaseEntity {

@@ -8,7 +8,7 @@ import com.xfyl.entity.CheckInConfig;
 * check_in_config Service 接口
 * </p>
 *
-* @author itheima
+* @author xfyl
 */
 public interface CheckInConfigService {
 

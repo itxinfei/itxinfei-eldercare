@@ -2,7 +2,7 @@ package com.xfyl.constant;
 
 /**
  * Constants
- * @author itheima
+ * @author xfyl
  **/
 public class Constants {
     /**

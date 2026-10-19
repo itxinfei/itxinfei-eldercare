@@ -13,7 +13,7 @@ import java.util.Arrays;
  * 等级名称与 nursing_level 种子数据（能力完好/轻度失能/中度失能/中重度失能/重度失能）一一对应。
  * </p>
  *
- * @author itheima
+ * @author xfyl
  */
 @Getter
 public enum CareGrade {

@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 /**
  * 交易任务，主要是查询订单的支付状态 和 退款的成功状态
  *
- * @author itheima
+ * @author xfyl
  */
 @Slf4j
 @Component

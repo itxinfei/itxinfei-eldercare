@@ -1,7 +1,7 @@
 package com.xfyl.enums;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 public enum OperatorEnum {
     GE{

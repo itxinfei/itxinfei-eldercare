@@ -7,7 +7,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 @Data
 @ApiModel("我的申请")

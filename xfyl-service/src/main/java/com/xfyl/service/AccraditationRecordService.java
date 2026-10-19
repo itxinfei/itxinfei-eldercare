@@ -3,7 +3,7 @@ package com.xfyl.service;
 import com.xfyl.vo.RecoreVo;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 public interface AccraditationRecordService {
 

@@ -2,7 +2,7 @@ package com.xfyl.utils;
 
 /**
  * HttpStatus
- * @author  itheima
+ * @author xfyl
  **/
 public class HttpStatus {
     /**

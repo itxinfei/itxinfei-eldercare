@@ -10,7 +10,7 @@ import org.apache.ibatis.type.Alias;
 import java.time.LocalDateTime;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 @Data
 @ApiModel(description = "退住实体类")

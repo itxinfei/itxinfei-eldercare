@@ -3,7 +3,7 @@ package com.xfyl.vo;
 import lombok.Data;
 
 /**
- * @author itheima
+ * @author xfyl
  */
 @Data
 public class DataScopeDto {

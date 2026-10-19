@@ -22,7 +22,7 @@ import javax.validation.Valid;
 * applications 控制器实现
 * </p>
 *
-* @author itheima
+* @author xfyl
 */
 @RestController
 @RequestMapping("/applications")
