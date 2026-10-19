@@ -18,7 +18,7 @@
         </div>
       </template>
       <div class="content">
-        密码已经初始化为“<REDACTED>…”，用户可登录养老系统进行修改。
+        密码已重置为系统默认初始密码，请告知该用户登录后及时修改。
       </div>
       <!-- 此操作将永久删除这条信息，是否继续？ -->
       <div class="dialog-footer">

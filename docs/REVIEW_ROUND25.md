@@ -330,23 +330,23 @@ zzyl:
     jwt:
       base64-encoded-secret-key: <REDACTED>
 
-# 阿里云 OSS 密钥（明文）
+# 阿里云 OSS 密钥（已脱敏）
     oss:
-      accessKeyId: <REDACTED>      # 🔴 明文
-      accessKeySecret: <REDACTED>  # 🔴 明文
+      accessKeyId: <REDACTED>
+      accessKeySecret: <REDACTED>
 
-# 微信密钥（明文）
+# 微信密钥（已脱敏）
   wechat:
     appId: <REDACTED>
-    appSecret: <REDACTED>  # 🔴 明文
+    appSecret: <REDACTED>
 
-# 阿里云 IoT 密钥（明文）
+# 阿里云 IoT 密钥（已脱敏）
   aliyun:
-    accessKeyId: <REDACTED>      # 🔴 明文
-    accessKeySecret: <REDACTED>  # 🔴 明文
+    accessKeyId: <REDACTED>
+    accessKeySecret: <REDACTED>
 
-# 默认密码（明文）
-    defaule-password: <REDACTED>...  # 🔴 明文
+# 默认密码（已脱敏）
+    defaule-password: <REDACTED>
 ```
 
 **对比 application-example.yml**：
