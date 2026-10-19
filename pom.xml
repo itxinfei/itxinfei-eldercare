@@ -4,18 +4,18 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.zzyl</groupId>
-    <artifactId>zzyl</artifactId>
+    <groupId>com.xfyl</groupId>
+    <artifactId>xfyl</artifactId>
     <packaging>pom</packaging>
     <version>1.0.1</version>
-    <description>智慧养老项目--中州养老</description>
+    <description>智慧养老项目--心飞养老</description>
     <modules>
-        <module>zzyl-common</module>
-        <module>zzyl-framework</module>
-        <module>zzyl-pay</module>
-        <module>zzyl-security</module>
-        <module>zzyl-service</module>
-        <module>zzyl-web</module>
+        <module>xfyl-common</module>
+        <module>xfyl-framework</module>
+        <module>xfyl-pay</module>
+        <module>xfyl-security</module>
+        <module>xfyl-service</module>
+        <module>xfyl-web</module>
     </modules>
     <properties>
         <skipTests>true</skipTests>
@@ -43,7 +43,7 @@
         <!--jjwt版本-->
         <jjwt.version>0.11.5</jjwt.version>
         <aliyun.sdk.oss>3.10.2</aliyun.sdk.oss>
-        <zhyl.version>1.0.0</zhyl.version>
+        <xfyl.version>1.0.0</xfyl.version>
         <!--微信支付-->
         <wechatpay.version>0.4.7</wechatpay.version>
         <redisson.version>3.11.2</redisson.version>
@@ -202,28 +202,28 @@
                 <scope>runtime</scope>
             </dependency>
             <dependency>
-                <groupId>com.zzyl</groupId>
-                <artifactId>zzyl-common</artifactId>
+                <groupId>com.xfyl</groupId>
+                <artifactId>xfyl-common</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.zzyl</groupId>
-                <artifactId>zzyl-framework</artifactId>
+                <groupId>com.xfyl</groupId>
+                <artifactId>xfyl-framework</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.zzyl</groupId>
-                <artifactId>zzyl-service</artifactId>
+                <groupId>com.xfyl</groupId>
+                <artifactId>xfyl-service</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.zzyl</groupId>
-                <artifactId>zzyl-pay</artifactId>
+                <groupId>com.xfyl</groupId>
+                <artifactId>xfyl-pay</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.zzyl</groupId>
-                <artifactId>zzyl-security</artifactId>
+                <groupId>com.xfyl</groupId>
+                <artifactId>xfyl-security</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <!-- mysql驱动依赖 -->
@@ -266,7 +266,7 @@
                     <skipTests>${skipTests}</skipTests>
                     <!-- 解决测试中文乱码-->
                     <forkMode>once</forkMode>
-                    <!-- JDK17 模块化：Redisson 等反射访问 java.base 需显式 opens（否则 zzyl-web 集成测试上下文加载失败） -->
+                    <!-- JDK17 模块化：Redisson 等反射访问 java.base 需显式 opens（否则 xfyl-web 集成测试上下文加载失败） -->
                     <argLine>-Dfile.encoding=UTF-8 --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.math=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.time=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED</argLine>
                 </configuration>
             </plugin>

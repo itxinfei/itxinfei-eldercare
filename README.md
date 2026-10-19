@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/images/logo.png" alt="中州养老院智慧管理系统" width="140"/>
+<img src="docs/images/logo.png" alt="心飞养老院智慧管理系统" width="140"/>
 
-# 中州养老院智慧管理系统
+# 心飞养老院智慧管理系统
 
 <h3 style="color:#722ed1; font-weight:normal; margin-top:8px">科技赋能养老 · 专业成就品质</h3>
 
@@ -57,7 +57,7 @@
 
 ## 项目简介
 
-中州养老院是一家专业养老服务机构，秉持"以人为本、关爱生命"的理念，为长者提供高品质养老服务。院区占地面积超 30,000 平方米，总建筑面积 40,000 平方米，现有床位 800 余张，员工 200 余人，先后荣获"全国优秀养老院"等多项荣誉。
+心飞养老院是一家专业养老服务机构，秉持"以人为本、关爱生命"的理念，为长者提供高品质养老服务。院区占地面积超 30,000 平方米，总建筑面积 40,000 平方米，现有床位 800 余张，员工 200 余人，先后荣获"全国优秀养老院"等多项荣誉。
 
 ### 行业背景
 
@@ -77,21 +77,19 @@
 
 ### 系统架构
 
-> 原型地址：https://rp-java.itheima.net/zhyl/
-
 项目分为两大终端：
 
 - **管理后台**：面向员工，提供入住/退住、服务记录、财务管理等功能
 - **家属端**：面向家属，支持查看老人信息、在线缴费、服务下单
 
 <p align="center">
-  <img src="docs/images/中州-架构图@2x.png" alt="系统架构" width="600"/>
+  <img src="docs/images/心飞-架构图@2x.png" alt="系统架构" width="600"/>
 </p>
 
 ### 技术架构
 
 <p align="center">
-  <img src="docs/images/中州-技术架构图.png" alt="技术架构" width="600"/>
+  <img src="docs/images/心飞-技术架构图.png" alt="技术架构" width="600"/>
 </p>
 
 ---
@@ -147,13 +145,13 @@
 
 ## 快速开始
 
-本项目前后端同仓：后端为 Maven 多模块工程，前端位于 `zzyl-ui/` 目录。
+本项目前后端同仓：后端为 Maven 多模块工程，前端位于 `xfyl-ui/` 目录。
 
 ### 1. 获取代码
 
 ```bash
-git clone https://gitee.com/itxinfei/zzyl.git
-cd zzyl
+git clone https://gitee.com/itxinfei/xfyl.git
+cd xfyl
 ```
 
 ### 2. 配置后端
@@ -162,17 +160,17 @@ cd zzyl
 
 ```bash
 # 复制模板并填入你自己的密钥 / 数据库连接信息
-cp zzyl-web/src/main/resources/application-example.yml \
-   zzyl-web/src/main/resources/application.yml
+cp xfyl-web/src/main/resources/application-example.yml \
+   xfyl-web/src/main/resources/application.yml
 ```
 
 打开 `application.yml`，按需修改以下项（推荐用环境变量注入，避免明文）：
 
 - `spring.datasource`：MySQL 地址、账号、密码
 - `spring.redis`：Redis 地址、密码
-- `zzyl.framework.jwt.base64-encoded-secret-key`：JWT 签名密钥
-- `zzyl.framework.oss` / `zzyl.aliyun`：阿里云 OSS、IoT 密钥
-- `zzyl.wechat`：微信小程序 appId / appSecret
+- `xfyl.framework.jwt.base64-encoded-secret-key`：JWT 签名密钥
+- `xfyl.framework.oss` / `xfyl.aliyun`：阿里云 OSS、IoT 密钥
+- `xfyl.wechat`：微信小程序 appId / appSecret
 
 ### 3. 启动后端
 
@@ -180,7 +178,7 @@ cp zzyl-web/src/main/resources/application-example.yml \
 # 使用 JDK 11 编译运行（默认 JAVA_HOME 可能为 JDK 8，需先切换）
 export JAVA_HOME="/path/to/jdk-11"
 mvn clean package -DskipTests
-java -jar zzyl-web/target/zzyl-web-1.0.1.jar
+java -jar xfyl-web/target/xfyl-web-1.0.1.jar
 ```
 
 后端默认端口 `9995`，API 文档（Knife4j）地址：`http://localhost:9995/doc.html`。
@@ -188,7 +186,7 @@ java -jar zzyl-web/target/zzyl-web-1.0.1.jar
 ### 4. 启动前端
 
 ```bash
-cd zzyl-ui
+cd xfyl-ui
 npm install
 npm run dev      # 开发模式
 # npm run build  # 生产构建，产物输出到 dist/
@@ -201,7 +199,7 @@ npm run dev      # 开发模式
 生产环境部署（服务器环境准备、MySQL 建库、Redis、xxl-job-admin、Docker 编排、Nginx 反向代理、小程序发布）请参考仓库根目录 **[部署文档.md](./部署文档.md)**，其中包含：
 
 - 服务器环境准备与依赖清单
-- MySQL 建库（`zhyl-auth`，注意库名含连字符需反引号）
+- MySQL 建库（`xfyl-auth`，注意库名含连字符需反引号）
 - Redis / xxl-job-admin（Docker）搭建
 - 后端 Dockerfile 与 docker-compose 示例
 - 前端 Nginx 配置示例
@@ -214,24 +212,24 @@ npm run dev      # 开发模式
 ### 工程结构
 
 ```
-zzyl/
-├── zzyl-common     # 通用模块：统一异常、工具类、常量、基类
-├── zzyl-framework  # 框架核心：配置类、拦截器、第三方集成
-├── zzyl-pay        # 支付组件：微信扫码支付
-├── zzyl-security   # 安全组件：权限认证、JWT
-├── zzyl-service    # 业务层：核心业务逻辑
-├── zzyl-web        # 控制层：RESTful 接口、启动入口
-└── zzyl-ui         # 前端：管理后台（Vue3）与小程序/UniApp 源码
+xfyl/
+├── xfyl-common     # 通用模块：统一异常、工具类、常量、基类
+├── xfyl-framework  # 框架核心：配置类、拦截器、第三方集成
+├── xfyl-pay        # 支付组件：微信扫码支付
+├── xfyl-security   # 安全组件：权限认证、JWT
+├── xfyl-service    # 业务层：核心业务逻辑
+├── xfyl-web        # 控制层：RESTful 接口、启动入口
+└── xfyl-ui         # 前端：管理后台（Vue3）与小程序/UniApp 源码
 ```
 
 > `common`、`framework`、`service`、`web` 是日常开发最常接触的模块。
 
 ### 模块详解
 
-#### zzyl-common（通用模块）
+#### xfyl-common（通用模块）
 
 ```
-com.zzyl/base/
+com.xfyl/base/
 ├── AjaxResult              # 统一接口响应
 ├── BaseDto / BaseEntity / BaseVo  # 各层基类
 ├── PageResponse            # 分页封装
@@ -242,27 +240,27 @@ com.zzyl/base/
 
 > **DTO**：层间数据传输；**VO**：向前端返回展示数据
 
-#### zzyl-framework（框架模块）
+#### xfyl-framework（框架模块）
 
 ```
-com.zzyl/
+com.xfyl/
 ├── config/    # OSS、Swagger、MyBatis、WebMvc 配置
 ├── intercept/ # 自动填充字段拦截器
 └── properties/# 配置文件属性读取
 ```
 
-#### zzyl-service（业务模块）
+#### xfyl-service（业务模块）
 
 ```
-com.zzyl/
+com.xfyl/
 ├── dto/ entity/ enums/ mapper/ service/ vo/
 └── resources/mapper/    # MyBatis XML 映射
 ```
 
-#### zzyl-web（控制层）
+#### xfyl-web（控制层）
 
 ```
-com.zzyl/controller/     # RESTful 接口
+com.xfyl/controller/     # RESTful 接口
 └── ZzylApplication       # 启动入口
 ```
 
@@ -336,7 +334,7 @@ com.zzyl/controller/     # RESTful 接口
 
 ## 安全说明
 
-- 仓库**不提交**任何真实密钥。`zzyl-web/src/main/resources/application.yml` 已被 `.gitignore` 排除，仅 `application-example.yml` 入库作为脱敏模板。
+- 仓库**不提交**任何真实密钥。`xfyl-web/src/main/resources/application.yml` 已被 `.gitignore` 排除，仅 `application-example.yml` 入库作为脱敏模板。
 - 克隆仓库后，请按「快速开始」步骤自行创建 `application.yml` 并填入你自己的密钥与数据库连接信息。
 - **切勿**将含有真实密钥的配置文件提交到仓库或粘贴到 Issue / Pull Request 中。
 - 历史上若密钥曾意外入库，请立即到对应云平台（阿里云 RAM、微信公众平台等）轮换，并清理 Git 历史后强推。
@@ -351,8 +349,8 @@ com.zzyl/controller/     # RESTful 接口
 
 ## 鸣谢
 
-- 项目基础架构与业务逻辑参考自 **黑马程序员（itheima）** 智慧养老课程。
 - 感谢 Spring 生态、Vue 生态及各类开源组件对本项目的支撑。
+- 感谢每一位参与智慧养老数字化建设的开发者与机构。
 
 <p align="center" style="color:#bfbfbf; font-size:12px; margin-top:24px">
 Made with ❤️ for smarter elderly care
