@@ -7,8 +7,11 @@ import com.alibaba.druid.sql.ast.statement.SQLSelectStatement;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.sql.Driver;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -73,6 +76,53 @@ class DependencyUpgradeSmokeTest {
     }
 
     @Test
+    @DisplayName("Redisson 连接层适配模块与运行时 spring-data-redis 版本配对（Boot 2.7 必须用 -27）")
+    void redissonSpringDataAdapterMatchesRuntimeSpringDataVersion() {
+        Class<?> factory = assertDoesNotLoadFailure("org.redisson.spring.data.connection.RedissonConnectionFactory");
+        String adapter = factory.getProtectionDomain().getCodeSource().getLocation().toString();
+        assertTrue(adapter.contains("redisson-spring-data-27"),
+                "RedissonConnectionFactory 由 " + adapter + " 提供；starter 3.19.3 默认带的是面向 Spring Data Redis 3.0"
+                        + " 的 redisson-spring-data-30，与本工程 spring-data-redis 2.7.18 不配对");
+
+        Class<?> connectionFactory = assertDoesNotLoadFailure("org.springframework.data.redis.connection.RedisConnectionFactory");
+        String springData = connectionFactory.getProtectionDomain().getCodeSource().getLocation().toString();
+        assertTrue(springData.contains("spring-data-redis-2.7."),
+                "运行时 spring-data-redis 构件为 " + springData + "，适配模块选型以它为准");
+
+        // 3.0 才有的类型必须不存在：它是上面那条配对的判据。
+        // spring-data-30 的 RedissonConnection 有 14 个方法签名引用这些类型，跑在 2.7 上会 AbstractMethodError。
+        assertTypeAbsentOnClasspath("org.springframework.data.redis.connection.zset.Tuple");
+        assertTypeAbsentOnClasspath("org.springframework.data.redis.connection.Limit");
+    }
+
+    @Test
+    @DisplayName("RedissonConnection 覆盖 spring-data-redis 2.7 的 RedisConnection 全部接口方法（防运行期 AbstractMethodError）")
+    void redissonConnectionImplementsAllRedisCommandsOfRuntime() throws ClassNotFoundException {
+        Class<?> connection = Class.forName("org.springframework.data.redis.connection.RedisConnection", false,
+                Thread.currentThread().getContextClassLoader());
+        Class<?> impl = Class.forName("org.redisson.spring.data.connection.RedissonConnection", false,
+                Thread.currentThread().getContextClassLoader());
+
+        List<String> unimplemented = new ArrayList<>();
+        for (Method required : connection.getMethods()) {
+            if (Modifier.isStatic(required.getModifiers()) || required.isBridge() || required.isSynthetic()) {
+                continue;
+            }
+            try {
+                impl.getMethod(required.getName(), required.getParameterTypes());
+            } catch (NoSuchMethodException e) {
+                if (!required.isDefault()) {
+                    unimplemented.add("缺少实现：" + required);
+                }
+            } catch (Throwable t) {
+                // 参数/返回类型本身解析不了（NoClassDefFoundError），比缺实现更严重
+                unimplemented.add("签名无法解析：" + required + " -> " + t);
+            }
+        }
+        assertTrue(unimplemented.isEmpty(), () -> String.join(System.lineSeparator(), unimplemented));
+    }
+
+    @Test
     @DisplayName("Druid 1.2.23 SQL 解析器能吃下本项目的 SQL 形态（数据权限注入 + 分页 limit）")
     void druidParsesProjectSqlShapes() {
         String dataScopeSql = "select u.* from sys_user u left join sys_dept d on u.dept_no = d.dept_no"
@@ -87,6 +137,17 @@ class DependencyUpgradeSmokeTest {
         String pagingSql = "select count(0) from (select b.* from bed b where b.status in (1,2)) tbl_limit_1";
         assertEquals(1, SQLUtils.parseStatements(pagingSql, DbType.mysql).size(),
                 "PageHelper 生成的 count SQL 无法解析会影响所有分页接口");
+    }
+
+    private void assertTypeAbsentOnClasspath(String fqcn) {
+        boolean present;
+        try {
+            Class.forName(fqcn, false, Thread.currentThread().getContextClassLoader());
+            present = true;
+        } catch (Throwable t) {
+            present = false;
+        }
+        assertTrue(!present, fqcn + " 在类路径上可见，说明 spring-data-redis 版本与 Redisson 适配模块的配对判据已失效");
     }
 
     private Class<?> assertDoesNotLoadFailure(String fqcn) {
