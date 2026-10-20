@@ -73,6 +73,10 @@
                 <version>${commons.io.version}</version>
             </dependency>
             <!--mybatis与springboot -->
+            <!-- 仅纳管版本，任何模块都未依赖它：持久层实际走下方 mybatis-plus-boot-starter
+                 （传递进 mybatis 3.5.10 + mybatis-spring 2.1.2）。两套自动配置的 sqlSessionFactory
+                 都是 @ConditionalOnMissingBean 且互不声明 before/after（javap 实测两者只有 AutoConfigureAfter
+                 指向 DataSource 侧），同时引入则谁装配谁不保证，MP 的 BaseMapper 可能整体失效 -->
             <dependency>
                 <groupId>org.mybatis.spring.boot</groupId>
                 <artifactId>mybatis-spring-boot-starter</artifactId>
@@ -147,6 +151,10 @@
                 <artifactId>knife4j-spring-boot-starter</artifactId>
                 <version>3.0.3</version>
             </dependency>
+            <!-- 仅纳管版本，任何模块都未依赖它：分页用的是 pagehelper 核心包 5.2.0，
+                 PageInterceptor 由 MybatisConfig 手动注册为 Bean、由 MP 自动配置收集注入 SqlSessionFactory。
+                 即便日后引入本 starter，其 PageHelperAutoConfiguration 也是按 Interceptor 的 class 判等
+                 （javap 看到 isAssignableFrom），不会重复挂载，但配置项会以 starter 的 pagehelper.* 为准 -->
             <dependency>
                 <groupId>com.github.pagehelper</groupId>
                 <artifactId>pagehelper-spring-boot-starter</artifactId>

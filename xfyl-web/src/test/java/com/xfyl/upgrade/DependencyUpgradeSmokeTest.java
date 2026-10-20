@@ -38,6 +38,10 @@ class DependencyUpgradeSmokeTest {
         EXPECTED_ARTIFACTS.put("com.xxl.job.core.executor.impl.XxlJobSpringExecutor", "xxl-job-core-2.4.1");
         EXPECTED_ARTIFACTS.put("com.auth0.jwt.JWT", "java-jwt-4.4.0");
         EXPECTED_ARTIFACTS.put("com.github.pagehelper.PageInterceptor", "pagehelper-5.2.0");
+        // 持久层实际构件来自 mybatis-plus-boot-starter 的传递依赖：文档口径以此为准，
+        // 不是根 pom 里那两个"只纳管未被依赖"的 starter 版本（mybatis-spring-boot-starter 2.2.0 / pagehelper-spring-boot-starter 1.4.7）。
+        EXPECTED_ARTIFACTS.put("org.apache.ibatis.session.SqlSessionFactory", "mybatis-3.5.10");
+        EXPECTED_ARTIFACTS.put("org.mybatis.spring.SqlSessionFactoryBean", "mybatis-spring-2.1.2");
         EXPECTED_ARTIFACTS.put("com.alibaba.druid.pool.DruidDataSource", "druid-1.2.23");
         EXPECTED_ARTIFACTS.put("cn.hutool.core.util.StrUtil", "hutool-all-5.8.35");
         EXPECTED_ARTIFACTS.put("oshi.SystemInfo", "oshi-core-6.6.5");

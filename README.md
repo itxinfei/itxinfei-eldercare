@@ -17,8 +17,8 @@
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-2.7.18-brightgreen"/>
   <img alt="Spring Security" src="https://img.shields.io/badge/Spring_Security-5.7.3-red"/>
   <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.33-blue"/>
-  <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-2.2.0-green"/>
-  <img alt="PageHelper" src="https://img.shields.io/badge/PageHelper-1.4.7-green"/>
+  <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-3.5.10-green"/>
+  <img alt="PageHelper" src="https://img.shields.io/badge/PageHelper-5.2.0-green"/>
   <img alt="Druid" src="https://img.shields.io/badge/Druid-1.2.23-blueviolet"/>
   <img alt="Redis" src="https://img.shields.io/badge/Redis-6.x-red"/>
   <img alt="Redisson" src="https://img.shields.io/badge/Redisson-3.19.3-red"/>
@@ -111,7 +111,7 @@
 | 分类 | 技术 |
 |------|------|
 | 核心框架 | Spring Boot 2.7.18、Spring Security 5.7.3 |
-| 持久层 | MyBatis 2.2.0、MyBatis-Plus 3.5.5、PageHelper 1.4.7、Druid 1.2.23 |
+| 持久层 | MyBatis 3.5.10、MyBatis-Plus 3.5.5、PageHelper 5.2.0、Druid 1.2.23 |
 | 缓存 / 分布式 | Redis 6.x、Redisson 3.19.3 |
 | 工作流 | Activiti 7.10.0 |
 | 安全 / 工具 | JWT 4.4.0、Lombok 1.18.48、Hutool 5.8.35、Knife4j 3.0.3、Orika 1.5.4、ZXing 3.5.3、Kaptcha 2.3.2、OSHI 6.6.5 |
