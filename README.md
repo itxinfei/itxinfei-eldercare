@@ -13,22 +13,22 @@
 
 <!-- 技术栈徽章 -->
 <p align="center">
-  <img alt="Java" src="https://img.shields.io/badge/Java-11-orange"/>
+  <img alt="Java" src="https://img.shields.io/badge/Java-25-orange"/>
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-2.7.18-brightgreen"/>
   <img alt="Spring Security" src="https://img.shields.io/badge/Spring_Security-5.7.3-red"/>
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.19-blue"/>
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.33-blue"/>
   <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-2.2.0-green"/>
-  <img alt="PageHelper" src="https://img.shields.io/badge/PageHelper-1.3.0-green"/>
-  <img alt="Druid" src="https://img.shields.io/badge/Druid-1.2.1-blueviolet"/>
+  <img alt="PageHelper" src="https://img.shields.io/badge/PageHelper-1.4.7-green"/>
+  <img alt="Druid" src="https://img.shields.io/badge/Druid-1.2.23-blueviolet"/>
   <img alt="Redis" src="https://img.shields.io/badge/Redis-6.x-red"/>
-  <img alt="Redisson" src="https://img.shields.io/badge/Redisson-3.11.2-red"/>
+  <img alt="Redisson" src="https://img.shields.io/badge/Redisson-3.19.3-red"/>
   <img alt="Activiti" src="https://img.shields.io/badge/Activiti-7.10.0-orange"/>
-  <img alt="JWT" src="https://img.shields.io/badge/JWT-3.8.1-lightgrey"/>
-  <img alt="Lombok" src="https://img.shields.io/badge/Lombok-1.18.22-yellow"/>
-  <img alt="Hutool" src="https://img.shields.io/badge/Hutool-5.8.21-green"/>
+  <img alt="JWT" src="https://img.shields.io/badge/JWT-4.4.0-lightgrey"/>
+  <img alt="Lombok" src="https://img.shields.io/badge/Lombok-1.18.48-yellow"/>
+  <img alt="Hutool" src="https://img.shields.io/badge/Hutool-5.8.35-green"/>
   <img alt="Knife4j" src="https://img.shields.io/badge/Knife4j-3.0.3-green"/>
-  <img alt="XXL Job" src="https://img.shields.io/badge/XXL_Job-2.3.0-green"/>
-  <img alt="Aliyun OSS" src="https://img.shields.io/badge/Aliyun_OSS-3.10.2-orange"/>
+  <img alt="XXL Job" src="https://img.shields.io/badge/XXL_Job-2.4.1-green"/>
+  <img alt="Aliyun OSS" src="https://img.shields.io/badge/Aliyun_OSS-3.17.4-orange"/>
   <img alt="Aliyun IoT" src="https://img.shields.io/badge/Aliyun_IoT-AMQP-blue"/>
   <img alt="WeChat Pay" src="https://img.shields.io/badge/WeChat_Pay-0.4.7-green"/>
 </p>
@@ -111,12 +111,12 @@
 | 分类 | 技术 |
 |------|------|
 | 核心框架 | Spring Boot 2.7.18、Spring Security 5.7.3 |
-| 持久层 | MyBatis 2.2.0、PageHelper 1.3.0、Druid 1.2.1 |
-| 缓存 / 分布式 | Redis 6.x、Redisson 3.11.2 |
+| 持久层 | MyBatis 2.2.0、MyBatis-Plus 3.5.5、PageHelper 1.4.7、Druid 1.2.23 |
+| 缓存 / 分布式 | Redis 6.x、Redisson 3.19.3 |
 | 工作流 | Activiti 7.10.0 |
-| 安全 / 工具 | JWT 3.8.1、Lombok 1.18.22、Hutool 5.8.21、Knife4j 3.0.3、Orika 1.5.4、ZXing 3.3.3、Kaptcha 2.3.2、OSHI 5.6.0 |
-| 任务调度 | XXL-JOB 2.3.0 |
-| 云服务 | 阿里云 OSS 3.10.2、阿里云 IoT（AMQP）、微信支付 0.4.7 |
+| 安全 / 工具 | JWT 4.4.0、Lombok 1.18.48、Hutool 5.8.35、Knife4j 3.0.3、Orika 1.5.4、ZXing 3.5.3、Kaptcha 2.3.2、OSHI 6.6.5 |
+| 任务调度 | XXL-JOB 2.4.1 |
+| 云服务 | 阿里云 OSS 3.17.4、阿里云 IoT（AMQP）、微信支付 0.4.7 |
 
 ### 前端
 
@@ -131,7 +131,7 @@
 
 | 角色 | 技术项 | 要求 |
 |------|--------|------|
-| 后端 | JDK | **11+**（activiti 7.10.0 依赖 Java 11 字节码，不支持 JDK 8） |
+| 后端 | JDK | **25**（运行时；字节码目标为 Java 17，构建机 JDK 17+ 均可，JDK 11 已不支持构建） |
 | 后端 | Maven | 3.6+（需可访问 activiti-releases 专用仓库） |
 | 后端 | 数据库 | MySQL 5.7+ |
 | 后端 | 缓存 | Redis 6.x |
@@ -175,8 +175,8 @@ cp xfyl-web/src/main/resources/application-example.yml \
 ### 3. 启动后端
 
 ```bash
-# 使用 JDK 11 编译运行（默认 JAVA_HOME 可能为 JDK 8，需先切换）
-export JAVA_HOME="/path/to/jdk-11"
+# 使用 JDK 25 构建运行（字节码目标 Java 17；JDK 17/21/25 均可构建）
+export JAVA_HOME="/path/to/jdk-25"
 mvn clean package -DskipTests
 java -jar xfyl-web/target/xfyl-web-1.0.1.jar
 ```
