@@ -41,6 +41,8 @@ xfyl-web/src/main/resources/application.yml
 # 前端环境变量（可能含 API key）
 .env
 .env.*
+# 例外：不含密钥的示例模板要入库（与 xfyl-web/.../application-example.yml 同一口径）
+!.env.*.example
 
 # ===================== 数据库 / 大文件 =====================
 *.sql

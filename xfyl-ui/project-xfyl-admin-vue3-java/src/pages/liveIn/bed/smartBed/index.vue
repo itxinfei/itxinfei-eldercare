@@ -51,6 +51,19 @@ const allData = ref([])
 const timerId = ref(null)
 const socket = ref(null)
 
+// 后端 WebSocket 由 @ServerEndpoint("/ws/{sid}") 提供，与后端同端口。
+// VITE_APP_SOCKET_URL 配了就用它（本机开发直连 9995）；留空则按当前页面地址推导，
+// 使生产环境经 nginx 同源反代即可连通，避免构建产物硬编码 localhost。
+// 修改点：import.meta.env 类型未声明 VITE_APP_SOCKET_URL（全局 env.d.ts 合并未生效），桥接 any 访问
+const resolveSocketBaseUrl = () => {
+  const configured = (import.meta.env as any).VITE_APP_SOCKET_URL as string
+  if (configured && configured.trim()) {
+    return configured.trim().replace(/\/+$/, '')
+  }
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+  return `${protocol}//${window.location.host}`
+}
+
 onUnmounted(() => {
   clearInterval(timerId.value)
   // 修改点：组件卸载时关闭 WebSocket，原实现仅 clearInterval，socket 连接泄漏导致资源不释放
@@ -74,12 +87,7 @@ onMounted(() => {
     }
   }, 60000)
   const clientId = Math.random().toString(36).substr(2)
-  // const env = import.meta.env.MODE || 'development'
-  // socket.value = new WebSocket(`wss://localhost:9995/ws/${clientId}`)
-  // 修改点：import.meta.env 类型未声明 VITE_APP_SOCKET_URL（全局 env.d.ts 合并未生效），桥接 any 访问
-  socket.value = new WebSocket(
-    `${(import.meta.env as any).VITE_APP_SOCKET_URL}/ws/${clientId}`
-  )
+  socket.value = new WebSocket(`${resolveSocketBaseUrl()}/ws/${clientId}`)
   socket.value.onmessage = (event) => {
     userStore.setUnusualFloorId(event.data)
   }
