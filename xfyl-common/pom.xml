@@ -11,11 +11,6 @@
 
     <artifactId>xfyl-common</artifactId>
 
-    <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
-    </properties>
-
     <dependencies>
         <!--分页攻击（使用核心 jar，分页拦截器由 MybatisConfig 手动注册，避免 starter 自动配置引用已移除的 MybatisAutoConfiguration）-->
         <dependency>

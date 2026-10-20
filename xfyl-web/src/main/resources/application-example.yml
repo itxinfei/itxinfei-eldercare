@@ -26,7 +26,7 @@ spring:
   #数据源配置
   datasource:
     druid:
-      driver-class-name: com.mysql.jdbc.Driver
+      driver-class-name: com.mysql.cj.jdbc.Driver
       # 修改点：主机/库名可按需调整；密码通过环境变量注入，禁止硬编码
       url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/xfyl-auth?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
       username: ${MYSQL_USERNAME:root}
