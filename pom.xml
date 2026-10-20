@@ -123,7 +123,7 @@
                 <artifactId>wechatpay-apache-httpclient</artifactId>
                 <version>${wechatpay.version}</version>
             </dependency>
-            <!--验证码 -->
+            <!--验证码：仅纳管版本，无任何模块依赖它（运行时类路径无 kaptcha，本工程未实现图形验证码功能）-->
             <dependency>
                 <groupId>com.github.penggle</groupId>
                 <artifactId>kaptcha</artifactId>

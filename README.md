@@ -15,7 +15,7 @@
 <p align="center">
   <img alt="Java" src="https://img.shields.io/badge/Java-25-orange"/>
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-2.7.18-brightgreen"/>
-  <img alt="Spring Security" src="https://img.shields.io/badge/Spring_Security-5.7.3-red"/>
+  <img alt="Spring Security" src="https://img.shields.io/badge/Spring_Security-5.7.11-red"/>
   <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.33-blue"/>
   <img alt="MyBatis" src="https://img.shields.io/badge/MyBatis-3.5.10-green"/>
   <img alt="PageHelper" src="https://img.shields.io/badge/PageHelper-5.2.0-green"/>
@@ -110,11 +110,11 @@
 
 | 分类 | 技术 |
 |------|------|
-| 核心框架 | Spring Boot 2.7.18、Spring Security 5.7.3 |
+| 核心框架 | Spring Boot 2.7.18、Spring Security 5.7.11 |
 | 持久层 | MyBatis 3.5.10、MyBatis-Plus 3.5.5、PageHelper 5.2.0、Druid 1.2.23 |
 | 缓存 / 分布式 | Redis 6.x、Redisson 3.19.3 |
 | 工作流 | Activiti 7.10.0 |
-| 安全 / 工具 | JWT 4.4.0、Lombok 1.18.48、Hutool 5.8.35、Knife4j 3.0.3、Orika 1.5.4、ZXing 3.5.3、Kaptcha 2.3.2、OSHI 6.6.5 |
+| 安全 / 工具 | JWT 4.4.0、Lombok 1.18.48、Hutool 5.8.35、Knife4j 3.0.3、Orika 1.5.4、ZXing 3.5.3、OSHI 6.6.5 |
 | 任务调度 | XXL-JOB 2.4.1 |
 | 云服务 | 阿里云 OSS 3.17.4、阿里云 IoT（AMQP）、微信支付 0.4.7 |
 
@@ -178,7 +178,7 @@ cp xfyl-web/src/main/resources/application-example.yml \
 # 使用 JDK 25 构建运行（字节码目标 Java 17；JDK 17/21/25 均可构建）
 export JAVA_HOME="/path/to/jdk-25"
 mvn clean package -DskipTests
-java -jar xfyl-web/target/xfyl-web-1.0.1.jar
+java -jar xfyl-web/target/xfyl-web.jar
 ```
 
 后端默认端口 `9995`，API 文档（Knife4j）地址：`http://localhost:9995/doc.html`。

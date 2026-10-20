@@ -48,10 +48,13 @@ class DependencyUpgradeSmokeTest {
         EXPECTED_ARTIFACTS.put("org.activiti.engine.ProcessEngineConfiguration", "activiti-engine-7.10.0");
         EXPECTED_ARTIFACTS.put("com.wechat.pay.contrib.apache.httpclient.util.PemUtil", "wechatpay-apache-httpclient-0.4.7");
         EXPECTED_ARTIFACTS.put("com.google.zxing.qrcode.QRCodeWriter", "core-3.5.3");
+        // Spring Security 未在本工程 pom 显式定版，版本由 spring-boot-dependencies 2.7.18 管理，
+        // 文档口径以运行时装载到的 5.7.11 为准（不是 Boot 2.7 早期的 5.7.3）。
+        EXPECTED_ARTIFACTS.put("org.springframework.security.web.FilterChainProxy", "spring-security-web-5.7.11");
     }
 
     @Test
-    @DisplayName("13 个被升级组件的入口类均可在 JDK 25 下装载，且来自期望版本的 jar")
+    @DisplayName("被升级组件的入口类均可在 JDK 25 下装载，且来自期望版本的 jar")
     void upgradedEntryClassesLoadFromExpectedArtifacts() {
         for (Map.Entry<String, String> entry : EXPECTED_ARTIFACTS.entrySet()) {
             Class<?> clazz = assertDoesNotLoadFailure(entry.getKey());
