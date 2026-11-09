@@ -5,11 +5,13 @@ import com.alibaba.fastjson.JSON;
 import com.xfyl.constant.AccraditationRecordConstant;
 import com.xfyl.dto.BedDto;
 import com.xfyl.dto.CheckInConfigDto;
+import com.xfyl.entity.Bed;
 import com.xfyl.entity.CheckIn;
 import com.xfyl.entity.CheckInConfig;
 import com.xfyl.entity.Elder;
 import com.xfyl.entity.User;
 import com.xfyl.exception.BaseException;
+import com.xfyl.mapper.BedMapper;
 import com.xfyl.mapper.CheckInConfigMapper;
 import com.xfyl.mapper.CheckInMapper;
 import com.xfyl.mapper.ElderMapper;
@@ -29,7 +31,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 
 @Service
@@ -38,6 +40,9 @@ public class CheckInConfigServiceImpl implements CheckInConfigService {
 
     @Resource
     private CheckInConfigMapper checkInConfigMapper;
+
+    @Resource
+    private BedMapper bedMapper;
 
     @Autowired
     private ActFlowCommService actFlowCommService;
@@ -121,6 +126,17 @@ public class CheckInConfigServiceImpl implements CheckInConfigService {
                 + ":" + checkInConfigDto.getFloorName()
                 + ":" + checkInConfigDto.getCode());
         if (ObjectUtil.isNotEmpty(checkInConfig.getId())) {
+            // 修改点：换床位时释放旧床位——原实现只占用新床位不释放旧床位，
+            // 导致旧床位永远停留在"预定中(2)"状态，无法被其他老人使用。
+            CheckInConfig oldConfig = checkInConfigMapper.selectByPrimaryKey(checkInConfig.getId());
+            if (oldConfig != null && ObjectUtil.isNotEmpty(oldConfig.getBedNo())
+                    && !oldConfig.getBedNo().equals(bedById.getBedNumber())) {
+                Bed oldBed = bedMapper.getBedByNum(oldConfig.getBedNo());
+                if (oldBed != null && oldBed.getBedStatus() != null && oldBed.getBedStatus() == 2) {
+                    oldBed.setBedStatus(0);
+                    bedMapper.updateBed(oldBed);
+                }
+            }
             //更新入住配置
             checkInConfigMapper.updateByPrimaryKeySelective(checkInConfig);
 

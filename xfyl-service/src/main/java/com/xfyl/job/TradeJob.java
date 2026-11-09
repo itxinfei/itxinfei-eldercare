@@ -20,7 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -92,8 +92,19 @@ public class TradeJob {
         //发送消息通知其他系统
         // 订单 账单
         List<Long> tradingOrderNos = tradeMsgList.stream().map(Trading::getTradingOrderNo).distinct().collect(Collectors.toList());
-        orderService.payOrder(tradingOrderNos);
-        billService.payOrder(tradingOrderNos);
+        // 修改点：订单与账单落账独立事务无隔离——原实现 orderService.payOrder 异常时
+        // billService.payOrder 不执行，导致订单已付账单未付。改为 try 隔离（同 payCompensationJob），
+        // 两侧均幂等，失败下轮补偿任务继续处理。
+        try {
+            orderService.payOrder(tradingOrderNos);
+        } catch (Exception e) {
+            XxlJobHelper.log("交易落账-订单侧异常, tradingOrderNos={}", tradingOrderNos, e);
+        }
+        try {
+            billService.payOrder(tradingOrderNos);
+        } catch (Exception e) {
+            XxlJobHelper.log("交易落账-账单侧异常, tradingOrderNos={}", tradingOrderNos, e);
+        }
     }
 
     /**

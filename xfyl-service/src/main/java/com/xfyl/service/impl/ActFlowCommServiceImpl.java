@@ -14,22 +14,22 @@ import com.xfyl.service.ActFlowCommService;
 import com.xfyl.utils.ObjectUtil;
 import com.xfyl.utils.UserThreadLocal;
 import lombok.extern.slf4j.Slf4j;
-import org.activiti.bpmn.model.Process;
-import org.activiti.bpmn.model.*;
-import org.activiti.engine.HistoryService;
-import org.activiti.engine.RepositoryService;
-import org.activiti.engine.RuntimeService;
-import org.activiti.engine.TaskService;
-import org.activiti.engine.history.HistoricActivityInstance;
-import org.activiti.engine.history.HistoricActivityInstanceQuery;
-import org.activiti.engine.history.HistoricTaskInstance;
-import org.activiti.engine.history.HistoricTaskInstanceQuery;
-import org.activiti.engine.impl.identity.Authentication;
-import org.activiti.engine.repository.Deployment;
-import org.activiti.engine.runtime.ProcessInstance;
-import org.activiti.engine.task.Task;
-import org.activiti.engine.task.TaskInfo;
-import org.activiti.engine.task.TaskQuery;
+import org.flowable.bpmn.model.Process;
+import org.flowable.bpmn.model.*;
+import org.flowable.engine.HistoryService;
+import org.flowable.engine.RepositoryService;
+import org.flowable.engine.RuntimeService;
+import org.flowable.engine.TaskService;
+import org.flowable.engine.history.HistoricActivityInstance;
+import org.flowable.engine.history.HistoricActivityInstanceQuery;
+import org.flowable.task.api.history.HistoricTaskInstance;
+import org.flowable.task.api.history.HistoricTaskInstanceQuery;
+import org.flowable.common.engine.impl.identity.Authentication;
+import org.flowable.engine.repository.Deployment;
+import org.flowable.engine.runtime.ProcessInstance;
+import org.flowable.task.api.Task;
+import org.flowable.task.api.TaskInfo;
+import org.flowable.task.api.TaskQuery;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -237,16 +237,49 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
             Map<String, Object> variableInstances = task.getProcessVariables();
             PendingTasks pendingTask = new PendingTasks();
             pendingTask.setId(task.getId());
-            pendingTask.setCode(variableInstances.get("processCode").toString());
+            // 修改点：逐项判空防御——原实现对流程变量直接 toString、Long.valueOf(assignee)，
+            // 脏数据/未签收任务（assignee=null）/bussinessKey 格式异常时必 NPE/NumberFormatException，
+            // 导致整个待办列表接口 500。现改为关键字段缺失或格式异常时跳过该条任务（continue），
+            // 单条脏数据不影响整页返回。
+            Object processCode = variableInstances.get("processCode");
+            if (processCode == null) { continue; }
+            pendingTask.setCode(processCode.toString());
 
-            pendingTask.setType(Integer.parseInt(variableInstances.get("processType").toString()));
+            Object processType = variableInstances.get("processType");
+            if (processType == null) { continue; }
+            try {
+                pendingTask.setType(Integer.parseInt(processType.toString()));
+            } catch (NumberFormatException e) { continue; }
 
-            pendingTask.setTitle(variableInstances.get("processTitle").toString());
-            pendingTask.setApplicat(variableInstances.get("assignee0Name").toString());
-            pendingTask.setStatus(Integer.parseInt(variableInstances.get("processStatus").toString()));
-            pendingTask.setAssigneeId(Long.valueOf(task.getAssignee()));
+            Object processTitle = variableInstances.get("processTitle");
+            pendingTask.setTitle(processTitle == null ? "" : processTitle.toString());
+            Object assignee0Name = variableInstances.get("assignee0Name");
+            pendingTask.setApplicat(assignee0Name == null ? "" : assignee0Name.toString());
 
-            Long bussinessId = Long.parseLong(variableInstances.get("bussinessKey").toString().split(":")[1]);
+            Object processStatus = variableInstances.get("processStatus");
+            if (processStatus == null) { continue; }
+            try {
+                pendingTask.setStatus(Integer.parseInt(processStatus.toString()));
+            } catch (NumberFormatException e) { continue; }
+
+            // assignee 可能为 null（未签收的组任务），非数字时跳过赋值
+            if (task.getAssignee() != null) {
+                try {
+                    pendingTask.setAssigneeId(Long.valueOf(task.getAssignee()));
+                } catch (NumberFormatException e) {
+                    log.warn("待办任务 assignee 非数字格式, taskId={}, assignee={}", task.getId(), task.getAssignee());
+                }
+            }
+
+            // bussinessKey 格式校验：必须为 "xxx:id" 格式
+            Object bussinessKeyObj = variableInstances.get("bussinessKey");
+            if (bussinessKeyObj == null) { continue; }
+            String[] keyParts = bussinessKeyObj.toString().split(":");
+            if (keyParts.length < 2) { continue; }
+            Long bussinessId;
+            try {
+                bussinessId = Long.parseLong(keyParts[1]);
+            } catch (NumberFormatException e) { continue; }
             pendingTask.setApplicationTime(getStartTime(bussinessId, pendingTask.getType()));
             if (!pendingTask.getStatus().equals(PendingTasksConstant.TASK_STATUS_APPLICATION)) {
                 pendingTask.setFinishTime(getFinishTime(bussinessId, pendingTask.getType()));
@@ -317,7 +350,7 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
             return;
         }
         // 未签收任务：校验候选人
-        List<org.activiti.engine.task.IdentityLink> links =
+        List<org.flowable.identitylink.api.IdentityLink> links =
                 taskService.getIdentityLinksForTask(task.getId());
         if (CollUtil.isEmpty(links)) {
             log.warn("流程任务未配置办理人与候选人，放行但需关注流程定义。taskId={}, 操作人={}",
@@ -355,41 +388,47 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
         //任务对象  获取流程实例Id
         String processInstanceId = task.getProcessInstanceId();
 
+        // 修改点：Authentication 为 ThreadLocal 存储，原实现设置后不在 finally 清理，
+        // 线程池复用时下一个请求会继承上一个审批人身份（身份串号，越权审批）。
+        // 现用 try-finally 确保方法退出时清理。
         Authentication.setAuthenticatedUserId(userId);
-
-        HistoricTaskInstanceQuery historicTaskInstanceQuery = historyService.createHistoricTaskInstanceQuery().processInstanceId(processInstanceId);
-        List<HistoricTaskInstance> list = historicTaskInstanceQuery.list();
-        // 修改点：formKey 可能为空或非数字，原代码直接 equals/parseInt 会抛 NPE / NumberFormatException
-        String currentFormKey = task.getFormKey();
-        String nextFormKey = null;
-        if (StrUtil.isNotBlank(currentFormKey) && NumberUtil.isInteger(currentFormKey)) {
-            nextFormKey = (Integer.parseInt(currentFormKey) + 1) + "";
+        try {
+            HistoricTaskInstanceQuery historicTaskInstanceQuery = historyService.createHistoricTaskInstanceQuery().processInstanceId(processInstanceId);
+            List<HistoricTaskInstance> list = historicTaskInstanceQuery.list();
+            // 修改点：formKey 可能为空或非数字，原代码直接 equals/parseInt 会抛 NPE / NumberFormatException
+            String currentFormKey = task.getFormKey();
+            String nextFormKey = null;
+            if (StrUtil.isNotBlank(currentFormKey) && NumberUtil.isInteger(currentFormKey)) {
+                nextFormKey = (Integer.parseInt(currentFormKey) + 1) + "";
+            }
+            if (CollUtil.isNotEmpty(list)) {
+                String finalNextFormKey = nextFormKey;
+                list.forEach(v -> {
+                    String formKey = v.getFormKey();
+                    if (StrUtil.isBlank(formKey)) {
+                        return;
+                    }
+                    if (formKey.equals(finalNextFormKey)) {
+                        historyService.deleteHistoricTaskInstance(v.getId());
+                    }
+                    if (Integer.valueOf(3).equals(code) && "0".equals(formKey)) {
+                        historyService.deleteHistoricTaskInstance(v.getId());
+                    }
+                });
+            }
+            //完成办理
+            Map<String, Object> variables = new HashMap<>();
+            if (ObjectUtil.isNotEmpty(status)) {
+                variables.put("processStatus", status);
+            }
+            if (ObjectUtil.isNotEmpty(title)) {
+                variables.put("processTitle", title);
+            }
+            variables.put("ops", code);
+            taskService.complete(taskId, variables);
+        } finally {
+            Authentication.setAuthenticatedUserId(null);
         }
-        if (CollUtil.isNotEmpty(list)) {
-            String finalNextFormKey = nextFormKey;
-            list.forEach(v -> {
-                String formKey = v.getFormKey();
-                if (StrUtil.isBlank(formKey)) {
-                    return;
-                }
-                if (formKey.equals(finalNextFormKey)) {
-                    historyService.deleteHistoricTaskInstance(v.getId());
-                }
-                if (Integer.valueOf(3).equals(code) && "0".equals(formKey)) {
-                    historyService.deleteHistoricTaskInstance(v.getId());
-                }
-            });
-        }
-        //完成办理
-        Map<String, Object> variables = new HashMap<>();
-        if (ObjectUtil.isNotEmpty(status)) {
-            variables.put("processStatus", status);
-        }
-        if (ObjectUtil.isNotEmpty(title)) {
-            variables.put("processTitle", title);
-        }
-        variables.put("ops", code);
-        taskService.complete(taskId, variables);
     }
 
     @Override
@@ -496,21 +535,13 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
      * @param checkIn
      * @return
      */
+    // 修改点：三个重载方法原实现均对 historicTaskInstance 和 formKey 直接操作，
+    // 任务不存在（null）或 formKey 为空时必 NPE。现提取公共方法统一判空。
     @Override
     public Integer isCurrentUserAndStep(String taskId, Integer status, CheckIn checkIn) {
         HistoricTaskInstance historicTaskInstance = historyService.createHistoricTaskInstanceQuery().taskId(taskId).singleResult();
-        if (checkIn.getFlowStatus().equals(status) && checkIn.getStatus().equals(CheckIn.Status.APPLICATION.getCode())) {
-            if (historicTaskInstance.getFormKey().equals(checkIn.getFlowStatus().toString())) {
-                return 1;
-            }
-            return 0;
-        }
-        if (historicTaskInstance.getFormKey().equals((checkIn.getFlowStatus() - 1) + "") && checkIn.getStatus().equals(CheckIn.Status.APPLICATION.getCode())) {
-            return 2;
-        }
-        return 3;
+        return checkStepStatus(historicTaskInstance, status, checkIn.getFlowStatus(), checkIn.getStatus());
     }
-
 
     /**
      * 是否查看当前审核用户的任务
@@ -522,16 +553,7 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
     @Override
     public Integer isCurrentUserAndStep(String taskId, Integer status, Retreat retreat) {
         HistoricTaskInstance historicTaskInstance = historyService.createHistoricTaskInstanceQuery().taskId(taskId).singleResult();
-        if (retreat.getFlowStatus().equals(status) && retreat.getStatus().equals(CheckIn.Status.APPLICATION.getCode())) {
-            if (historicTaskInstance.getFormKey().equals(retreat.getFlowStatus().toString())) {
-                return 1;
-            }
-            return 0;
-        }
-        if (historicTaskInstance.getFormKey().equals((retreat.getFlowStatus() - 1) + "") && retreat.getStatus().equals(CheckIn.Status.APPLICATION.getCode())) {
-            return 2;
-        }
-        return 3;
+        return checkStepStatus(historicTaskInstance, status, retreat.getFlowStatus(), retreat.getStatus());
     }
 
     /**
@@ -544,13 +566,31 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
     @Override
     public Integer isCurrentUserAndStep(String taskId, Integer status, Leave leave) {
         HistoricTaskInstance historicTaskInstance = historyService.createHistoricTaskInstanceQuery().taskId(taskId).singleResult();
-        if (leave.getFlowStatus().equals(status) && leave.getStatus().equals(CheckIn.Status.APPLICATION.getCode())) {
-            if (historicTaskInstance.getFormKey().equals(leave.getFlowStatus().toString())) {
+        return checkStepStatus(historicTaskInstance, status, leave.getFlowStatus(), leave.getStatus());
+    }
+
+    /**
+     * 审批步骤状态判定公共逻辑（判空防御版）。
+     * @param historicTaskInstance 历史任务实例（可能为 null）
+     * @param status 前端传入的当前步骤状态
+     * @param flowStatus 业务单流程状态
+     * @param entityStatus 业务单状态
+     * @return 1=当前步骤匹配 0=步骤不匹配 2=上一步匹配 3=任务不存在或不匹配
+     */
+    private Integer checkStepStatus(HistoricTaskInstance historicTaskInstance, Integer status,
+                                     Integer flowStatus, Integer entityStatus) {
+        if (historicTaskInstance == null) {
+            return 3;
+        }
+        String formKey = historicTaskInstance.getFormKey();
+        if (flowStatus.equals(status) && entityStatus.equals(CheckIn.Status.APPLICATION.getCode())) {
+            if (formKey != null && formKey.equals(flowStatus.toString())) {
                 return 1;
             }
             return 0;
         }
-        if (historicTaskInstance.getFormKey().equals((leave.getFlowStatus() - 1) + "") && leave.getStatus().equals(CheckIn.Status.APPLICATION.getCode())) {
+        if (formKey != null && formKey.equals((flowStatus - 1) + "")
+                && entityStatus.equals(CheckIn.Status.APPLICATION.getCode())) {
             return 2;
         }
         return 3;
@@ -642,6 +682,12 @@ public class ActFlowCommServiceImpl implements ActFlowCommService {
             }
             //获取当前任务中的所有待执行的任务
             List<Task> list = taskService.createTaskQuery().processInstanceId(processInstanceId).list();
+            // 修改点：流程已结束时活动任务为空，转向不会执行，但原实现仍执行后面的
+            // 删除历史任务逻辑，导致审批历史被误删而流程未跳转。流程已结束时直接返回。
+            if (CollUtil.isEmpty(list)) {
+                log.warn("anyJump：流程已结束或无活动任务，跳过跳转。processInstanceId={}", processInstanceId);
+                return;
+            }
             for (Task t : list) {
                 //把一个任务动态转向目标节点
                 //参数1：目标节点   参数2：当前任务   参数3：当前任务id    参数4:目标节点所有连线   参数5：默认flase，找上一个节点

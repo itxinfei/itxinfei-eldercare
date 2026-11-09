@@ -1,7 +1,6 @@
 package com.xfyl.controller;
 
 import cn.hutool.core.date.LocalDateTimeUtil;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.constant.TradingCacheConstant;
@@ -24,7 +23,7 @@ import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.validation.annotation.Validated;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -99,8 +98,6 @@ public class OrderController {
     @PostMapping("refund")
     @ApiOperation(value = "申请退款",notes = "申请退款")
     @ApiImplicitParam(name = "tradingVo",value = "交易单",required = true,dataType = "TradingVo")
-    @ApiOperationSupport(includeParameters ={"tradingVo.tradingOrderNo",
-            "tradingVo.operTionRefund","tradingVo.productOrderNo"})
     public ResponseResult refundTrading(@RequestBody TradingVo tradingVo){
         // 本接口为小程序家属端使用（/orders/refund 仅被 UniApp 调用；管理端退款走
         // /trade-common-feign/refund），故登录身份取家属端 getUserId()。原误植管理端

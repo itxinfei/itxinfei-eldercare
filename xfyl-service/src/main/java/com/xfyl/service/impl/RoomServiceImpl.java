@@ -7,6 +7,7 @@ import cn.hutool.json.JSONUtil;
 import com.xfyl.constant.Constants;
 import com.xfyl.dto.RoomDto;
 import com.xfyl.entity.Room;
+import com.xfyl.exception.BaseException;
 import com.xfyl.mapper.RoomMapper;
 import com.xfyl.service.BedService;
 import com.xfyl.service.RoomService;
@@ -20,7 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -57,6 +58,15 @@ public class RoomServiceImpl implements RoomService {
      */
     @Override
     public int deleteRoom(Long id) {
+        // 修改点：删除前校验房间下是否有在住床位，有则禁止删除，防止级联孤儿化
+        List<BedVo> bedsByRoomId = bedService.getBedsByRoomId(id);
+        if (bedsByRoomId != null) {
+            boolean hasOccupied = bedsByRoomId.stream()
+                    .anyMatch(bed -> Integer.valueOf(1).equals(bed.getBedStatus()));
+            if (hasOccupied) {
+                throw new BaseException("房间下存在在住床位，不可删除");
+            }
+        }
         return roomMapper.deleteById(id);
     }
 
@@ -80,6 +90,10 @@ public class RoomServiceImpl implements RoomService {
     @Override
     public RoomVo getRoom(Long id) {
         Room room = roomMapper.selectById(id);
+        // 修改点：房间不存在时直接返回 null，避免 BeanUtils.copyProperties(null, ...) NPE
+        if (room == null) {
+            return null;
+        }
         RoomVo roomVo = new RoomVo();
         // 将房间实体对象拷贝到房间 vo 对象
         BeanUtils.copyProperties(room, roomVo);

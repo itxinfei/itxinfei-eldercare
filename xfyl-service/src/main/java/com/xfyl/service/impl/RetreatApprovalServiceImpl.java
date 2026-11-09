@@ -62,6 +62,9 @@ public class RetreatApprovalServiceImpl implements RetreatApprovalService {
     private CommonPayHandler commonPayHandler;
 
     @Autowired
+    private TradingMapper tradingMapper;
+
+    @Autowired
     private BillService billService;
 
     @Autowired
@@ -209,6 +212,15 @@ public class RetreatApprovalServiceImpl implements RetreatApprovalService {
                             TradingVo tradingVo = new TradingVo();
                             tradingVo.setTradingOrderNo(v.getTradingOrderNo());
                             tradingVo.setCreateType(2);
+                            // 修改点：退款必须携带 productOrderNo，WechatCommonPayHandler.refundTrading
+                            // 强校验交易单与业务订单绑定一致（防越权退款），缺失则直接抛 REFUND_FAIL。
+                            // DueBack 仅有 tradingOrderNo，此处通过交易单号反查 Trading 补全 productOrderNo。
+                            Trading trading = tradingMapper.selectByTradingOrderNo(v.getTradingOrderNo());
+                            if (trading == null || trading.getProductOrderNo() == null) {
+                                log.error("退住退款失败：交易单不存在或缺少 productOrderNo, tradingOrderNo={}", v.getTradingOrderNo());
+                                throw new BaseException("退款失败：交易单信息缺失");
+                            }
+                            tradingVo.setProductOrderNo(trading.getProductOrderNo());
                             commonPayHandler.refundTrading(tradingVo);
                         });
 

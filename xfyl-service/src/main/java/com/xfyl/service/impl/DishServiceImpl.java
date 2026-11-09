@@ -11,7 +11,7 @@ import com.xfyl.service.DishService;
 import com.xfyl.vo.DishVo;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 import java.util.stream.Collectors;
 

@@ -58,7 +58,7 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     private BedMapper bedMapper;
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult<CheckInVo> submitCheckIn(Long id, String info, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
@@ -94,7 +94,7 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     }
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult<CheckInVo> auditReject(Long id, String reject, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
@@ -102,6 +102,14 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
         if (checkIn == null) {
             throw new BaseException("入住单不存在");
         }
+        // 修改点：驳回前终态校验——已完成（FINISHED）/已关闭（CLOSED）入住单禁止驳回，
+        // 否则 close() 会删除已入住老人，导致余额/合同/护理任务全部孤儿（资损）。
+        if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())
+                || CheckIn.Status.CLOSED.getCode().equals(checkIn.getStatus())) {
+            throw new BaseException("当前状态不可驳回");
+        }
+        // 越权校验：驳回仅允许当前任务办理人或流程发起人
+        actFlowCommService.assertTaskOperatable(taskId, "驳回");
         //设置流程状态
         checkIn.setStatus(CheckIn.Status.CLOSED.getCode());
         checkInMapper.updateByPrimaryKeySelective(checkIn);
@@ -126,7 +134,7 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     }
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult<CheckInVo> revocation(Long id, Integer flowStatus, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
@@ -188,7 +196,7 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     }
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult<CheckInVo> disapprove(Long id, String message, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
@@ -232,7 +240,7 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     }
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult<CheckInVo> cancel(Long id, String taskId) {
         // 流程状态 操作记录
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(id);
@@ -240,6 +248,14 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
         if (checkIn == null) {
             throw new BaseException("入住单不存在");
         }
+        // 修改点：撤销前终态校验——已完成（FINISHED）/已关闭（CLOSED）入住单禁止撤销，
+        // 否则 close() 会删除已入住老人，导致余额/合同/护理任务全部孤儿（资损）。
+        if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())
+                || CheckIn.Status.CLOSED.getCode().equals(checkIn.getStatus())) {
+            throw new BaseException("当前状态不可撤销");
+        }
+        // 越权校验：撤销仅允许当前任务办理人或流程发起人
+        actFlowCommService.assertTaskOperatable(taskId, "撤销");
         //设置流程状态
         checkIn.setFlowStatus(checkIn.getFlowStatus() - 1);
         checkIn.setStatus(CheckIn.Status.CLOSED.getCode());
@@ -264,7 +280,7 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
     }
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult<CheckInVo> review(CheckInDto checkInDto) {
         CheckIn checkIn = checkInMapper.selectByPrimaryKey(checkInDto.getId());
         // 修改点：入住单不存在时直接拦截，避免 NPE
@@ -275,15 +291,20 @@ public class CheckInApprovalServiceImpl implements CheckInApprovalService {
         jsonObject.put("r1", checkInDto.getReviewInfo1());
         jsonObject.put("r2", checkInDto.getReviewInfo2());
         checkIn.setReviewInfo(JSONUtil.toJsonStr(jsonObject));
-        // 修改点：CAS 抢占推进（入住评估 REVIEW → 入住审核 APPROVAL），阻断并发/重复提交导致的状态回退
+
+        // 修改点：暂存（save=1）仅保存评估信息，不推进流程状态、不 completeProcess——
+        // 原实现先 CAS 推进 flowStatus 再判断暂存，导致暂存后业务状态已到下一步但
+        // 工作流任务仍停留在当前节点，下次提交时流程卡死。
+        if (ObjectUtil.isNotEmpty(checkInDto.getSave()) && checkInDto.getSave().equals(1)) {
+            checkInMapper.updateByPrimaryKeySelective(checkIn);
+            return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
+        }
+
+        // 正式提交：CAS 抢占推进（入住评估 REVIEW → 入住审核 APPROVAL），阻断并发/重复提交导致的状态回退
         casFlowStatusOrThrow(checkIn, CheckIn.FlowStatus.APPROVAL.getCode());
         //设置流程状态
         checkIn.setFlowStatus(CheckIn.FlowStatus.APPROVAL.getCode());
         checkInMapper.updateByPrimaryKeySelective(checkIn);
-
-        if (ObjectUtil.isNotEmpty(checkInDto.getSave()) && checkInDto.getSave().equals(1)) {
-            return ResponseResult.success(BeanUtil.toBean(checkIn, CheckInVo.class));
-        }
 
         //  操作记录
         //从当前线程中获取用户数据

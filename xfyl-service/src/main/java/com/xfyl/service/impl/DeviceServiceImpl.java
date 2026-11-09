@@ -17,7 +17,7 @@ import com.xfyl.vo.DeviceVo;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -116,7 +116,8 @@ public class DeviceServiceImpl implements DeviceService {
             List<String> list = deviceInfo.stream().map(QueryDeviceResponseBody.QueryDeviceResponseBodyDataDeviceInfo::getIotId).collect(Collectors.toList());
 
             List<DeviceVo> devices = deviceMapper.selectByDeviceIds(list);
-            Map<String, DeviceVo> deviceMap = devices.stream().collect(Collectors.toMap(DeviceVo::getDeviceId, v -> v));
+            // 修改点：加 merge function 防止 deviceId 重复时 toMap 抛 IllegalStateException 必崩
+            Map<String, DeviceVo> deviceMap = devices.stream().collect(Collectors.toMap(DeviceVo::getDeviceId, v -> v, (v1, v2) -> v1));
             List<DeviceVo> vos = deviceInfo.stream().map(v -> {
                 DeviceVo deviceVo = BeanUtil.toBean(v, DeviceVo.class);
                 deviceVo.setDeviceId(v.getIotId());

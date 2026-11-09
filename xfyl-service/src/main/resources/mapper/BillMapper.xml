@@ -578,8 +578,11 @@
             <if test="transactionStatus != null">
                 transaction_status = #{transactionStatus,jdbcType=INTEGER},
             </if>
+            <!-- 修改点：原为 payable_amount = bill_amount（重置为账单全额），
+                 退款清零场景传入 amount=0 期望清零，却被重置为全额导致资损。
+                 改为使用调用方传入的 amount 值。 -->
             <if test="amount != null">
-                payable_amount = bill_amount
+                payable_amount = #{amount,jdbcType=DECIMAL}
             </if>
         </set>
         where trading_order_no in

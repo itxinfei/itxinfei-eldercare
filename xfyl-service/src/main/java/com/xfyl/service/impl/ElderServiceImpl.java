@@ -4,11 +4,13 @@ package com.xfyl.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.google.common.collect.Lists;
 import com.xfyl.base.PageResponse;
 import com.xfyl.dto.ElderDto;
 import com.xfyl.dto.NursingElderDto;
 import com.xfyl.entity.Elder;
 import com.xfyl.entity.NursingElder;
+import com.xfyl.exception.BaseException;
 import com.xfyl.mapper.ElderMapper;
 import com.xfyl.mapper.NursingElderMapper;
 import com.xfyl.service.ElderService;
@@ -19,7 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -38,10 +40,26 @@ public class ElderServiceImpl implements ElderService {
 
     /**
      * 根据id删除老人信息
+     * 修改点：原实现物理删除无任何校验，在住老人被删后账单/合同/护理任务全部孤儿（资损）。
+     * 现改为：① 在住（status=1）老人禁止删除；② 有护理关联禁止删除；③ 逻辑删（status=0）保留数据供追溯。
      */
     @Override
     public int deleteByPrimaryKey(Long id) {
-        return elderMapper.deleteByPrimaryKey(id);
+        Elder elder = elderMapper.selectByPrimaryKey(id);
+        if (elder == null) {
+            return 0;
+        }
+        if (Integer.valueOf(1).equals(elder.getStatus())) {
+            throw new BaseException("老人在住中，不可删除，请先办理退住");
+        }
+        List<NursingElder> nursingElders = nursingElderMapper.selectByElderId(Lists.newArrayList(id));
+        if (nursingElders != null && !nursingElders.isEmpty()) {
+            throw new BaseException("老人存在护理关联，不可删除，请先解除护理关系");
+        }
+        Elder update = new Elder();
+        update.setId(id);
+        update.setStatus(0);
+        return elderMapper.updateByPrimaryKeySelective(update);
     }
 
     /**
@@ -56,7 +74,13 @@ public class ElderServiceImpl implements ElderService {
         elder.setRemark("0");
         ElderVo elderVo = selectByIdCardAndName(elderDto.getIdCardNo(), elderDto.getName());
         if (ObjectUtil.isNotEmpty(elderVo)) {
-            int i = Integer.parseInt(elderVo.getRemark()) + 1;
+            // 修改点：同名同身份证已存在且未删除（status!=0）时拒绝重复建档——
+            // 原实现给新记录名字加后缀（张三1/张三2）导致一人多档案、账单归属混乱。
+            if (!Integer.valueOf(0).equals(elderVo.getStatus())) {
+                throw new BaseException("该身份证号已存在老人档案：" + elderDto.getName());
+            }
+            // 已删除的档案可重建，复用原 remark 计数逻辑
+            int i = Integer.parseInt(elderVo.getRemark() == null ? "0" : elderVo.getRemark()) + 1;
             elder.setName(elder.getName() + i);
             elderVo.setRemark(i + "");
             Elder elder1 = BeanUtil.toBean(elderVo, Elder.class);
@@ -178,7 +202,10 @@ public class ElderServiceImpl implements ElderService {
         return PageResponse.of(page, ChoiceElderVo.class);
     }
 
+    // 修改点：加 @Transactional——原实现先 delete 后 batchInsert 无事务，
+    // 插入失败时护理关系被静默删除（数据丢失）。
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void setNursing(List<NursingElderDto> nursingElders) {
         List<NursingElder> nursingElderList = new ArrayList<>();
         nursingElders.forEach(v -> {

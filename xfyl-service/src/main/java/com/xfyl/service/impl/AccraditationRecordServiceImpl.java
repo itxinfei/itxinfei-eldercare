@@ -14,9 +14,10 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author xfyl
@@ -62,18 +63,19 @@ public class AccraditationRecordServiceImpl implements AccraditationRecordServic
         // 修改点：Redis 步骤号 key 由 RECORD:{业务id} 改为 RECORD:{业务类型}:{业务id}——
         // 原 key 不含业务类型，leave/retreat/check_in 三类业务 id 重叠时步骤号互相串号、跳号
         // （如退住 id=1 与请假 id=1 共用计数器，第二个业务首次操作拿到 stepNo=2）。
-        accraditationRecord.setStepNo(redisTemplate
-                .boundValueOps(RECORD_STEP_NO_PRE + recoreVo.getType() + ":" + recoreVo.getId())
-                .increment());
+        String stepNoKey = RECORD_STEP_NO_PRE + recoreVo.getType() + ":" + recoreVo.getId();
+        accraditationRecord.setStepNo(redisTemplate.boundValueOps(stepNoKey).increment());
+        // 修改点：Redis 步骤号 key 加 30 天 TTL——原实现无过期时间，流程结束后 key 永驻。
+        redisTemplate.expire(stepNoKey, 30, TimeUnit.DAYS);
 
         if (ObjectUtil.isNotEmpty(recoreVo.getNextAssignee())) {
             //查询下一个审核人的姓名和角色
             List<UserRoleVo> userRoleVoList = userRoleMapper.selectByUserId(recoreVo.getNextAssignee());
-            // 修改点：用户未配置角色时直接跳过，避免 IndexOutOfBoundsException
+            // 修改点：用户未配置角色时不再 return——原实现 return 导致审批记录丢失但流程已推进
+            // （数据不一致）。改为跳过角色信息设置，继续落库审批记录。
             if (ObjectUtil.isEmpty(userRoleVoList)) {
                 log.warn("用户未配置角色，跳过下一个审核人信息设置，userId={}", recoreVo.getNextAssignee());
-                return;
-            }
+            } else {
             //待办任务，下个节点审核人 设置下个操作人--->护理部主管
             UserRoleVo userRoleVo = userRoleVoList.get(0);
 
@@ -83,6 +85,7 @@ public class AccraditationRecordServiceImpl implements AccraditationRecordServic
             accraditationRecord.setNextApproverRole(name);
             accraditationRecord.setNextApproverId(userRoleVo.getId());
             accraditationRecord.setNextStep(recoreVo.getNextStep());
+            }
         }
 
         String clientIP = ClientIpUtil.clientIp(request);

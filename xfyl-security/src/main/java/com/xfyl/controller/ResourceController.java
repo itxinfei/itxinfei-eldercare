@@ -1,7 +1,6 @@
 package com.xfyl.controller;
 
 
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.dto.ResourceDto;
 import com.xfyl.service.ResourceService;
@@ -37,13 +36,6 @@ public class ResourceController {
     @PutMapping
     @ApiOperation(value = "资源添加", notes = "资源添加")
     @ApiImplicitParam(name = "resourceDto", value = "资源DTO对象", required = true, dataType = "ResourceDto")
-    @ApiOperationSupport(includeParameters = {"resourceDto.dataState"
-            , "resourceDto.icon"
-            , "resourceDto.parentResourceNo"
-            , "resourceDto.requestPath"
-            , "resourceDto.resourceName"
-            , "resourceDto.resourceType"
-            , "resourceDto.sortNo"})
     public ResponseResult<ResourceVo> createResource(@RequestBody ResourceDto resourceDto) {
         return ResponseResult.success(resourceService.createResource(resourceDto));
     }
@@ -56,15 +48,6 @@ public class ResourceController {
     @PatchMapping
     @ApiOperation(value = "资源修改", notes = "资源修改")
     @ApiImplicitParam(name = "resourceDto", value = "资源DTO对象", required = true, dataType = "ResourceDto")
-    @ApiOperationSupport(includeParameters = {
-            "resourceDto.id",
-            "resourceDto.dataState"
-            , "resourceDto.icon"
-            , "resourceDto.parentResourceNo"
-            , "resourceDto.requestPath"
-            , "resourceDto.resourceName"
-            , "resourceDto.resourceType"
-            , "resourceDto.sortNo"})
     public ResponseResult<Boolean> updateResource(@RequestBody ResourceDto resourceDto) {
         return ResponseResult.success(resourceService.updateResource(resourceDto));
     }
@@ -86,7 +69,6 @@ public class ResourceController {
     @PostMapping("/list")
     @ApiOperation(value = "资源列表", notes = "资源列表")
     @ApiImplicitParam(name = "resourceDto", value = "资源DTO对象", required = true, dataType = "ResourceDto")
-    @ApiOperationSupport(includeParameters = {"resourceDto.parentResourceNo", "resourceDto.resourceType"})
     public ResponseResult<List<ResourceVo>> resourceList(@RequestBody ResourceDto resourceDto) {
         List<ResourceVo> resourceVoList = resourceService.findResourceList(resourceDto);
         return ResponseResult.success(resourceVoList);
@@ -100,7 +82,6 @@ public class ResourceController {
     @PostMapping("/tree")
     @ApiOperation(value = "资源树形", notes = "资源树形")
     @ApiImplicitParam(name = "resourceDto", value = "资源DTO对象", required = true, dataType = "ResourceDto")
-    @ApiOperationSupport(includeParameters = {"resourceDto.label"})
     public ResponseResult<TreeVo> resourceTreeVo(@RequestBody ResourceDto resourceDto) {
         TreeVo treeVo = resourceService.resourceTreeVo(resourceDto);
         return ResponseResult.success(treeVo);

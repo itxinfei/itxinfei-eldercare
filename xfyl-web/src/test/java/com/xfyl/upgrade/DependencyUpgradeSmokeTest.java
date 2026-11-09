@@ -45,7 +45,7 @@ class DependencyUpgradeSmokeTest {
         EXPECTED_ARTIFACTS.put("com.alibaba.druid.pool.DruidDataSource", "druid-1.2.23");
         EXPECTED_ARTIFACTS.put("cn.hutool.core.util.StrUtil", "hutool-all-5.8.35");
         EXPECTED_ARTIFACTS.put("oshi.SystemInfo", "oshi-core-6.6.5");
-        EXPECTED_ARTIFACTS.put("org.activiti.engine.ProcessEngineConfiguration", "activiti-engine-7.10.0");
+        EXPECTED_ARTIFACTS.put("org.flowable.engine.ProcessEngineConfiguration", "activiti-engine-7.10.0");
         EXPECTED_ARTIFACTS.put("com.wechat.pay.contrib.apache.httpclient.util.PemUtil", "wechatpay-apache-httpclient-0.4.7");
         EXPECTED_ARTIFACTS.put("com.google.zxing.qrcode.QRCodeWriter", "core-3.5.3");
         // Spring Security 未在本工程 pom 显式定版，版本由 spring-boot-dependencies 2.7.18 管理，

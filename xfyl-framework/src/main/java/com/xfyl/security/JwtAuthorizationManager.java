@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.authorization.AuthorizationManager;
+import org.springframework.security.authorization.AuthorizationResult;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.stereotype.Component;
@@ -95,9 +96,11 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
 
 
 
+    // Spring Security 7：AuthorizationManager 的 check 方法已移除，抽象方法改为 authorize，
+    // 返回类型由 AuthorizationDecision 改为其父接口 AuthorizationResult（方法体逻辑不变）
     @Override
-    public AuthorizationDecision check(Supplier<Authentication> authentication,
-                                       RequestAuthorizationContext requestAuthorizationContext) {
+    public AuthorizationResult authorize(Supplier<? extends Authentication> authentication,
+                                         RequestAuthorizationContext requestAuthorizationContext) {
         //用户当前请求路径
         String method = requestAuthorizationContext.getRequest().getMethod();
         // 修改点：授权路径与 DispatcherServlet 路由同源——经 UrlPathHelper 解码/去分号，再 cleanPath 归一化。

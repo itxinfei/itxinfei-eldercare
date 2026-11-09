@@ -227,11 +227,16 @@
          改为 INSERT ... ON DUPLICATE KEY UPDATE 原子 upsert（依赖 uk_elder_id 唯一索引）：
          首充自动插行（elder_id+prepaid_balance+create_time，create_time 为 NOT NULL 列必须显式提供），
          后续走原子累加，天然防并发丢失更新。 -->
+    <!-- 修改点：incrementPrepaid 加下限保护——原实现 prepaid_balance + amount 可为负数（资损）。
+         ON DUPLICATE KEY UPDATE 不支持 WHERE，用 IF 条件：结果非负则累加，否则保持原值。
+         Java 层（BalanceServiceImpl.incrementPrepaid）已做扣减前置校验，此处为并发最后防线。 -->
     <insert id="incrementPrepaid">
         insert into balance (elder_id, prepaid_balance, create_time, update_time)
         values (#{elderId,jdbcType=BIGINT}, #{amount,jdbcType=DECIMAL}, NOW(), NOW())
         on duplicate key update
-        prepaid_balance = prepaid_balance + #{amount,jdbcType=DECIMAL},
+        prepaid_balance = IF(prepaid_balance + #{amount,jdbcType=DECIMAL} >= 0,
+                             prepaid_balance + #{amount,jdbcType=DECIMAL},
+                             prepaid_balance),
         update_time     = NOW()
     </insert>
 </mapper>

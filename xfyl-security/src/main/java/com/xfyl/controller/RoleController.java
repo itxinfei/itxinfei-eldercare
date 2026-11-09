@@ -1,7 +1,6 @@
 package com.xfyl.controller;
 
 
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.dto.RoleDto;
@@ -43,7 +42,6 @@ public class RoleController {
         @ApiImplicitParam(paramType = "path",name = "pageNum",value = "页码",example = "1",dataType = "Integer"),
         @ApiImplicitParam(paramType = "path",name = "pageSize",value = "每页条数",example = "10",dataType = "Integer")
     })
-    @ApiOperationSupport(includeParameters = {"roleDto.roleName"})
     public ResponseResult<PageResponse<RoleVo>> findRoleVoPage(
                                     @RequestBody RoleDto roleDto,
                                     @PathVariable("pageNum") int pageNum,
@@ -60,7 +58,6 @@ public class RoleController {
     @PutMapping
     @ApiOperation(value = "角色添加",notes = "角色添加")
     @ApiImplicitParam(name = "roleDto",value = "角色DTO对象",required = true,dataType = "roleDto")
-    @ApiOperationSupport(includeParameters = {"roleDto.roleName","roleDto.dataState"})
     public ResponseResult<RoleVo> createRole(@RequestBody RoleDto roleDto) {
         RoleVo roleVoResult = roleService.createRole(roleDto);
         return ResponseResult.success(roleVoResult);
@@ -74,7 +71,6 @@ public class RoleController {
     @PatchMapping
     @ApiOperation(value = "角色修改",notes = "角色修改")
     @ApiImplicitParam(name = "roleDto",value = "角色DTO对象",required = true,dataType = "roleDto")
-    @ApiOperationSupport(includeParameters = {"roleDto.roleName","roleDto.dataState","roleDto.dataScope","roleDto.checkedResourceNos","roleDto.checkedDeptNos","roleDto.id"})
     public ResponseResult<Boolean> updateRole(@RequestBody RoleDto roleDto) {
         Boolean flag = roleService.updateRole(roleDto);
         return ResponseResult.success(flag);

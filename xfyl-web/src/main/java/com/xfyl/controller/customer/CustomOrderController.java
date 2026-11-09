@@ -1,7 +1,6 @@
 package com.xfyl.controller.customer;
 
 import cn.hutool.core.date.LocalDateTimeUtil;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.constant.TradingCacheConstant;
@@ -28,7 +27,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 import java.util.concurrent.TimeUnit;
 
@@ -155,8 +154,6 @@ public class CustomOrderController {
     @PostMapping("refund")
     @ApiOperation(value = "申请退款",notes = "申请退款")
     @ApiImplicitParam(name = "tradingVo",value = "交易单",required = true,dataType = "TradingVo")
-    @ApiOperationSupport(includeParameters ={"tradingVo.tradingOrderNo",
-            "tradingVo.operTionRefund","tradingVo.tradingChannel"})
     public ResponseResult refundTrading(@RequestBody TradingVo tradingVo){
         //1、对交易订单加锁
         Long productOrderNo = tradingVo.getProductOrderNo();

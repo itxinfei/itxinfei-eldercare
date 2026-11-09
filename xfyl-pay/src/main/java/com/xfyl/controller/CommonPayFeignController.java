@@ -1,7 +1,6 @@
 
 package com.xfyl.controller;
 
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.constant.TradingCacheConstant;
@@ -23,7 +22,7 @@ import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -55,8 +54,7 @@ public class CommonPayFeignController {
     @PostMapping("refund")
     @ApiOperation(value = "申请退款",notes = "申请退款")
     @ApiImplicitParam(name = "tradingVo",value = "交易单",required = true,dataType = "TradingVo")
-    @ApiOperationSupport(includeParameters ={"tradingVo.tradingOrderNo",
-            "tradingVo.operTionRefund","tradingVo.tradingChannel"})
+    // Knife4j @ApiOperationSupport(includeParameters) 已随依赖移除失效，springdoc 下文档会展示全部字段，不影响功能
     public ResponseResult refundTrading(@RequestBody TradingVo tradingVo){
         //修改点：退款接口此前无任何鉴权（userToken 拦截器恒 return true 且本接口不在 /customer 范围），
         // 任何匿名请求均可发起退款造成资损。此处显式校验管理端登录态。

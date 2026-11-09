@@ -36,7 +36,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -181,8 +181,11 @@ public class OrderServiceImpl implements OrderService {
             throw new BaseException("订单不存在");
         }
         assertOwnedByCurrentMember(order1);
-        if (order1.getStatus().equals(OrderStatus.CLOSE.getCode())) {
-            throw new BaseException("订单已关闭");
+        // 修改点：加状态白名单——仅「待支付(PENDING_PAY)」和「待服务(PENDING_DO)」可取消。
+        // DONE/CLOSE 均为终态禁止取消；原实现仅拦 CLOSE，已支付订单可被取消但不退款（资损）。
+        if (!OrderStatus.PENDING_PAY.getCode().equals(order1.getStatus())
+                && !OrderStatus.PENDING_DO.getCode().equals(order1.getStatus())) {
+            throw new BaseException("当前订单状态不可取消");
         }
 
         Order order = new Order();
@@ -198,11 +201,31 @@ public class OrderServiceImpl implements OrderService {
         billDto.setTransactionStatus(BillStatus.CLOSE.getOrdinal());
         billService.updateBytradingOrderNoSelective(billDto);
 
-        TradingVo tradingVo = new TradingVo();
-        tradingVo.setProductOrderNo(order1.getId());
-        tradingVo.setTradingOrderNo(order1.getTradingOrderNo());
-        tradingVo.setEnterpriseId(tradeConfigProperties.getEnterpriseId());
-        wechatWapPayHandler.closeTrading(tradingVo);
+        // 修改点：区分待支付/待服务两种取消路径——
+        // PENDING_PAY：未支付，微信关单防继续支付即可；
+        // PENDING_DO：已支付，微信关单对已支付单无效，须发起真实退款，并作废已生成的护理任务。
+        if (OrderStatus.PENDING_DO.getCode().equals(order1.getStatus())) {
+            TradingVo refundVo = new TradingVo();
+            refundVo.setProductOrderNo(order1.getId());
+            refundVo.setTradingOrderNo(order1.getTradingOrderNo());
+            refundVo.setEnterpriseId(tradeConfigProperties.getEnterpriseId());
+            wechatWapPayHandler.refundTrading(refundVo);
+            // 作废已生成的订单驱动护理任务（taskType=1，relNo=账单号）
+            List<Bill> bills = billMapper.selectBytradingOrderNo(
+                    Collections.singletonList(order1.getTradingOrderNo()));
+            for (Bill bill : bills) {
+                NursingTask taskExample = new NursingTask();
+                taskExample.setRelNo(bill.getBillNo());
+                taskExample.setTaskType((byte) 1);
+                nursingTaskMapper.deleteByExample(taskExample);
+            }
+        } else {
+            TradingVo tradingVo = new TradingVo();
+            tradingVo.setProductOrderNo(order1.getId());
+            tradingVo.setTradingOrderNo(order1.getTradingOrderNo());
+            tradingVo.setEnterpriseId(tradeConfigProperties.getEnterpriseId());
+            wechatWapPayHandler.closeTrading(tradingVo);
+        }
         return BeanUtil.toBean(order1, OrderVo.class);
     }
 

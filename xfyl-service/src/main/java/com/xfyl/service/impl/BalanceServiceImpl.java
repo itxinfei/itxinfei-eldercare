@@ -13,11 +13,13 @@ import com.xfyl.mapper.CheckInConfigMapper;
 import com.xfyl.service.BalanceService;
 import com.xfyl.utils.ObjectUtil;
 import com.xfyl.vo.BalanceVo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +30,8 @@ import java.util.stream.Collectors;
  */
 @Service
 public class BalanceServiceImpl implements BalanceService {
+
+    private static final Logger log = LoggerFactory.getLogger(BalanceServiceImpl.class);
 
     @Resource
     BalanceMapper balanceMapper;
@@ -118,9 +122,17 @@ public class BalanceServiceImpl implements BalanceService {
         BigDecimal prepaid = ObjectUtil.isEmpty(balance.getPrepaidBalance())
                 ? BigDecimal.ZERO : balance.getPrepaidBalance();
         if (deductions.compareTo(prepaid) <= 0) {
-            balance.setPrepaidBalance(new BigDecimal(0));
-            // 删除数据
-            balanceMapper.deleteByPrimaryKey(balance.getId());
+            BigDecimal difference = prepaid.subtract(deductions);
+            // 修改点：原实现直接 deleteByPrimaryKey 物理删除余额记录，
+            // 导致 prepaid-deductions 差额被静默吞掉（资损：多收的预交款不退不记）。
+            // 改为保留记录、清零预交款，差额写入 remark 供人工核对与追溯。
+            if (difference.compareTo(BigDecimal.ZERO) > 0) {
+                log.warn("关闭余额账户存在差额，请人工核对是否需退款：elderId={}, prepaid={}, deductions={}, 差额={}",
+                        elderId, prepaid, deductions, difference);
+            }
+            balance.setPrepaidBalance(BigDecimal.ZERO);
+            balance.setRemark("退住关账：预交款=" + prepaid + "，扣除=" + deductions + "，差额=" + difference);
+            balanceMapper.updateByPrimaryKeySelective(balance);
             // 其他账单全部关闭
             billMapper.close(elderId);
             return;
@@ -136,6 +148,19 @@ public class BalanceServiceImpl implements BalanceService {
      */
     @Override
     public void incrementPrepaid(Long elderId, BigDecimal amount) {
+        if (elderId == null || amount == null) {
+            throw new BaseException("预交款操作参数不能为空");
+        }
+        // 修改点：扣减场景（amount<0）前置校验余额充足，避免余额变负。
+        // 注意：此处校验非原子（check-then-act），SQL 层 IF 条件作为并发下的最后防线。
+        if (amount.compareTo(BigDecimal.ZERO) < 0) {
+            Balance balance = balanceMapper.selectByElderId(elderId);
+            BigDecimal prepaid = (balance == null || balance.getPrepaidBalance() == null)
+                    ? BigDecimal.ZERO : balance.getPrepaidBalance();
+            if (prepaid.add(amount).compareTo(BigDecimal.ZERO) < 0) {
+                throw new BaseException("预交款余额不足，当前余额：" + prepaid);
+            }
+        }
         balanceMapper.incrementPrepaid(elderId, amount);
     }
 }

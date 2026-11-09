@@ -1,7 +1,7 @@
 package com.xfyl.service.test;
 
-import org.activiti.engine.RepositoryService;
-import org.activiti.engine.repository.Deployment;
+import org.flowable.engine.RepositoryService;
+import org.flowable.engine.repository.Deployment;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

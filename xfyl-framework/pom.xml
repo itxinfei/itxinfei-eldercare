@@ -42,15 +42,20 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
         </dependency>
-        <!--druid的springboot配置-->
+        <!--Boot4: DataSourceProperties 已从 spring-boot-autoconfigure 迁移至 spring-boot-jdbc，必须显式引入-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <!--druid的springboot配置（Boot3/4 共用 jakarta 适配 starter）-->
         <dependency>
             <groupId>com.alibaba</groupId>
-            <artifactId>druid-spring-boot-starter</artifactId>
+            <artifactId>druid-spring-boot-3-starter</artifactId>
         </dependency>
-        <!--mybatis-plus 增强工具（渐进替换 mybatis-spring-boot-starter，兼容原生 XML Mapper）-->
+        <!--mybatis-plus 增强工具（Boot4 专用 starter，兼容原生 XML Mapper）-->
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
         </dependency>
         <!--redis-->
         <!--redisson缓存客户端-->
@@ -58,10 +63,10 @@
             <groupId>org.redisson</groupId>
             <artifactId>redisson-spring-boot-starter</artifactId>
         </dependency>
-        <!--与 Spring Boot 2.7（spring-data-redis 2.7.18）匹配的 Redisson 连接层适配模块-->
+        <!--与 Spring Boot 4（spring-data-redis 3.3.x）匹配的 Redisson 连接层适配模块-->
         <dependency>
             <groupId>org.redisson</groupId>
-            <artifactId>redisson-spring-data-27</artifactId>
+            <artifactId>redisson-spring-data-33</artifactId>
         </dependency>
         <dependency>
             <groupId>com.google.zxing</groupId>
@@ -76,11 +81,6 @@
         <dependency>
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>javax.xml.bind</groupId>
-            <artifactId>jaxb-api</artifactId>
         </dependency>
 
         <dependency>

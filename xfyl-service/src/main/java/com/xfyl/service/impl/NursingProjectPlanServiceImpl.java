@@ -38,6 +38,10 @@ public class NursingProjectPlanServiceImpl implements NursingProjectPlanService 
 
     @Override
     public int deleteByIds(List<Long> ids) {
+        // 修改点：空列表跳过——空列表传入 MyBatis foreach 生成 in () 语法错误，编辑计划必崩
+        if (ids == null || ids.isEmpty()) {
+            return 0;
+        }
         return nursingProjectPlanMapper.deleteByIds(ids);
     }
 

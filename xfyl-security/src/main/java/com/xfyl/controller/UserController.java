@@ -2,7 +2,6 @@ package com.xfyl.controller;
 
 
 import com.alibaba.fastjson.JSONObject;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.dto.UserDto;
@@ -45,7 +44,7 @@ public class UserController {
         @ApiImplicitParam(paramType = "path",name = "pageNum",value = "页码",example = "1",dataType = "Integer"),
         @ApiImplicitParam(paramType = "path",name = "pageSize",value = "每页条数",example = "10",dataType = "Integer")
     })
-    @ApiOperationSupport(includeParameters = {"userDto.username","userDto.email","userDto.dataState","userDto.deptNo"})
+
     public ResponseResult<PageResponse<UserVo>> findUserVoPage(
                                     @RequestBody UserDto userDto,
                                     @PathVariable("pageNum") int pageNum,
@@ -62,7 +61,7 @@ public class UserController {
     @PutMapping
     @ApiOperation(value = "用户添加",notes = "用户添加")
     @ApiImplicitParam(name = "userDto",value = "用户DTO对象",required = true,dataType = "UserDto")
-    @ApiOperationSupport(includeParameters = {"userDto.email","userDto.dataState","userDto.deptNo","userDto.deptPostUserVoSet","userDto.mobile","userDto.postNo","userDto.realName","userDto.roleVoIds"})
+
     public ResponseResult<UserVo> createUser(@RequestBody UserDto userDto) {
         UserVo userVoResult = userService.createUser(userDto);
         return ResponseResult.success(userVoResult);
@@ -89,7 +88,7 @@ public class UserController {
     @PatchMapping
     @ApiOperation(value = "用户修改",notes = "用户修改")
     @ApiImplicitParam(name = "userDto",value = "用户DTO对象",required = true,dataType = "UserDto")
-    @ApiOperationSupport(includeParameters = {"userDto.email","userDto.dataState","userDto.deptNo","userDto.deptPostUserVoSet","userDto.mobile","userDto.postNo","userDto.realName","userDto.roleVoIds"})
+
     public ResponseResult<Boolean> updateUser(@RequestBody UserDto userDto) {
         Boolean flag = userService.updateUser(userDto);
         return ResponseResult.success(flag);

@@ -275,7 +275,7 @@ public class LeaveServiceImpl implements LeaveService {
      * 提交请假申请（审批流转）
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult submitLeave(LeaveDto leaveDto) {
 
         String subject = UserThreadLocal.getSubject();
@@ -334,7 +334,7 @@ public class LeaveServiceImpl implements LeaveService {
      * 审核拒绝
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult auditReject(String leaveCode, String reject, String taskId) {
 
         String subject = UserThreadLocal.getSubject();
@@ -343,6 +343,12 @@ public class LeaveServiceImpl implements LeaveService {
         Leave leave = leaveMapper.getLeaveByCode(leaveCode);
         if (leave == null) {
             throw new BaseException("请假单不存在");
+        }
+        // 修改点：加终态校验——已完成（FINISHED）/已关闭（CLOSED）的请假单不可驳回，
+        // 避免已完成的请假被回退关闭导致老人状态不一致。
+        if (Leave.Status.FINISHED.getCode().equals(leave.getStatus())
+                || Leave.Status.CLOSED.getCode().equals(leave.getStatus())) {
+            throw new BaseException("当前请假单状态不可驳回");
         }
 
         // 修改请假状态为已关闭
@@ -374,7 +380,7 @@ public class LeaveServiceImpl implements LeaveService {
      * 撤回
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult revocation(String leaveCode, Integer flowStatus, String taskId) {
 
         String subject = UserThreadLocal.getSubject();
@@ -421,7 +427,7 @@ public class LeaveServiceImpl implements LeaveService {
      * 驳回
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult disapprove(String leaveCode, String message, String taskId) {
 
         String subject = UserThreadLocal.getSubject();
@@ -457,7 +463,7 @@ public class LeaveServiceImpl implements LeaveService {
      * 撤销
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult cancel(String leaveCode, String taskId) {
         String subject = UserThreadLocal.getSubject();
         User user = JSON.parseObject(subject, User.class);
@@ -465,6 +471,11 @@ public class LeaveServiceImpl implements LeaveService {
         Leave leave = leaveMapper.getLeaveByCode(leaveCode);
         if (leave == null) {
             throw new BaseException("请假单不存在");
+        }
+        // 修改点：加终态校验——已完成（FINISHED）/已关闭（CLOSED）的请假单不可撤销。
+        if (Leave.Status.FINISHED.getCode().equals(leave.getStatus())
+                || Leave.Status.CLOSED.getCode().equals(leave.getStatus())) {
+            throw new BaseException("当前请假单状态不可撤销");
         }
 
         // 流程状态回退

@@ -14,9 +14,8 @@
     <dependencies>
 
         <dependency>
-            <groupId>org.activiti</groupId>
-            <artifactId>activiti-spring-boot-starter</artifactId>
-            <version>7.10.0</version>
+            <groupId>org.flowable</groupId>
+            <artifactId>flowable-spring-boot-starter</artifactId>
         </dependency>
 
         <dependency>
@@ -27,14 +26,14 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
-        <!--mybatis-plus 增强工具（渐进替换 mybatis-spring-boot-starter，兼容原生 XML Mapper）-->
+        <!--mybatis-plus 增强工具（Boot4 专用 starter，兼容原生 XML Mapper）-->
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
         </dependency>
         <dependency>
             <groupId>com.alibaba</groupId>
-            <artifactId>druid-spring-boot-starter</artifactId>
+            <artifactId>druid-spring-boot-3-starter</artifactId>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -61,11 +60,10 @@
             <artifactId>xfyl-pay</artifactId>
         </dependency>
 
-        <!-- amqp 1.0 qpid client -->
+        <!-- amqp 1.0 qpid client（阿里云 IoT AMQP，2.x 起 jakarta.jms，版本由根 pom 纳管） -->
         <dependency>
             <groupId>org.apache.qpid</groupId>
             <artifactId>qpid-jms-client</artifactId>
-            <version>0.57.0</version>
         </dependency>
 
         <!-- https://mvnrepository.com/artifact/com.aliyun/iot20180120 -->
@@ -80,11 +78,10 @@
             <artifactId>tea-openapi</artifactId>
             <version>0.2.2</version>
         </dependency>
-        <!-- util for base64-->
+        <!-- util for base64（版本由根 pom 纳管，原硬编码 1.10 太老）-->
         <dependency>
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
-            <version>1.10</version>
         </dependency>
 
         <dependency>
@@ -101,25 +98,7 @@
 
     </dependencies>
 
-    <!--如果activiti依赖下载不了，可以配置如下地址进行下载-->
-    <repositories>
-        <repository>
-            <id>activiti-releases</id>
-            <url>https://artifacts.alfresco.com/nexus/content/repositories/activiti-releases</url>
-        </repository>
-    </repositories>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.10.1</version>
-                <configuration>
-                    <parameters>true</parameters>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+    <!-- Flowable 依赖在 Maven Central，不再需要 activiti-releases 专用仓库；
+         maven-compiler-plugin 由根 pom 统一配置（release=25 + proc=full），本模块不再覆盖 -->
 
 </project>

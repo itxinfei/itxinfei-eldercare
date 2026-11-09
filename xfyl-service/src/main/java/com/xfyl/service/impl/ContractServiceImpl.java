@@ -30,7 +30,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -111,6 +111,11 @@ public class ContractServiceImpl implements ContractService {
         }
         if (CheckIn.Status.FINISHED.getCode().equals(checkIn.getStatus())) {
             throw new BaseException("该老人已经完成入住办理");
+        }
+        // 修改点：加 CLOSED 状态校验——已关闭（被驳回/撤销）的入住单不可签约，
+        // 防止 CLOSED → FINISHED 非法状态跳变
+        if (CheckIn.Status.CLOSED.getCode().equals(checkIn.getStatus())) {
+            throw new BaseException("该入住申请已关闭，不可签约");
         }
         //设置流程状态
         checkIn.setStatus(CheckIn.Status.FINISHED.getCode());

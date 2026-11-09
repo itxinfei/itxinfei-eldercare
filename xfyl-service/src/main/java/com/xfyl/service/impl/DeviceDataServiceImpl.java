@@ -15,7 +15,7 @@ import com.xfyl.utils.UserThreadLocal;
 import com.xfyl.vo.DeviceDataVo;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.List;
 

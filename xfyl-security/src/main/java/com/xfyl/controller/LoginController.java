@@ -1,6 +1,5 @@
 package com.xfyl.controller;
 
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.constant.SecurityConstant;
 import com.xfyl.service.LoginService;
@@ -29,7 +28,6 @@ public class LoginController {
     @PostMapping("login")
     @ApiOperation(value = "用户登录",notes = "用户登录")
     @ApiImplicitParam(name = "userVo",value = "登录对象",required = true,dataType = "UserVo")
-    @ApiOperationSupport(includeParameters ={"userVo.username","userVo.password"} )
     public ResponseResult<UserVo> login(@RequestBody UserVo userVo){
         return ResponseResult.success(loginService.login(userVo));
     }

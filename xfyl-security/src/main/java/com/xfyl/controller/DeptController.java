@@ -1,7 +1,6 @@
 package com.xfyl.controller;
 
 
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.dto.DeptDto;
 import com.xfyl.service.DeptService;
@@ -37,13 +36,6 @@ public class DeptController {
     @PutMapping
     @ApiOperation(value = "部门添加",notes = "部门添加")
     @ApiImplicitParam(name = "deptDto",value = "部门DTO对象",required = true,dataType = "DeptDto")
-    @ApiOperationSupport(includeParameters = {
-            "deptDto.dataState",
-            "deptDto.deptName",
-            "deptDto.leaderId",
-            "deptDto.remark",
-            "deptDto.sortNo",
-            "deptDto.parentDeptNo"})
     public ResponseResult<DeptVo> createDept(@RequestBody DeptDto deptDto) {
         return ResponseResult.success(deptService.createDept(deptDto));
     }
@@ -63,7 +55,6 @@ public class DeptController {
     @PatchMapping("/is_enable")
     @ApiOperation(value = "启用-禁用",notes = "启用-禁用")
     @ApiImplicitParam(name = "deptDto",value = "部门DTO对象",required = true,dataType = "DeptDto")
-    @ApiOperationSupport(includeParameters = {"deptDto.dataState","deptDto.id"})
     public ResponseResult<Boolean> isEnable(@RequestBody DeptDto deptDto){
         return ResponseResult.success(deptService.isEnable(deptDto));
     }
@@ -85,7 +76,6 @@ public class DeptController {
     @PostMapping("list")
     @ApiOperation(value = "部门列表",notes = "部门列表")
     @ApiImplicitParam(name = "deptDto",value = "部门DTO对象",required = true,dataType = "DeptDto")
-    @ApiOperationSupport(includeParameters = {"deptDto.dataState","deptDto.deptName","deptDto.parentDeptNo"})
     public ResponseResult<List<DeptVo>> deptList(@RequestBody DeptDto deptDto) {
         List<DeptVo> deptVoList = deptService.findDeptList(deptDto);
         return ResponseResult.success(deptVoList);

@@ -44,7 +44,10 @@ public interface NursingTaskMapper {
      * @param rangeEnd   预计执行时间区间止（含）
      * @return 区间内已有任务数
      */
+    // 修改点：加 task_type = 2 过滤——原实现未过滤任务类型，订单驱动任务(type=1)被计入
+    // 月度幂等统计，老人当月有任一订单任务即误判"已生成"跳过，导致整月计划任务漏派。
     @Select("select count(1) from nursing_task where elder_id = #{elderId} " +
+            "and task_type = 2 " +
             "and estimated_server_time >= #{rangeStart} and estimated_server_time <= #{rangeEnd}")
     int countByElderAndTimeRange(@Param("elderId") Long elderId,
                                  @Param("rangeStart") LocalDateTime rangeStart,

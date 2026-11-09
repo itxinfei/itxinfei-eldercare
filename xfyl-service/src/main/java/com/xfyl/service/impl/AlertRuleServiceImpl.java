@@ -11,7 +11,7 @@ import com.xfyl.service.AlertRuleService;
 import com.xfyl.vo.AlertRuleVo;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 @Service
 public class AlertRuleServiceImpl implements AlertRuleService {

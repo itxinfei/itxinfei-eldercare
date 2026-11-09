@@ -1,7 +1,6 @@
 package com.xfyl.controller;
 
 
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.dto.PostDto;
@@ -43,7 +42,6 @@ public class PostController {
         @ApiImplicitParam(paramType = "path",name = "pageNum",value = "页码",example = "1",dataType = "Integer"),
         @ApiImplicitParam(paramType = "path",name = "pageSize",value = "每页条数",example = "10",dataType = "Integer")
     })
-    @ApiOperationSupport(includeParameters = {"postDto.deptNo","postDto.dataState","postDto.postName"})
     public ResponseResult<PageResponse<PostVo>> findPostVoPageResponse(
                                     @RequestBody PostDto postDto,
                                     @PathVariable("pageNum") int pageNum,
@@ -60,7 +58,6 @@ public class PostController {
     @PutMapping
     @ApiOperation(value = "岗位添加",notes = "岗位添加")
     @ApiImplicitParam(name = "postDto",value = "岗位DTO对象",required = true,dataType = "PostDto")
-    @ApiOperationSupport(includeParameters = {"postDto.deptNo","postDto.dataState","postDto.postName","postDto.remark"})
     public ResponseResult<PostVo> createPost(@RequestBody PostDto postDto) {
         PostVo postVoResult = postService.createPost(postDto);
         return ResponseResult.success(postVoResult);
@@ -74,12 +71,6 @@ public class PostController {
     @PatchMapping
     @ApiOperation(value = "岗位修改",notes = "岗位修改")
     @ApiImplicitParam(name = "postDto",value = "岗位DTO对象",required = true,dataType = "PostDto")
-    @ApiOperationSupport(includeParameters = {
-            "postDto.deptNo",
-            "postDto.dataState",
-            "postDto.postName",
-            "postDto.remark",
-            "postDto.id"})
     public ResponseResult<Boolean> updatePost(@RequestBody PostDto postDto) {
         Boolean flag = postService.updatePost(postDto);
         return ResponseResult.success(flag);
@@ -102,7 +93,6 @@ public class PostController {
     @PostMapping("list")
     @ApiOperation(value = "岗位列表",notes = "岗位列表")
     @ApiImplicitParam(name = "postDto",value = "岗位DTO对象",required = true,dataType = "PostDto")
-    @ApiOperationSupport(includeParameters = {"postDto.deptNo"})
     public ResponseResult<List<PostVo>> postList(@RequestBody PostDto postDto) {
         List<PostVo> postVoList = postService.findPostList(postDto);
         return ResponseResult.success(postVoList);

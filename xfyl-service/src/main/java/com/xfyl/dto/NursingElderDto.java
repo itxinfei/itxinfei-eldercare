@@ -3,7 +3,7 @@ package com.xfyl.dto;
 import com.xfyl.base.BaseDto;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 @Data

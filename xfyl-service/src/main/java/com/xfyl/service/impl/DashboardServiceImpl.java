@@ -4,7 +4,7 @@ import com.xfyl.mapper.DashboardMapper;
 import com.xfyl.service.DashboardService;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

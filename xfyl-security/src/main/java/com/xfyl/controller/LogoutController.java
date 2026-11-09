@@ -1,6 +1,5 @@
 package com.xfyl.controller;
 
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.service.LogoutService;
 import io.swagger.annotations.Api;

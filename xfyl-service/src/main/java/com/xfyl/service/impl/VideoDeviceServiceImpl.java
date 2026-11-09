@@ -12,7 +12,7 @@ import com.xfyl.utils.DefaultValueUtil;
 import com.xfyl.vo.VideoDeviceVo;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 视频监控设备服务实现。

@@ -12,11 +12,10 @@
     <artifactId>xfyl-common</artifactId>
 
     <dependencies>
-        <!--分页攻击（使用核心 jar，分页拦截器由 MybatisConfig 手动注册，避免 starter 自动配置引用已移除的 MybatisAutoConfiguration）-->
+        <!--分页：核心 jar（PageInterceptor 由 MybatisConfig 手动注册，版本由根 pom 纳管 6.1.1）-->
         <dependency>
             <groupId>com.github.pagehelper</groupId>
             <artifactId>pagehelper</artifactId>
-            <version>5.2.0</version>
         </dependency>
         <!--工具包-->
         <dependency>
@@ -44,10 +43,23 @@
             <groupId>com.aliyun.oss</groupId>
             <artifactId>aliyun-sdk-oss</artifactId>
         </dependency>
-        <!--  knife4j版接口文档 访问/doc.html-->
+        <!--  springdoc-openapi 接口文档（替代 knife4j 3.0.3 的 springfox，适配 Boot4），访问 /swagger-ui/index.html -->
         <dependency>
-            <groupId>com.github.xiaoymin</groupId>
-            <artifactId>knife4j-spring-boot-starter</artifactId>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+        <!-- swagger-annotations（Swagger 2 注解包）——VO/DTO 类仍使用 @ApiModelProperty 注解，
+             springdoc 仅包含 OpenAPI 3 的 @Schema，需补此包保证编译通过 -->
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>1.6.14</version>
+        </dependency>
+        <!-- guava——ClientIpUtil 使用 com.google.common.net.HttpHeaders -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>33.4.0-jre</version>
         </dependency>
         <!--redis starter-->
         <dependency>
@@ -76,11 +88,6 @@
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
         </dependency>
-        <dependency>
-            <groupId>javax.xml.bind</groupId>
-            <artifactId>jaxb-api</artifactId>
-        </dependency>
-
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>

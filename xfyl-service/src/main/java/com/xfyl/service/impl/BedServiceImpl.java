@@ -5,6 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.google.common.collect.Lists;
 import com.xfyl.dto.BedDto;
 import com.xfyl.entity.Bed;
+import com.xfyl.exception.BaseException;
 import com.xfyl.mapper.BedMapper;
 import com.xfyl.mapper.DeviceMapper;
 import com.xfyl.service.BedService;
@@ -12,7 +13,7 @@ import com.xfyl.vo.BedVo;
 import com.xfyl.vo.DeviceVo;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -32,6 +33,17 @@ public class BedServiceImpl implements BedService {
     @Override
     public void updateBed(BedDto bed) {
         BedVo bedById = getBedById(bed.getId());
+        // 修改点：床位不存在时拦截，避免 NPE
+        if (bedById == null) {
+            throw new BaseException("床位不存在");
+        }
+        // 修改点：状态机守卫——已入住（bedStatus=1）床位不可被改回空闲（bedStatus=0），
+        // 防止一床两卖（原实现可绕过状态机直接改状态）。
+        if (Integer.valueOf(1).equals(bedById.getBedStatus())
+                && ObjectUtil.isNotEmpty(bed.getBedStatus())
+                && Integer.valueOf(0).equals(bed.getBedStatus())) {
+            throw new BaseException("在住床位不可改为空闲，请先办理退住");
+        }
         bedById.setSort(bed.getSort());
         bedById.setBedNumber(bed.getBedNumber());
         if (ObjectUtil.isNotEmpty(bed.getBedStatus())) {
@@ -43,6 +55,15 @@ public class BedServiceImpl implements BedService {
 
     @Override
     public void deleteBedById(Long id) {
+        BedVo bedById = getBedById(id);
+        // 修改点：床位不存在时拦截
+        if (bedById == null) {
+            throw new BaseException("床位不存在");
+        }
+        // 修改点：在住床位禁止删除，否则老人引用悬空
+        if (Integer.valueOf(1).equals(bedById.getBedStatus())) {
+            throw new BaseException("床位在住中，不可删除");
+        }
         bedMapper.deleteBedById(id);
     }
 

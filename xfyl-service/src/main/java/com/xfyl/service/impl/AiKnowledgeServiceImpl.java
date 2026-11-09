@@ -12,7 +12,7 @@ import com.xfyl.utils.DefaultValueUtil;
 import com.xfyl.vo.AiKnowledgeVo;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 知识库服务实现。
