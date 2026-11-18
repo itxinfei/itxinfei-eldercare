@@ -75,9 +75,14 @@ logging:
   config: classpath:logback.xml
   level:
     org.springframework.web.socket: debug
-knife4j:
-  # 修改点：生产环境通过 KNIFE4J_ENABLE=false 关闭 API 文档暴露，避免接口文档被外部扫描利用
-  enable: ${KNIFE4J_ENABLE:true}
+springdoc:
+  # 修改点：项目已由 Knife4j 3.x + springfox 迁移到 springdoc-openapi 3.1.1。
+  # 生产环境通过 SPRINGDOC_ENABLED=false 同时关闭 /v3/api-docs 与 /swagger-ui，避免接口文档被外部扫描利用。
+  # 注意：旧的 KNIFE4J_ENABLE 环境变量已失效，部署侧请改用 SPRINGDOC_ENABLED。
+  api-docs:
+    enabled: ${SPRINGDOC_ENABLED:true}
+  swagger-ui:
+    enabled: ${SPRINGDOC_ENABLED:true}
 xfyl:
   framework:
     security:
@@ -88,10 +93,13 @@ xfyl:
         - /customer/**
         - /security/login
         - /security/logout
-        - /doc.html
+        # springdoc-openapi（OpenAPI 3）路径；旧 /doc.html 与 /v2/api-docs 为 springfox 遗留，已移除
+        - /swagger-ui.html
+        - /swagger-ui/**
+        - /v3/api-docs
+        - /v3/api-docs/**
         - /*-swagger/**
         - /swagger-resources
-        - /v2/api-docs
         - /webjars/**
         - /common/**
         - /ws/**
