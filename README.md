@@ -1,27 +1,51 @@
-<div align="center">
-
-<img src="docs/images/logo.png" alt="心飞养老院智慧管理系统" width="300"/>
-
-# 心飞养老院智慧管理系统（xfyl）
-
-从长者入住到退住的完整业务系统：管理后台给院方员工用，家属端在小程序里看老人、缴费、下单服务。
-
-<p>
-  <img alt="Java" src="https://img.shields.io/badge/Java-25-orange"/>
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-4.1.1-brightgreen"/>
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.33-blue"/>
-  <img alt="Vue3" src="https://img.shields.io/badge/Vue_3-TDesign-42b883"/>
-  <img alt="Flowable" src="https://img.shields.io/badge/Flowable-7.2.0-orange"/>
-  <img alt="Redis" src="https://img.shields.io/badge/Redis-6.x-red"/>
+<p align="center">
+  <img src="docs/images/logo.png" alt="心飞养老院智慧管理系统" width="300"/>
 </p>
 
-</div>
+<h1 align="center">心飞养老院智慧管理系统 · xfyl</h1>
+
+<h4 align="center">从长者入住到退住的完整业务系统 —— 院方用后台，家属用小程序</h4>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/xfyl/stargazers"><img src="https://gitee.com/itxinfei/xfyl/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/xfyl/members"><img src="https://gitee.com/itxinfei/xfyl/badge/fork.svg?theme=gvp" alt="fork"></a>
+  <img src="https://img.shields.io/badge/business-elderly%20care-important.svg" alt="business">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/MySQL-8.0.33-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue3">
+  <img src="https://img.shields.io/badge/TDesign-UI-0052D9.svg" alt="TDesign">
+  <img src="https://img.shields.io/badge/Flowable-7.2.0-2B6CB0.svg" alt="Flowable">
+  <img src="https://img.shields.io/badge/Redis-6.x-DC382D.svg?logo=redis&logoColor=white" alt="Redis">
+  <img src="https://img.shields.io/badge/UniApp-app-2B9939.svg" alt="UniApp">
+</p>
+
+<p align="center">
+  <a href="#一这是什么">这是什么</a> ·
+  <a href="#二两端">两端</a> ·
+  <a href="#三技术栈">技术栈</a> ·
+  <a href="#五快速开始">快速开始</a> ·
+  <a href="#七安全">安全</a> ·
+  <a href="https://gitee.com/itxinfei/xfyl/releases">版本发布</a>
+</p>
+
+---
 
 > 这是软件项目，不是某家真实养老院的介绍。仓库内的机构信息、长者档案、费用数据全部为演示数据，机构名称与规模描述不指向任何真实主体。
 
-## 两端
+## 一、这是什么
 
-**管理后台**（Vue 3 + TDesign，给员工用）
+从长者入住到退住的完整业务系统：管理后台给院方员工用，家属端在小程序里看老人、缴费、下单服务。
+
+两端共用一套接口，权限模型不同：后台能改数据，家属端只能看自己的。
+
+## 二、两端
+
+### 1、管理后台（Vue 3 + TDesign）
 
 - 来访与接待、入住与退住、在住长者档案
 - 护理服务记录、服务派单、排班
@@ -31,16 +55,14 @@
 - 房间与床位管理
 - 数据看板
 
-**家属端**（UniApp 小程序）
+### 2、家属端（UniApp 小程序）
 
 - 查看老人档案与在院情况
 - 在线缴费、查看账单
 - 服务下单、请假申请
 - 与护理人员沟通
 
-两端共用一套接口，权限模型不同：后台能改数据，家属端只能看自己的。
-
-## 技术栈
+## 三、技术栈
 
 | 层 | 选型 |
 |---|---|
@@ -56,21 +78,25 @@
 
 工作流引擎选 Flowable 而不是自己写状态机，是因为请假、外出、退住这些流程会改——院方换个审批层级，改配置比改代码便宜。
 
-## 环境要求
+## 四、环境要求
 
 | 项 | 要求 | 说明 |
 |---|---|---|
-| JDK | **25** | 字节码目标 25，`<release>25</release>` 已配置，构建机必须是 JDK 25 |
+| JDK | 25 | 字节码目标 25，`<release>25</release>` 已配置，构建机必须是 JDK 25 |
 | Maven | 3.6+ | 需能访问 Flowable 专用仓库 |
-| MySQL | **8.0** | 脚本用 `utf8mb4_0900_ai_ci` 排序规则，**5.7 导入直接报错** |
+| MySQL | 8.0 | 脚本用 `utf8mb4_0900_ai_ci` 排序规则，5.7 导入直接报错 |
 | Redis | 6.x | — |
 | Node | 16.20.0 | 前端构建 |
 
 MySQL 版本这条不是建议，是硬门槛。用 5.7 建库会在导入 SQL 时失败，报的错还跟字符集无关，容易查半天。
 
-## 跑起来
+## 五、快速开始
 
 前后端同仓：后端 Maven 多模块，前端在 `xfyl-ui/`。
+
+1. 拉代码，复制配置模板
+2. 填配置，打包
+3. 起后端，再起前端
 
 ```bash
 git clone https://gitee.com/itxinfei/xfyl.git
@@ -100,29 +126,35 @@ npm run dev
 
 生产部署（MySQL 建库、Redis、xxl-job-admin、Docker 编排、Nginx、小程序发布）见仓库根的[部署文档.md](./部署文档.md)。库名 `xfyl-auth` 带连字符，建库语句里记得加反引号。
 
-## 工程结构
+## 六、工程结构
 
 ```
-xfyl-common      统一响应、基类、异常体系、工具类
-xfyl-framework   配置、拦截器、OSS / Swagger / MyBatis 集成
-xfyl-security    权限认证、JWT
-xfyl-pay         微信扫码支付
-xfyl-service     业务逻辑与 MyBatis 映射
-xfyl-web         RESTful 接口与启动入口
-xfyl-ui          管理后台（Vue3）+ 家属端（UniApp）
+xfyl/
+├── xfyl-common      统一响应、基类、异常体系、工具类
+├── xfyl-framework   配置、拦截器、OSS / Swagger / MyBatis 集成
+├── xfyl-security    权限认证、JWT
+├── xfyl-pay         微信扫码支付
+├── xfyl-service     业务逻辑与 MyBatis 映射
+├── xfyl-web         RESTful 接口与启动入口
+└── xfyl-ui          管理后台（Vue3）+ 家属端（UniApp）
 ```
 
-## 安全
+## 七、安全
 
-- 真实密钥不入库。`application.yml` 在 `.gitignore` 里，仓库只有 `application-example.yml`
-- 克隆后自行创建配置文件，填自己的密钥
-- 不要把含真实密钥的配置贴到 Issue 或 PR
-- 若密钥曾误入仓库，去阿里云 RAM、微信公众平台轮换，并清理 Git 历史
+- **真实密钥不入库** —— `application.yml` 在 `.gitignore` 里，仓库只有 `application-example.yml`
+- **克隆后自行建配置** —— 填自己的密钥，不要复用任何示例值
+- **不要把含真实密钥的配置贴到 Issue 或 PR**
+- **若密钥曾误入仓库** —— 去阿里云 RAM、微信公众平台轮换，并清理 Git 历史
 
-## 许可证
+## 八、开源协议
 
 Apache-2.0，见 [LICENSE](./LICENSE)。
 
-## 联系
+## 九、交流
 
-仓库 [gitee.com/itxinfei/xfyl](https://gitee.com/itxinfei/xfyl) ｜ QQ 747011882 ｜ 邮箱 747011882@qq.com
+作者：心飞为你飞（itxinfei）
+
+<p align="center">
+  <a href="https://qm.qq.com/cgi-bin/qm/qr?k=0&group_code=661543188"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-661543188-blue.svg?logo=tencentqq&logoColor=white" alt="QQ群"></a>
+  <a href="mailto:747011882@qq.com"><img src="https://img.shields.io/badge/email-747011882%40qq.com-orange.svg" alt="email"></a>
+</p>
