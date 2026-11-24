@@ -233,3 +233,5 @@
 - **后端 P0/P1**：`CommonPayFeignController.refundTrading` 仅校验登录、未校验"退款单是否属于当前用户/部门"（内部 feign，调用方已鉴权，风险较低，优先级降）；退款 Redis 分布式锁 key 未含 `tradingChannel` 可能跨渠道互斥；`/user/refresh` 白名单可能被刷 JWT（建议加频率限制）。
 - **后端 P2**：`UserController`/`ResourceController` 等写接口缺功能级权限注解（靠拦截器隐式登录）。
 - **前端历史 TS 错误**：`enterQuit/enter/details.vue`、`synergy/apply/details.vue`、`api/customer.ts`、`utils/index.ts` 等 vue-tsc 报错——均为历史债，不阻断 vite 运行构建，建议专项治理。
+
+2026-11-24 | 构建/技术栈 | Spring Boot 4.1.1→4.1.3 补丁位统一（4.1 线最新补丁，2026-11-19 发布，开源支持至 2027-07-31）。不选刚 GA 的 4.2.0：Spring Cloud 2026.0 仍 RC、Flowable 7.2.0 组合仅在 4.1 验证过。禁止回退到 4.1.1/4.1.2；基线见 `部署文档.md`「适用版本」 | 开发者：心飞为你飞

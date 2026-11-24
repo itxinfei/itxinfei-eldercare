@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="Java">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
   <img src="https://img.shields.io/badge/MySQL-8.0.33-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue3">
   <img src="https://img.shields.io/badge/TDesign-UI-0052D9.svg" alt="TDesign">
@@ -71,7 +71,7 @@
 
 | 层 | 选型 |
 |---|---|
-| 后端 | Spring Boot 4.1.1、JDK 25、Spring Security |
+| 后端 | Spring Boot 4.1.3、JDK 25、Spring Security |
 | 持久 | MyBatis-Plus 3.5.17（Boot4 starter）、PageHelper 6.1.1、Druid 1.2.28 |
 | 缓存 | Redis 6.x、Redisson 4.8.0 |
 | 工作流 | Flowable 7.2.0 |
