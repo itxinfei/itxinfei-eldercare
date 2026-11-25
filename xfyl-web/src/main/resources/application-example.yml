@@ -91,8 +91,7 @@ xfyl:
     security:
       ignore-url:
 #        - /**
-        - /resource/menus/**
-        - /resource/myButten/**
+        # 菜单/按钮接口依赖登录态，不匿名放行；认证通过后由 JwtAuthorizationManager 直接放行
         - /customer/**
         - /security/login
         - /security/logout
@@ -176,7 +175,11 @@ xxl:
   job:
     admin:
       # 调度中心 3.5.0 部署在 88（≤3.3.2 命中 CVE-2026-7303），端口让位 Nacos 控制台后为 8086
-      addresses: ${XXL_JOB_ADMIN:http://192.168.20.88:8086/xxl-job-admin}
+      # XXL-Job 3.5.0 调度中心 context path 为 /，OpenApi 在 /api/*；旧版 /xxl-job-admin/api/* 会 404
+      addresses: ${XXL_JOB_ADMIN:http://192.168.20.88:8086}
     executor:
       appname: xfyl-dev-executor
-      port: 9999
+      # 部署形态按目标机实际端口调整；本地联调若 9999 被占用可改用其它空闲端口
+      port: ${XXL_JOB_EXECUTOR_PORT:9999}
+      # 3.5.0 起执行器 accessToken 强制非空，为空会拒绝启动；需与调度中心 xxl_job_group.access_token 一致
+      accessToken: ${XXL_JOB_ACCESS_TOKEN:xfyl_job_token_2026}

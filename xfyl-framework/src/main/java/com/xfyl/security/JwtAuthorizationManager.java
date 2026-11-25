@@ -212,6 +212,15 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
             return new AuthorizationDecision(true);
         }
 
+        // 修改点：菜单/按钮是“查询当前登录人自身权限”的接口，数据完全由已认证的 token 身份决定，
+        // 且这两条路径未登记在 sys_resource 中，若按资源权限匹配普通用户必然 403、登录后无法拿到路由。
+        // 因此认证通过即放行（仍要求携带合法 token，非匿名放行）。
+        if (antPathMatcher.match("/resource/menus", requestURI)
+                || antPathMatcher.match("/resource/myButten", requestURI)
+                || antPathMatcher.match("/resource/myButten/**", requestURI)) {
+            return new AuthorizationDecision(true);
+        }
+
         // 当前用户资源是否包含当前 URL（requestPath 格式：METHOD+URI，如 GET/user/list）
         if (EmptyUtil.isNullOrEmpty(userVo.getResourceRequestPaths())) {
             log.warn("用户:{}无任何资源权限，拒绝访问:{}", userVo.getUsername(), targetUrl);
@@ -221,7 +230,10 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
             if (EmptyUtil.isNullOrEmpty(resourceRequestPath)) {
                 continue;
             }
-            boolean isMatch = antPathMatcher.match(resourceRequestPath, targetUrl);
+            // 修改点：历史数据中 request_path 存在“GET /user/current-user”这类带空格写法，
+            // 而 targetUrl 为 method+URI（无空格），直接匹配永不相等，导致已授权接口被误判无权限。
+            // 统一去除空白后再匹配。
+            boolean isMatch = antPathMatcher.match(resourceRequestPath.replaceAll("\\s+", ""), targetUrl);
             if (isMatch) {
                 log.info("用户:{}拥有targetUrl权限:{}", userVo.getUsername(), targetUrl);
                 return new AuthorizationDecision(true);

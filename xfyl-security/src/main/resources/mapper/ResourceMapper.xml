@@ -84,7 +84,9 @@
         <foreach collection='roleIds' separator=',' item='roleId'>
             #{roleId}
         </foreach>)
-        group by r.resource_no
+        <!-- 修改点：MySQL 8 默认 sql_mode=only_full_group_by，原 group by r.resource_no 因 SELECT 含非聚合列直接报错；
+             改为对 SELECT 全列分组，等价按整行去重，保留原有列结构与 role_id 语义。 -->
+        group by r.id,r.resource_no,r.parent_resource_no,r.resource_name,r.resource_type,r.request_path,r.label,r.data_state,r.sort_no,r.icon,r.create_by,r.create_time,r.update_by,r.update_time,r.remark,rr.role_id
         order by sort_no asc
     </select>
 
@@ -98,7 +100,8 @@
         <foreach collection='roleIds' separator=',' item='roleId'>
             #{roleId}
         </foreach>)
-        group by r.resource_no
+        <!-- 修改点：同上，兼容 only_full_group_by。 -->
+        group by r.id,r.resource_no,r.parent_resource_no,r.resource_name,r.resource_type,r.request_path,r.label,r.data_state,r.sort_no,r.icon,r.create_by,r.create_time,r.update_by,r.update_time,r.remark,rr.role_id
         order by sort_no asc
     </select>
     <select id="findResourceVoListByUserId" parameterType="java.lang.Long" resultMap="BaseResultVoMap">

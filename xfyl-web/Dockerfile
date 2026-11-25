@@ -7,4 +7,7 @@ FROM eclipse-temurin:25-jre
 WORKDIR /app
 COPY target/xfyl-web.jar app.jar
 EXPOSE 9995
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# 修改点：与本地联调启动参数对齐。Orika 1.5.4 的 CloneableConverter 在 JDK 17+ 反射调用
+# Object.clone() 会触发 InaccessibleObjectException（module java.base does not "opens java.lang"），
+# 导致 BeanConv 静态初始化失败、登录接口 500。必须开放该包。
+ENTRYPOINT ["java", "--add-opens", "java.base/java.lang=ALL-UNNAMED", "-jar", "app.jar"]

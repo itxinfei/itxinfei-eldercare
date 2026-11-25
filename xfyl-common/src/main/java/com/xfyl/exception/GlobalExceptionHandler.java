@@ -117,9 +117,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleUnknownException(Exception exception) {
 
-        if (ObjectUtil.isNotEmpty(exception.getCause())) {
-            log.error("其他未知异常 -> ", exception);
-        }
+        // 修改点：原实现仅当异常存在 cause 才记录日志，导致 NullPointerException 等
+        // 无 cause 的异常完全不落日志、线上无从排障。未知异常一律记录完整堆栈（仅服务端日志，不返回前端）。
+        log.error("其他未知异常 -> ", exception);
 
         // 修改点：原实现将完整堆栈 ExceptionUtil.stacktraceToString(exception) 返回给前端，
         // 泄露内部类名/方法名/SQL/文件路径等敏感信息，被用于漏洞扫描。

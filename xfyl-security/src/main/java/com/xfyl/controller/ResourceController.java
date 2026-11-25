@@ -102,7 +102,9 @@ public class ResourceController {
      * @return
      *  按钮列表
      */
-    @GetMapping("/myButten")
+    // 修改点：前端调用的是 /resource/myButten/（带尾斜杠），Spring 6+ 默认不做尾斜杠匹配，
+    // 原单一路径会落到静态资源处理器并抛 NoResourceFoundException（500）。这里同时兼容带/不带尾斜杠两种写法。
+    @GetMapping({"/myButten", "/myButten/"})
     @ApiOperation(value = "我的按钮列表", notes = "我的按钮列表")
     public ResponseResult<List<MenuVo>> buttons() {
         List<MenuVo> menus = resourceService.buttons();

@@ -57,6 +57,8 @@ export default ({ mode }: ConfigEnv): UserConfig => {
       hmr: true,
       proxy: {
         '/api': {
+          // 本地开发默认代理到后端 9995（手册定版端口）；
+          // 部署环境由 Nginx/网关转发，不受此处影响。
           target: 'http://localhost:9995',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, '')

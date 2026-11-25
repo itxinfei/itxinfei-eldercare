@@ -40,10 +40,12 @@ public class RoleVo extends BaseVo {
     @ApiModelProperty(value = "数据范围（0自定义  1本人 2本部门及以下 3本部门 4全部）")
     private String dataScope;
 
-    private String dataState;
+    // 修改点：与 UserVo 同源缺陷。删除子类重复的 dataState 字段并去掉构造函数末参 dataState1，
+    // 统一以 BaseVo.dataState 为准，否则 RoleVo.builder().dataState("0") 后 getDataState() 为 null，
+    // RoleMapper.selectList 的 data_state 过滤失效，停用角色会被查出。
 
     @Builder
-    public RoleVo(Long id, String dataState, String roleName, String label, Integer sortNo, String remark, String[] checkedIds, String[] checkedResourceNos, String[] checkedDeptNos, String userId, String dataScope, String dataState1) {
+    public RoleVo(Long id, String dataState, String roleName, String label, Integer sortNo, String remark, String[] checkedIds, String[] checkedResourceNos, String[] checkedDeptNos, String userId, String dataScope) {
         super(id, dataState);
         this.roleName = roleName;
         this.label = label;
@@ -54,6 +56,5 @@ public class RoleVo extends BaseVo {
         this.checkedDeptNos = checkedDeptNos;
         this.userId = userId;
         this.dataScope = dataScope;
-        this.dataState = dataState1;
     }
 }
