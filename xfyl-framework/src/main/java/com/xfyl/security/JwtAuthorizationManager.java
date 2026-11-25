@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
@@ -209,7 +210,9 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
         UserThreadLocal.setSubject(currentUserJson);
 
         // 超级管理员拥有全部权限
-        if ("admin".equals(userVo.getUsername())) {
+        // 修改点：原按 username=="admin" 硬编码判定，与库中超管账号 admin@qq.com（角色 label=admin）不符，
+        // 导致超管对所有新接口都要逐条登记资源才能访问。改为按角色 label 数据驱动判定，兼容旧口径回退。
+        if (isSuperAdmin(userVo)) {
             return new AuthorizationDecision(true);
         }
 
@@ -243,6 +246,21 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
 
         log.warn("用户:{}无权限访问:{}", userVo.getUsername(), targetUrl);
         return new AuthorizationDecision(false);
+    }
+
+    /**
+     * 是否超级管理员：按角色 label=admin 数据驱动判定（sys_role.label 后台可改），
+     * 兼容旧口径 username=="admin"。
+     */
+    private boolean isSuperAdmin(UserVo userVo) {
+        if (userVo == null) {
+            return false;
+        }
+        Set<String> labels = userVo.getRoleLabels();
+        if (labels != null && !labels.isEmpty()) {
+            return labels.contains("admin");
+        }
+        return "admin".equals(userVo.getUsername());
     }
 
 }

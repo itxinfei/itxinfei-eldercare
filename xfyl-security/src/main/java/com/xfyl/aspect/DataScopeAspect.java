@@ -19,6 +19,7 @@ import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Method;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -90,10 +91,24 @@ public class DataScopeAspect {
         String subject = UserThreadLocal.getSubject();
         UserVo userVo = JSONUtil.toBean(subject, UserVo.class);
         // 如果是超级管理员，则不过滤数据
-        if (StringUtils.isNotNull(userVo) && !userVo.getUsername().equals("admin")) {
+        // 修改点：原按 username=="admin" 判定，与库中超管账号 admin@qq.com（角色 label=admin）不符；
+        // 改为按角色 label 数据驱动判定，兼容旧口径回退。
+        if (StringUtils.isNotNull(userVo) && !isSuperAdmin(userVo)) {
             dataScopeFilter(joinPoint, userVo, controllerDataScope.deptAlias(),
                     controllerDataScope.userAlias());
         }
+    }
+
+    /**
+     * 是否超级管理员：按角色 label=admin 数据驱动判定（sys_role.label 后台可改），
+     * 兼容旧口径 username=="admin"。
+     */
+    private boolean isSuperAdmin(UserVo userVo) {
+        Set<String> labels = userVo.getRoleLabels();
+        if (labels != null && !labels.isEmpty()) {
+            return labels.contains("admin");
+        }
+        return "admin".equals(userVo.getUsername());
     }
 
     /**

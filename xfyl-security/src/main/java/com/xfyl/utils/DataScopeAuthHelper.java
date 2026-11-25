@@ -44,10 +44,22 @@ public class DataScopeAuthHelper {
     }
 
     /**
-     * 当前登录用户是否为超级管理员（admin）
+     * 当前登录用户是否为超级管理员。
+     *
+     * 修改点：原实现按 username=="admin" 硬编码判定，而库中超管账号为 admin@qq.com
+     * （角色 label=admin、data_scope=4），导致超管实际未获全权限、每个新接口都需逐条登记资源。
+     * 改为按「角色 label」数据驱动判定：label 由 sys_role.label 后台维护，符合「所有设置尽量后台可修改」。
+     * 兼容旧口径：若 roleLabels 为空（老 token/异常数据）则回退 username=="admin"。
      */
     public boolean isAdmin() {
-        return currentUser != null && "admin".equals(currentUser.getUsername());
+        if (currentUser == null) {
+            return false;
+        }
+        Set<String> labels = currentUser.getRoleLabels();
+        if (labels != null && !labels.isEmpty()) {
+            return labels.contains("admin");
+        }
+        return "admin".equals(currentUser.getUsername());
     }
 
     /**
