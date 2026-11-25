@@ -30,7 +30,7 @@
         <!-- Hutool 5.8.48：6.x 尚无 GA（Maven Central 实测最高 5.8.48），项目未用其 servlet 工具，Boot4 下兼容 -->
         <hutool.version>5.8.48</hutool.version>
         <!--mysql驱动版本（坐标 com.mysql:mysql-connector-j）-->
-        <mysql.version>8.0.33</mysql.version>
+        <mysql.version>26.10.0</mysql.version>
         <!-- MyBatis-Plus 官方 Boot4 专用 starter（jakarta 命名空间） -->
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
         <druid.version>1.2.28</druid.version>
