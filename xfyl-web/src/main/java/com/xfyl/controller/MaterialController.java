@@ -1,0 +1,75 @@
+package com.xfyl.controller;
+
+import com.xfyl.base.PageResponse;
+import com.xfyl.base.ResponseResult;
+import com.xfyl.entity.Material;
+import com.xfyl.service.MaterialMasterService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import jakarta.annotation.Resource;
+import java.util.List;
+
+/**
+ * 物资档案 Controller（FR-3.19.01 / 14.5.87）
+ *
+ * @author xfyl
+ */
+@RestController
+@RequestMapping("/material")
+@Api(tags = "物资档案")
+@Validated
+public class MaterialController {
+
+    @Resource
+    private MaterialMasterService materialMasterService;
+
+    @GetMapping("/page")
+    @ApiOperation(value = "分页列表")
+    public ResponseResult<PageResponse<Material>> page(Material query,
+                                                       @RequestParam(required = false, defaultValue = "1") Integer pageNum,
+                                                       @RequestParam(required = false, defaultValue = "10") Integer pageSize) {
+        return ResponseResult.success(materialMasterService.materialPage(query, pageNum, pageSize));
+    }
+
+    @GetMapping("/list")
+    @ApiOperation(value = "全部列表")
+    public ResponseResult<List<Material>> list(Material query) {
+        return ResponseResult.success(materialMasterService.materialList(query));
+    }
+
+    @GetMapping("/enabled-list")
+    @ApiOperation(value = "启用列表（供入库/出库选择）")
+    public ResponseResult<List<Material>> enabledList() {
+        return ResponseResult.success(materialMasterService.materialEnabledList());
+    }
+
+    @GetMapping("/{id}")
+    @ApiOperation(value = "详情")
+    public ResponseResult<Material> getInfo(@PathVariable Long id) {
+        return ResponseResult.success(materialMasterService.getMaterial(id));
+    }
+
+    @PostMapping
+    @ApiOperation(value = "新增")
+    public ResponseResult add(@RequestBody Material entity) {
+        materialMasterService.addMaterial(entity);
+        return ResponseResult.success();
+    }
+
+    @PutMapping
+    @ApiOperation(value = "修改")
+    public ResponseResult edit(@RequestBody Material entity) {
+        materialMasterService.updateMaterial(entity);
+        return ResponseResult.success();
+    }
+
+    @DeleteMapping("/{ids}")
+    @ApiOperation(value = "删除（逻辑删除）")
+    public ResponseResult remove(@PathVariable Long[] ids) {
+        materialMasterService.deleteMaterials(ids);
+        return ResponseResult.success();
+    }
+}
