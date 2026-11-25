@@ -58,8 +58,10 @@ export default ({ mode }: ConfigEnv): UserConfig => {
       proxy: {
         '/api': {
           // 本地开发默认代理到后端 9995（手册定版端口）；
+          // 本机 9995 被其他项目占用时，可用环境变量覆盖，例如：
+          //   VITE_PROXY_TARGET=http://localhost:9996 npm run dev
           // 部署环境由 Nginx/网关转发，不受此处影响。
-          target: 'http://localhost:9995',
+          target: process.env.VITE_PROXY_TARGET || 'http://localhost:9995',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, '')
         }

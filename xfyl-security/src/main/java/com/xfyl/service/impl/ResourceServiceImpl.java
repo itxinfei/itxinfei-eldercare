@@ -294,9 +294,10 @@ public class ResourceServiceImpl implements ResourceService {
         for (ResourceVo resource : resources) {
             if (resource.getParentResourceNo().equals(SuperConstant.ROOT_PARENT_ID)) {
                 MenuVo menuVo = new MenuVo();
-                menuVo.setPath(resource.getRequestPath());
                 menuVo.setName(resource.getResourceName());
-                menuVo.setPath("/" + resource.getRequestPath());
+                // 修改点：request_path 可能本身带前导 /（如 /marketing），统一归一化，避免拼出 "//marketing"
+                menuVo.setPath(resource.getRequestPath() != null && resource.getRequestPath().startsWith("/")
+                        ? resource.getRequestPath() : "/" + resource.getRequestPath());
                 menuVo.setComponent(SuperConstant.COMPONENT_LAYOUT);
 
                 MenuMetaVo menuMetaVo = MenuMetaVo.builder()
@@ -326,9 +327,10 @@ public class ResourceServiceImpl implements ResourceService {
         for (ResourceVo resourceVo : resources) {
             if (resourceVo.getParentResourceNo().equals(resource.getResourceNo())) {
                 MenuVo menuVo = new MenuVo();
-                menuVo.setPath(resourceVo.getRequestPath());
                 menuVo.setName(resourceVo.getResourceName());
-                menuVo.setPath(resource.getRequestPath());
+                // 修改点：子菜单 path 应取自身 request_path；原实现先设自身、随后又覆盖为父级路径，
+                // 导致前端按菜单树过滤本地路由时全部失配、侧边栏模块整体消失
+                menuVo.setPath(resourceVo.getRequestPath());
                 menuVo.setComponent(component + "/" + resourceVo.getRequestPath());
 
                 MenuMetaVo menuMetaVo = MenuMetaVo.builder()
