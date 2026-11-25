@@ -1,5 +1,6 @@
 package com.xfyl.controller;
 
+import com.xfyl.annotation.OperationLog;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.entity.Location;
@@ -52,22 +53,25 @@ public class LocationController {
         return ResponseResult.success(materialWarehouseService.getLocation(id));
     }
 
-    @PostMapping
-    @ApiOperation(value = "新增")
+@OperationLog(module = "物资管理", operation = "新增库位")
+@PostMapping
+@ApiOperation(value = "新增")
     public ResponseResult add(@RequestBody Location entity) {
         materialWarehouseService.addLocation(entity);
         return ResponseResult.success();
     }
 
-    @PutMapping
-    @ApiOperation(value = "修改")
+@OperationLog(module = "物资管理", operation = "修改库位")
+@PutMapping
+@ApiOperation(value = "修改")
     public ResponseResult edit(@RequestBody Location entity) {
         materialWarehouseService.updateLocation(entity);
         return ResponseResult.success();
     }
 
-    @DeleteMapping("/{ids}")
-    @ApiOperation(value = "删除（逻辑删除）")
+@OperationLog(module = "物资管理", operation = "删除库位")
+@DeleteMapping("/{ids}")
+@ApiOperation(value = "删除（逻辑删除）")
     public ResponseResult remove(@PathVariable Long[] ids) {
         materialWarehouseService.deleteLocations(ids);
         return ResponseResult.success();

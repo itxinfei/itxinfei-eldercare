@@ -1,5 +1,6 @@
 package com.xfyl.controller;
 
+import com.xfyl.annotation.OperationLog;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.entity.Supplier;
@@ -52,22 +53,25 @@ public class SupplierController {
         return ResponseResult.success(materialMasterService.getSupplier(id));
     }
 
-    @PostMapping
-    @ApiOperation(value = "新增")
+@OperationLog(module = "物资管理", operation = "新增供应商")
+@PostMapping
+@ApiOperation(value = "新增")
     public ResponseResult add(@RequestBody Supplier entity) {
         materialMasterService.addSupplier(entity);
         return ResponseResult.success();
     }
 
-    @PutMapping
-    @ApiOperation(value = "修改")
+@OperationLog(module = "物资管理", operation = "修改供应商")
+@PutMapping
+@ApiOperation(value = "修改")
     public ResponseResult edit(@RequestBody Supplier entity) {
         materialMasterService.updateSupplier(entity);
         return ResponseResult.success();
     }
 
-    @DeleteMapping("/{ids}")
-    @ApiOperation(value = "删除（逻辑删除）")
+@OperationLog(module = "物资管理", operation = "删除供应商")
+@DeleteMapping("/{ids}")
+@ApiOperation(value = "删除（逻辑删除）")
     public ResponseResult remove(@PathVariable Long[] ids) {
         materialMasterService.deleteSuppliers(ids);
         return ResponseResult.success();

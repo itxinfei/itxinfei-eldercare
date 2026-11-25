@@ -1,5 +1,6 @@
 package com.xfyl.controller;
 
+import com.xfyl.annotation.OperationLog;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.entity.Inbound;
@@ -40,14 +41,16 @@ public class InboundController {
         return ResponseResult.success(materialStockService.inboundDetail(id));
     }
 
-    @PostMapping
-    @ApiOperation(value = "新增（待质检）")
+@OperationLog(module = "物资管理", operation = "新增入库单")
+@PostMapping
+@ApiOperation(value = "新增（待质检）")
     public ResponseResult add(@RequestBody Inbound entity) {
         materialStockService.addInbound(entity);
         return ResponseResult.success();
     }
 
-    @PostMapping("/{id}/quality-check")
+    @OperationLog(module = "物资管理", operation = "入库质检")
+@PostMapping("/{id}/quality-check")
     @ApiOperation(value = "质检（1 通过 → 库存增加 / 2 驳回）")
     public ResponseResult qualityCheck(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         Object result = body.get("qualityResult");
@@ -57,8 +60,9 @@ public class InboundController {
         return ResponseResult.success();
     }
 
-    @DeleteMapping("/{ids}")
-    @ApiOperation(value = "删除（逻辑删除）")
+@OperationLog(module = "物资管理", operation = "删除入库单")
+@DeleteMapping("/{ids}")
+@ApiOperation(value = "删除（逻辑删除）")
     public ResponseResult remove(@PathVariable Long[] ids) {
         materialStockService.deleteInbounds(ids);
         return ResponseResult.success();

@@ -1,5 +1,6 @@
 package com.xfyl.controller;
 
+import com.xfyl.annotation.OperationLog;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.entity.ContractTemplate;
@@ -52,42 +53,48 @@ public class ContractTemplateController {
         return ResponseResult.success(contractTemplateService.getById(id));
     }
 
-    @PostMapping
-    @ApiOperation(value = "新增（草稿）")
+@OperationLog(module = "合同管理", operation = "新增合同模板")
+@PostMapping
+@ApiOperation(value = "新增（草稿）")
     public ResponseResult add(@RequestBody ContractTemplate entity) {
         contractTemplateService.add(entity);
         return ResponseResult.success();
     }
 
-    @PutMapping
-    @ApiOperation(value = "修改")
+@OperationLog(module = "合同管理", operation = "修改合同模板")
+@PutMapping
+@ApiOperation(value = "修改")
     public ResponseResult edit(@RequestBody ContractTemplate entity) {
         contractTemplateService.edit(entity);
         return ResponseResult.success();
     }
 
-    @DeleteMapping("/{ids}")
-    @ApiOperation(value = "删除（逻辑删除）")
+@OperationLog(module = "合同管理", operation = "删除合同模板")
+@DeleteMapping("/{ids}")
+@ApiOperation(value = "删除（逻辑删除）")
     public ResponseResult remove(@PathVariable Long[] ids) {
         contractTemplateService.delete(ids);
         return ResponseResult.success();
     }
 
-    @PostMapping("/{id}/publish")
+    @OperationLog(module = "合同管理", operation = "发布合同模板")
+@PostMapping("/{id}/publish")
     @ApiOperation(value = "发布（版本末位 +1）")
     public ResponseResult publish(@PathVariable Long id) {
         contractTemplateService.publish(id);
         return ResponseResult.success();
     }
 
-    @PostMapping("/{id}/disable")
+    @OperationLog(module = "合同管理", operation = "停用合同模板")
+@PostMapping("/{id}/disable")
     @ApiOperation(value = "停用")
     public ResponseResult disable(@PathVariable Long id) {
         contractTemplateService.disable(id);
         return ResponseResult.success();
     }
 
-    @PostMapping("/{id}/enable")
+    @OperationLog(module = "合同管理", operation = "启用合同模板")
+@PostMapping("/{id}/enable")
     @ApiOperation(value = "重新启用")
     public ResponseResult enable(@PathVariable Long id) {
         contractTemplateService.enable(id);

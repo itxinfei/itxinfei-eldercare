@@ -1,5 +1,6 @@
 package com.xfyl.controller;
 
+import com.xfyl.annotation.OperationLog;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.entity.MaterialCategory;
@@ -46,22 +47,25 @@ public class MaterialCategoryController {
         return ResponseResult.success(materialMasterService.getCategory(id));
     }
 
-    @PostMapping
-    @ApiOperation(value = "新增")
+@OperationLog(module = "物资管理", operation = "新增分类")
+@PostMapping
+@ApiOperation(value = "新增")
     public ResponseResult add(@RequestBody MaterialCategory entity) {
         materialMasterService.addCategory(entity);
         return ResponseResult.success();
     }
 
-    @PutMapping
-    @ApiOperation(value = "修改")
+@OperationLog(module = "物资管理", operation = "修改分类")
+@PutMapping
+@ApiOperation(value = "修改")
     public ResponseResult edit(@RequestBody MaterialCategory entity) {
         materialMasterService.updateCategory(entity);
         return ResponseResult.success();
     }
 
-    @DeleteMapping("/{ids}")
-    @ApiOperation(value = "删除（逻辑删除）")
+@OperationLog(module = "物资管理", operation = "删除分类")
+@DeleteMapping("/{ids}")
+@ApiOperation(value = "删除（逻辑删除）")
     public ResponseResult remove(@PathVariable Long[] ids) {
         materialMasterService.deleteCategories(ids);
         return ResponseResult.success();

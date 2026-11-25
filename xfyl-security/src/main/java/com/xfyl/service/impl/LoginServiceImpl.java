@@ -5,6 +5,7 @@ import com.xfyl.constant.UserCacheConstant;
 import com.xfyl.properties.JwtTokenManagerProperties;
 import com.xfyl.properties.SecurityConfigProperties;
 import cn.hutool.core.util.StrUtil;
+import com.xfyl.service.LoginLogService;
 import com.xfyl.service.LoginService;
 import com.xfyl.service.ResourceService;
 import com.xfyl.service.RoleDeptService;
@@ -55,15 +56,24 @@ public class LoginServiceImpl implements LoginService {
     @Autowired
     private SecurityConfigProperties securityConfigProperties;
 
+    @Autowired
+    private LoginLogService loginLogService;
+
     @Override
     public UserVo login(UserVo userVo) {
         //用户认证
-        UsernamePasswordAuthenticationToken authentication =
-                new UsernamePasswordAuthenticationToken(userVo.getUsername(), userVo.getPassword());
-        Authentication authenticate = authenticationManager.authenticate(authentication);
-
-        //认证Authentication对象获得内置对象UserAuth
-        UserAuth userAuth = (UserAuth) authenticate.getPrincipal();
+        // 修改点：登录失败/成功写入 login_log_suggested（FR-3.22.02），日志失败不影响认证主流程
+        UserAuth userAuth;
+        try {
+            UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(userVo.getUsername(), userVo.getPassword());
+            Authentication authenticate = authenticationManager.authenticate(authentication);
+            userAuth = (UserAuth) authenticate.getPrincipal();
+        } catch (Exception e) {
+            // 失败原因仅记固定文案 + 异常类型，不含明文口令（建议值待 Q-179）
+            loginLogService.record(userVo == null ? null : userVo.getUsername(), 1, "账号或口令错误");
+            throw e;
+        }
         userAuth.setPassword("");
         UserVo userVoResult = BeanConv.toBean(userAuth, UserVo.class);
 
@@ -114,6 +124,9 @@ public class LoginServiceImpl implements LoginService {
             userVoResult.setNeedResetPwd(true);
         }
 
+        // 登录成功日志（FR-3.22.02）：记录在返回前，失败由 LoginLogServiceImpl 内部吞掉
+        loginLogService.record(userVoResult.getUsername(), 0, null);
+
         return userVoResult;
     }
 
@@ -148,6 +161,8 @@ public class LoginServiceImpl implements LoginService {
         redisTemplate.delete(jwtTokenKey);
         if (StrUtil.isNotBlank(username)) {
             redisTemplate.delete(UserCacheConstant.USER_TOKEN + username);
+            // 登出日志（FR-3.22.02，事件 2）
+            loginLogService.record(username, 2, null);
         }
     }
 }

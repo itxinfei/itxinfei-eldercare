@@ -1,5 +1,6 @@
 package com.xfyl.controller;
 
+import com.xfyl.annotation.OperationLog;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.dto.ConsentGrantDto;
@@ -63,14 +64,16 @@ public class ConsentController {
         return ResponseResult.success(consentService.history(consentId));
     }
 
-    @PostMapping("/grant")
+    @OperationLog(module = "个人信息授权", operation = "授权（单独同意）")
+@PostMapping("/grant")
     @ApiOperation("授权（单独同意）")
     public ResponseResult<Void> grant(@RequestBody ConsentGrantDto dto) {
         consentService.grant(dto);
         return ResponseResult.success();
     }
 
-    @PostMapping("/withdraw")
+    @OperationLog(module = "个人信息授权", operation = "撤回授权")
+@PostMapping("/withdraw")
     @ApiOperation("撤回")
     public ResponseResult<Void> withdraw(@RequestBody ConsentGrantDto dto) {
         consentService.withdraw(dto);

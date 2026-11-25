@@ -1,5 +1,6 @@
 package com.xfyl.controller;
 
+import com.xfyl.annotation.OperationLog;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.entity.ContractRenewal;
@@ -49,13 +50,15 @@ public class ContractRenewalController {
         return ResponseResult.success(contractRenewalService.getById(id));
     }
 
-    @PostMapping("/scan")
+    @OperationLog(module = "合同管理", operation = "立即扫描续签")
+@PostMapping("/scan")
     @ApiOperation(value = "立即扫描（生成待确认续签单，幂等）")
     public ResponseResult<Map<String, Object>> scan() {
         return ResponseResult.success(contractRenewalService.scan());
     }
 
-    @PostMapping("/{id}/confirm")
+    @OperationLog(module = "合同管理", operation = "确认或关闭续签单")
+@PostMapping("/{id}/confirm")
     @ApiOperation(value = "确认（pass=true→已确认 / pass=false→已关闭，关闭必填原因）")
     public ResponseResult confirm(@PathVariable Long id,
                                   @RequestParam boolean pass,
@@ -64,7 +67,8 @@ public class ContractRenewalController {
         return ResponseResult.success();
     }
 
-    @DeleteMapping("/{ids}")
+    @OperationLog(module = "合同管理", operation = "删除续签单")
+@DeleteMapping("/{ids}")
     @ApiOperation(value = "删除（逻辑删除；已确认不可删）")
     public ResponseResult remove(@PathVariable Long[] ids) {
         contractRenewalService.delete(ids);

@@ -1,5 +1,6 @@
 package com.xfyl.controller;
 
+import com.xfyl.annotation.OperationLog;
 import com.xfyl.base.PageResponse;
 import com.xfyl.base.ResponseResult;
 import com.xfyl.entity.Outbound;
@@ -40,14 +41,16 @@ public class OutboundController {
         return ResponseResult.success(materialStockService.outboundDetail(id));
     }
 
-    @PostMapping
-    @ApiOperation(value = "新增领用申请（待审批）")
+@OperationLog(module = "物资管理", operation = "新增领用申请")
+@PostMapping
+@ApiOperation(value = "新增领用申请（待审批）")
     public ResponseResult add(@RequestBody Outbound entity) {
         materialStockService.addOutbound(entity);
         return ResponseResult.success();
     }
 
-    @PostMapping("/{id}/approve")
+    @OperationLog(module = "物资管理", operation = "领用审批")
+@PostMapping("/{id}/approve")
     @ApiOperation(value = "审批（pass=true → 库存扣减并出库 / false → 驳回）")
     public ResponseResult approve(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         Object pass = body.get("pass");
@@ -57,8 +60,9 @@ public class OutboundController {
         return ResponseResult.success();
     }
 
-    @DeleteMapping("/{ids}")
-    @ApiOperation(value = "删除（逻辑删除）")
+@OperationLog(module = "物资管理", operation = "删除领用申请")
+@DeleteMapping("/{ids}")
+@ApiOperation(value = "删除（逻辑删除）")
     public ResponseResult remove(@PathVariable Long[] ids) {
         materialStockService.deleteOutbounds(ids);
         return ResponseResult.success();
