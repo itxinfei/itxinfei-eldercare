@@ -93,3 +93,12 @@ unpackage/
 # 重复下载生成的 (1)(2) 副本
 *(1).*
 *(2).*
+
+# 本地临时产物（不入库）
+.db_tables.txt
+.db_tables_sorted.txt
+.sql_tables.txt
+.old_tables.txt
+__pycache__/
+*.pyc
+
