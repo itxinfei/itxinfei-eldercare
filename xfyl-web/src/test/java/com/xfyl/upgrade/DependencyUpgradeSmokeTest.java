@@ -9,9 +9,11 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.net.URL;
 import java.sql.Driver;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Enumeration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,6 +26,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 本次依赖升级的落地取证测试（不需要 DB/Redis/云凭证，可离线运行）。
  * 目的不是重复验证业务逻辑，而是证明"运行时真正加载的就是升级后的那批 jar"，
  * 并且这些 jar 在 JDK 25 上可正常装载——避免 pom 改了、实际却因版本冲突加载到旧包这类静默失效。
+ *
+ * <p>版本依据（2026-11-09 复核）：以 {@code mvn -o -pl xfyl-web -am dependency:tree} 的
+ * 完整 reactor 解析结果为准，并逐个在本机 Maven 仓库
+ * （{@code settings.localRepository = D:\devops\repository}）中核对了 jar 名与入口类。
+ * 注意：{@code $USERPROFILE\.m2\repository} 在本机是另一套历史残留，
+ * 不能据其文件名推断运行时版本；单独执行 {@code -pl xfyl-web} 也会因兄弟模块未纳入
+ * reactor 而得到不完整的依赖树，必须带 {@code -am}。
  */
 class DependencyUpgradeSmokeTest {
 
@@ -33,24 +42,26 @@ class DependencyUpgradeSmokeTest {
     static {
         EXPECTED_ARTIFACTS.put("com.mysql.cj.jdbc.Driver", "mysql-connector-j-8.0.33");
         EXPECTED_ARTIFACTS.put("com.alibaba.fastjson.JSON", "fastjson-2.0.57");
-        EXPECTED_ARTIFACTS.put("org.redisson.Redisson", "redisson-3.19.3");
+        EXPECTED_ARTIFACTS.put("org.redisson.Redisson", "redisson-4.8.0");
         EXPECTED_ARTIFACTS.put("com.aliyun.oss.OSSClientBuilder", "aliyun-sdk-oss-3.17.4");
-        EXPECTED_ARTIFACTS.put("com.xxl.job.core.executor.impl.XxlJobSpringExecutor", "xxl-job-core-2.4.1");
+        EXPECTED_ARTIFACTS.put("com.xxl.job.core.executor.impl.XxlJobSpringExecutor", "xxl-job-core-3.5.0");
         EXPECTED_ARTIFACTS.put("com.auth0.jwt.JWT", "java-jwt-4.4.0");
-        EXPECTED_ARTIFACTS.put("com.github.pagehelper.PageInterceptor", "pagehelper-5.2.0");
-        // 持久层实际构件来自 mybatis-plus-boot-starter 的传递依赖：文档口径以此为准，
-        // 不是根 pom 里那两个"只纳管未被依赖"的 starter 版本（mybatis-spring-boot-starter 2.2.0 / pagehelper-spring-boot-starter 1.4.7）。
-        EXPECTED_ARTIFACTS.put("org.apache.ibatis.session.SqlSessionFactory", "mybatis-3.5.10");
-        EXPECTED_ARTIFACTS.put("org.mybatis.spring.SqlSessionFactoryBean", "mybatis-spring-2.1.2");
-        EXPECTED_ARTIFACTS.put("com.alibaba.druid.pool.DruidDataSource", "druid-1.2.23");
-        EXPECTED_ARTIFACTS.put("cn.hutool.core.util.StrUtil", "hutool-all-5.8.35");
+        EXPECTED_ARTIFACTS.put("com.github.pagehelper.PageInterceptor", "pagehelper-6.1.1");
+        // 持久层构件来自 mybatis-plus-spring-boot4-starter 3.5.17 的传递依赖，
+        // 精确版本由 starter + Boot 4.1.1 BOM 解析，不是根 pom 中"只纳管未被依赖"的旧版 starter。
+        EXPECTED_ARTIFACTS.put("org.apache.ibatis.session.SqlSessionFactory", "mybatis-3.5.19");
+        EXPECTED_ARTIFACTS.put("org.mybatis.spring.SqlSessionFactoryBean", "mybatis-spring-4.0.0");
+        EXPECTED_ARTIFACTS.put("com.alibaba.druid.pool.DruidDataSource", "druid-1.2.28");
+        EXPECTED_ARTIFACTS.put("cn.hutool.core.util.StrUtil", "hutool-all-5.8.48");
         EXPECTED_ARTIFACTS.put("oshi.SystemInfo", "oshi-core-6.6.5");
-        EXPECTED_ARTIFACTS.put("org.flowable.engine.ProcessEngineConfiguration", "activiti-engine-7.10.0");
+        // 工作流引擎已由 Activiti 换成 Flowable，入口类与构件名同时变更。
+        EXPECTED_ARTIFACTS.put("org.flowable.engine.ProcessEngineConfiguration", "flowable-engine-7.2.0");
         EXPECTED_ARTIFACTS.put("com.wechat.pay.contrib.apache.httpclient.util.PemUtil", "wechatpay-apache-httpclient-0.4.7");
         EXPECTED_ARTIFACTS.put("com.google.zxing.qrcode.QRCodeWriter", "core-3.5.3");
-        // Spring Security 未在本工程 pom 显式定版，版本由 spring-boot-dependencies 2.7.18 管理，
-        // 文档口径以运行时装载到的 5.7.11 为准（不是 Boot 2.7 早期的 5.7.3）。
-        EXPECTED_ARTIFACTS.put("org.springframework.security.web.FilterChainProxy", "spring-security-web-5.7.11");
+        // Spring Security 未在本工程 pom 显式定版，由 Spring Boot 4.1.1 BOM 解析为 7.1.1。
+        EXPECTED_ARTIFACTS.put("org.springframework.security.web.FilterChainProxy", "spring-security-web-7.1.1");
+        // 接口文档已由 Knife4j 3.x + springfox 迁移到 springdoc-openapi 3.1.1。
+        EXPECTED_ARTIFACTS.put("org.springdoc.core.properties.SpringDocConfigProperties", "springdoc-openapi-starter-common-3.1.1");
     }
 
     @Test
@@ -65,7 +76,7 @@ class DependencyUpgradeSmokeTest {
     }
 
     @Test
-    @DisplayName("MySQL 驱动坐标已切换：cj 驱动可装载并受理本工程 URL，旧类名必须不存在")
+    @DisplayName("MySQL 驱动坐标已切换：cj 驱动可装载并受理本工程 URL，旧类名只能由新构件提供")
     void mysqlDriverCoordinatesAreSwapped() throws SQLException {
         Class<?> driverClass = assertDoesNotLoadFailure("com.mysql.cj.jdbc.Driver");
         Driver driver = assertInstanceOfDriver(driverClass);
@@ -83,27 +94,38 @@ class DependencyUpgradeSmokeTest {
     }
 
     @Test
-    @DisplayName("Redisson 连接层适配模块与运行时 spring-data-redis 版本配对（Boot 2.7 必须用 -27）")
-    void redissonSpringDataAdapterMatchesRuntimeSpringDataVersion() {
+    @DisplayName("Redisson 连接层适配模块与运行时 spring-data-redis 4.1 唯一配对")
+    void redissonSpringDataAdapterMatchesRuntimeSpringDataVersion() throws Exception {
         Class<?> factory = assertDoesNotLoadFailure("org.redisson.spring.data.connection.RedissonConnectionFactory");
         String adapter = factory.getProtectionDomain().getCodeSource().getLocation().toString();
-        assertTrue(adapter.contains("redisson-spring-data-27"),
-                "RedissonConnectionFactory 由 " + adapter + " 提供；starter 3.19.3 默认带的是面向 Spring Data Redis 3.0"
-                        + " 的 redisson-spring-data-30，与本工程 spring-data-redis 2.7.18 不配对");
+        assertTrue(adapter.contains("redisson-spring-data-41"),
+                "RedissonConnectionFactory 由 " + adapter + " 提供；"
+                        + "Spring Boot 4.1.1 / spring-data-redis 4.1.1 应配对 redisson-spring-data-41");
+
+        // 类路径上只允许存在一份适配模块。曾出现 starter 传递 -41、工程又显式依赖 -33 的情况：
+        // 两者都提供 org.redisson.spring.data.connection.*，加载顺序不确定，且 -33 面向
+        // Spring Data Redis 3.3.x，与 4.1 不配对，可能在运行期抛 AbstractMethodError。
+        Enumeration<URL> resources = Thread.currentThread().getContextClassLoader()
+                .getResources("org/redisson/spring/data/connection/RedissonConnectionFactory.class");
+        List<String> adapterJars = new ArrayList<>();
+        while (resources.hasMoreElements()) {
+            adapterJars.add(resources.nextElement().toString());
+        }
+        assertEquals(1, adapterJars.size(),
+                "类路径上存在多份 Redisson 适配模块（重复类）：" + adapterJars);
 
         Class<?> connectionFactory = assertDoesNotLoadFailure("org.springframework.data.redis.connection.RedisConnectionFactory");
         String springData = connectionFactory.getProtectionDomain().getCodeSource().getLocation().toString();
-        assertTrue(springData.contains("spring-data-redis-2.7."),
+        assertTrue(springData.contains("spring-data-redis-4.1."),
                 "运行时 spring-data-redis 构件为 " + springData + "，适配模块选型以它为准");
 
-        // 3.0 才有的类型必须不存在：它是上面那条配对的判据。
-        // spring-data-30 的 RedissonConnection 有 14 个方法签名引用这些类型，跑在 2.7 上会 AbstractMethodError。
-        assertTypeAbsentOnClasspath("org.springframework.data.redis.connection.zset.Tuple");
-        assertTypeAbsentOnClasspath("org.springframework.data.redis.connection.Limit");
+        // Spring Data Redis 4.1 中这两个类型已存在；旧版用"必须不存在"作为 2.7 的配对判据，此处反向校验。
+        assertDoesNotLoadFailure("org.springframework.data.redis.connection.zset.Tuple");
+        assertDoesNotLoadFailure("org.springframework.data.redis.connection.Limit");
     }
 
     @Test
-    @DisplayName("RedissonConnection 覆盖 spring-data-redis 2.7 的 RedisConnection 全部接口方法（防运行期 AbstractMethodError）")
+    @DisplayName("RedissonConnection 覆盖 spring-data-redis 4.1 的 RedisConnection 全部接口方法（防运行期 AbstractMethodError）")
     void redissonConnectionImplementsAllRedisCommandsOfRuntime() throws ClassNotFoundException {
         Class<?> connection = Class.forName("org.springframework.data.redis.connection.RedisConnection", false,
                 Thread.currentThread().getContextClassLoader());
@@ -130,7 +152,7 @@ class DependencyUpgradeSmokeTest {
     }
 
     @Test
-    @DisplayName("Druid 1.2.23 SQL 解析器能吃下本项目的 SQL 形态（数据权限注入 + 分页 limit）")
+    @DisplayName("Druid 1.2.28 SQL 解析器能吃下本项目的 SQL 形态（数据权限注入 + 分页 limit）")
     void druidParsesProjectSqlShapes() {
         String dataScopeSql = "select u.* from sys_user u left join sys_dept d on u.dept_no = d.dept_no"
                 + " where u.is_delete = 0 and (d.dept_no = 'D001' or d.parent_id = 100) order by u.create_time desc";
@@ -144,17 +166,6 @@ class DependencyUpgradeSmokeTest {
         String pagingSql = "select count(0) from (select b.* from bed b where b.status in (1,2)) tbl_limit_1";
         assertEquals(1, SQLUtils.parseStatements(pagingSql, DbType.mysql).size(),
                 "PageHelper 生成的 count SQL 无法解析会影响所有分页接口");
-    }
-
-    private void assertTypeAbsentOnClasspath(String fqcn) {
-        boolean present;
-        try {
-            Class.forName(fqcn, false, Thread.currentThread().getContextClassLoader());
-            present = true;
-        } catch (Throwable t) {
-            present = false;
-        }
-        assertTrue(!present, fqcn + " 在类路径上可见，说明 spring-data-redis 版本与 Redisson 适配模块的配对判据已失效");
     }
 
     private Class<?> assertDoesNotLoadFailure(String fqcn) {

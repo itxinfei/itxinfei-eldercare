@@ -3,7 +3,6 @@ package com.xfyl.properties;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +13,6 @@ import java.util.List;
 @Slf4j
 @Data
 @ConfigurationProperties(prefix = "xfyl.framework.security")
-@Configuration
 public class SecurityConfigProperties {
 
     String defaulePassword ;

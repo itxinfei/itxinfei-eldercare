@@ -52,6 +52,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
             "/webjars/**",
             "/swagger-resources",
             "/v2/api-docs",
+            "/v3/api-docs",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
             // 登录接口
             "/customer/user/login",
             // 房型列表接口
@@ -95,6 +98,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
             "/webjars/**",
             "/swagger-resources",
             "/v2/api-docs",
+            "/v3/api-docs",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
             "/customer/**",
             "/security/**",
             "/common/**",
@@ -108,10 +114,11 @@ public class WebMvcConfig implements WebMvcConfigurer {
         //支持webjars
         registry.addResourceHandler("/webjars/**")
                 .addResourceLocations("classpath:/META-INF/resources/webjars/");
-        //支持swagger
+        // springfox 遗留资源映射（Knife4j /doc.html、旧 swagger-ui.html）。
+        // 当前接口文档由 springdoc-openapi 提供，入口为 /swagger-ui/index.html；
+        // 以下两项仅为兼容旧书签保留，springdoc 不依赖它们，后续可随遗留配置一并清理。
         registry.addResourceHandler("swagger-ui.html")
                 .addResourceLocations("classpath:/META-INF/resources/");
-        //支持小刀
         registry.addResourceHandler("doc.html")
                 .addResourceLocations("classpath:/META-INF/resources/");
     }

@@ -6,7 +6,7 @@
       ref="form"
       :data="formData"
       :rules="rules"
-      :label-width="148"
+      :label-width="120"
       :reset-type="resetType"
     >
       <t-card title="入住设置">

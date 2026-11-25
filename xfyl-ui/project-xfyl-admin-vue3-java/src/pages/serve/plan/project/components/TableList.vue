@@ -33,7 +33,7 @@
                 <template #trigger="{ open }">
                   <div class="tdesign-demo-image-viewer__ui-image">
                     <img
-                      alt="test"
+                      alt="项目图片"
                       :src="row.image"
                       class="tdesign-demo-image-viewer__ui-image--img"
                     />

@@ -157,7 +157,7 @@ const onInput = () => {
   width: 174px;
 }
 :deep(.t-input__inner) {
-  width: 125px !important;
+  width: 125px;
 }
 .jia {
   width: 14px;
@@ -192,7 +192,7 @@ const onInput = () => {
 :deep(.t-tree__line::before) {
   // border-color: var(--color-bk4);
   // border-bottom: none;
-  width: 8px !important;
+  width: 8px;
 }
 :deep(.t-tree__item) {
   height: 24px;

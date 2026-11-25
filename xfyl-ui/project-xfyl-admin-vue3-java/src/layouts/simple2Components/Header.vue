@@ -49,12 +49,9 @@
             </template>
             <div class="baseInfo">
               <img
-                :src="
-                  userStore.userAvatar.avatar !== undefined
-                    ? userStore.userAvatar.avatar
-                    : avatar
-                "
+                :src="avatarSrc"
                 class="headImg"
+                @error="onAvatarError"
               />
               <div class="userName">{{ userStore.userAvatar.realName }}</div>
               <div><t-icon name="chevron-down" /></div>
@@ -88,7 +85,9 @@
               <template #icon>
                 <t-icon class="header-user-avatar" name="user-circle" />
               </template>
-              <div class="header-user-account">Tencent</div>
+              <div class="header-user-account">
+                {{ userStore.userAvatar.realName || '管理员' }}
+              </div>
               <template #suffix><t-icon name="chevron-down" /></template>
             </t-button>
           </t-dropdown>
@@ -136,6 +135,7 @@ import topMenuContent from './topMenuContent.vue'
 import PaddWord from '../components/PaddWord.vue'
 import OperateDialog from '@/components/OperateDialog/index.vue'
 import { updatePwd } from '@/api/user'
+import defaultAvatar from '@/assets/test-img/pic-touxiang.png'
 
 const props = defineProps({
   theme: {
@@ -182,9 +182,13 @@ onMounted(() => {
     visible.value = true
   }
 })
-const avatar = ref(
-  'https://yjy-oss-videos.oss-accelerate.aliyuncs.com/grzxhz.jpg'
+// 修改点：默认头像改用本地资源，避免外链失效导致破图
+const avatarSrc = computed(() =>
+  userStore.userAvatar?.avatar || defaultAvatar
 )
+const onAvatarError = (e) => {
+  e.target.src = defaultAvatar
+}
 // 打开设置
 const toggleSettingPanel = () => {
   settingStore.updateConfig({
@@ -269,7 +273,7 @@ const handleOperateClose = () => {
 <style lang="less" scoped>
 .setShow {
   cursor: pointer;
-  color: #000;
+  color: var(--color-black);
   padding: 3px 6px;
   z-index: 1002;
   line-height: 16px;
@@ -281,7 +285,7 @@ const handleOperateClose = () => {
 .modeStyle .setShow {
   color: var(--color-white);
   &:hover {
-    color: #000;
+    color: var(--color-black);
   }
 }
 .@{starter-prefix}-header {
@@ -311,7 +315,8 @@ const handleOperateClose = () => {
   flex: 1 1 1;
   display: flex;
   :deep(li.t-menu__item:first-child) {
-    margin-top: 0px !important;
+    // TDesign .t-default-menu .t-menu__item:first-child 同为 margin-top:0，无需 !important
+    margin-top: 0px;
   }
 
   :deep(.t-menu__item) {
@@ -343,9 +348,10 @@ const handleOperateClose = () => {
   }
   :deep(.t-menu__item.t-is-active) {
     color: var(--color-main);
-    background-color: #dff5f3;
+    background-color: var(--color-success-light);
     .t-menu__content {
-      color: var(--color-link) !important;
+      // 无同路径竞争规则（scoped 属性选择器 + 两层 class 已最高）
+      color: var(--color-link);
     }
     .t-icon {
       display: block;
@@ -430,7 +436,7 @@ const handleOperateClose = () => {
 }
 
 :deep(.modeStyle .t-head-menu__inner) {
-  background-color: #000;
+  background-color: var(--color-black);
 }
 
 .t-menu--light {
@@ -446,9 +452,12 @@ const handleOperateClose = () => {
     color: rgba(255, 255, 255, 0.55);
   }
   .t-button {
+    // 保留 !important：TDesign .t-button:not(.t-is-disabled):not(.t-button--ghost) 特异性 (0,3,0)
+    // 高于本选择器 (0,2,1)，去掉会被组件库 ripple 默认值压掉
     --ripple-color: var(--td-gray-color-10) !important;
     &:hover {
-      background: var(--td-gray-color-12) !important;
+      // (0,2,1) 高于 TDesign .t-button--variant-text:hover (0,2,0)，可去
+      background: var(--td-gray-color-12);
     }
   }
 }

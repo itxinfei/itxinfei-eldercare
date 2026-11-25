@@ -11,7 +11,7 @@
       title="审批结果"
     >
       <div class="dialog-form">
-        <t-form ref="form" :data="formData" :rules="rules" :label-width="80">
+        <t-form ref="form" :data="formData" :rules="rules" :label-width="96">
           <t-form-item label="审批结果：" name="auditStatus" class="lastText">
             <t-radio-group
               v-model="formData.auditStatus"

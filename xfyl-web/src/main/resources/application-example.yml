@@ -29,12 +29,15 @@ spring:
       driver-class-name: com.mysql.cj.jdbc.Driver
       # 修改点：主机/库名可按需调整；密码通过环境变量注入，禁止硬编码
       url: jdbc:mysql://${MYSQL_HOST:192.168.20.88}:${MYSQL_PORT:3306}/xfyl-auth?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-      username: ${MYSQL_USERNAME:root}
-      password: ${MYSQL_PASSWORD:}
-  redis:
-    host: ${REDIS_HOST:127.0.0.1}
-    port: ${REDIS_PORT:6379}
-    password: ${REDIS_PASSWORD:}
+      # 业务账号口径 xf/123456（手册 §3）
+      username: ${MYSQL_USERNAME:xf}
+      password: ${MYSQL_PASSWORD:123456}
+  data:
+    redis:
+      # Boot 3.x/4.x 标准路径（spring.redis.* 会被忽略，Redisson/Lettuce 只读此处）
+      host: ${REDIS_HOST:192.168.20.88}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:123456}
   activiti:
     #是否让activiti自动创建所有的历史表
     history-level: full
@@ -172,7 +175,8 @@ management:
 xxl:
   job:
     admin:
-      addresses: ${XXL_JOB_ADMIN:http://127.0.0.1:8889/xxl-job-admin}
+      # 调度中心 3.5.0 部署在 88（≤3.3.2 命中 CVE-2026-7303），端口让位 Nacos 控制台后为 8086
+      addresses: ${XXL_JOB_ADMIN:http://192.168.20.88:8086/xxl-job-admin}
     executor:
       appname: xfyl-dev-executor
       port: 9999

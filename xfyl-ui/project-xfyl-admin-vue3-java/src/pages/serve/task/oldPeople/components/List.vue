@@ -112,7 +112,7 @@ const handleSetting = (roomItem, type) => {
     width: auto;
     .bedList {
       .leisure {
-        background-color: #f6fbfa;
+        background-color: var(--color-bk10);
         position: relative;
         .setting {
           width: 20px;
@@ -138,19 +138,19 @@ const handleSetting = (roomItem, type) => {
               margin-right: 10px;
             }
             span:nth-child(1) {
-              color: #008d71;
-              background-color: #e5f4f2;
+              color: var(--color-link);
+              background-color: var(--brand-tint);
             }
             span:nth-child(2) {
-              color: #395cff;
-              background-color: #d8edfd;
+              color: var(--brand);
+              background-color: var(--brand-tint);
             }
             span:nth-child(3) {
-              color: #fb9b0d;
-              background-color: #f4edd1;
+              color: var(--state-warning);
+              background-color: var(--color-warning-light);
             }
             span:nth-child(4) {
-              color: #ff6800;
+              color: var(--state-warning);
               background-color: rgba(#ffcfae, 0.37);
             }
           }
@@ -158,7 +158,7 @@ const handleSetting = (roomItem, type) => {
             span {
               padding: 0 !important;
               background-color: transparent !important;
-              color: #999 !important;
+              color: var(--color-font2) !important;
               font-size: 14px;
             }
           }
@@ -167,7 +167,7 @@ const handleSetting = (roomItem, type) => {
     }
     .title {
       .batchSetting {
-        color: #008d71;
+        color: var(--color-link);
         cursor: pointer;
       }
     }

@@ -1,6 +1,7 @@
 .home-wrapper {
+    // 修改点：卡片阴影改用统一 token（UI 规范基线 §6.3），消除硬编码阴影
     .t-card {
-        box-shadow: 0 2px 4px 0 #00000008;
+        box-shadow: var(--shadow-1);
     }
 
     .t-card__header {
@@ -34,7 +35,7 @@
 
     .dataCon {
         display: flex;
-        padding-top: 18px;
+        padding-top: 16px;
     }
 
     .dashboard-chart-container {
@@ -46,7 +47,7 @@
     .roleCon {
         .head {
             display: flex;
-            padding: 20px 0 15px;
+            padding: 20px 0 16px;
 
             .img {
                 width: 49px;
@@ -178,7 +179,7 @@
 
             .t-tabs__bar {
                 height: 4px;
-                border-radius: 2px;
+                border-radius: var(--radius-sm);
                 margin: 0 0 0 12px;
                 width: 32px !important;
             }
@@ -249,18 +250,18 @@
         a {
             // margin-left: 1.55%;
             padding: 18px 0;
-            color: #332929;
+            color: var(--color-bk2);
             width: 25%;
 
             &:hover {
-                color: #332929;
+                color: var(--color-bk2);
             }
 
             span {
                 display: inline-block;
                 width: 49px;
                 height: 49px;
-                border-radius: 4px;
+                border-radius: var(--radius-sm);
             }
 
             .backlogIcon {
@@ -323,8 +324,8 @@
 
     .dateCon {
         height: 30px;
-        background: #F3F8F9;
-        border-radius: 2px;
+        background: var(--color-bk10);
+        border-radius: var(--radius-sm);
         line-height: 30px;
         margin-top: 5px;
         padding: 0 10px;
@@ -337,8 +338,8 @@
 
         ul {
             li {
-                background: #F3F8F9;
-                border-radius: 2px;
+                background: var(--color-bk10);
+                border-radius: var(--radius-sm);
                 padding: 14px 20px 14px;
                 margin-top: 10px;
                 line-height: 20px;
@@ -352,7 +353,7 @@
                     height: 32px;
                     line-height: 30px;
                     background: var(--color-main);
-                    border-radius: 2px;
+                    border-radius: var(--radius-sm);
                     color: var(--color-white);
                     width: 60px;
                     text-align: center;
@@ -466,7 +467,7 @@
 
                             &.dayActive {
                                 background: var(--color-main);
-                                border-radius: 12px;
+                                border-radius: var(--radius-lg);
                                 color: var(--color-white);
 
                             }
@@ -509,8 +510,8 @@
 
         ul {
             li {
-                background: #F3F8F9;
-                border-radius: 2px;
+                background: var(--color-bk10);
+                border-radius: var(--radius-sm);
                 padding: 14px;
                 line-height: 20px;
                 margin: 20px 0 0;
@@ -552,7 +553,7 @@
     }
 
     .t-badge--circle {
-        background: #E34D59;
+        background: var(--state-danger);
         height: 14px;
         line-height: 12px;
     }

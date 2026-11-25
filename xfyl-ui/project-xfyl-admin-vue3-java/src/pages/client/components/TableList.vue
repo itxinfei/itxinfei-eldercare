@@ -1,8 +1,9 @@
 <!-- 基础表格组件 -->
 <template>
-  <div class="baseList">
+  <div class="baseList xfyl-card">
     <div class="tableBoxs">
       <t-table
+        class="xfyl-table"
         :data="listData"
         :columns="COLUMNS"
         :row-key="rowKey"

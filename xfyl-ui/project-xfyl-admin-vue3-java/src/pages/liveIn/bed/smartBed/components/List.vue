@@ -24,7 +24,12 @@
                   <div class="product">{{ item.productName }}</div>
                   <div class="deviceName">{{ item.deviceName }}</div>
                 </template>
-                <img :src="getImgSrc(item)" class="device-item" />
+                <img
+                  :src="getImgSrc(item)"
+                  class="device-item"
+                  :alt="item.productName || '设备图标'"
+                  @error="onImgError"
+                />
               </t-tooltip>
             </div>
           </div>
@@ -79,7 +84,12 @@
                           <div class="deviceName">{{ item1.deviceName }}</div>
                         </template>
                         <template #triggerElement>
-                          <img :src="getImgSrc(item1)" class="device-item" />
+                          <img
+                            :src="getImgSrc(item1)"
+                            class="device-item"
+                            :alt="item1.productName || '设备图标'"
+                            @error="onImgError"
+                          />
                         </template>
                       </t-tooltip>
                     </div>
@@ -102,7 +112,7 @@
                       "
                     >
                       <div class="left">
-                        <img :src="getSleepStatusImg(item)" />
+                        <img :src="getSleepStatusImg(item)" alt="" />
                         <text class="bedStatus">{{
                           getSleepStatusText(item)
                         }}</text>
@@ -115,6 +125,7 @@
                                 ? getWuDataBySleepStatus(item).src
                                 : ''
                             "
+                            alt=""
                           />
                           <div class="label">
                             {{
@@ -204,6 +215,8 @@ import {
   baoJingStatus
 } from '../constants'
 import NoData from '@/components/noData/index.vue' // 无数据提示组件
+// 修改点：设备图标兼底改用本地资源，避免产品图标缺失 / 外链失效时破图
+import defaultDeviceIcon from '@/assets/test-img/assets-logo-icon.svg'
 // ------定义变量------
 
 // 获取父组件值、方法
@@ -319,7 +332,11 @@ const getImgSrc = (item) => {
   if (obj.length) {
     return obj[0].src
   }
-  return 'https://yjy-slwl-oss.oss-cn-hangzhou.aliyuncs.com/1b2cccd6-895f-4118-83d4-8e44fb47a1fd.png'
+  return defaultDeviceIcon
+}
+// 修改点：产品图标加载失败时回退本地占位（避免循环触发 error）
+const onImgError = (e) => {
+  if (e.target.src !== defaultDeviceIcon) e.target.src = defaultDeviceIcon
 }
 // 时间戳转成时分秒
 const timestampToTime = (timestamp) => {
@@ -332,17 +349,20 @@ const timestampToTime = (timestamp) => {
 </script>
 <style lang="less">
 .t-tooltip--default .t-popup__content {
+  // 保留 !important：跨页尺寸覆盖（componentsReast 100px / dashboard 200px / 本页 auto），
+  // 去掉后同为 (0,2,0) 会按打包顺序串味
   width: auto !important;
   .product,
   .deviceName {
-    font-size: 12px !important;
+    // 与全局 content 字号一致，无竞争
+    font-size: 12px;
   }
   .product {
-    color: #191919;
+    color: var(--color-bk2);
     margin-bottom: 4px;
   }
   .deviceName {
-    color: #999;
+    color: var(--color-font2);
   }
 }
 </style>
@@ -354,7 +374,7 @@ const timestampToTime = (timestamp) => {
     width: auto;
     .bedList {
       .leisure {
-        background-color: #f6fbfa;
+        background-color: var(--color-bk10);
         position: relative;
         width: calc(33.3% - 12px);
         min-height: 178px;
@@ -401,7 +421,7 @@ const timestampToTime = (timestamp) => {
               }
               .bedStatus {
                 font-size: 14px;
-                color: #595959;
+                color: var(--color-font1);
                 position: relative;
                 left: 3px;
               }
@@ -428,11 +448,11 @@ const timestampToTime = (timestamp) => {
                 .label,
                 .unit {
                   font-size: 14px;
-                  color: #595959;
+                  color: var(--color-font1);
                 }
                 .val {
                   font-size: 24px;
-                  color: #262626;
+                  color: var(--color-bk2);
                   font-weight: bold;
                   margin-right: 6px;
                 }
@@ -464,27 +484,28 @@ const timestampToTime = (timestamp) => {
               margin-right: 10px;
             }
             span:nth-child(1) {
-              color: #008d71;
-              background-color: #e5f4f2;
+              color: var(--color-link);
+              background-color: var(--brand-tint);
             }
             span:nth-child(2) {
-              color: #395cff;
-              background-color: #d8edfd;
+              color: var(--brand);
+              background-color: var(--brand-tint);
             }
             span:nth-child(3) {
-              color: #fb9b0d;
-              background-color: #f4edd1;
+              color: var(--state-warning);
+              background-color: var(--color-warning-light);
             }
             span:nth-child(4) {
-              color: #ff6800;
+              color: var(--state-warning);
               background-color: rgba(#ffcfae, 0.37);
             }
           }
           .noCare {
             span {
-              padding: 0 !important;
-              background-color: transparent !important;
-              color: #999 !important;
+              // 模板已无 noCare/care 元素（历史遗留样式），去 !important 无视觉影响
+              padding: 0;
+              background-color: transparent;
+              color: var(--color-font2);
               font-size: 14px;
             }
           }

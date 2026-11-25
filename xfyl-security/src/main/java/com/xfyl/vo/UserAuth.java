@@ -32,8 +32,11 @@ public class UserAuth implements UserDetails {
 
     /**
      * 权限内置
+     * 修改点：默认初始化为空列表。原实现仅在 resourceRequestPaths 非空时才赋值，
+     * 导致无任何资源权限的用户 getAuthorities() 返回 null，Spring Security 组装
+     * 认证结果时抛 NullPointerException（Collection.size() because "c" is null），无法登录。
      */
-    private Collection<SimpleGrantedAuthority> authorities;
+    private Collection<SimpleGrantedAuthority> authorities = new ArrayList<>();
 
     /**
      * 用户类型（00系统用户）

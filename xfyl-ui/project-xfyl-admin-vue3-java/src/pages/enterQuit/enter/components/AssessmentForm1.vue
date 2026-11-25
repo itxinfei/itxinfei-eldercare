@@ -1,7 +1,7 @@
 <!-- 健康能力评估-健康评估 -->
 <template>
   <div :class="isCheck ? 'isCheck' : ''">
-    <t-form ref="form" :data="formData" :rules="rules" :label-width="140">
+    <t-form ref="form" :data="formData" :rules="rules" :label-width="120">
       <h1 class="tit">疾病和用药情况</h1>
       <t-form-item label="疾病诊断：" name="diagnoseArr">
         <t-checkbox-group v-model="formData.diagnoseArr">

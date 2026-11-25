@@ -42,8 +42,12 @@
         <oshi.version>7.7.3</oshi.version>
         <!--jwt版本-->
         <jwt.version>4.4.0</jwt.version>
-        <!--jjwt版本-->
+        <!--jjwt版本：手册 §2.1 的 0.13.0 只定给 xfim/xftt（且 0.13 API 破坏性变更，需改 JWT 工具类）；
+            xfyl 定版口径为下方 java-jwt 4.4.0，此处保留项目在用的 0.11.5 待专项升级-->
         <jjwt.version>0.11.5</jjwt.version>
+        <!-- Jackson 2.x：Boot4 默认只引 Jackson 3（tools.jackson.*），
+             spring-web 7 的 Jackson2ObjectMapperBuilder / WebMvcConfig 仍是 2.x API，需并存的 2.x 线版本 -->
+        <jackson2.version>2.21.8</jackson2.version>
         <aliyun.sdk.oss>3.17.4</aliyun.sdk.oss>
         <xfyl.version>1.0.0</xfyl.version>
         <!--微信支付-->
@@ -80,6 +84,24 @@
                 <version>${spring-boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- Jackson 2.x（com.fasterxml.jackson.*）显式纳管：Boot4 starter 只带 Jackson 3
+                 （tools.jackson.*），而 spring-web 7 的 Jackson2ObjectMapperBuilder 与项目
+                 WebMvcConfig 仍用 2.x API；不纳管则 clean 构建缺 jsr310 等包 -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.datatype</groupId>
+                <artifactId>jackson-datatype-jsr310</artifactId>
+                <version>${jackson2.version}</version>
             </dependency>
             <!--io常用工具类 -->
             <dependency>

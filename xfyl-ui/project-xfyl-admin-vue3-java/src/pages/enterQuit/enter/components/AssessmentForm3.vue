@@ -1,7 +1,7 @@
 <!-- 健康能力评估-报告评估 -->
 <template>
   <div class="assessmentForm3" :class="isCheck ? 'isCheck' : ''">
-    <t-form ref="form" :data="formData" :rules="rules" :label-width="140">
+    <t-form ref="form" :data="formData" :rules="rules" :label-width="120">
       <h1 class="tit titIcon">
         能力评估结果
         <t-popup

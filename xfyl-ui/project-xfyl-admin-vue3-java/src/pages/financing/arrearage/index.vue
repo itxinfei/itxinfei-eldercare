@@ -1,6 +1,10 @@
 <!-- 欠费老人列表页 -->
 <template>
   <div class="min-h subscribe bg-wt">
+    <!-- 页面标题 -->
+    <div class="xfyl-page-head">
+      <div class="xfyl-page-head__title">欠费老人</div>
+    </div>
     <!-- 筛选区域 -->
     <SearchFormBox
       :search-data="pagination"

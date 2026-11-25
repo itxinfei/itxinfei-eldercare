@@ -10,7 +10,7 @@
       ></SwitchBar>
       <!-- 基本信息 -->
       <div v-if="active === 0">
-        <t-form ref="form" :data="formData" :rules="rules" :label-width="88">
+        <t-form ref="form" :data="formData" :rules="rules" :label-width="96">
           <t-form-item label="老人姓名：" name="name">
             <t-input
               v-model="formData.name"

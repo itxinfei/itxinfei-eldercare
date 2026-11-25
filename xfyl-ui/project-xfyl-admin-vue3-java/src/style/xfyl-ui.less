@@ -1,0 +1,107 @@
+/**
+ * UI 规范基线 v1.0 —— 通用类库
+ * 依据：docs/UI规范基线_v1.0.md §6「通用类规范」
+ * 仅沉淀高频复用的页面骨架类，业务页按需拼合；不提供一次性样式。
+ */
+
+// 页面标题区：标题 + 右侧操作
+.xfyl-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  &__title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-bk1);
+  }
+
+  &__extra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+// 筛选 / 操作条（列表页表格上方）
+.xfyl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--td-bg-color-container);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-1);
+
+  &__left,
+  &__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__right {
+    margin-left: auto;
+  }
+
+  // 兼容未写 span 的旧栅格：沿用原 .formBox 的三等分口径，避免替换后列宽漂移
+  .t-row > .t-col {
+    max-width: 33.3%;
+  }
+}
+
+// 卡片容器（白底 / 8px 圆角 / 柔和阴影）
+.xfyl-card {
+  padding: 16px;
+  background: var(--td-bg-color-container);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-1);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-bk1);
+  }
+}
+
+// 表格紧凑档：正文 13px（UI 规范基线 v1.0 §3），按需挂在 t-table 上渐进推广
+.xfyl-table {
+  font-size: var(--font-size-13);
+}
+
+// 金额 / 数值：等宽数字，避免跳动
+.xfyl-num {
+  font-variant-numeric: tabular-nums;
+}
+
+// 编号 / 卡号等：等宽字体
+.xfyl-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+// 超长文本：单行省略
+.xfyl-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 工具条按钮宽度（UI 规范基线 v1.0 §6.2：搜索/重置 ≥ 72px）
+.wt-72 {
+  width: 72px;
+}

@@ -14,7 +14,7 @@
             ref="form"
             :data="formData"
             :rules="rules"
-            :label-width="80"
+            :label-width="96"
             on-cancel="onClickCloseBtn"
             :reset-type="resetType"
             @submit="onSubmit"

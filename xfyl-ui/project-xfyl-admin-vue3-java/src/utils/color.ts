@@ -16,15 +16,16 @@ export const DARK_CHART_COLORS = {
 
 // /** 图表颜色 */
 export function getChartListColor(): Array<string> {
+  // 石板蓝灰系（方案 A）：主色蓝 + 中性灰蓝，语义色克制点缀
   const res = [
-    '#d7f1ed',
-    '#46CDBC',
-    '#00a870',
-    '#ebb105',
-    '#ed7b2f',
-    '#e34d59',
-    '#ed49b4',
-    '#834ec2'
+    '#2563EB',
+    '#60A5FA',
+    '#93C5FD',
+    '#16A34A',
+    '#D97706',
+    '#DC2626',
+    '#8B5CF6',
+    '#64748B'
   ]
   return res
 }

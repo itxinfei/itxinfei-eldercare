@@ -69,8 +69,9 @@
   }
 
   .t-head-menu {
-    background-image: linear-gradient(204deg, #00C1AA 0%, #00B08D 100%);
-    box-shadow: 0 2px 8px 0 #0000000d;
+    // 顶栏品牌渐变（方案 A 石板蓝灰：#2563EB → #1D4ED8，与主色同源）
+    background-image: linear-gradient(204deg, #2563EB 0%, #1D4ED8 100%);
+    box-shadow: var(--shadow-float);
   }
 }
 .xfyl-header-menu-fixed{
@@ -85,7 +86,7 @@
     //   width: 4px;
     //   height: 36px;
     //   background: #00B8A0;
-    //   border-radius: 3px;
+    //   border-radius: var(--radius-sm);
     //   position: absolute;
     //   left: 0;
     // }
@@ -103,8 +104,8 @@
         content: '';
         width: 4px;
         height: 36px;
-        background: #00B8A0;
-        border-radius: 3px;
+        background: var(--color-main);
+        border-radius: var(--radius-sm);
         position: absolute;
         left: 0;
       }
@@ -117,28 +118,28 @@
       }
     }
     .t-fake-arrow{
-      color: #737373;
+      color: var(--color-bk4);
     }
     .t-is-opened div li::before,.t-is-opened div li::after{
       // display: none;
-      border-left-color: #D2DAD9;
-      border-top-color: #D2DAD9;
+      border-left-color: var(--color-bk7);
+      border-top-color: var(--color-bk7);
       left: 50px;
     }
   }
   .logoutBox {
     padding: 3px 6px;
-    color: #737373;
+    color: var(--color-bk4);
     display: flex;
     align-items: center;
     justify-content: center;
     path{
-      fill: var(#737373);
+      fill: var(--color-bk4);
     }
     &:hover{
-      color: #8E8E8E;
+      color: var(--color-bk4);
       path{
-        fill: #8E8E8E;
+        fill: var(--color-bk4);
       }
     }
     .header-user-logout {
@@ -155,16 +156,16 @@
     top: -4px;
     position: relative;
     right: 8px;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
     color: var(--color-white);
     &:hover {
-      color: #757675;
+      color: var(--color-bk4);
       background: var(--color-bk12);
       
     }
   
     &:active {
-      color: #757675;
+      color: var(--color-bk4);
       background: var(--color-bk8);
     }
     .t-icon {
@@ -179,11 +180,10 @@
   }
 
   .t-head-menu__inner {
-    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-card);
     border-bottom: none;
     position: relative;
-   background: url(../assets/pic-dh.png) no-repeat 0 100%;
-   background-size:80%;
+    // 移除原 pic-dh.png 绿色波浪装饰，避免与方案 A 蓝色顶栏撞色（简约克制）
     .t-menu__logo {
       margin-right: 60px;
 
@@ -200,7 +200,7 @@
         display: flex;
         align-items: center;
         padding: 4px 6px;
-        border-radius: 3px;
+        border-radius: var(--radius-sm);
         img{
           border-radius: 50%;
         }
@@ -261,7 +261,8 @@
       .xfyl-side-nav {
         // TODO框架修改
         // background: url(../assets/pic-shan.png) no-repeat 100% 100% #EEF3F2;
-        background: url(../assets/pic-shan.png) no-repeat 100% 100% #EEF3F2;
+        // 移除原 pic-shan.png 绿色山景装饰，保持侧栏纯净（与方案 A 蓝灰协调）
+        background: #F1F5F9;
         background-size: contain;
 
         .t-menu__operations {
@@ -343,7 +344,8 @@
   }
 }
 
+// 修改点：最小宽由 1000px 改为统一 --min-width-app，消除与 body/顶栏三处冲突（UI 规范基线 v1.0）
 .t-layout.t-layout--with-sider .t-layout {
-  min-width: 1000px;
+  min-width: var(--min-width-app);
   flex: 1;
 }

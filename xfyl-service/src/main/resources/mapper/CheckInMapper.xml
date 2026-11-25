@@ -292,7 +292,13 @@
         from check_in c
         left join elder e on elder_id = e.id
         left join bed bed on bed.id = e.bed_id
-        where (applicat_id = #{applicatId} or dept_no = #{deptNo})
+        where
+        <!-- 数据范围：SELF 仅本人 / DEPT 仅本部门 / 其他（默认）本人或部门，由运营配置中心 checkin.data.scope 控制 -->
+        <choose>
+            <when test="scope == 'SELF'.toString()">applicat_id = #{applicatId}</when>
+            <when test="scope == 'DEPT'.toString()">dept_no = #{deptNo}</when>
+            <otherwise>(applicat_id = #{applicatId} or dept_no = #{deptNo})</otherwise>
+        </choose>
         and c.status = 2
         <if test="checkInCode != null and checkInCode != ''">
             AND c.check_in_code = #{checkInCode}

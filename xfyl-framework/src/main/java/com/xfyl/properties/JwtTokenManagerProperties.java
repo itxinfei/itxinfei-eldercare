@@ -5,7 +5,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
 
 import java.io.Serializable;
 
@@ -16,7 +15,6 @@ import java.io.Serializable;
 @Getter
 @NoArgsConstructor
 @ToString
-@Configuration
 @ConfigurationProperties(prefix = "xfyl.framework.jwt")
 public class JwtTokenManagerProperties implements Serializable {
 

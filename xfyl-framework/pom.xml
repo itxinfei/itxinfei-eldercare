@@ -17,10 +17,11 @@
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
         </dependency>
-        <!--springboot的测试支持-->
+        <!--springboot的测试支持（test scope，避免 junit/mockito 等传递到下游生产包）-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>com.xfyl</groupId>
@@ -47,10 +48,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-jdbc</artifactId>
         </dependency>
-        <!--druid的springboot配置（Boot3/4 共用 jakarta 适配 starter）-->
+        <!--druid的springboot配置（Boot 4 必须使用 boot4 专用 starter；3-starter 引用已迁移的 DataSourceProperties 旧包路径，会导致启动期 ClassNotFoundException）-->
         <dependency>
             <groupId>com.alibaba</groupId>
-            <artifactId>druid-spring-boot-3-starter</artifactId>
+            <artifactId>druid-spring-boot-4-starter</artifactId>
         </dependency>
         <!--mybatis-plus 增强工具（Boot4 专用 starter，兼容原生 XML Mapper）-->
         <dependency>
@@ -63,10 +64,10 @@
             <groupId>org.redisson</groupId>
             <artifactId>redisson-spring-boot-starter</artifactId>
         </dependency>
-        <!--与 Spring Boot 4（spring-data-redis 3.3.x）匹配的 Redisson 连接层适配模块-->
+        <!-- 与 Spring Boot 4.1.1（spring-data-redis 4.1.1）匹配的 Redisson 连接层适配模块；与 starter 传递依赖同构件，Maven 会去重，类路径仅保留一份 -->
         <dependency>
             <groupId>org.redisson</groupId>
-            <artifactId>redisson-spring-data-33</artifactId>
+            <artifactId>redisson-spring-data-41</artifactId>
         </dependency>
         <dependency>
             <groupId>com.google.zxing</groupId>
@@ -81,6 +82,14 @@
         <dependency>
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
+        </dependency>
+
+        <!-- Jackson 2.x：Boot4 starter 只带 Jackson 3（tools.jackson.*），
+             但 spring-web 7 的 Jackson2ObjectMapperBuilder 与 WebMvcConfig 仍用 2.x API；
+             不显式引入会导致 clean 构建报“程序包 com.fasterxml.jackson.datatype.jsr310 不存在” -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
 
         <dependency>

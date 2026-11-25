@@ -1,7 +1,7 @@
 <!-- 底部公司名称组件 -->
 <template>
   <div :class="prefix + '-footer'">
-    Copyright @ 2021-{{ new Date().getFullYear() }} Tencent. All Rights Reserved
+    Copyright @ 2021-{{ new Date().getFullYear() }} 中州养老. All Rights Reserved
   </div>
 </template>
 

@@ -32,7 +32,7 @@
                 <template #trigger="{ open }">
                   <div class="tdesign-demo-image-viewer__ui-image">
                     <img
-                      alt="test"
+                      alt="充值凭证"
                       :src="row.rechargeVoucher"
                       class="tdesign-demo-image-viewer__ui-image--img"
                     />

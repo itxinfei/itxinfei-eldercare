@@ -1,0 +1,53 @@
+/* UI 约束层 · 语义 token（唯一命名来源，详见 DESIGN.md）
+ * 字面色板在 theme/default.less；本文件只做语义命名与映射，新代码一律 var() 引用。
+ * 说明：圆角采用项目 P0 拍板档 4/8/12（卡片 8，soft），而非 ui-kit 模板的 4/6/12。
+ */
+:root {
+  /* 品牌（映射现有蓝色主色 #2563EB，不引入第二套色值） */
+  --brand: var(--color-main);
+  --brand-hover: var(--color-hover);
+  --brand-active: var(--color-active);
+  --brand-tint: var(--color-aux5);
+  --brand-ring: rgba(37, 99, 235, 0.18);
+
+  /* 文字 */
+  --text-title: var(--color-bk1);
+  --text-body: var(--color-font1);
+  --text-caption: var(--color-font2);
+  --text-inverse: var(--color-white);
+
+  /* 表面与分隔 */
+  --surface-page: var(--color-bk10);
+  --surface-card: var(--color-white);
+  --line: var(--color-border);
+  --line-strong: var(--color-border1);
+  --fill-hover: var(--color-surface-subtle);
+
+  /* 状态语义（全站只有一套含义；info 沿用主色，项目无独立 info 色板） */
+  --state-success: var(--color-success);
+  --state-warning: var(--color-warning);
+  --state-danger: var(--color-error);
+  --state-info: var(--color-main);
+
+  /* 圆角：4 / 8 / 12 三档（卡片 8 = P0 拍板 soft 档） */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 阴影：常驻卡片 or 浮层，二选一，不叠加 */
+  --shadow-card: var(--shadow-1);
+  --shadow-float: var(--shadow-2);
+
+  /* 间距阶梯：只用这 6 个值 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* 字体：写真实字族（与 reset.less 的 body 字族一致） */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --font-num: ui-monospace, 'SF Mono', Consolas, monospace;
+}

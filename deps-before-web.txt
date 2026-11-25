@@ -1,0 +1,341 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.xfyl:xfyl-web >--------------------------
+[INFO] Building xfyl-web 1.0.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+Downloading from huawei-public: https://repo.huaweicloud.com/repository/maven/com/aliyun/tea/maven-metadata.xml
+Downloading from tencent-public: https://mirrors.cloud.tencent.com/nexus/repository/maven-public/com/aliyun/tea/maven-metadata.xml
+Downloading from central-official: https://repo1.maven.org/maven2/com/aliyun/tea/maven-metadata.xml
+Downloading from aliyun-public: https://maven.aliyun.com/repository/public/com/aliyun/tea/maven-metadata.xml
+Progress (1): 2.7 kBProgress (2): 2.7 kB | 2.8 kB                             Downloaded from huawei-public: https://repo.huaweicloud.com/repository/maven/com/aliyun/tea/maven-metadata.xml (2.8 kB at 4.7 kB/s)
+Downloading from activiti-releases: https://artifacts.alfresco.com/nexus/content/repositories/activiti-releases/com/aliyun/tea/maven-metadata.xml
+Downloaded from aliyun-public: https://maven.aliyun.com/repository/public/com/aliyun/tea/maven-metadata.xml (2.7 kB at 4.5 kB/s)
+Downloading from jitpack: https://jitpack.io/com/aliyun/tea/maven-metadata.xml
+Progress (1): 2.7 kB                    Downloaded from tencent-public: https://mirrors.cloud.tencent.com/nexus/repository/maven-public/com/aliyun/tea/maven-metadata.xml (2.7 kB at 3.3 kB/s)
+Downloading from aliyun-central: https://maven.aliyun.com/repository/public/com/aliyun/tea/maven-metadata.xml
+Progress (1): 2.7 kB                    Downloaded from aliyun-central: https://maven.aliyun.com/repository/public/com/aliyun/tea/maven-metadata.xml (2.7 kB at 84 kB/s)
+Progress (1): 2.7 kB                    Downloaded from central-official: https://repo1.maven.org/maven2/com/aliyun/tea/maven-metadata.xml (2.7 kB at 2.7 kB/s)
+Downloading from aliyun-public: https://maven.aliyun.com/repository/public/com/aliyun/tea-util/maven-metadata.xml
+Downloading from huawei-public: https://repo.huaweicloud.com/repository/maven/com/aliyun/tea-util/maven-metadata.xml
+Downloading from tencent-public: https://mirrors.cloud.tencent.com/nexus/repository/maven-public/com/aliyun/tea-util/maven-metadata.xml
+Downloading from central-official: https://repo1.maven.org/maven2/com/aliyun/tea-util/maven-metadata.xml
+Progress (1): 1.5 kB                    Downloaded from aliyun-public: https://maven.aliyun.com/repository/public/com/aliyun/tea-util/maven-metadata.xml (1.5 kB at 16 kB/s)
+Downloading from activiti-releases: https://artifacts.alfresco.com/nexus/content/repositories/activiti-releases/com/aliyun/tea-util/maven-metadata.xml
+Progress (1): 1.6 kB                    Downloaded from huawei-public: https://repo.huaweicloud.com/repository/maven/com/aliyun/tea-util/maven-metadata.xml (1.6 kB at 6.5 kB/s)
+Downloading from jitpack: https://jitpack.io/com/aliyun/tea-util/maven-metadata.xml
+Progress (1): 1.5 kB                    Downloaded from central-official: https://repo1.maven.org/maven2/com/aliyun/tea-util/maven-metadata.xml (1.5 kB at 5.7 kB/s)
+Downloading from aliyun-central: https://maven.aliyun.com/repository/public/com/aliyun/tea-util/maven-metadata.xml
+Progress (1): 1.5 kB                    Downloaded from aliyun-central: https://maven.aliyun.com/repository/public/com/aliyun/tea-util/maven-metadata.xml (1.5 kB at 53 kB/s)
+Progress (1): 1.5 kB                    Downloaded from tencent-public: https://mirrors.cloud.tencent.com/nexus/repository/maven-public/com/aliyun/tea-util/maven-metadata.xml (1.5 kB at 4.1 kB/s)
+Downloading from aliyun-public: https://maven.aliyun.com/repository/public/com/aliyun/tea-rpc-util/maven-metadata.xml
+Downloading from huawei-public: https://repo.huaweicloud.com/repository/maven/com/aliyun/tea-rpc-util/maven-metadata.xml
+Downloading from central-official: https://repo1.maven.org/maven2/com/aliyun/tea-rpc-util/maven-metadata.xml
+Downloading from tencent-public: https://mirrors.cloud.tencent.com/nexus/repository/maven-public/com/aliyun/tea-rpc-util/maven-metadata.xml
+Progress (1): 486 B                   Downloaded from aliyun-public: https://maven.aliyun.com/repository/public/com/aliyun/tea-rpc-util/maven-metadata.xml (486 B at 5.0 kB/s)
+Downloading from activiti-releases: https://artifacts.alfresco.com/nexus/content/repositories/activiti-releases/com/aliyun/tea-rpc-util/maven-metadata.xml
+Progress (1): 533 B                   Downloaded from huawei-public: https://repo.huaweicloud.com/repository/maven/com/aliyun/tea-rpc-util/maven-metadata.xml (533 B at 3.7 kB/s)
+Downloading from jitpack: https://jitpack.io/com/aliyun/tea-rpc-util/maven-metadata.xml
+Progress (1): 506 BProgress (2): 506 B | 485 B                           Downloaded from tencent-public: https://mirrors.cloud.tencent.com/nexus/repository/maven-public/com/aliyun/tea-rpc-util/maven-metadata.xml (506 B at 1.9 kB/s)
+Downloading from aliyun-central: https://maven.aliyun.com/repository/public/com/aliyun/tea-rpc-util/maven-metadata.xml
+Downloaded from central-official: https://repo1.maven.org/maven2/com/aliyun/tea-rpc-util/maven-metadata.xml (485 B at 1.8 kB/s)
+Progress (1): 486 B                   Downloaded from aliyun-central: https://maven.aliyun.com/repository/public/com/aliyun/tea-rpc-util/maven-metadata.xml (486 B at 18 kB/s)
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ xfyl-web ---
+[INFO] com.xfyl:xfyl-web:jar:1.0.1
+[INFO] +- com.xfyl:xfyl-service:jar:1.0.1:compile
+[INFO] |  +- org.activiti:activiti-spring-boot-starter:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-spring-app-process:jar:7.10.0:compile
+[INFO] |  |  |  \- org.activiti:activiti-spring-application:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-spring-identity:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-spring-security:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-api-process-model:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-api-process-runtime:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-api-model-shared:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-api-runtime-shared:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-spring:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-bpmn-converter:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-process-validation:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-spring-project:jar:7.10.0:compile
+[INFO] |  |  |  +- org.springframework:spring-jdbc:jar:5.3.31:compile
+[INFO] |  |  |  +- org.springframework:spring-orm:jar:5.3.31:compile
+[INFO] |  |  |  +- org.apache.commons:commons-lang3:jar:3.12.0:compile
+[INFO] |  |  |  \- org.slf4j:jcl-over-slf4j:jar:1.7.36:compile
+[INFO] |  |  +- org.activiti:activiti-engine:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-project-model:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-expression-language:jar:7.10.0:compile
+[INFO] |  |  |  +- org.apache.commons:commons-email:jar:1.5:compile
+[INFO] |  |  |  |  \- com.sun.mail:javax.mail:jar:1.5.6:compile
+[INFO] |  |  |  |     \- javax.activation:activation:jar:1.1:compile
+[INFO] |  |  |  +- org.mybatis:mybatis:jar:3.5.10:compile
+[INFO] |  |  |  +- de.odysseus.juel:juel-api:jar:2.2.7:compile
+[INFO] |  |  |  +- de.odysseus.juel:juel-impl:jar:2.2.7:compile
+[INFO] |  |  |  +- de.odysseus.juel:juel-spi:jar:2.2.7:compile
+[INFO] |  |  |  +- com.fasterxml.jackson.core:jackson-core:jar:2.13.5:compile
+[INFO] |  |  |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.13.5:compile
+[INFO] |  |  |  \- joda-time:joda-time:jar:2.12.0:compile
+[INFO] |  |  +- org.activiti:activiti-bpmn-model:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-api-process-runtime-impl:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-connector-model:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-spring-connector:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-api-model-shared-impl:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-api-runtime-shared-impl:jar:7.10.0:compile
+[INFO] |  |  |  \- org.activiti:activiti-spring-security-policies:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-api-task-runtime-impl:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-api-task-model:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-api-task-runtime:jar:7.10.0:compile
+[INFO] |  |  |  +- org.activiti:activiti-api-task-model-impl:jar:7.10.0:compile
+[INFO] |  |  |  \- org.activiti:activiti-common-util:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-api-process-model-impl:jar:7.10.0:compile
+[INFO] |  |  +- org.activiti:activiti-spring-process-extensions:jar:7.10.0:compile
+[INFO] |  |  |  \- org.activiti:activiti-spring-resource-loader:jar:7.10.0:compile
+[INFO] |  |  |     \- org.activiti:activiti-spring-resource-finder:jar:7.10.0:compile
+[INFO] |  |  +- org.springframework:spring-context:jar:5.3.31:compile
+[INFO] |  |  |  +- org.springframework:spring-aop:jar:5.3.31:compile
+[INFO] |  |  |  \- org.springframework:spring-expression:jar:5.3.31:compile
+[INFO] |  |  +- org.springframework:spring-tx:jar:5.3.31:compile
+[INFO] |  |  +- org.springframework:spring-beans:jar:5.3.31:compile
+[INFO] |  |  +- org.springframework:spring-core:jar:5.3.31:compile
+[INFO] |  |  |  \- org.springframework:spring-jcl:jar:5.3.31:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot:jar:2.7.18:compile
+[INFO] |  |  +- org.springframework.security:spring-security-core:jar:5.7.11:compile
+[INFO] |  |  |  \- org.springframework.security:spring-security-crypto:jar:5.7.11:compile
+[INFO] |  |  +- com.fasterxml.uuid:java-uuid-generator:jar:4.0.1:compile
+[INFO] |  |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.13.5:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-actuator-autoconfigure:jar:2.7.18:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-actuator:jar:2.7.18:compile
+[INFO] |  |  |  \- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.13.5:compile
+[INFO] |  |  +- org.activiti:activiti-api-dependencies:pom:7.10.0:compile
+[INFO] |  |  \- org.activiti:activiti-core-common-dependencies:pom:7.10.0:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter:jar:2.7.18:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-autoconfigure:jar:2.7.18:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-logging:jar:2.7.18:compile
+[INFO] |  |  |  +- ch.qos.logback:logback-classic:jar:1.2.12:compile
+[INFO] |  |  |  |  \- ch.qos.logback:logback-core:jar:1.2.12:compile
+[INFO] |  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.17.2:compile
+[INFO] |  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.17.2:compile
+[INFO] |  |  |  \- org.slf4j:jul-to-slf4j:jar:1.7.36:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:1.3.5:compile
+[INFO] |  |  \- org.yaml:snakeyaml:jar:1.30:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-validation:jar:2.7.18:compile
+[INFO] |  |  +- org.apache.tomcat.embed:tomcat-embed-el:jar:9.0.83:compile
+[INFO] |  |  \- org.hibernate.validator:hibernate-validator:jar:6.2.5.Final:compile
+[INFO] |  |     +- jakarta.validation:jakarta.validation-api:jar:2.0.2:compile
+[INFO] |  |     +- org.jboss.logging:jboss-logging:jar:3.4.3.Final:compile
+[INFO] |  |     \- com.fasterxml:classmate:jar:1.5.1:compile
+[INFO] |  +- com.baomidou:mybatis-plus-boot-starter:jar:3.5.5:compile
+[INFO] |  |  +- com.baomidou:mybatis-plus:jar:3.5.5:compile
+[INFO] |  |  |  +- com.baomidou:mybatis-plus-core:jar:3.5.5:compile
+[INFO] |  |  |  +- com.baomidou:mybatis-plus-annotation:jar:3.5.5:compile
+[INFO] |  |  |  +- com.baomidou:mybatis-plus-extension:jar:3.5.5:compile
+[INFO] |  |  |  \- com.github.jsqlparser:jsqlparser:jar:4.6:compile
+[INFO] |  |  +- org.mybatis:mybatis-spring:jar:2.1.2:compile
+[INFO] |  |  +- com.baomidou:mybatis-plus-spring-boot-autoconfigure:jar:3.5.5:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-starter-jdbc:jar:2.7.18:compile
+[INFO] |  |     \- com.zaxxer:HikariCP:jar:4.0.3:compile
+[INFO] |  +- com.alibaba:druid-spring-boot-starter:jar:1.2.23:compile
+[INFO] |  |  +- com.alibaba:druid:jar:1.2.23:compile
+[INFO] |  |  \- org.glassfish.jaxb:jaxb-runtime:jar:2.3.9:compile
+[INFO] |  |     +- jakarta.xml.bind:jakarta.xml.bind-api:jar:2.3.3:compile
+[INFO] |  |     +- org.glassfish.jaxb:txw2:jar:2.3.9:compile
+[INFO] |  |     +- com.sun.istack:istack-commons-runtime:jar:3.0.12:compile
+[INFO] |  |     \- com.sun.activation:jakarta.activation:jar:1.2.2:runtime
+[INFO] |  +- com.xfyl:xfyl-common:jar:1.0.1:compile
+[INFO] |  |  +- com.github.pagehelper:pagehelper:jar:5.2.0:compile
+[INFO] |  |  +- cn.hutool:hutool-all:jar:5.8.35:compile
+[INFO] |  |  +- org.projectlombok:lombok:jar:1.18.48:compile
+[INFO] |  |  +- ma.glasnost.orika:orika-core:jar:1.5.4:compile
+[INFO] |  |  |  +- org.javassist:javassist:jar:3.24.0-GA:compile
+[INFO] |  |  |  +- com.thoughtworks.paranamer:paranamer:jar:2.8:compile
+[INFO] |  |  |  +- com.carrotsearch:java-sizeof:jar:0.0.5:compile
+[INFO] |  |  |  \- org.codehaus.janino:janino:jar:3.1.10:compile
+[INFO] |  |  |     \- org.codehaus.janino:commons-compiler:jar:3.1.10:compile
+[INFO] |  |  +- com.alibaba:fastjson:jar:2.0.57:compile
+[INFO] |  |  |  \- com.alibaba.fastjson2:fastjson2-extension:jar:2.0.57:compile
+[INFO] |  |  |     \- com.alibaba.fastjson2:fastjson2:jar:2.0.57:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-web:jar:2.7.18:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-starter-json:jar:2.7.18:compile
+[INFO] |  |  |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.13.5:compile
+[INFO] |  |  |  |  \- com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.13.5:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-starter-tomcat:jar:2.7.18:compile
+[INFO] |  |  |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:9.0.83:compile
+[INFO] |  |  |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:9.0.83:compile
+[INFO] |  |  |  +- org.springframework:spring-web:jar:5.3.31:compile
+[INFO] |  |  |  \- org.springframework:spring-webmvc:jar:5.3.31:compile
+[INFO] |  |  +- com.aliyun.oss:aliyun-sdk-oss:jar:3.17.4:compile
+[INFO] |  |  |  +- org.apache.httpcomponents:httpclient:jar:4.5.14:compile
+[INFO] |  |  |  |  \- org.apache.httpcomponents:httpcore:jar:4.4.16:compile
+[INFO] |  |  |  +- org.jdom:jdom2:jar:2.0.6.1:compile
+[INFO] |  |  |  +- org.codehaus.jettison:jettison:jar:1.5.4:compile
+[INFO] |  |  |  +- com.aliyun:aliyun-java-sdk-core:jar:4.5.10:compile
+[INFO] |  |  |  |  +- commons-logging:commons-logging:jar:1.2:compile
+[INFO] |  |  |  |  +- io.opentracing:opentracing-api:jar:0.33.0:compile
+[INFO] |  |  |  |  \- io.opentracing:opentracing-util:jar:0.33.0:compile
+[INFO] |  |  |  |     \- io.opentracing:opentracing-noop:jar:0.33.0:compile
+[INFO] |  |  |  +- com.aliyun:aliyun-java-sdk-ram:jar:3.1.0:compile
+[INFO] |  |  |  \- com.aliyun:aliyun-java-sdk-kms:jar:2.11.0:compile
+[INFO] |  |  +- com.github.xiaoymin:knife4j-spring-boot-starter:jar:3.0.3:compile
+[INFO] |  |  |  +- com.github.xiaoymin:knife4j-spring-boot-autoconfigure:jar:3.0.3:compile
+[INFO] |  |  |  |  +- com.github.xiaoymin:knife4j-spring:jar:3.0.3:compile
+[INFO] |  |  |  |  |  +- com.github.xiaoymin:knife4j-annotations:jar:3.0.3:compile
+[INFO] |  |  |  |  |  |  +- io.swagger:swagger-annotations:jar:1.5.22:compile
+[INFO] |  |  |  |  |  |  \- io.swagger.core.v3:swagger-annotations:jar:2.1.2:compile
+[INFO] |  |  |  |  |  +- com.github.xiaoymin:knife4j-core:jar:3.0.3:compile
+[INFO] |  |  |  |  |  +- io.springfox:springfox-swagger2:jar:3.0.0:compile
+[INFO] |  |  |  |  |  |  +- io.springfox:springfox-spi:jar:3.0.0:compile
+[INFO] |  |  |  |  |  |  +- io.springfox:springfox-schema:jar:3.0.0:compile
+[INFO] |  |  |  |  |  |  +- io.springfox:springfox-swagger-common:jar:3.0.0:compile
+[INFO] |  |  |  |  |  |  +- io.springfox:springfox-spring-web:jar:3.0.0:compile
+[INFO] |  |  |  |  |  |  |  \- io.github.classgraph:classgraph:jar:4.8.83:compile
+[INFO] |  |  |  |  |  |  +- io.springfox:springfox-spring-webflux:jar:3.0.0:compile
+[INFO] |  |  |  |  |  |  \- org.mapstruct:mapstruct:jar:1.3.1.Final:runtime
+[INFO] |  |  |  |  |  +- io.springfox:springfox-spring-webmvc:jar:3.0.0:compile
+[INFO] |  |  |  |  |  |  \- io.springfox:springfox-core:jar:3.0.0:compile
+[INFO] |  |  |  |  |  +- io.springfox:springfox-oas:jar:3.0.0:compile
+[INFO] |  |  |  |  |  |  \- io.swagger.core.v3:swagger-models:jar:2.1.2:compile
+[INFO] |  |  |  |  |  +- io.springfox:springfox-bean-validators:jar:3.0.0:compile
+[INFO] |  |  |  |  |  +- io.swagger:swagger-models:jar:1.5.22:compile
+[INFO] |  |  |  |  |  \- io.swagger:swagger-core:jar:1.5.22:compile
+[INFO] |  |  |  |  |     +- com.google.guava:guava:jar:27.0.1-android:compile
+[INFO] |  |  |  |  |     |  +- com.google.guava:failureaccess:jar:1.0.1:compile
+[INFO] |  |  |  |  |     |  +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
+[INFO] |  |  |  |  |     |  +- com.google.code.findbugs:jsr305:jar:3.0.2:compile
+[INFO] |  |  |  |  |     |  +- org.checkerframework:checker-compat-qual:jar:2.5.2:compile
+[INFO] |  |  |  |  |     |  +- com.google.errorprone:error_prone_annotations:jar:2.2.0:compile
+[INFO] |  |  |  |  |     |  +- com.google.j2objc:j2objc-annotations:jar:1.1:compile
+[INFO] |  |  |  |  |     |  \- org.codehaus.mojo:animal-sniffer-annotations:jar:1.17:compile
+[INFO] |  |  |  |  |     \- javax.validation:validation-api:jar:2.0.1.Final:compile
+[INFO] |  |  |  |  \- io.springfox:springfox-boot-starter:jar:3.0.0:compile
+[INFO] |  |  |  |     +- io.springfox:springfox-data-rest:jar:3.0.0:compile
+[INFO] |  |  |  |     +- org.springframework.plugin:spring-plugin-core:jar:2.0.0.RELEASE:compile
+[INFO] |  |  |  |     \- org.springframework.plugin:spring-plugin-metadata:jar:2.0.0.RELEASE:compile
+[INFO] |  |  |  \- com.github.xiaoymin:knife4j-spring-ui:jar:3.0.3:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-data-redis:jar:2.7.18:compile
+[INFO] |  |  |  +- org.springframework.data:spring-data-redis:jar:2.7.18:compile
+[INFO] |  |  |  |  +- org.springframework.data:spring-data-keyvalue:jar:2.7.18:compile
+[INFO] |  |  |  |  |  \- org.springframework.data:spring-data-commons:jar:2.7.18:compile
+[INFO] |  |  |  |  \- org.springframework:spring-oxm:jar:5.3.31:compile
+[INFO] |  |  |  \- io.lettuce:lettuce-core:jar:6.1.10.RELEASE:compile
+[INFO] |  |  |     \- io.projectreactor:reactor-core:jar:3.4.34:compile
+[INFO] |  |  +- com.auth0:java-jwt:jar:4.4.0:compile
+[INFO] |  |  +- io.jsonwebtoken:jjwt-api:jar:0.11.5:compile
+[INFO] |  |  +- io.jsonwebtoken:jjwt-impl:jar:0.11.5:runtime
+[INFO] |  |  +- io.jsonwebtoken:jjwt-jackson:jar:0.11.5:runtime
+[INFO] |  |  +- javax.xml.bind:jaxb-api:jar:2.3.1:compile
+[INFO] |  |  |  \- javax.activation:javax.activation-api:jar:1.2.0:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-starter-security:jar:2.7.18:compile
+[INFO] |  |     +- org.springframework.security:spring-security-config:jar:5.7.11:compile
+[INFO] |  |     \- org.springframework.security:spring-security-web:jar:5.7.11:compile
+[INFO] |  +- com.xfyl:xfyl-framework:jar:1.0.1:compile
+[INFO] |  |  +- com.mysql:mysql-connector-j:jar:8.0.33:compile
+[INFO] |  |  |  \- com.google.protobuf:protobuf-java:jar:3.21.9:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-test:jar:2.7.18:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-test:jar:2.7.18:compile
+[INFO] |  |  |  +- org.springframework.boot:spring-boot-test-autoconfigure:jar:2.7.18:compile
+[INFO] |  |  |  +- com.jayway.jsonpath:json-path:jar:2.7.0:compile
+[INFO] |  |  |  |  \- net.minidev:json-smart:jar:2.4.11:compile
+[INFO] |  |  |  |     \- net.minidev:accessors-smart:jar:2.4.11:compile
+[INFO] |  |  |  |        \- org.ow2.asm:asm:jar:9.3:compile
+[INFO] |  |  |  +- org.assertj:assertj-core:jar:3.22.0:compile
+[INFO] |  |  |  +- org.hamcrest:hamcrest:jar:2.2:compile
+[INFO] |  |  |  +- org.junit.jupiter:junit-jupiter:jar:5.8.2:compile
+[INFO] |  |  |  |  +- org.junit.jupiter:junit-jupiter-api:jar:5.8.2:compile
+[INFO] |  |  |  |  |  +- org.opentest4j:opentest4j:jar:1.2.0:compile
+[INFO] |  |  |  |  |  +- org.junit.platform:junit-platform-commons:jar:1.8.2:compile
+[INFO] |  |  |  |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:compile
+[INFO] |  |  |  |  +- org.junit.jupiter:junit-jupiter-params:jar:5.8.2:compile
+[INFO] |  |  |  |  \- org.junit.jupiter:junit-jupiter-engine:jar:5.8.2:runtime
+[INFO] |  |  |  |     \- org.junit.platform:junit-platform-engine:jar:1.8.2:runtime
+[INFO] |  |  |  +- org.mockito:mockito-core:jar:4.5.1:compile
+[INFO] |  |  |  |  +- net.bytebuddy:byte-buddy:jar:1.12.23:compile
+[INFO] |  |  |  |  +- net.bytebuddy:byte-buddy-agent:jar:1.12.23:compile
+[INFO] |  |  |  |  \- org.objenesis:objenesis:jar:3.2:compile
+[INFO] |  |  |  +- org.mockito:mockito-junit-jupiter:jar:4.5.1:compile
+[INFO] |  |  |  +- org.skyscreamer:jsonassert:jar:1.5.1:compile
+[INFO] |  |  |  |  \- com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:compile
+[INFO] |  |  |  +- org.springframework:spring-test:jar:5.3.31:compile
+[INFO] |  |  |  \- org.xmlunit:xmlunit-core:jar:2.9.1:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-actuator:jar:2.7.18:compile
+[INFO] |  |  |  \- io.micrometer:micrometer-core:jar:1.9.17:compile
+[INFO] |  |  |     +- org.hdrhistogram:HdrHistogram:jar:2.1.12:compile
+[INFO] |  |  |     \- org.latencyutils:LatencyUtils:jar:2.0.3:runtime
+[INFO] |  |  +- org.springframework.boot:spring-boot-configuration-processor:jar:2.7.18:compile
+[INFO] |  |  +- org.redisson:redisson-spring-boot-starter:jar:3.19.3:compile
+[INFO] |  |  |  \- org.redisson:redisson:jar:3.19.3:compile
+[INFO] |  |  |     +- io.netty:netty-resolver-dns:jar:4.1.101.Final:compile
+[INFO] |  |  |     |  \- io.netty:netty-codec-dns:jar:4.1.101.Final:compile
+[INFO] |  |  |     +- javax.cache:cache-api:jar:1.1.1:compile
+[INFO] |  |  |     +- org.reactivestreams:reactive-streams:jar:1.0.4:compile
+[INFO] |  |  |     +- io.reactivex.rxjava3:rxjava:jar:3.1.5:compile
+[INFO] |  |  |     +- org.jboss.marshalling:jboss-marshalling:jar:2.0.11.Final:compile
+[INFO] |  |  |     +- org.jboss.marshalling:jboss-marshalling-river:jar:2.0.11.Final:compile
+[INFO] |  |  |     +- com.esotericsoftware:kryo:jar:5.4.0:compile
+[INFO] |  |  |     |  +- com.esotericsoftware:reflectasm:jar:1.11.9:compile
+[INFO] |  |  |     |  \- com.esotericsoftware:minlog:jar:1.3.1:compile
+[INFO] |  |  |     +- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.13.5:compile
+[INFO] |  |  |     \- org.jodd:jodd-bean:jar:5.1.6:compile
+[INFO] |  |  |        \- org.jodd:jodd-core:jar:5.1.6:compile
+[INFO] |  |  +- org.redisson:redisson-spring-data-27:jar:3.19.3:compile
+[INFO] |  |  +- com.google.zxing:core:jar:3.5.3:compile
+[INFO] |  |  +- com.xuxueli:xxl-job-core:jar:2.4.1:compile
+[INFO] |  |  |  +- com.google.code.gson:gson:jar:2.9.1:compile
+[INFO] |  |  |  \- org.apache.groovy:groovy:jar:4.0.21:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-starter-cache:jar:2.7.18:compile
+[INFO] |  |     \- org.springframework:spring-context-support:jar:5.3.31:compile
+[INFO] |  +- com.xfyl:xfyl-security:jar:1.0.1:compile
+[INFO] |  |  \- org.springframework.boot:spring-boot-starter-aop:jar:2.7.18:compile
+[INFO] |  |     \- org.aspectj:aspectjweaver:jar:1.9.7:compile
+[INFO] |  +- com.xfyl:xfyl-pay:jar:1.0.1:compile
+[INFO] |  |  \- com.github.wechatpay-apiv3:wechatpay-apache-httpclient:jar:0.4.7:compile
+[INFO] |  |     \- org.apache.httpcomponents:httpmime:jar:4.5.14:runtime
+[INFO] |  +- org.apache.qpid:qpid-jms-client:jar:0.57.0:compile
+[INFO] |  |  +- org.apache.geronimo.specs:geronimo-jms_2.0_spec:jar:1.0-alpha-2:compile
+[INFO] |  |  +- org.apache.qpid:proton-j:jar:0.33.8:compile
+[INFO] |  |  +- io.netty:netty-buffer:jar:4.1.101.Final:compile
+[INFO] |  |  +- io.netty:netty-common:jar:4.1.101.Final:compile
+[INFO] |  |  +- io.netty:netty-handler:jar:4.1.101.Final:compile
+[INFO] |  |  |  +- io.netty:netty-resolver:jar:4.1.101.Final:compile
+[INFO] |  |  |  +- io.netty:netty-transport-native-unix-common:jar:4.1.101.Final:compile
+[INFO] |  |  |  \- io.netty:netty-codec:jar:4.1.101.Final:compile
+[INFO] |  |  +- io.netty:netty-transport:jar:4.1.101.Final:compile
+[INFO] |  |  +- io.netty:netty-transport-native-epoll:jar:linux-x86_64:4.1.101.Final:compile
+[INFO] |  |  |  \- io.netty:netty-transport-classes-epoll:jar:4.1.101.Final:compile
+[INFO] |  |  +- io.netty:netty-transport-native-kqueue:jar:osx-x86_64:4.1.101.Final:compile
+[INFO] |  |  |  \- io.netty:netty-transport-classes-kqueue:jar:4.1.101.Final:compile
+[INFO] |  |  \- io.netty:netty-codec-http:jar:4.1.101.Final:compile
+[INFO] |  +- com.aliyun:iot20180120:jar:3.0.8:compile
+[INFO] |  |  +- com.aliyun:tea-util:jar:0.2.14:compile
+[INFO] |  |  +- com.aliyun:openapiutil:jar:0.1.14:compile
+[INFO] |  |  |  \- org.bouncycastle:bcpkix-jdk15on:jar:1.65:compile
+[INFO] |  |  |     \- org.bouncycastle:bcprov-jdk15on:jar:1.65:compile
+[INFO] |  |  +- com.aliyun:endpoint-util:jar:0.0.7:compile
+[INFO] |  |  +- com.aliyun:tea:jar:1.1.14:compile
+[INFO] |  |  |  +- com.squareup.okhttp3:okhttp:jar:4.9.3:compile
+[INFO] |  |  |  |  +- com.squareup.okio:okio:jar:2.8.0:compile
+[INFO] |  |  |  |  |  \- org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.6.21:compile
+[INFO] |  |  |  |  \- org.jetbrains.kotlin:kotlin-stdlib:jar:1.6.21:compile
+[INFO] |  |  |  |     \- org.jetbrains:annotations:jar:13.0:compile
+[INFO] |  |  |  \- org.jacoco:org.jacoco.agent:jar:runtime:0.8.4:compile
+[INFO] |  |  +- com.aliyun:tea-rpc-util:jar:0.1.3:compile
+[INFO] |  |  |  +- org.dom4j:dom4j:jar:2.1.3:compile
+[INFO] |  |  |  +- com.sun.xml.bind:jaxb-core:jar:2.3.0:compile
+[INFO] |  |  |  \- com.sun.xml.bind:jaxb-impl:jar:2.3.0:compile
+[INFO] |  |  \- com.aliyun:tea-rpc:jar:0.1.2:compile
+[INFO] |  +- com.aliyun:tea-openapi:jar:0.2.2:compile
+[INFO] |  |  +- com.aliyun:credentials-java:jar:0.2.4:compile
+[INFO] |  |  |  \- org.ini4j:ini4j:jar:0.5.4:compile
+[INFO] |  |  \- com.aliyun:alibabacloud-gateway-spi:jar:0.0.1:compile
+[INFO] |  +- commons-codec:commons-codec:jar:1.15:compile
+[INFO] |  \- org.springframework.boot:spring-boot-starter-websocket:jar:2.7.18:compile
+[INFO] |     +- org.springframework:spring-messaging:jar:5.3.31:compile
+[INFO] |     \- org.springframework:spring-websocket:jar:5.3.31:compile
+[INFO] \- com.github.oshi:oshi-core:jar:6.6.5:compile
+[INFO]    +- net.java.dev.jna:jna:jar:5.15.0:compile
+[INFO]    +- net.java.dev.jna:jna-platform:jar:5.15.0:compile
+[INFO]    \- org.slf4j:slf4j-api:jar:1.7.36:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.066 s
+[INFO] Finished at: 2026-10-21T14:43:26+08:00
+[INFO] ------------------------------------------------------------------------

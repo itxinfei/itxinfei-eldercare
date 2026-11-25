@@ -1,7 +1,7 @@
 <!-- 健康能力评估-能力评估 -->
 <template>
   <div class="assessmentBox2" :class="isCheck ? 'isCheck isAssessment' : ''">
-    <t-form ref="form" :data="formData" :rules="rules" :label-width="140">
+    <t-form ref="form" :data="formData" :rules="rules" :label-width="120">
       <h1 class="tit">自理能力评估</h1>
       <t-form-item label="" name="radio1">
         <template #label>

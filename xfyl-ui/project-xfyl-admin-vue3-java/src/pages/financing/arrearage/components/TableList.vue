@@ -1,8 +1,9 @@
 <!-- 基础表格组件 -->
 <template>
-  <div class="baseList">
+  <div class="baseList xfyl-card">
     <div class="tableBoxs">
       <t-table
+        class="xfyl-table"
         :data="listData"
         :columns="COLUMNS"
         :row-key="rowKey"
@@ -22,7 +23,9 @@
         <!-- end -->
         <!-- 欠款金额 -->
         <template #total="{ row }">
-          {{ isDecimals(row.total) ? row.total : row.total + '.00' }}
+          <span class="xfyl-num">
+            {{ isDecimals(row.total) ? row.total : row.total + '.00' }}
+          </span>
         </template>
         <!-- end -->
         <!-- 操作栏 -->

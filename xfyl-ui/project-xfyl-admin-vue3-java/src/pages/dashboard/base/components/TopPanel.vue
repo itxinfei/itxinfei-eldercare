@@ -42,7 +42,7 @@
         <div class="roleCon">
           <div class="head">
             <div class="img">
-              <img :src="baseData.avatar ? baseData.avatar : avatar" />
+              <img :src="avatarSrc" alt="用户头像" @error="onAvatarError" />
             </div>
             <div class="rText">
               <p>Hello！{{ baseData.realName }}</p>
@@ -50,39 +50,39 @@
             </div>
           </div>
           <div class="userInfo">
-            <p><i class="icon1"></i>{{ baseData.email }}</p>
-            <p>
+            <!-- 修改点：字段为空时整行隐藏，避免只剩孤立图标 -->
+            <p v-if="baseData.email"><i class="icon1"></i>{{ baseData.email }}</p>
+            <p v-if="roleListData">
               <i class="icon2"></i>
-              <span v-if="roleListData.length > 0" class="textOverflow"
+              <span class="textOverflow"
                 ><t-tooltip :content="roleListData" show-arrow>
                   <span>{{ roleListData }}</span>
                 </t-tooltip></span
               >
-              <span v-else>{{ roleListData }}</span>
             </p>
-            <p><i class="icon3"></i>{{ baseData.post }}</p>
-            <p><i class="icon4"></i>{{ baseData.dept }}</p>
+            <p v-if="baseData.post"><i class="icon3"></i>{{ baseData.post }}</p>
+            <p v-if="baseData.dept"><i class="icon4"></i>{{ baseData.dept }}</p>
           </div>
           <div class="hFoot">
             <div class="fTit">下属员工</div>
             <ul class="imgItem">
               <li>
-                <span><img src="../../../../assets/img1.png" /></span>
+                <span><img src="../../../../assets/img1.png" alt="" /></span>
               </li>
               <li>
-                <span><img src="../../../../assets/img2.png" /></span>
+                <span><img src="../../../../assets/img2.png" alt="" /></span>
               </li>
               <li>
-                <span><img src="../../../../assets/img3.png" /></span>
+                <span><img src="../../../../assets/img3.png" alt="" /></span>
               </li>
               <li>
-                <span><img src="../../../../assets/img4.png" /></span>
+                <span><img src="../../../../assets/img4.png" alt="" /></span>
               </li>
               <li>
-                <span><img src="../../../../assets/img5.png" /></span>
+                <span><img src="../../../../assets/img5.png" alt="" /></span>
               </li>
               <li>
-                <span><img src="../../../../assets/img6.png" /></span>
+                <span><img src="../../../../assets/img6.png" alt="" /></span>
               </li>
               <li><span>+3</span></li>
             </ul>
@@ -130,10 +130,13 @@ import {
   getStaffPieChartDataSet,
   getMoneyPieChartDataSet
 } from '../index'
+import defaultAvatar from '@/assets/test-img/pic-touxiang.png'
 
-const avatar = ref(
-  'https://yjy-oss-videos.oss-accelerate.aliyuncs.com/grzxhz.jpg'
-)
+// 修改点：默认头像改用本地资源，避免外链失效导致破图'
+const avatarSrc = computed(() => props.baseData?.avatar || defaultAvatar)
+const onAvatarError = (e) => {
+  e.target.src = defaultAvatar
+}
 echarts.use([
   TooltipComponent,
   LegendComponent,

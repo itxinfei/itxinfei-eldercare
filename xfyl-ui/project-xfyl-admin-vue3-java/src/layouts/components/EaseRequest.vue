@@ -407,14 +407,14 @@ const closeModal = () => {
   }
   .t-dialog::-webkit-scrollbar {
     width: 8px;
-    background: #fafafa;
-    border-radius: 0 12px 12px 12px;
+    background: var(--color-bk10);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
   }
   .t-dialog::-webkit-scrollbar-thumb {
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     border: 2px solid transparent;
     background-clip: content-box;
-    background-color: #d9d9d9;
+    background-color: var(--color-border1);
   }
 }
 .easeRequest {
@@ -427,7 +427,7 @@ const closeModal = () => {
   background-color: var(--color-main);
   opacity: 0.5;
   z-index: 99999;
-  color: #fff;
+  color: var(--color-white);
   font-weight: bold;
   font-size: 20px;
   line-height: 100px;
@@ -439,12 +439,12 @@ const closeModal = () => {
 }
 .t-form {
   width: 100%;
-  display: block !important;
+  display: block;
   :deep(.t-form__controls) {
-    margin-left: 0px !important;
+    margin-left: 0px;
   }
   .table {
-    border-color: #ccc;
+    border-color: var(--color-border1);
     border-collapse: collapse;
     width: 100%;
     margin-top: 20px;
@@ -469,7 +469,7 @@ const closeModal = () => {
           display: inline-block;
         }
         .t-form-item__url {
-          right: 0px !important;
+          right: 0px;
         }
         .t-form-item__type {
           width: 90px;

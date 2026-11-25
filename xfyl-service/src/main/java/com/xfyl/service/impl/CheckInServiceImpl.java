@@ -58,6 +58,9 @@ public class CheckInServiceImpl implements CheckInService {
     private AccraditationRecordMapper accraditationRecordMapper;
 
     @Autowired
+    private OpsRuleConfigService opsRuleConfigService;
+
+    @Autowired
     private AccraditationRecordService accraditationRecordService;
 
     @Autowired
@@ -352,7 +355,9 @@ public class CheckInServiceImpl implements CheckInService {
     @Override
     public ResponseResult<PageResponse<CheckInVo>> selectByPage(String checkInCode, String name, String idCardNo, LocalDateTime start, LocalDateTime end, Integer pageNum, Integer pageSize, String deptNo, Long userId) {
         PageHelper.startPage(pageNum, pageSize);
-        Page<CheckIn> lists = checkInMapper.selectByPage(checkInCode, name, idCardNo, start, end, userId, deptNo);
+        // 数据范围：运营配置中心可改（checkin.data.scope），未配置 / 停用时默认 SELF_OR_DEPT（14.5.112 F12）
+        String scope = opsRuleConfigService.getString("checkin.data.scope", "scope", "SELF_OR_DEPT");
+        Page<CheckIn> lists = checkInMapper.selectByPage(checkInCode, name, idCardNo, start, end, userId, deptNo, scope);
         return ResponseResult.success(PageResponse.of(lists, CheckInVo.class));
     }
 

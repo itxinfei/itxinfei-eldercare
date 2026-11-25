@@ -1,6 +1,6 @@
 <template>
   <div class="netWorkAnomaly">
-    <img src="@/assets/default/wuwang@2x.png" />
+    <img src="@/assets/default/wuwang@2x.png" alt="" />
     <p>网络开小差了～</p>
   </div>
 </template>

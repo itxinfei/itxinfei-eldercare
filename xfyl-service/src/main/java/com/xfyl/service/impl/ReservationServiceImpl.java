@@ -12,6 +12,7 @@ import com.xfyl.enums.ReservationStatus;
 import com.xfyl.exception.BaseException;
 import com.xfyl.mapper.ReservationMapper;
 import com.xfyl.service.ElderService;
+import com.xfyl.service.OpsRuleConfigService;
 import com.xfyl.service.ReservationService;
 import com.xfyl.service.VisitService;
 import com.xfyl.utils.BeanConv;
@@ -27,6 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.annotation.Resource;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
@@ -45,6 +47,9 @@ public class ReservationServiceImpl implements ReservationService {
 
     @Resource
     private ElderService elderService;
+
+    @Resource
+    private OpsRuleConfigService opsRuleConfigService;
 
     /**
      * 添加预约
@@ -66,11 +71,11 @@ public class ReservationServiceImpl implements ReservationService {
         }
         Long userId = UserThreadLocal.getUserId();
 
-        // 取消次数大于3次的也不能预约
+        // 取消次数上限：运营配置中心可改（reservation.cancel.max.count），未配置 / 停用时默认 3
+        int cancelMax = opsRuleConfigService.getInt("reservation.cancel.max.count", "max", 3);
         int cancelledReservationCount = getCancelledReservationCount(userId);
 
-        // 如果已经预约的次数超过3次，则不需要再进行预约
-        if (cancelledReservationCount >= 3) {
+        if (cancelledReservationCount >= cancelMax) {
             throw new BaseException("今天取消次数已达上限，不可进行预约");
         }
 
@@ -222,7 +227,9 @@ public class ReservationServiceImpl implements ReservationService {
         }
         LocalDateTime reservationTime = visitReservation.getTime();
         LocalDateTime currentTime = LocalDateTime.now();
-        if (currentTime.isAfter(reservationTime.plusHours(1))) {
+        // 过期阈值：运营配置中心可改（reservation.expire.hours），未配置 / 停用时默认 1 小时
+        int expireHours = opsRuleConfigService.getInt("reservation.expire.hours", "hours", 1);
+        if (currentTime.isAfter(reservationTime.plusHours(expireHours))) {
             visitReservation.setStatus(ReservationStatus.EXPIRED.getOrdinal());
             reservationMapper.update(visitReservation);
         }
@@ -246,8 +253,23 @@ public class ReservationServiceImpl implements ReservationService {
      */
     @Override
     public int getCancelledReservationCount(Long updateBy) {
-        return reservationMapper.countCancelledReservationsWithinTimeRange(LocalDateTime.now().withHour(0).withMinute(0).withSecond(0),
-                LocalDateTime.now().withHour(23).withMinute(59).withSecond(59), updateBy);
+        // 统计窗口：运营配置中心可改（reservation.cancel.window），未配置 / 停用时默认 TODAY（14.5.112 F12）
+        String window = opsRuleConfigService.getString("reservation.cancel.window", "window", "TODAY");
+        int days;
+        switch (window) {
+            case "7D":
+                days = 7;
+                break;
+            case "30D":
+                days = 30;
+                break;
+            default:
+                days = 1;
+        }
+        LocalDate today = LocalDate.now();
+        LocalDateTime start = days <= 1 ? today.atStartOfDay() : today.minusDays(days - 1).atStartOfDay();
+        LocalDateTime end = today.atTime(23, 59, 59);
+        return reservationMapper.countCancelledReservationsWithinTimeRange(start, end, updateBy);
     }
 
     /**

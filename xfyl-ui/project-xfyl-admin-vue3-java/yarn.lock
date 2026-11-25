@@ -4952,6 +4952,11 @@ stylelint-config-prettier@~9.0.3:
   resolved "https://registry.npmjs.org/stylelint-config-prettier/-/stylelint-config-prettier-9.0.4.tgz"
   integrity sha512-38nIGTGpFOiK5LjJ8Ma1yUgpKENxoKSOhbDNSemY7Ep0VsJoXIW9Iq/2hSt699oB9tReynfWicTAoIHiq8Rvbg==
 
+stylelint-declaration-strict-value@^1.10.11:
+  version "1.10.11"
+  resolved "https://registry.npmmirror.com/stylelint-declaration-strict-value/-/stylelint-declaration-strict-value-1.10.11.tgz"
+  integrity sha512-oVQvhZlFZAiDz9r2BPFZLtTGm1A2JVhdKObKAJoTjFfR4F/NpApC4bMBTxf4sZS76Na3njYKVOaAaKSZ4+FU+g==
+
 stylelint-less@^1.0.6:
   version "1.0.6"
   resolved "https://registry.npmjs.org/stylelint-less/-/stylelint-less-1.0.6.tgz"

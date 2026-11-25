@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160">
+  <g transform="translate(8,10) scale(0.39)">
+    <rect x="0" y="0" width="512" height="512" rx="116" fill="#20232A"/>
+    <g fill="#FFFFFF">
+    <ellipse cx="170" cy="212" rx="72" ry="24" transform="rotate(18 170 212)"/>
+    <ellipse cx="342" cy="212" rx="72" ry="24" transform="rotate(-18 342 212)"/>
+  </g>
+    <path fill="#FFFFFF" d="M256.0 362.3 C 223.2 328.0, 188.9 299.9, 174.1 262.4 C 162.4 233.6, 171.8 203.9, 198.3 197.7 C 218.6 193.0, 237.3 202.4, 248.2 219.6 C 252.1 225.8, 254.4 232.0, 256.0 239.8 C 257.6 232.0, 259.9 225.8, 263.8 219.6 C 274.7 202.4, 293.4 193.0, 313.7 197.7 C 340.2 203.9, 349.6 233.6, 337.9 262.4 C 323.1 299.9, 288.8 328.0, 256.0 362.3 Z"/>
+  </g>
+  <text x="220" y="108" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="72" font-weight="700" letter-spacing="6" fill="#20232A">心飞养老</text>
+  <text x="222" y="140" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="19" letter-spacing="2.5" fill="#6B7280">XINFEI ELDERLY CARE</text>
+</svg>

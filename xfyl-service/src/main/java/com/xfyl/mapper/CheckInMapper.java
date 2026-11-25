@@ -46,7 +46,7 @@ public interface CheckInMapper {
                       @Param("flowStatus") Integer flowStatus);
 
 
-    Page<CheckIn> selectByPage(@Param("checkInCode")String checkInCode, @Param("name")String name, @Param("idCardNo")String idCardNo, @Param("startTime") LocalDateTime startTime, @Param("endTime")LocalDateTime endTime, @Param("applicatId") Long applicatId, @Param("deptNo") String deptNo);
+    Page<CheckIn> selectByPage(@Param("checkInCode")String checkInCode, @Param("name")String name, @Param("idCardNo")String idCardNo, @Param("startTime") LocalDateTime startTime, @Param("endTime")LocalDateTime endTime, @Param("applicatId") Long applicatId, @Param("deptNo") String deptNo, @Param("scope") String scope);
 
     CheckIn selectByPrimaryKey(Long id);
 }

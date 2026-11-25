@@ -31,21 +31,14 @@
       </div>
       <div class="info-item headImg">
         <span class="img">
-          <t-image-viewer
-            :images="[
-              baseData.image ||
-                'https://yjy-slwl-oss.oss-cn-hangzhou.aliyuncs.com/61032c27-43eb-49cc-86df-ba8cbeb2c27d.png'
-            ]"
-          >
+          <t-image-viewer :images="[imageSrc]">
             <template #trigger="{ open }">
               <div class="tdesign-demo-image-viewer__ui-image">
                 <img
-                  alt="test"
-                  :src="
-                    baseData.image ||
-                    'https://yjy-slwl-oss.oss-cn-hangzhou.aliyuncs.com/61032c27-43eb-49cc-86df-ba8cbeb2c27d.png'
-                  "
+                  alt="老人照片"
+                  :src="imageSrc"
                   class="tdesign-demo-image-viewer__ui-image--img"
+                  @error="onImageError"
                 />
                 <div
                   class="tdesign-demo-image-viewer__ui-image--hover"
@@ -63,9 +56,12 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ZoomInIcon } from 'tdesign-icons-vue-next'
+// 修改点：默认头像改用本地资源，避免外链失效导致破图
+import defaultAvatar from '@/assets/test-img/pic-touxiang.png'
 // 获取父组件值、方法
-defineProps({
+const props = defineProps({
   // 基本信息数据
   baseData: {
     type: Object,
@@ -74,6 +70,11 @@ defineProps({
     }
   }
 })
+// 修改点：业务图为空时回退本地默认头像；业务图加载失败同样回退（避免循环触发 error）
+const imageSrc = computed(() => props.baseData?.image || defaultAvatar)
+const onImageError = (e) => {
+  if (e.target.src !== defaultAvatar) e.target.src = defaultAvatar
+}
 // ------定义变量------
 // 触发父级事件
 </script>

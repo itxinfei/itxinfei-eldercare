@@ -225,7 +225,7 @@ watchEffect(() => {
 
 <style lang="less" scoped>
 .menuList {
-  background-color: #f2f2f2;
+  background-color: var(--fill-hover);
   min-width: 392px;
   .menuItem {
     position: relative;
@@ -242,13 +242,13 @@ watchEffect(() => {
       left: 20px;
     }
     .toggle {
-      left: 40px !important;
+      left: 40px;
       z-index: 999;
     }
   }
   .child {
     .menuItem.isChildren:last-child > div.fx {
-      border-bottom: none !important;
+      border-bottom: none;
     }
   }
   .isGrandSon {
@@ -261,7 +261,7 @@ watchEffect(() => {
     line-height: 50px;
     .tabHead {
       font-weight: 500;
-      color: #262626;
+      color: var(--color-bk2);
       border-bottom: solid 1px var(--color-border);
       .fx-1:last-child {
         text-align: left;
@@ -307,7 +307,7 @@ watchEffect(() => {
     }
     .activeRow {
       position: absolute;
-      background-color: #fff;
+      background-color: var(--color-white);
       // border-radius: 8px 0 0 0px;
       width: calc(100% + 20px);
       height: 50px;
@@ -319,7 +319,7 @@ watchEffect(() => {
         position: absolute;
         width: 8px;
         height: 8px;
-        background-color: #fff;
+        background-color: var(--color-white);
         top: -8px;
         right: 0;
         &::after {
@@ -328,25 +328,25 @@ watchEffect(() => {
           display: block;
           width: 8px;
           height: 8px;
-          border-radius: 0 0 8px 0;
-          background-color: #fafafa;
+          border-radius: 0 0 var(--radius-md) 0;
+          background-color: var(--color-bk10);
         }
       }
       .topTag {
         &::after {
-          background-color: #f2f2f2;
+          background-color: var(--fill-hover);
         }
       }
       .botTag {
         top: auto;
         bottom: -8px;
         &::after {
-          border-radius: 0 8px 0 0;
+          border-radius: 0 var(--radius-md) 0 0;
         }
       }
     }
     // .activeChildRow {
-    //   background-color: #fafafa;
+    //   background-color: var(--color-bk10);
     //   border-radius: 0;
     // }
   }

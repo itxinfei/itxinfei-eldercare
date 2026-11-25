@@ -1,6 +1,6 @@
 <template>
   <div class="netWorkAnomaly">
-    <img src="@/assets/default/noAuthority@2x.png" />
+    <img src="@/assets/default/noAuthority@2x.png" alt="" />
     <p>您没有权限访问该页面～</p>
   </div>
 </template>

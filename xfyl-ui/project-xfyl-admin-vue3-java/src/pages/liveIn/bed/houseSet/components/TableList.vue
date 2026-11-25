@@ -29,7 +29,7 @@
                 <template #trigger="{ open }">
                   <div class="tdesign-demo-image-viewer__ui-image">
                     <img
-                      alt="test"
+                      alt="房间照片"
                       :src="row.photo"
                       class="tdesign-demo-image-viewer__ui-image--img"
                     />

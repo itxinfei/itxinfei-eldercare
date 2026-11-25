@@ -2,7 +2,7 @@
 <template>
   <div class="dialog-form">
     <!-- 基本信息 -->
-    <t-form ref="form" :data="formData" :rules="rules" :label-width="108">
+    <t-form ref="form" :data="formData" :rules="rules" :label-width="96">
       <t-card title="完成签约办理">
         <div class="contractTit titIcon">
           <span

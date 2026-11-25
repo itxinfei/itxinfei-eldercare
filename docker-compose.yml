@@ -1,0 +1,24 @@
+# xfyl 应用编排（部署机 192.168.20.88）
+# 中间件由 /opt/middleware 统一提供，见《部署手册-中间件与数据.md》§2/§4：
+#   MySQL 8.4.13:3306（库 xfyl-auth、xxl_job 已存在，直接复用）
+#   Redis 8.10.3:6379   XXL-Job 3.5.0:8086
+# 本文件只负责应用容器；host 网络下应用侧统一以 192.168.20.88 访问中间件（application.yml 同口径）
+
+services:
+  xfyl-web:
+    build: ./xfyl-web
+    image: xfyl-web:1.0.1
+    container_name: xfyl-web
+    network_mode: host
+    restart: unless-stopped
+
+  xfyl-admin:
+    build: ./xfyl-ui/project-xfyl-admin-vue3-java
+    image: xfyl-admin:1.0.1
+    container_name: xfyl-admin
+    restart: unless-stopped
+    # 部署机 80 已被中间件栈 nginx 占用，前端改用 8080 入口（容器内仍是 80）
+    ports:
+      - "8080:80"
+    depends_on:
+      - xfyl-web

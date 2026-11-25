@@ -17,9 +17,16 @@
           <img
             v-if="!collapsed"
             class="logofull"
-            src="@/assets/test-img/logofull.png"
+            src="@/assets/test-img/assets-logo-light.svg?url"
+            style="width: auto; height: 42px"
+            alt=""
           />
-          <img v-if="collapsed" class="logo" src="@/assets/test-img/logo.png" />
+          <img
+            v-if="collapsed"
+            class="logo"
+            src="@/assets/test-img/assets-logo-icon.svg?url"
+            alt=""
+          />
         </span>
         <span
           v-if="showLogo && setting.mode.value === 'black'"
@@ -30,8 +37,14 @@
             v-if="!collapsed"
             class="logofull"
             src="@/assets/logBlackTemFull.png"
+            alt=""
           />
-          <img v-if="collapsed" class="logo" src="@/assets/logBlackTem.png" />
+          <img
+            v-if="collapsed"
+            class="logo"
+            src="@/assets/logBlackTem.png"
+            alt=""
+          />
         </span>
       </template>
       <!-- <topMenuContent

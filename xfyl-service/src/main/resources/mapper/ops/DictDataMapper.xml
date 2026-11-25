@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.DictDataMapper">
+
+    <resultMap id="BaseResultMap" type="com.xfyl.entity.DictData">
+        <id column="id" property="id"/>
+        <result column="dict_type" property="dictType"/>
+        <result column="dict_value" property="dictValue"/>
+        <result column="dict_label" property="dictLabel"/>
+        <result column="dict_sort" property="dictSort"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, dict_type, dict_value, dict_label, dict_sort, status, remark, del_flag,
+        create_by, create_time, update_by, update_time
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            del_flag = '0'
+            <if test="dictType != null and dictType != ''">AND dict_type = #{dictType}</if>
+            <if test="dictLabel != null and dictLabel != ''">AND dict_label LIKE CONCAT('%', #{dictLabel}, '%')</if>
+            <if test="dictValue != null and dictValue != ''">AND dict_value LIKE CONCAT('%', #{dictValue}, '%')</if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+        </where>
+    </sql>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM dict_data_suggested
+        <include refid="Query_Where"/>
+        ORDER BY dict_type, dict_sort, id
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM dict_data_suggested
+        <include refid="Query_Where"/>
+        ORDER BY dict_type, dict_sort, id
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM dict_data_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <insert id="insert" parameterType="com.xfyl.entity.DictData" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO dict_data_suggested
+        (dict_type, dict_value, dict_label, dict_sort, status, remark, del_flag,
+         create_by, create_time, update_by, update_time)
+        VALUES
+        (#{dictType}, #{dictValue}, #{dictLabel}, #{dictSort}, #{status}, #{remark}, '0',
+         #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <update id="updateById" parameterType="com.xfyl.entity.DictData">
+        UPDATE dict_data_suggested
+        <set>
+            <if test="dictValue != null">dict_value = #{dictValue},</if>
+            <if test="dictLabel != null">dict_label = #{dictLabel},</if>
+            <if test="dictSort != null">dict_sort = #{dictSort},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_by = #{updateBy}, update_time = NOW()
+        </set>
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <update id="deleteByIds">
+        UPDATE dict_data_suggested SET del_flag = '2', update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </update>
+
+</mapper>

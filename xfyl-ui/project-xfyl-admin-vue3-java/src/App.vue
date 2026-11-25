@@ -1,6 +1,5 @@
 <template>
   <router-view :class="[mode]" />
-  <ExpBall></ExpBall>
 </template>
 
 <script setup lang="ts">
@@ -8,7 +7,6 @@ import { computed, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSettingStore } from '@/store'
 import STYLE_CONFIG from '@/config/style'
-import ExpBall from './components/ExpBall.vue'
 
 const route = useRoute()
 const store = useSettingStore()
@@ -36,6 +34,6 @@ watch(
 
 <style lang="less" scoped>
 #nprogress .bar {
-  background: var(--td-brand-color) !important;
+  background: var(--td-brand-color);
 }
 </style>

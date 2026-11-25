@@ -112,7 +112,7 @@ const activeHandle = (rowId, childLength, isChild, id) => {
 
 <style lang="less" scoped>
 .menuList {
-  background-color: #f2f2f2;
+  background-color: var(--fill-hover);
   min-width: 600px;
   padding: 20px;
   .btn-box {
@@ -130,7 +130,7 @@ const activeHandle = (rowId, childLength, isChild, id) => {
     line-height: 50px;
     .tabHead {
       font-weight: 500;
-      color: #262626;
+      color: var(--color-bk2);
       border-bottom: solid 1px var(--color-border);
       .fx-1:last-child {
         text-align: left;
@@ -157,8 +157,8 @@ const activeHandle = (rowId, childLength, isChild, id) => {
     }
     .activeRow {
       position: absolute;
-      background-color: #fff;
-      border-radius: 8px 0 0 8px;
+      background-color: var(--color-white);
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
       width: calc(100% + 20px);
       height: 50px;
       right: -20;
@@ -167,7 +167,7 @@ const activeHandle = (rowId, childLength, isChild, id) => {
         position: absolute;
         width: 8px;
         height: 8px;
-        background-color: #fff;
+        background-color: var(--color-white);
         top: -8px;
         right: 0;
         &::after {
@@ -176,15 +176,15 @@ const activeHandle = (rowId, childLength, isChild, id) => {
           display: block;
           width: 8px;
           height: 8px;
-          border-radius: 0 0 8px 0;
-          background-color: #f2f2f2;
+          border-radius: 0 0 var(--radius-md) 0;
+          background-color: var(--fill-hover);
         }
       }
       .botTag {
         top: auto;
         bottom: -8px;
         &::after {
-          border-radius: 0 8px 0 0;
+          border-radius: 0 var(--radius-md) 0 0;
         }
       }
     }

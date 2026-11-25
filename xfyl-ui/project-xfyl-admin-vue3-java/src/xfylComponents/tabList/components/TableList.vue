@@ -36,7 +36,7 @@
                 <template #trigger="{ open }">
                   <div class="tdesign-demo-image-viewer__ui-image">
                     <img
-                      alt="test"
+                      alt="头像"
                       :src="row.headPortrait"
                       class="tdesign-demo-image-viewer__ui-image--img"
                     />

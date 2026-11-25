@@ -18,7 +18,7 @@
             <template #trigger="{ open }">
               <div class="tdesign-demo-image-viewer__ui-image">
                 <img
-                  alt="test"
+                  alt="执行图片"
                   :src="baseData.taskImage"
                   class="tdesign-demo-image-viewer__ui-image--img"
                 />

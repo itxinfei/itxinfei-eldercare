@@ -1,3 +1,4 @@
+/* stylelint-disable declaration-no-important -- 组件库覆盖域豁免（TDesign 内部态覆盖），保留现状；新代码仍禁止 !important */
 @import '../font-family.less';
 @import 'reset.less';
 
@@ -67,7 +68,7 @@ li.t-menu__item {
 
 //底部公司标识部分
 .companyFooter {
-  background-color: #fafafa;
+  background-color: var(--color-bk10);
   color: var(--color-bk4);
   text-align: center;
   padding: 16px 0;
@@ -108,7 +109,7 @@ li.t-menu__item {
   }
 
   &-content-layout {
-    background-color: #fafafa;
+    background-color: var(--color-bk10);
     padding: 24px 15px 24px 24px;
     padding-bottom: 52px;
   }
@@ -220,8 +221,8 @@ li.t-menu__item {
 
   // 暗黑模式
   .modeStyle &-side-nav {
-    background-color: #000000 !important;
-    color: #fff;
+    background-color: var(--color-black) !important;
+    color: var(--color-white);
 
     &::before,
     &::after {
@@ -1266,7 +1267,7 @@ button {
     color: var(--color-hover);
 
     .t-loading__gradient-conic {
-      background: conic-gradient(from 90deg at 50% 50%, rgba(0, 82, 217, 0) 0deg, #00b8a0 360deg) !important;
+      background: conic-gradient(from 90deg at 50% 50%, rgba(0, 82, 217, 0) 0deg, var(--color-main) 360deg) !important;
     }
   }
 
@@ -1527,7 +1528,7 @@ button {
   margin-bottom: 0;
   // TODO框架修改
   // color: var(--color-main); //新框架
-  // background: #E0E9E7; //新框架
+  // background: #DBEAFE; //新框架
   // color: var(--color-white);
 
   // TODO框架修改
@@ -1562,7 +1563,7 @@ button {
   content: '';
   width: 4px;
   height: 36px;
-  background: #00B8A0;
+  background: var(--color-main);
   border-radius: 3px;
   position: absolute;
   left: 0;
@@ -1582,7 +1583,7 @@ button {
 
 // 下层被选中状态(一级菜单)
 .t-default-menu .t-menu__item.t-is-active:not(.t-is-opened) {
-  background-color: #E0E9E7 ;
+  background-color: var(--brand-tint);
   color: rgba(0, 0, 0, 1);
   position: relative;
 
@@ -1648,7 +1649,7 @@ button {
 }
 
 .t-default-menu .t-menu__item:hover:not(.t-is-active):not(.t-is-disabled) {
-  background-color: #E0E9E7!important;
+  background-color: var(--brand-tint) !important;
 }
 
 .t-default-menu .t-submenu__item:hover:not(.t-is-active):not(.t-is-disabled){
@@ -1668,27 +1669,27 @@ button {
 
 // 侧边栏选中样式
 .t-menu__popup .t-menu__item.t-is-active {
-  background-color: #fff;
+  background-color: var(--color-white);
   height: 28px;
   color: var(--color-main);
 }
 //左侧只有二级菜单的样式
 .sideNav .t-menu__item--plain{
-  color: #151515;
+  color: var(--color-bk2);
 }
 //左侧只有二级菜单的样式
 .t-menu__item--plain.t-is-active{
   .t-menu__content{
-    color: #00B8A0!important
+    color: var(--color-main)!important
   }
  
 }
 // TODO框架修改
 .t-menu__item.t-menu__item-spacer.t-menu__item-spacer--right.t-is-active {
-  background-color: #E0E9E7 !important;
+  background-color: #DBEAFE !important;
 
-  // background: #E0E9E7  !important; //新框架
-  color: #00B8A0;//新框架
+  // background: #DBEAFE  !important; //新框架
+  color: var(--color-main);//新框架
   .iconfont {
     color: var(--color-main);
   }
@@ -1718,7 +1719,7 @@ button {
 }
 
 .t-menu__item:hover:not(.t-is-active):not(.t-is-opened):not(.t-is-disabled):not(.t-submenu__item) {
-  background-color: #E0E9E7 !important;
+  background-color: #DBEAFE !important;
   color: #151515;
 }
 
@@ -1814,7 +1815,7 @@ button {
 }
 
 .t-checkbox.t-is-disabled.t-is-checked .t-checkbox__input::after {
-  border-color: white;
+  border-color: var(--color-white);
 }
 
 .t-checkbox.t-is-disabled:hover .t-checkbox__input {
@@ -1824,7 +1825,7 @@ button {
 
 //半选
 .t-checkbox.t-is-disabled.t-is-indeterminate .t-checkbox__input::after {
-  background-color: white;
+  background-color: var(--color-white);
 }
 
 .t-checkbox.t-is-disabled.t-is-indeterminate .t-checkbox__input {
@@ -1847,19 +1848,19 @@ button {
 }
 
 .t-radio.t-is-disabled .t-radio__input {
-  background-color: white;
+  background-color: var(--color-white);
 }
 
 //禁用状态下单选
 .t-radio.t-is-disabled.t-is-checked .t-radio__input {
   border-color: #ADE8E0;
-  background-color: white;
+  background-color: var(--color-white);
 }
 
 //级联下拉选中底色
 .t-cascader__item.t-is-expanded,
 .t-cascader__item:hover:not(.t-is-expanded):not(.t-is-disabled) {
-  background-color: #F6FBFA;
+  background-color: var(--color-bk10);
 }
 
 // 提示语样式
@@ -2713,7 +2714,7 @@ button {
     bottom: -61px;
     width: 334px;
     font-size: 12px;
-    background-color: #fff;
+    background-color: var(--color-white);
     line-height: 17px;
     box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
     border-radius: 4px;
@@ -2730,7 +2731,7 @@ button {
       width: 10px;
       height: 10px;
       transform: rotate(45deg);
-      background-color: #fff;
+      background-color: var(--color-white);
       // box-shadow: 0 0 8px 1px rgba(0, 0, 0, 0.05);
     }
   }
@@ -3084,7 +3085,7 @@ button {
   }
 
   .t-steps--horizontal.t-steps--default-anchor .t-steps-item:not(:last-child).t-steps-item--process .t-steps-item__title:after {
-    border-bottom-color: rgba(#00b8a0, 1)
+    border-bottom-color: var(--color-main)
   }
 
 }

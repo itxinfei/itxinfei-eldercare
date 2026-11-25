@@ -953,6 +953,39 @@ CREATE TABLE `floor`  (
 ) ENGINE = InnoDB AUTO_INCREMENT = 391 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '楼层表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
+-- Table structure for leave
+-- 补入说明（2026-11-09）：请假表原仅由 xfyl-service/src/main/resources/sql/leave.sql 单独创建，
+-- 未纳入主库全量 DDL；本次随需求文档 v1.1 定稿补入，字段与该脚本保持一致。
+-- `leave` 为 MySQL 保留字，表名必须反引号包裹；
+-- 使用 CREATE TABLE IF NOT EXISTS 而非 DROP + CREATE，保证脚本可重复执行且不覆盖已有数据。
+-- ----------------------------
+CREATE TABLE IF NOT EXISTS `leave`  (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `leave_code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '请假单号',
+  `title` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请假标题',
+  `elder_id` bigint NULL DEFAULT NULL COMMENT '老人id',
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '老人姓名',
+  `id_card_no` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '身份证号',
+  `phone` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '联系方式',
+  `nursing_level_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '护理等级',
+  `bed_no` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '床位编号',
+  `counselor` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '养老顾问',
+  `leave_start_time` datetime NULL DEFAULT NULL COMMENT '请假开始时间',
+  `leave_end_time` datetime NULL DEFAULT NULL COMMENT '请假结束时间',
+  `leave_reason` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请假原因',
+  `remark` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `applicat` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '申请人（源码拼写，非笔误）',
+  `applicat_id` bigint NULL DEFAULT NULL COMMENT '申请人id',
+  `dept_no` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '申请人部门编号',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '申请时间',
+  `flow_status` int NULL DEFAULT 0 COMMENT '流程状态（0:申请请假, 1:护理组长审批）',
+  `status` int NULL DEFAULT 1 COMMENT '状态（1:申请中, 2:已完成, 3:已关闭）',
+  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人id',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `leave_code`(`leave_code` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '请假表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
 -- Table structure for member
 -- ----------------------------
 DROP TABLE IF EXISTS `member`;

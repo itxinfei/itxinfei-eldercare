@@ -79,7 +79,7 @@
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
                   <img
-                    alt="test"
+                    alt="支付凭证"
                     :src="item.memo"
                     class="tdesign-demo-image-viewer__ui-image--img"
                   />

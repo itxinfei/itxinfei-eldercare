@@ -6,7 +6,8 @@ body {
   -webkit-font-smoothing: antialiased;
   padding: 0;
   margin: 0;
-  min-width: 1024px;
+  // 修改点：应用最小宽度统一由 --min-width-app 控制（UI 规范基线 v1.0）
+  min-width: var(--min-width-app);
 }
 
 pre {
@@ -69,7 +70,8 @@ p {
 
 // 导航样式重置
 .t-head-menu__inner {
-  min-width: 1300px !important;
+  // 修改点：由 1300px+!important 改为统一最小宽，去除 !important，避免顶栏被截断（UI 规范基线 v1.0）
+  min-width: var(--min-width-app);
   .t-menu:first-child{
     margin-left: 0;
   }

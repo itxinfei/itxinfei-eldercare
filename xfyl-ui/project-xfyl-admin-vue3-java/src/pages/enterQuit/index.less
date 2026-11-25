@@ -90,12 +90,12 @@
         .assessmentBox2 {
             .t-form__label {
                 display: block;
-                width: 100% !important;
+                width: 100%;
                 text-align: left;
 
                 label {
                     display: flex;
-                    width: 100% !important;
+                    width: 100%;
 
                     span {
                         flex: 1;
@@ -105,7 +105,7 @@
             }
 
             .t-form__controls {
-                margin-left: 15px !important;
+                margin-left: 15px;
                 display: block;
 
             }
@@ -218,11 +218,11 @@
         
         .t-form__label {
             display: block;
-            width: 100% !important;
+            width: 100%;
             text-align: left;
         }
         .t-form__controls {
-            margin-left: 15px !important;
+            margin-left: 15px;
             display: block;
             .t-form__controls-content{
                 display: block;
@@ -287,6 +287,31 @@
     .t-dialog__body{
         padding-right: 15px;
     }
+}
+
+// ==== UI 规范基线 v1.0 · P2 表单页规范化（入住登记 / 退住详情共用本样式）====
+// 底部操作条：高 56px、顶部 1px 分隔（沿用）、按钮右对齐（§6.5）
+.apply .boxBottom {
+    height: 56px;
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 24px;
+}
+
+// 步骤条容器 / 内容区：白底卡片 + 8px 圆角 + 柔和阴影（§6.3）
+.apply .stepContainer {
+    padding: 20px;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-1);
+    margin-bottom: 16px;
+}
+
+.apply .min-steph {
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-1);
 }
 
 

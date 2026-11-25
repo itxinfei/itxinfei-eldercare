@@ -126,6 +126,8 @@ import { useUserStore } from '@/store'
 import { getpersonal, updatepersonal } from '@/api/user'
 // 引用正则
 import { validatePhone, validateIdentityNum } from '@/utils/validate'
+// 修改点：默认头像改用本地资源，避免外链失效导致破图
+import defaultAvatar from '@/assets/test-img/pic-touxiang.png'
 
 const userStore = useUserStore()
 // 修改点：原 ref({}) 推断为 Ref<{}>，访问子字段报 TS2339，桥接 any
@@ -151,7 +153,7 @@ const file = ref<any[]>([
 // 修改点：桥接 any[]
 const files = ref<any[]>([
   {
-    url: 'https://yjy-oss-videos.oss-accelerate.aliyuncs.com/grzxhz.jpg'
+    url: defaultAvatar
   }
 ])
 const uploadRef1 = ref() // 上传图片

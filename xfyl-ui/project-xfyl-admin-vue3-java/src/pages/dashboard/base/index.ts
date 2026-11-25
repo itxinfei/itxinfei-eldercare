@@ -199,7 +199,7 @@ export function getLineChartDataSet(
   time
 ) {
   const dataSet = {
-    color: ['#4D8DFF', '#00B8A0'],
+    color: ['#2563EB', '#60A5FA'],
     tooltip: {
       trigger: 'axis',
       formatter(params) {
@@ -274,7 +274,7 @@ export function getIncomeChartDataSet(
   time
 ) {
   const dataSet = {
-    color: ['#4D8DFF', '#00B8A0'],
+    color: ['#2563EB', '#60A5FA'],
     tooltip: {
       trigger: 'axis',
       formatter(params) {
@@ -363,7 +363,7 @@ export function getServeChartDataSet(
   time
 ) {
   const dataSet = {
-    color: ['#00B8A0'],
+    color: ['#2563EB'],
     tooltip: {
       trigger: 'axis',
       formatter(params) {

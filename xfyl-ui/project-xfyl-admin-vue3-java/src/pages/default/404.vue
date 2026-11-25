@@ -1,6 +1,6 @@
 <template>
   <div class="netWorkAnomaly">
-    <img src="@/assets/default/404@2x.png" />
+    <img src="@/assets/default/404@2x.png" alt="" />
     <p>页面好像走丢了，再试一次！</p>
     <button class="bt newBoxbutton" @click="toHome()">返回首页</button>
   </div>

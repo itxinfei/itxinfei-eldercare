@@ -1,6 +1,6 @@
 <!-- 搜索框区域 -->
 <template>
-  <div class="formBox">
+  <div class="xfyl-toolbar">
     <t-form ref="form" :model="searchData" :label-width="98">
       <t-row>
         <t-col>
@@ -29,10 +29,10 @@
         </t-col>
         <!-- 按钮区域 -->
         <t-col class="searchBtn">
-          <button type="button" class="bt-grey wt-60" @click="handleReset()">
+          <button type="button" class="bt-grey wt-72" @click="handleReset()">
             重置
           </button>
-          <button type="button" class="bt wt-60" @click="handleSearch()">
+          <button type="button" class="bt wt-72" @click="handleSearch()">
             搜索
           </button>
         </t-col>

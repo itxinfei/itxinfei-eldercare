@@ -142,7 +142,7 @@
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
                   <img
-                    alt="test"
+                    alt="一寸照片"
                     :src="baseData.checkIn.url1"
                     class="tdesign-demo-image-viewer__ui-image--img"
                   />
@@ -164,7 +164,7 @@
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
                   <img
-                    alt="test"
+                    alt="身份证人像面"
                     :src="baseData.checkIn.url2"
                     class="tdesign-demo-image-viewer__ui-image--img"
                   />
@@ -185,7 +185,7 @@
               <template #trigger="{ open }">
                 <div class="tdesign-demo-image-viewer__ui-image">
                   <img
-                    alt="test"
+                    alt="身份证国徽面"
                     :src="baseData.checkIn.url3"
                     class="tdesign-demo-image-viewer__ui-image--img"
                   />

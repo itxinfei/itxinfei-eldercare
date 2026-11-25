@@ -1,0 +1,72 @@
+// 运营配置中心 · 模块规范
+// 颜色统一继承全局主题令牌（src/style/theme/default.less，方案 A 石板蓝灰）；
+// 此处仅保留本模块的布局 / 组件规范，避免与全局主色脱节。
+.ops-scope {
+  // 圆角（本模块刻意设计，保留；颜色不再重复定义）
+  --td-radius-medium: 12px;
+  --td-radius-small: 8px;
+  --td-radius-default: 8px;
+  --td-radius-extra: 12px;
+}
+
+// 模块内共用：页面头
+.ops-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+
+  .ops-page-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--td-text-color-primary);
+  }
+
+  .ops-page-desc {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--td-text-color-secondary);
+  }
+}
+
+// 模块内共用：高风险提醒条
+.ops-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 1px solid #fde68a;
+  border-radius: var(--td-radius-small);
+  background: var(--td-warning-color-light);
+  color: #92400e;
+  font-size: 13px;
+
+  .t-icon {
+    flex: none;
+    margin-top: 1px;
+  }
+}
+
+// 模块内共用：键名等宽
+.ops-mono {
+  font-family: 'Fira Code', SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+}
+
+// 模块内共用：表格内长值省略 + 悬浮提示
+.ops-value {
+  display: inline-block;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+// 数字对齐
+.ops-num {
+  font-variant-numeric: tabular-nums;
+}

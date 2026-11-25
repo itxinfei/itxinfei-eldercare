@@ -2,7 +2,7 @@
 <template>
   <div class="dialog-form checkUpload">
     <!-- 基本信息 -->
-    <t-form ref="form" :data="formData" :rules="rules" :label-width="110">
+    <t-form ref="form" :data="formData" :rules="rules" :label-width="96">
       <t-form-item label="一寸照片：" name="url1">
         <t-upload
           ref="uploadRef"

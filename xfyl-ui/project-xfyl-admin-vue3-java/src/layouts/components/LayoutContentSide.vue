@@ -73,7 +73,7 @@
       <l-content />
     </t-content>
     <div class="companyFooter">
-      Copyright @ 2019-2020 Tencent. All Rights Reserved
+      Copyright @ 2026 中州养老. All Rights Reserved
     </div>
   </t-layout>
 </template>

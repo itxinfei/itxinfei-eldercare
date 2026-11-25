@@ -1,4 +1,4 @@
-FROM nginx
+FROM nginx:1.30.8
 LABEL maintainer="xinfei"
  
 COPY ./dist/  /usr/share/nginx/html/

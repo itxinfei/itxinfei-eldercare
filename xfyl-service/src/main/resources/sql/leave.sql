@@ -1,5 +1,5 @@
 -- 请假表
-CREATE TABLE leave (
+CREATE TABLE `leave` (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
     leave_code VARCHAR(64) NOT NULL UNIQUE COMMENT '请假单号',
     title VARCHAR(128) COMMENT '请假标题',
