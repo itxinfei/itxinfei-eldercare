@@ -42,9 +42,8 @@
         <oshi.version>7.7.3</oshi.version>
         <!--jwt版本-->
         <jwt.version>4.4.0</jwt.version>
-        <!--jjwt版本：手册 §2.1 的 0.13.0 只定给 xfim/xftt（且 0.13 API 破坏性变更，需改 JWT 工具类）；
-            xfyl 定版口径为下方 java-jwt 4.4.0，此处保留项目在用的 0.11.5 待专项升级-->
-        <jjwt.version>0.11.5</jjwt.version>
+        <!--JWT 库口径（手册 §2.1）：xfyl 定版 com.auth0:java-jwt（下方 jwt.version）；
+            jjwt 0.13.0 只定给 xfim/xftt。xfyl 已全量迁移到 java-jwt（JwtUtil 及调用方），不再依赖 jjwt-->
         <!-- Jackson 2.x：Boot4 默认只引 Jackson 3（tools.jackson.*），
              spring-web 7 的 Jackson2ObjectMapperBuilder / WebMvcConfig 仍是 2.x API，需并存的 2.x 线版本 -->
         <jackson2.version>2.21.8</jackson2.version>
@@ -223,28 +222,11 @@
                 <version>3.5.3</version>
             </dependency>
             <!--JWT-->
+            <!--JWT：手册 §2.1 xfyl 定版 java-jwt 4.4.0；原 jjwt 0.11.5 三件套已随 JwtUtil 迁移移除-->
             <dependency>
                 <groupId>com.auth0</groupId>
                 <artifactId>java-jwt</artifactId>
                 <version>${jwt.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-api</artifactId>
-                <version>${jjwt.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-impl</artifactId>
-                <version>${jjwt.version}</version>
-                <scope>runtime</scope>
-            </dependency>
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-jackson</artifactId>
-                <version>${jjwt.version}</version>
-                <scope>runtime</scope>
             </dependency>
             <dependency>
                 <groupId>com.xfyl</groupId>
@@ -321,7 +303,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.15.0</version>
+                <!-- 手册 §2 定版 3.14.1；fork/proc/failOnWarning 配置与版本无关，为绕 JDK25 编译 bug 保留 -->
+                <version>3.14.1</version>
                 <configuration>
                     <release>${java.version}</release>
                     <!-- 修改点：保留方法参数名（MethodParameters）。项目以 import 方式引入
@@ -337,9 +320,9 @@
                          fork=true 启动独立 javac 进程，全新 JVM + 全新 Name.Table 彻底绕过。
                          代价：每模块多约 1-2s JVM 启动，可接受 -->
                     <fork>true</fork>
-                    <!-- 3.15.0 默认 failOnWarning=true 会阻断编译：Boot4 升级遗留的 Lombok
+                    <!-- 显式声明 warning 不阻断编译：Boot4 升级遗留的 Lombok
                          @EqualsAndHashCode 警告、Jackson2ObjectMapperBuilder removal 警告等均非
-                         功能性错误，恢复 3.13.0 的宽松行为（warning 不阻断），留待专项清理 -->
+                         功能性错误，恢复宽松行为，留待专项清理 -->
                     <failOnWarning>false</failOnWarning>
                 </configuration>
             </plugin>

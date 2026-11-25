@@ -15,7 +15,6 @@ import com.xfyl.vo.ResourceVo;
 import com.xfyl.vo.RoleVo;
 import com.xfyl.vo.UserAuth;
 import com.xfyl.vo.UserVo;
-import io.jsonwebtoken.Claims;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -131,7 +130,7 @@ public class LoginServiceImpl implements LoginService {
         String username = null;
         if (StrUtil.isNotBlank(jwtToken)) {
             try {
-                Claims claims = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtToken);
+                Map<String, Object> claims = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtToken);
                 if (claims != null) {
                     Object currentUser = claims.get("currentUser");
                     if (currentUser != null) {

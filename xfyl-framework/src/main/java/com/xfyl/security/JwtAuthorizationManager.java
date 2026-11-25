@@ -10,7 +10,6 @@ import com.xfyl.utils.EmptyUtil;
 import com.xfyl.utils.JwtUtil;
 import com.xfyl.utils.UserThreadLocal;
 import com.xfyl.vo.UserVo;
-import io.jsonwebtoken.Claims;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -160,7 +159,7 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
             }
 
             //校验jwtToken是否合法
-            Claims cla = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtToken);
+            Map<String, Object> cla = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtToken);
             if (ObjectUtil.isEmpty(cla)) {
                 //token失效
                 return new AuthorizationDecision(false);
@@ -181,8 +180,10 @@ public class JwtAuthorizationManager implements AuthorizationManager<RequestAuth
             }
 
             // 修改点：原 redisTemplate.getExpire(jwtTokenKey) 每次请求多一次 Redis IO；
-            // 改为直接使用 JWT 自带的 exp 声明计算剩余时间，消除该次 Redis 往返
-            jwtExpireAt = cla.getExpiration().getTime();
+            // 改为直接使用 JWT 自带的 exp 声明计算剩余时间，消除该次 Redis IO。
+            // java-jwt 迁移后 payload 的 exp 为秒级数字，×1000 转毫秒与 jwtExpireAt 口径一致
+            Object exp = cla.get("exp");
+            jwtExpireAt = exp instanceof Number ? ((Number) exp).longValue() * 1000 : 0L;
             localCache.put(userToken, new AuthCacheEntry(userVo, jwtToken, currentUserJson,
                     currentUserToken, jwtExpireAt, now + AUTH_CACHE_TTL_MS));
         }

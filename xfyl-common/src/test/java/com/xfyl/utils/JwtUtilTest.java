@@ -1,7 +1,6 @@
 package com.xfyl.utils;
 
 import com.xfyl.exception.BaseException;
-import io.jsonwebtoken.Claims;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -40,7 +39,7 @@ class JwtUtilTest {
         claims.put("username", "zhangsan");
 
         String token = JwtUtil.createJWT(SECRET, 30 * 60 * 1000L, claims);
-        Claims parsed = JwtUtil.parseJWT(SECRET, token);
+        Map<String, Object> parsed = JwtUtil.parseJWT(SECRET, token);
 
         assertNotNull(parsed);
         assertEquals(1001, parsed.get("userId"));

@@ -16,6 +16,8 @@ import org.springframework.web.servlet.HandlerInterceptor;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import java.util.Map;
+
 /**
  *  多租户放到SubjectContent上下文中
  */
@@ -40,7 +42,7 @@ public class UserTokenIntercept implements HandlerInterceptor {
             String jwtTokenKey = UserCacheConstant.JWT_TOKEN + userToken;
             String jwtToken = redisTemplate.opsForValue().get(jwtTokenKey);
             if (!EmptyUtil.isNullOrEmpty(jwtToken)) {
-                io.jsonwebtoken.Claims claims = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtToken);
+                Map<String, Object> claims = JwtUtil.parseJWT(jwtTokenManagerProperties.getBase64EncodedSecretKey(), jwtToken);
                 if (claims != null && claims.get("currentUser") != null) {
                     String currentUser = String.valueOf(claims.get("currentUser"));
                     //放入当前线程中：用户当前的web直接获得user使用
