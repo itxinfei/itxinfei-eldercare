@@ -30,5 +30,11 @@ public class DeviceDataDto extends BaseDto {
     @ApiModelProperty(value = "处理时间")
     private LocalDateTime processingTime;
 
-
+    /**
+     * 修改点：补充设备名称（FR-3.28.01）。
+     * 原 DTO 无设备标识，采集侧单独同意拦截无法把写入数据定位到被采集老人；
+     * 补上后设备数据写入可按 device_name 找到绑定老人并校验「体征监测」单独同意。
+     */
+    @ApiModelProperty(value = "设备名称")
+    private String deviceName;
 }

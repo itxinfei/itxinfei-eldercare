@@ -55,6 +55,12 @@ public class CustomerUserController extends BaseController {
     @Resource
     private ElderOwnershipGuard elderOwnershipGuard;
 
+    /**
+     * 修改点：注入单独同意服务，用于健康监测接口的授权校验（FR-3.28.01）
+     */
+    @Resource
+    private com.xfyl.service.ConsentService consentService;
+
     @Resource
     private Client client;
 
@@ -107,6 +113,9 @@ public class CustomerUserController extends BaseController {
         // 任意持有合法登录态的用户都能分页拉取全机构老人的体征数据（隐私泄露）。
         // 现要求必须指定 deviceName，且该设备必须绑定在当前会员的家人身上。
         assertDeviceAccessible(deviceName);
+        // 修改点：叠加单独同意校验（FR-3.28.01 / Q-212「与」关系）——设备归属校验通过后，
+        // 还须存在「体征监测」用途的有效单独同意，未取得则拒绝展示（实时生效）。
+        consentService.assertDeviceDataViewable(deviceName);
         return ResponseResult.success(deviceDataService.getDeviceDataPage(pageNum, pageSize, status, deviceName, accessLocation, locationType, functionId, ObjectUtil.isEmpty(startTime)? null : LocalDateTimeUtil.of(startTime), ObjectUtil.isEmpty(endTime)? null : LocalDateTimeUtil.of(endTime)));
     }
 
@@ -151,6 +160,8 @@ public class CustomerUserController extends BaseController {
             throw new BaseException("设备不存在或无权限查询");
         }
         assertDeviceAccessible(request.getDeviceName());
+        // 修改点：实时属性含体征数据，同样要求「体征监测」单独同意（FR-3.28.01）
+        consentService.assertDeviceDataViewable(request.getDeviceName());
         request.setIotInstanceId(iotInstanceId);
         QueryDevicePropertyStatusResponse deviceStatus = client.queryDevicePropertyStatus(request);
         return ResponseResult.success(deviceStatus.getBody().getData());
@@ -169,8 +180,9 @@ public class CustomerUserController extends BaseController {
             @ApiParam(value = "开始时间")  @RequestParam(required = false) Long startTime,
             @ApiParam(value = "结束时间")  @RequestParam(required = false) Long endTime,
             @ApiParam(value = "状态 0 正常 1 异常 2待处理 3已处理")  @RequestParam(required = false) Integer status) {
-        // 修改点：同 get-page，按设备归属校验，防止越权拉取他人体征周报
+        // 修改点：同 get-page，按设备归属校验，防止越权拉取他人体征周报；另叠加单独同意校验（FR-3.28.01）
         assertDeviceAccessible(deviceName);
+        consentService.assertDeviceDataViewable(deviceName);
         return ResponseResult.success(deviceDataService.getDeviceWeekDataPage(pageNum, pageSize, status, deviceName, accessLocation, locationType, functionId, ObjectUtil.isEmpty(startTime)? null : LocalDateTimeUtil.of(startTime), ObjectUtil.isEmpty(endTime)? null : LocalDateTimeUtil.of(endTime)));
     }
 

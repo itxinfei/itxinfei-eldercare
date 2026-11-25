@@ -28,6 +28,12 @@ public class DeviceDataServiceImpl implements DeviceDataService {
     @Resource
     private DeviceMapper deviceMapper;
 
+    /**
+     * 修改点：注入单独同意服务，用于设备数据写入前的采集侧授权校验（FR-3.28.01）
+     */
+    @Resource
+    private com.xfyl.service.ConsentService consentService;
+
     @Override
     public List<String> selectDeviceNamesByElderIds(List<Long> elderIds) {
         return deviceMapper.selectDeviceNamesByElderIds(elderIds);
@@ -44,6 +50,9 @@ public class DeviceDataServiceImpl implements DeviceDataService {
         if (deviceDataDto == null) {
             throw new com.xfyl.exception.BaseException("设备数据不能为空");
         }
+        // 修改点：采集侧单独同意拦截（FR-3.28.01 / Q-212）——设备绑定老人时，
+        // 写「体征监测」数据前须存在有效单独同意；未绑老人的设备不拦。开关见运营规则 consent.collect.enforce。
+        consentService.assertDeviceDataCollectable(deviceDataDto.getDeviceName());
         deviceDataMapper.insert(BeanUtil.toBean(deviceDataDto, DeviceData.class));
     }
 

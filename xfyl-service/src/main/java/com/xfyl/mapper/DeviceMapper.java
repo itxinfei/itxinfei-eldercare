@@ -38,4 +38,14 @@ public interface DeviceMapper {
      * @return 这些老人绑定的设备名称列表
      */
     List<String> selectDeviceNamesByElderIds(@Param("elderIds") List<Long> elderIds);
+
+    /**
+     * 修改点：新增按设备名称查询绑定位置的能力（FR-3.28.01）。
+     * 仅当 location_type = 0（绑定到老人）时返回老人 id；其余情况返回空。
+     * 用于健康数据单独同意的查询侧 / 采集侧拦截定位「被采集老人」。
+     *
+     * @param deviceName 设备名称
+     * @return 绑定位置（老人 id 字符串），未绑定老人时返回 null
+     */
+    String selectBindingLocationByDeviceName(@Param("deviceName") String deviceName);
 }

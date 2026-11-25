@@ -101,6 +101,20 @@
         </foreach>
     </select>
 
+    <!--
+        修改点：按设备名称查询绑定位置（FR-3.28.01）。
+        location_type = 0 表示绑定到老人，binding_location 即老人 id；
+        供健康数据单独同意的查询侧 / 采集侧拦截定位被采集老人。
+    -->
+    <select id="selectBindingLocationByDeviceName" parameterType="java.lang.String" resultType="java.lang.String">
+        select binding_location
+        from device
+        where is_deleted = 0
+        and location_type = 0
+        and device_name = #{deviceName,jdbcType=VARCHAR}
+        limit 1
+    </select>
+
     <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.Device">
         update device
         <set>
