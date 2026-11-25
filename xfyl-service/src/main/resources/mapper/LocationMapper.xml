@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.LocationMapper">
+
+    <resultMap id="BaseResultMap" type="com.xfyl.entity.Location">
+        <id column="id" property="id"/>
+        <result column="location_code" property="locationCode"/>
+        <result column="warehouse_id" property="warehouseId"/>
+        <result column="warehouse_name" property="warehouseName"/>
+        <result column="status" property="status"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        l.id, l.location_code, l.warehouse_id, w.warehouse_name, l.status, l.del_flag,
+        l.create_by, l.create_time, l.update_by, l.update_time, l.remark
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            l.del_flag = '0'
+            <if test="locationCode != null and locationCode != ''">AND l.location_code LIKE CONCAT('%', #{locationCode}, '%')</if>
+            <if test="warehouseId != null">AND l.warehouse_id = #{warehouseId}</if>
+            <if test="status != null">AND l.status = #{status}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM location_suggested l
+        LEFT JOIN warehouse_suggested w ON w.id = l.warehouse_id
+        <include refid="Query_Where"/>
+        ORDER BY l.warehouse_id, l.id DESC
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM location_suggested l
+        LEFT JOIN warehouse_suggested w ON w.id = l.warehouse_id
+        <include refid="Query_Where"/>
+        ORDER BY l.warehouse_id, l.id DESC
+    </select>
+
+    <select id="selectEnabledList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM location_suggested l
+        LEFT JOIN warehouse_suggested w ON w.id = l.warehouse_id
+        WHERE l.del_flag = '0' AND l.status = 1
+        ORDER BY l.warehouse_id, l.id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM location_suggested l
+        LEFT JOIN warehouse_suggested w ON w.id = l.warehouse_id
+        WHERE l.id = #{id} AND l.del_flag = '0'
+    </select>
+
+    <!-- 判重只看未删除记录 -->
+    <select id="countByCode" resultType="int">
+        SELECT COUNT(1) FROM location_suggested
+        WHERE del_flag = '0' AND location_code = #{locationCode}
+        <if test="id != null">AND id != #{id}</if>
+    </select>
+
+    <insert id="insert" parameterType="com.xfyl.entity.Location" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO location_suggested
+        (location_code, warehouse_id, status, del_flag, create_by, create_time, update_by, update_time, remark)
+        VALUES
+        (#{locationCode}, #{warehouseId}, #{status}, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
+    </insert>
+
+    <update id="updateById" parameterType="com.xfyl.entity.Location">
+        UPDATE location_suggested
+        <set>
+            <if test="locationCode != null">location_code = #{locationCode},</if>
+            <if test="warehouseId != null">warehouse_id = #{warehouseId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_by = #{updateBy}, update_time = NOW()
+        </set>
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <!-- 释放 uk_location_code：编码追加 #DEL{id} 后缀，保证删除后可重建同编码库位 -->
+    <update id="deleteByIds">
+        UPDATE location_suggested
+        SET del_flag = '2', location_code = CONCAT(location_code, '#DEL', id), update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </update>
+
+</mapper>

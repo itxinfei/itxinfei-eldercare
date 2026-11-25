@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.WarehouseMapper">
+
+    <resultMap id="BaseResultMap" type="com.xfyl.entity.Warehouse">
+        <id column="id" property="id"/>
+        <result column="warehouse_name" property="warehouseName"/>
+        <result column="status" property="status"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, warehouse_name, status, del_flag,
+        create_by, create_time, update_by, update_time, remark
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            del_flag = '0'
+            <if test="warehouseName != null and warehouseName != ''">AND warehouse_name LIKE CONCAT('%', #{warehouseName}, '%')</if>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM warehouse_suggested
+        <include refid="Query_Where"/>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM warehouse_suggested
+        <include refid="Query_Where"/>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectEnabledList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM warehouse_suggested
+        WHERE del_flag = '0' AND status = 1
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM warehouse_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <!-- 判重只看未删除记录，否则逻辑删除后的同名仓库会被误判为「已存在」 -->
+    <select id="countByName" resultType="int">
+        SELECT COUNT(1) FROM warehouse_suggested
+        WHERE del_flag = '0' AND warehouse_name = #{warehouseName}
+        <if test="id != null">AND id != #{id}</if>
+    </select>
+
+    <insert id="insert" parameterType="com.xfyl.entity.Warehouse" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO warehouse_suggested
+        (warehouse_name, status, del_flag, create_by, create_time, update_by, update_time, remark)
+        VALUES
+        (#{warehouseName}, #{status}, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
+    </insert>
+
+    <update id="updateById" parameterType="com.xfyl.entity.Warehouse">
+        UPDATE warehouse_suggested
+        <set>
+            <if test="warehouseName != null">warehouse_name = #{warehouseName},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_by = #{updateBy}, update_time = NOW()
+        </set>
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <!-- 释放 uk_warehouse_name：名称追加 #DEL{id} 后缀，保证删除后可重建同名仓库 -->
+    <update id="deleteByIds">
+        UPDATE warehouse_suggested
+        SET del_flag = '2', warehouse_name = CONCAT(warehouse_name, '#DEL', id), update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </update>
+
+</mapper>

@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.Properties;
 
 @Component
@@ -45,8 +46,8 @@ public class AutoFillInterceptor implements Interceptor {
 
             if (SqlCommandType.INSERT.equals(sqlCommandType)) {
                 // 插入操作
-                if (parameter instanceof MapperMethod.ParamMap) {
-                    // 批量插入的情况
+                if (parameter instanceof MapperMethod.ParamMap && ((MapperMethod.ParamMap) parameter).containsKey("list")) {
+                    // 批量插入的情况（foreach collection="list"）
                     MapperMethod.ParamMap paramMap = (MapperMethod.ParamMap) parameter;
                     ArrayList list = (ArrayList) paramMap.get("list");
                     list.forEach(v -> {
@@ -57,7 +58,7 @@ public class AutoFillInterceptor implements Interceptor {
                     });
                     paramMap.put("list", list);
                 } else {
-                    // 单条插入的情况
+                    // 单条插入的情况（含多 @Param 的 upsert/deduct 等，ParamMap 不含 list）
                     // 设置创建人和创建时间字段值
                     setFieldValByName(CREATE_BY, userId, parameter);
                     setFieldValByName(CREATE_TIME, LocalDateTime.now(), parameter);
@@ -83,7 +84,16 @@ public class AutoFillInterceptor implements Interceptor {
      * @param parameter 实体对象
      */
     private void setFieldValByName(String fieldName, Object fieldVal, Object parameter) {
+        // Map 入参（多 @Param 的 ParamMap）没有实体属性，跳过：
+        // 既避免无谓反射，也避免 ParamMap.get 抛 BindingException（Parameter 'xxx' not found）
+        if (parameter instanceof Map) {
+            return;
+        }
         MetaObject metaObject = SystemMetaObject.forObject(parameter);
+        // 参数对象不含该字段（如纯快照明细 InboundItem/OutboundItem）时直接跳过
+        if (!metaObject.hasSetter(fieldName)) {
+            return;
+        }
         if (fieldName.equals(CREATE_BY)) {
             Object value = metaObject.getValue(fieldName);
             if (ObjectUtil.isNotEmpty(value)) {
@@ -91,9 +101,7 @@ public class AutoFillInterceptor implements Interceptor {
             }
         }
 
-        if (metaObject.hasSetter(fieldName)) {
-            metaObject.setValue(fieldName, fieldVal);
-        }
+        metaObject.setValue(fieldName, fieldVal);
     }
 
     @Override
