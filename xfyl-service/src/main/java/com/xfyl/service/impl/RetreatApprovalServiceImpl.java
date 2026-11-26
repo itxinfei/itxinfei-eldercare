@@ -80,6 +80,9 @@ public class RetreatApprovalServiceImpl implements RetreatApprovalService {
     private BedMapper bedMapper;
 
     @Autowired
+    private BedCleanService bedCleanService;
+
+    @Autowired
     private BalanceService balanceService;
 
     @Override
@@ -292,8 +295,9 @@ public class RetreatApprovalServiceImpl implements RetreatApprovalService {
                 Bed bedByNum = bedMapper.getBedByNum(checkInConfig.getBedNo());
                 // 修改点：床位记录缺失时仅告警，不影响退住流程收尾
                 if (ObjectUtil.isNotEmpty(bedByNum)) {
-                    bedByNum.setBedStatus(0);
-                    bedMapper.updateBed(bedByNum);
+                    // FR-3.27：退住结算完成即由系统置为「待打扫(3)」并写进入待打扫留痕；
+                    // CAS 仅允许 已入住(1)→待打扫(3)，异常情况由服务内部容错跳过并告警。
+                    bedCleanService.markPendingClean(bedByNum.getId(), user.getId());
                     elderMapper.clearBedNum(retreat.getElderId());
                 } else {
                     log.warn("退住结算未找到床位, elderId={}, bedNo={}", retreat.getElderId(), checkInConfig.getBedNo());

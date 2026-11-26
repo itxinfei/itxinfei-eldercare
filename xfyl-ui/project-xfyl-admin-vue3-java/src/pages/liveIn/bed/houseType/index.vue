@@ -13,10 +13,26 @@
       @change-id="getFloorId"
     ></SwitchBar>
     <!-- end -->
-    <!-- 房型列表 -->
+    <!-- 工具条：房间号/床位号搜索 + 列表/房位示意切换（仅管理页，入住配置流程不展示） -->
+    <div v-if="routeType !== 'config'" class="bed-toolbar">
+      <t-input
+        v-model="keyword"
+        class="search-input"
+        placeholder="搜索房间号 / 床位号"
+        clearable
+      >
+        <template #prefix><t-icon name="search" /></template>
+      </t-input>
+      <t-radio-group v-model="viewMode">
+        <t-radio value="list">列表</t-radio>
+        <t-radio value="map">房位示意</t-radio>
+      </t-radio-group>
+    </div>
+    <!-- 房型列表 / 房位示意 -->
     <div :style="routeType === 'config' ? 'padding-bottom: 86px' : ''">
       <HouseList
-        :room-voList="roomVoList"
+        v-if="viewMode === 'list'"
+        :room-voList="visibleRoomList"
         :floor-data="tabData"
         :route-type="routeType"
         :bed-select-data="bedSelectData"
@@ -28,6 +44,7 @@
         @handle-check="handleRoomCheck"
         @getBedInfo="getBedInfo"
       ></HouseList>
+      <BedMap v-else :room-list="visibleRoomList" @refresh="getList"></BedMap>
     </div>
     <!-- end -->
     <div
@@ -105,7 +122,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/store'
@@ -133,6 +150,8 @@ import SwitchBar from './components/SwitchBartop.vue'
 
 // 房型列表
 import HouseList from './components/List.vue'
+// 房位示意图（FR-3.27）
+import BedMap from './components/BedMap.vue'
 // 楼层添加编辑弹层
 import AddFloor from './components/AddFloor.vue'
 // 房间添加编辑弹层
@@ -152,6 +171,30 @@ const textVal = ref('') // 弹层标题
 const tabBar = ref(null) // 楼层的ref
 const tabData = ref([]) // 定义tab切换数据
 const roomVoList = ref([])
+// 搜索词与视图模式（FR-3.27：列表/房位示意切换）
+const keyword = ref('')
+const viewMode = ref('list')
+// 本地过滤：命中房间号则整房显示；否则只保留命中床位号的床位
+const visibleRoomList = computed(() => {
+  const kw = String(keyword.value || '').trim()
+  const rooms = roomVoList.value || []
+  if (!kw) return rooms
+  return rooms
+    .filter(
+      (r) =>
+        String(r.code ?? '').includes(kw) ||
+        (r.bedVoList || []).some((b) => String(b.bedNumber ?? '').includes(kw))
+    )
+    .map((r) => {
+      if (String(r.code ?? '').includes(kw)) return r
+      return {
+        ...r,
+        bedVoList: (r.bedVoList || []).filter((b) =>
+          String(b.bedNumber ?? '').includes(kw)
+        )
+      }
+    })
+})
 // 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
 const floorData = ref<any>({}) // 楼层基本信息
 const floorId = ref('') // 楼层id
@@ -614,3 +657,14 @@ const handleSave = () => {
 }
 </script>
 <style lang="less" src="./../../index.less"></style>
+<style lang="less" scoped>
+.bed-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.search-input {
+  width: 240px;
+}
+</style>

@@ -5,6 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.google.common.collect.Lists;
 import com.xfyl.dto.BedDto;
 import com.xfyl.entity.Bed;
+import com.xfyl.enums.BedStatus;
 import com.xfyl.exception.BaseException;
 import com.xfyl.mapper.BedMapper;
 import com.xfyl.mapper.DeviceMapper;
@@ -26,7 +27,7 @@ public class BedServiceImpl implements BedService {
     @Override
     public void addBed(BedDto bed) {
         Bed bed1 = BeanUtil.toBean(bed, Bed.class);
-        bed1.setBedStatus(0);
+        bed1.setBedStatus(BedStatus.FREE.getOrdinal());
         bedMapper.addBed(bed1);
     }
 
@@ -37,12 +38,15 @@ public class BedServiceImpl implements BedService {
         if (bedById == null) {
             throw new BaseException("床位不存在");
         }
-        // 修改点：状态机守卫——已入住（bedStatus=1）床位不可被改回空闲（bedStatus=0），
-        // 防止一床两卖（原实现可绕过状态机直接改状态）。
-        if (Integer.valueOf(1).equals(bedById.getBedStatus())
-                && ObjectUtil.isNotEmpty(bed.getBedStatus())
-                && Integer.valueOf(0).equals(bed.getBedStatus())) {
-            throw new BaseException("在住床位不可改为空闲，请先办理退住");
+        // 状态机守卫（FR-3.27 扩展四态）：仅允许以下迁移，其余一律拒绝，防止绕过
+        // 退住/清洁流程造成「一床两卖」或卫生状态造假：
+        //   0 空闲      → 2 预定中
+        //   1 已入住    → 无（退住后由系统自动转 3 待打扫）
+        //   2 预定中    → 0 空闲 / 1 已入住
+        //   3 待打扫    → 无（只能通过「确认清洁」CAS 恢复 0）
+        if (ObjectUtil.isNotEmpty(bed.getBedStatus())
+                && !bed.getBedStatus().equals(bedById.getBedStatus())) {
+            assertTransitionAllowed(bedById.getBedStatus(), bed.getBedStatus());
         }
         bedById.setSort(bed.getSort());
         bedById.setBedNumber(bed.getBedNumber());
@@ -51,6 +55,32 @@ public class BedServiceImpl implements BedService {
         }
         Bed bed1 = BeanUtil.toBean(bedById, Bed.class);
         bedMapper.updateBed(bed1);
+    }
+
+    /**
+     * 校验床位状态迁移是否合法（见 updateBed 注释中的状态机矩阵）。
+     */
+    private void assertTransitionAllowed(Integer from, Integer to) {
+        boolean allowed;
+        String message = null;
+        if (Integer.valueOf(BedStatus.OCCUPIED.getOrdinal()).equals(from)) {
+            allowed = false;
+            message = "在住床位不可直接变更状态，退住后将由系统自动转为待打扫";
+        } else if (Integer.valueOf(BedStatus.PENDING_CLEAN.getOrdinal()).equals(from)) {
+            allowed = false;
+            message = "待打扫床位只能通过「确认清洁」操作恢复空闲";
+        } else if (Integer.valueOf(BedStatus.FREE.getOrdinal()).equals(from)) {
+            allowed = Integer.valueOf(BedStatus.RESERVED.getOrdinal()).equals(to);
+            message = "空闲床位仅可置为预定中";
+        } else {
+            // 预定中(2)：允许释放回空闲、签约转已入住
+            allowed = Integer.valueOf(BedStatus.FREE.getOrdinal()).equals(to)
+                    || Integer.valueOf(BedStatus.OCCUPIED.getOrdinal()).equals(to);
+            message = "预定中床位仅可释放为空闲或转为已入住";
+        }
+        if (!allowed) {
+            throw new BaseException(message + "，当前状态：" + from + "，目标状态：" + to);
+        }
     }
 
     @Override

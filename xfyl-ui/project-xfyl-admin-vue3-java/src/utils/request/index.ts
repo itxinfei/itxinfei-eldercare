@@ -127,10 +127,18 @@ const transform: AxiosTransform = {
   // 请求拦截器处理
   requestInterceptors: (config, options) => {
     const user = JSON.parse(localStorage.getItem('user') || '{}')
+    // 修改点：未登录兜底中断不能把登录页自身也拦死，否则一旦本地登录态丢失/过期，
+    // 用户在登录页也无法再登录（只能手动清 localStorage）。当前位于登录页时放行全部请求。
+    const onLoginPage = router.currentRoute.value.path === '/login'
     // 修改点：前端 token 过期/缺失兜底校验。原实现只 push('/login') 但仍 return config 让请求照常发出
     // （带空 Authorization 头），后端返回 401 后无人处理。现改为直接中断请求（Promise.reject），
     // 并由模块级标志对并发跳转去重，避免大量 NavigationDuplicated 告警。
-    if (user && user.tokenExpireAt && Date.now() > user.tokenExpireAt) {
+    if (
+      !onLoginPage &&
+      user &&
+      user.tokenExpireAt &&
+      Date.now() > user.tokenExpireAt
+    ) {
       localStorage.removeItem('user')
       if (!requestRedirecting) {
         requestRedirecting = true
@@ -141,8 +149,8 @@ const transform: AxiosTransform = {
       }
       throw new Error('token expired')
     }
-    // 若没有token则返回登录页面并中断请求
-    if (!user || !user.token) {
+    // 若没有token则返回登录页面并中断请求（登录页自身请求放行，见上）
+    if (!onLoginPage && (!user || !user.token)) {
       if (!requestRedirecting) {
         requestRedirecting = true
         router.push('/login')

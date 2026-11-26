@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.BedCleanRecordSuggestedMapper">
+
+    <resultMap id="VoResultMap" type="com.xfyl.vo.BedCleanRecordVo">
+        <id column="id" property="id"/>
+        <result column="bed_id" property="bedId"/>
+        <result column="bed_number" property="bedNumber"/>
+        <result column="room_id" property="roomId"/>
+        <result column="room_code" property="roomCode"/>
+        <result column="record_type" property="recordType"/>
+        <result column="record_type_name" property="recordTypeName"/>
+        <result column="operator_id" property="operatorId"/>
+        <result column="operator_name" property="operatorName"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="Vo_Columns">
+        r.id, r.bed_id, r.bed_number, r.room_id, rm.code AS room_code,
+        r.record_type,
+        CASE r.record_type WHEN '1' THEN '进入待打扫' WHEN '2' THEN '清洁完成' ELSE '未知' END AS record_type_name,
+        r.operator_id,
+        COALESCE(u.nick_name, u.real_name) AS operator_name,
+        r.remark,
+        DATE_FORMAT(r.create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+    </sql>
+
+    <sql id="From_Join">
+        FROM bed_clean_record_suggested r
+        LEFT JOIN room rm ON rm.id = r.room_id
+        LEFT JOIN sys_user u ON u.id = r.operator_id AND (u.is_delete = 0 OR u.is_delete IS NULL)
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (r.bed_number LIKE CONCAT('%', #{keyword}, '%')
+                     OR rm.code LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="recordType != null and recordType != ''">AND r.record_type = #{recordType}</if>
+            <if test="startTime != null">AND r.create_time &gt;= #{startTime}</if>
+            <if test="endTime != null">AND r.create_time &lt;= #{endTime}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="VoResultMap">
+        SELECT <include refid="Vo_Columns"/>
+        <include refid="From_Join"/>
+        <include refid="Query_Where"/>
+        ORDER BY r.create_time DESC, r.id DESC
+    </select>
+
+    <insert id="insert" parameterType="com.xfyl.entity.BedCleanRecordSuggested"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bed_clean_record_suggested
+            (bed_id, bed_number, room_id, record_type, operator_id, remark,
+             create_by, create_time, update_by, update_time)
+        VALUES
+            (#{bedId}, #{bedNumber}, #{roomId}, #{recordType}, #{operatorId}, #{remark},
+             #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+</mapper>

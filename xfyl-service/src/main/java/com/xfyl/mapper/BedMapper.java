@@ -70,5 +70,27 @@ public interface BedMapper {
     int tryOccupyBed(@Param("bedId") Long bedId,
                      @Param("updateTime") LocalDateTime updateTime,
                      @Param("updateBy") Long updateBy);
+
+    /**
+     * FR-3.27：退住结算完成后原子置为「待打扫(3)」，仅当当前为「已入住(1)」才允许迁移。
+     *
+     * @return 影响行数：1 成功；0 床位已非在住（并发/重复提交）
+     */
+    @Update("update bed set bed_status = 3, update_time = #{updateTime}, update_by = #{updateBy} " +
+            "where id = #{bedId} and bed_status = 1")
+    int pendingCleanBed(@Param("bedId") Long bedId,
+                        @Param("updateTime") LocalDateTime updateTime,
+                        @Param("updateBy") Long updateBy);
+
+    /**
+     * FR-3.27：清洁确认后原子恢复「空闲(0)」，仅当当前为「待打扫(3)」才允许迁移。
+     *
+     * @return 影响行数：1 成功；0 床位已非待打扫（并发/重复确认）
+     */
+    @Update("update bed set bed_status = 0, update_time = #{updateTime}, update_by = #{updateBy} " +
+            "where id = #{bedId} and bed_status = 3")
+    int cleanBed(@Param("bedId") Long bedId,
+                 @Param("updateTime") LocalDateTime updateTime,
+                 @Param("updateBy") Long updateBy);
 }
 

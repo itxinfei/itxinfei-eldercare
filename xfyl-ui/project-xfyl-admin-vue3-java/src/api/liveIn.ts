@@ -232,3 +232,19 @@ export function getContractDetails(id) {
     url: `/contract/${id}`
   })
 }
+
+// 确认清洁完成（FR-3.27：待打扫 -> 空闲；备注走 query，与后端 @RequestParam 对应）
+export function bedCleanConfirm(id, remark = '') {
+  const query = remark ? `?remark=${encodeURIComponent(remark)}` : ''
+  return request.post({
+    url: `/bed-clean/confirm/${id}${query}`
+  })
+}
+
+// 清洁留痕分页（FR-3.27）
+export function getBedCleanRecords(params) {
+  return request.get({
+    url: '/bed-clean/page',
+    params
+  })
+}
