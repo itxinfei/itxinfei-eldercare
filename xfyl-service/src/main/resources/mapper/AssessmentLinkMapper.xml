@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.AssessmentLinkMapper">
+
+    <resultMap id="EntityResultMap" type="com.xfyl.entity.AssessmentLink">
+        <id column="id" property="id"/>
+        <result column="assessment_id" property="assessmentId"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="elder_name" property="elderName"/>
+        <result column="assessment_no" property="assessmentNo"/>
+        <result column="version_no" property="versionNo"/>
+        <result column="level_name" property="levelName"/>
+        <result column="total_score" property="totalScore"/>
+        <result column="plan_items" property="planItems"/>
+        <result column="patrol_freq" property="patrolFreq"/>
+        <result column="status" property="status"/>
+        <result column="confirm_operator_id" property="confirmOperatorId"/>
+        <result column="confirm_operator_name" property="confirmOperatorName"/>
+        <result column="confirm_time" property="confirmTime"/>
+        <result column="consent_status" property="consentStatus"/>
+        <result column="notify_operator_id" property="notifyOperatorId"/>
+        <result column="notify_operator_name" property="notifyOperatorName"/>
+        <result column="notify_time" property="notifyTime"/>
+        <result column="active_flag" property="activeFlag"/>
+        <result column="remark" property="remark"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="del_flag" property="delFlag"/>
+    </resultMap>
+
+    <sql id="Base_Columns">
+        l.id, l.assessment_id, l.elder_id, e.name AS elder_name, l.assessment_no,
+        l.version_no, l.level_name, l.total_score, l.plan_items, l.patrol_freq, l.status,
+        l.confirm_operator_id, l.confirm_operator_name, l.confirm_time,
+        l.consent_status, l.notify_operator_id, l.notify_operator_name, l.notify_time,
+        l.active_flag, l.remark,
+        l.create_by, l.create_time, l.update_by, l.update_time, l.del_flag
+    </sql>
+
+    <select id="selectById" resultMap="EntityResultMap">
+        SELECT <include refid="Base_Columns"/>
+        FROM assessment_link_suggested l
+        LEFT JOIN elder e ON e.id = l.elder_id
+        WHERE l.id = #{id} AND l.del_flag = '0'
+    </select>
+
+    <select id="selectActiveByAssessmentId" resultMap="EntityResultMap">
+        SELECT <include refid="Base_Columns"/>
+        FROM assessment_link_suggested l
+        LEFT JOIN elder e ON e.id = l.elder_id
+        WHERE l.assessment_id = #{assessmentId} AND l.active_flag = '1' AND l.del_flag = '0'
+        LIMIT 1
+    </select>
+
+    <!-- 留痕追溯：含历史版本，当前有效排最前 -->
+    <select id="selectTrace" resultMap="EntityResultMap">
+        SELECT <include refid="Base_Columns"/>
+        FROM assessment_link_suggested l
+        LEFT JOIN elder e ON e.id = l.elder_id
+        WHERE l.assessment_id = #{assessmentId} AND l.del_flag = '0'
+        ORDER BY l.active_flag DESC, l.id DESC
+    </select>
+
+    <insert id="insert" parameterType="com.xfyl.entity.AssessmentLink"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO assessment_link_suggested
+            (assessment_id, elder_id, assessment_no, version_no, level_name, total_score,
+             plan_items, patrol_freq, status, consent_status, active_flag,
+             remark, create_by, create_time, update_by, update_time, del_flag)
+        VALUES
+            (#{assessmentId}, #{elderId}, #{assessmentNo}, #{versionNo}, #{levelName}, #{totalScore},
+             #{planItems}, #{patrolFreq}, #{status}, #{consentStatus}, #{activeFlag},
+             #{remark}, #{createBy}, NOW(), #{updateBy}, NOW(), '0')
+    </insert>
+
+    <update id="confirm">
+        UPDATE assessment_link_suggested
+        SET status = '2',
+            confirm_operator_id = #{operatorId},
+            confirm_operator_name = #{operatorName},
+            confirm_time = NOW(),
+            update_by = #{operatorId},
+            update_time = NOW()
+        WHERE id = #{id} AND status = '1' AND del_flag = '0'
+    </update>
+
+    <update id="notify">
+        UPDATE assessment_link_suggested
+        SET status = '3',
+            consent_status = '1',
+            notify_operator_id = #{operatorId},
+            notify_operator_name = #{operatorName},
+            notify_time = NOW(),
+            update_by = #{operatorId},
+            update_time = NOW()
+        WHERE id = #{id} AND status = '2' AND del_flag = '0'
+    </update>
+
+    <!-- 重算前把旧行置历史，不做物理删除（AC-FR-30-03：旧建议留痕） -->
+    <update id="deactivateByAssessmentId">
+        UPDATE assessment_link_suggested
+        SET active_flag = '0',
+            remark = CONCAT(IFNULL(remark, ''), ' | 重算前置历史'),
+            update_time = NOW()
+        WHERE assessment_id = #{assessmentId} AND active_flag = '1' AND del_flag = '0'
+    </update>
+
+</mapper>

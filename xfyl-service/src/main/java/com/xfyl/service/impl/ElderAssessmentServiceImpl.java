@@ -21,6 +21,7 @@ import com.xfyl.mapper.AssessmentReviewPlanMapper;
 import com.xfyl.mapper.AssessmentVersionMapper;
 import com.xfyl.mapper.ElderAssessmentMapper;
 import com.xfyl.mapper.ElderMapper;
+import com.xfyl.service.AssessmentLinkService;
 import com.xfyl.service.DictConfigService;
 import com.xfyl.service.ElderAssessmentService;
 import com.xfyl.service.OpsRuleConfigService;
@@ -80,6 +81,8 @@ public class ElderAssessmentServiceImpl implements ElderAssessmentService {
     private DictConfigService dictConfigService;
     @Resource
     private ElderMapper elderMapper;
+    @Resource
+    private AssessmentLinkService assessmentLinkService;
 
     // ==================== 查询 ====================
 
@@ -260,6 +263,9 @@ public class ElderAssessmentServiceImpl implements ElderAssessmentService {
             plan.setUpdateBy(operatorId);
             reviewPlanMapper.insert(plan);
         }
+
+        // FR-3.30.03：确认后自动生成联动建议（独立事务 + 内部全量兜底，失败只告警不阻塞确认）
+        assessmentLinkService.autoSuggestOnConfirm(entity, operatorId, operatorName);
     }
 
     @Override

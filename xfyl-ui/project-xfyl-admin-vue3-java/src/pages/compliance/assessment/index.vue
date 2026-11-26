@@ -237,6 +237,136 @@
           </div>
         </div>
         <div v-else class="detail-empty">暂无版本快照（提交后生成）</div>
+
+        <!-- FR-3.30.03 结论联动：建议制 + 状态留痕，不落既有护理计划表 -->
+        <div class="section-title">联动建议</div>
+        <div v-if="linkLoading" class="detail-empty">联动留痕加载中…</div>
+        <div v-else-if="!currentLink" class="detail-empty">
+          <p class="link-empty-text">暂无联动建议<span v-if="detail.status === '2'">，可按评估结论生成护理计划建议与巡查频次</span></p>
+          <t-button
+            v-if="detail.status === '2'"
+            size="small"
+            theme="primary"
+            variant="outline"
+            :disabled="linkOperating"
+            @click="handleLinkPlan"
+          >
+            生成建议
+          </t-button>
+        </div>
+        <div v-else class="link-box">
+          <div class="link-head">
+            <t-tag :theme="LINK_STATUS_THEME[currentLink.status || '0'] || 'default'" variant="light">
+              {{ linkStatusName(currentLink.status) }}
+            </t-tag>
+            <span class="form-tip">依据评估 v{{ currentLink.versionNo ?? '--' }} · {{ currentLink.createTime || '--' }}</span>
+          </div>
+          <div class="desc-grid">
+            <div class="desc-item">
+              <span class="desc-label">护理等级</span>
+              <span class="desc-value">{{ currentLink.levelName || '--' }}</span>
+            </div>
+            <div class="desc-item">
+              <span class="desc-label">巡查频次</span>
+              <span class="desc-value">{{ currentLink.patrolFreq || '--' }}</span>
+            </div>
+            <div class="desc-item span-2">
+              <span class="desc-label">计划建议项</span>
+              <span class="desc-value link-plan-tags">
+                <t-tag
+                  v-for="(p, idx) in planItemList(currentLink)"
+                  :key="idx"
+                  variant="light"
+                  size="small"
+                  class="plan-tag"
+                >
+                  {{ p.item }}<span v-if="p.freq" class="plan-freq">{{ p.freq }}</span>
+                </t-tag>
+                <span v-if="!planItemList(currentLink).length" class="form-tip">未配置</span>
+              </span>
+            </div>
+            <div class="desc-item">
+              <span class="desc-label">告知授权</span>
+              <span class="desc-value">{{ CONSENT_STATUS_NAME[currentLink.consentStatus || '0'] || '--' }}</span>
+            </div>
+            <div class="desc-item">
+              <span class="desc-label">确认人</span>
+              <span class="desc-value">{{ currentLink.confirmOperatorName || '--' }}</span>
+            </div>
+            <div class="desc-item">
+              <span class="desc-label">确认时间</span>
+              <span class="desc-value">{{ currentLink.confirmTime || '--' }}</span>
+            </div>
+            <div class="desc-item">
+              <span class="desc-label">告知人</span>
+              <span class="desc-value">{{ currentLink.notifyOperatorName || '--' }}</span>
+            </div>
+            <div class="desc-item span-2">
+              <span class="desc-label">备注</span>
+              <span class="desc-value">{{ currentLink.remark || '--' }}</span>
+            </div>
+          </div>
+          <div class="link-actions">
+            <t-button
+              v-if="detail.status === '2'"
+              size="small"
+              theme="primary"
+              variant="outline"
+              :disabled="linkOperating"
+              @click="handleLinkPlan"
+            >
+              生成建议
+            </t-button>
+            <t-button
+              v-if="currentLink.status === '1'"
+              size="small"
+              theme="success"
+              :loading="linkOperating"
+              @click="handleLinkConfirm"
+            >
+              确认建议
+            </t-button>
+            <t-button
+              v-if="detail.status === '2' && currentLink.status !== '3'"
+              size="small"
+              theme="warning"
+              variant="outline"
+              :disabled="linkOperating"
+              @click="handleLinkRebuild"
+            >
+              重新联动
+            </t-button>
+            <t-button
+              v-if="currentLink.status === '2'"
+              size="small"
+              theme="primary"
+              :loading="linkOperating"
+              @click="handleLinkNotify"
+            >
+              标记已告知
+            </t-button>
+          </div>
+        </div>
+
+        <template v-if="historyLinks.length">
+          <div class="section-title">留痕（含历史）</div>
+          <t-table :data="historyLinks" :columns="LINK_COLUMNS" row-key="id" size="small" :pagination="false">
+            <template #status="{ row }">
+              <t-tag :theme="LINK_STATUS_THEME[row.status || '0'] || 'default'" variant="light" size="small">
+                {{ linkStatusName(row.status) }}
+              </t-tag>
+            </template>
+            <template #levelName="{ row }">{{ row.levelName || '--' }}</template>
+            <template #patrolFreq="{ row }">{{ row.patrolFreq || '--' }}</template>
+            <template #activeFlag="{ row }">
+              <t-tag v-if="row.activeFlag === '0'" variant="light" size="small">历史</t-tag>
+            </template>
+            <template #createTime="{ row }"><span class="num">{{ row.createTime || '--' }}</span></template>
+            <template #empty>
+              <div class="detail-empty">暂无历史留痕</div>
+            </template>
+          </t-table>
+        </template>
       </template>
     </t-drawer>
 
@@ -252,19 +382,26 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { MessagePlugin } from 'tdesign-vue-next'
 import { getOldManList } from '@/api/oldMan'
 import { getDictData } from '@/api/hr'
 import {
+  LINK_STATUS_OPTIONS,
   confirmAssessment,
+  confirmAssessmentLink,
   getAssessmentInfo,
   getAssessmentPage,
+  getAssessmentTrace,
   getDimensionConfig,
+  linkAssessmentPlan,
+  notifyAssessmentLink,
+  rebuildAssessmentLink,
   removeAssessment,
   saveAssessment,
   submitAssessment,
-  updateAssessment
+  updateAssessment,
+  type AssessmentLinkItem
 } from '@/api/assessment'
 
 const STATUS_OPTIONS = [
@@ -278,6 +415,22 @@ const STATUS_THEME: Record<string, string> = {
   '1': 'primary',
   '2': 'success',
   '3': 'warning'
+}
+
+// FR-3.30.03 联动状态
+const LINK_STATUS_THEME: Record<string, string> = {
+  '0': 'default',
+  '1': 'primary',
+  '2': 'success',
+  '3': 'warning'
+}
+const LINK_STATUS_NAME: Record<string, string> = Object.fromEntries(
+  LINK_STATUS_OPTIONS.map((s) => [s.value, s.label])
+)
+const CONSENT_STATUS_NAME: Record<string, string> = {
+  '0': '未校验',
+  '1': '已授权',
+  '2': '未授权'
 }
 
 const COLUMNS = [
@@ -298,6 +451,16 @@ const DIM_COLUMNS = [
   { colKey: 'nationalCode', title: '国标映射', width: 140 }
 ]
 
+// FR-3.30.03 联动留痕表
+const LINK_COLUMNS = [
+  { colKey: 'status', title: '状态', width: 90 },
+  { colKey: 'levelName', title: '护理等级', width: 100 },
+  { colKey: 'patrolFreq', title: '巡查频次', width: 110 },
+  { colKey: 'activeFlag', title: '版本', width: 70 },
+  { colKey: 'createTime', title: '生成时间', width: 160 },
+  { colKey: 'remark', title: '备注', minWidth: 180 }
+]
+
 const list = ref<any[]>([])
 const loading = ref(false)
 const saving = ref(false)
@@ -307,6 +470,9 @@ const deleteVisible = ref(false)
 const deleteId = ref<number | string | null>(null)
 const detail = ref<any>(null)
 const formRef = ref<any>(null)
+const linkList = ref<AssessmentLinkItem[]>([])
+const linkLoading = ref(false)
+const linkOperating = ref(false)
 
 const typeOptions = ref<Array<{ value: string; label: string }>>([])
 const elderOptions = ref<any[]>([])
@@ -337,6 +503,25 @@ const rules = {
 
 const statusName = (code: string) => STATUS_OPTIONS.find((s) => s.value === code)?.label || code || '--'
 const typeName = (code: string) => typeOptions.value.find((t) => t.value === code)?.label || code || '--'
+const linkStatusName = (code?: string) => (code ? LINK_STATUS_NAME[code] || code : '--')
+
+/** 当前有效联动建议（active_flag=1），无则 undefined */
+const currentLink = computed(() => linkList.value.find((l) => l.activeFlag === '1'))
+/** 历史留痕（active_flag=0） */
+const historyLinks = computed(() => linkList.value.filter((l) => l.activeFlag !== '1'))
+
+/** 计划项 JSON 解析：容错降级为原文一行 */
+const planItemList = (row?: AssessmentLinkItem): Array<{ item: string; freq: string }> => {
+  if (!row?.planItems) {
+    return []
+  }
+  try {
+    const parsed = JSON.parse(row.planItems)
+    return Array.isArray(parsed) ? parsed : [{ item: row.planItems, freq: '' }]
+  } catch {
+    return [{ item: row.planItems, freq: '' }]
+  }
+}
 
 const loadOptions = async () => {
   try {
@@ -496,12 +681,99 @@ const handleConfirm = async (row: any) => {
 }
 
 const handleDetail = async (row: any) => {
+  detail.value = null
+  linkList.value = []
+  linkLoading.value = true
+  detailVisible.value = true
   try {
-    const res: any = await getAssessmentInfo(row.id)
-    detail.value = res?.data || null
-    detailVisible.value = true
+    const [infoRes, traceRes]: any[] = await Promise.all([
+      getAssessmentInfo(row.id),
+      getAssessmentTrace(row.id)
+    ])
+    detail.value = infoRes?.data || null
+    linkList.value = traceRes?.data || []
   } catch (e: any) {
     MessagePlugin.error(e?.msg || '获取评估详情失败')
+  } finally {
+    linkLoading.value = false
+  }
+}
+
+// ==================== FR-3.30.03 联动操作 ====================
+
+const reloadTrace = async () => {
+  if (!detail.value?.id) {
+    return
+  }
+  try {
+    const res: any = await getAssessmentTrace(detail.value.id)
+    linkList.value = res?.data || []
+  } catch (e: any) {
+    MessagePlugin.error(e?.msg || '联动留痕加载失败')
+  }
+}
+
+const handleLinkPlan = async () => {
+  if (!detail.value?.id || linkOperating.value) {
+    return
+  }
+  linkOperating.value = true
+  try {
+    await linkAssessmentPlan(detail.value.id)
+    MessagePlugin.success('联动建议已生成')
+    await reloadTrace()
+  } catch (e: any) {
+    MessagePlugin.error(e?.msg || '生成联动建议失败')
+  } finally {
+    linkOperating.value = false
+  }
+}
+
+const handleLinkConfirm = async () => {
+  if (!detail.value?.id || linkOperating.value) {
+    return
+  }
+  linkOperating.value = true
+  try {
+    await confirmAssessmentLink(detail.value.id)
+    MessagePlugin.success('联动建议已确认（仅置状态留痕）')
+    await reloadTrace()
+  } catch (e: any) {
+    MessagePlugin.error(e?.msg || '确认联动建议失败')
+  } finally {
+    linkOperating.value = false
+  }
+}
+
+const handleLinkRebuild = async () => {
+  if (!detail.value?.id || linkOperating.value) {
+    return
+  }
+  linkOperating.value = true
+  try {
+    await rebuildAssessmentLink(detail.value.id)
+    MessagePlugin.success('已重新联动，旧建议已保留历史')
+    await reloadTrace()
+  } catch (e: any) {
+    MessagePlugin.error(e?.msg || '重新联动失败')
+  } finally {
+    linkOperating.value = false
+  }
+}
+
+const handleLinkNotify = async () => {
+  if (!detail.value?.id || linkOperating.value) {
+    return
+  }
+  linkOperating.value = true
+  try {
+    await notifyAssessmentLink(detail.value.id)
+    MessagePlugin.success('已标记告知（仅置状态位，不发送消息）')
+    await reloadTrace()
+  } catch (e: any) {
+    MessagePlugin.error(e?.msg || '标记已告知失败')
+  } finally {
+    linkOperating.value = false
   }
 }
 
@@ -646,6 +918,39 @@ onMounted(() => {
   padding: var(--space-2) 0;
   font-size: 13px;
   color: var(--text-caption);
+}
+
+/* FR-3.30.03 联动建议区 */
+.link-empty-text {
+  margin: 0 0 var(--space-2);
+}
+
+.link-box {
+  .link-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .link-plan-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+
+    .plan-tag {
+      .plan-freq {
+        margin-left: var(--space-1);
+        color: var(--text-caption);
+      }
+    }
+  }
+
+  .link-actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
 }
 
 .desc-grid {
