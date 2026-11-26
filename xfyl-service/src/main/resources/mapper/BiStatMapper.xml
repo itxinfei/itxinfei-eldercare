@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.BiStatMapper">
+
+    <!--
+      BI 指标域统计（FR-3.26.01）。仅预定义只读聚合，不接受任意 SQL。
+      数据范围：unlimited=false 时按归属人 id 集合过滤；归属人列由各域语义决定
+      （bed/elder.create_by、check_in.applicat_id、incident_suggested.reporter_id、
+        nursing_task.nursing_id、health_assessment_suggested.assessor_id）。
+    -->
+
+    <select id="selectVisibleUserIds" resultType="java.lang.Long">
+        SELECT DISTINCT u.id
+        FROM sys_user u
+        WHERE 1 = 1
+        <if test="scopes != null and scopes.contains('1')">
+            OR u.id = #{selfId}
+        </if>
+        <if test="scopes != null and scopes.contains('3') and deptNo != null">
+            OR u.dept_no = #{deptNo}
+        </if>
+        <if test="scopes != null and scopes.contains('2') and deptNo != null">
+            OR u.dept_no LIKE CONCAT(#{deptNo}, '%')
+        </if>
+        <if test="scopes != null and scopes.contains('0') and roleIds != null and roleIds.size() > 0">
+            OR u.dept_no IN (
+                SELECT rd.dept_no FROM sys_role_dept rd
+                WHERE rd.role_id IN
+                <foreach collection="roleIds" item="rid" open="(" separator="," close=")">#{rid}</foreach>
+            )
+        </if>
+        <if test="(scopes == null or scopes.isEmpty()) and selfId != null">
+            OR u.id = #{selfId}
+        </if>
+    </select>
+
+    <select id="statOccupancy" resultType="java.util.Map">
+        SELECT COUNT(*) AS total,
+               COALESCE(SUM(CASE WHEN b.bed_status = 1 THEN 1 ELSE 0 END), 0) AS occupied,
+               COALESCE(SUM(CASE WHEN b.bed_status = 0 THEN 1 ELSE 0 END), 0) AS freeCnt
+        FROM bed b
+        WHERE 1 = 1
+        <if test="!unlimited and userIds != null">
+            AND b.create_by IN
+            <foreach collection="userIds" item="uid" open="(" separator="," close=")">#{uid}</foreach>
+        </if>
+    </select>
+
+    <select id="statElderCount" resultType="java.util.Map">
+        SELECT COUNT(*) AS total,
+               COALESCE(SUM(CASE WHEN e.status = '1' THEN 1 ELSE 0 END), 0) AS active
+        FROM elder e
+        WHERE 1 = 1
+        <if test="!unlimited and userIds != null">
+            AND e.create_by IN
+            <foreach collection="userIds" item="uid" open="(" separator="," close=")">#{uid}</foreach>
+        </if>
+    </select>
+
+    <select id="statCheckInMonth" resultType="java.util.Map">
+        SELECT COUNT(*) AS cnt
+        FROM check_in c
+        WHERE c.check_in_time &gt;= #{monthStart}
+          AND c.check_in_time &lt; #{monthEnd}
+        <if test="!unlimited and userIds != null">
+            AND c.applicat_id IN
+            <foreach collection="userIds" item="uid" open="(" separator="," close=")">#{uid}</foreach>
+        </if>
+    </select>
+
+    <select id="statIncidentMonth" resultType="java.util.Map">
+        SELECT COUNT(*) AS cnt
+        FROM incident_suggested i
+        WHERE i.occur_time &gt;= #{monthStart}
+          AND i.occur_time &lt; #{monthEnd}
+        <if test="!unlimited and userIds != null">
+            AND i.reporter_id IN
+            <foreach collection="userIds" item="uid" open="(" separator="," close=")">#{uid}</foreach>
+        </if>
+    </select>
+
+    <select id="statTaskPending" resultType="java.util.Map">
+        SELECT COUNT(*) AS cnt
+        FROM nursing_task t
+        WHERE (t.mark IS NULL OR t.mark = '')
+          AND (t.cancel_reason IS NULL OR t.cancel_reason = '')
+        <if test="!unlimited and userIds != null">
+            AND t.nursing_id IN
+            <foreach collection="userIds" item="uid" open="(" separator="," close=")">#{uid}</foreach>
+        </if>
+    </select>
+
+    <select id="statAssessmentDone" resultType="java.util.Map">
+        SELECT COUNT(*) AS cnt
+        FROM health_assessment_suggested a
+        WHERE a.status = '1'
+          AND a.assessment_date &gt;= #{startDate}
+        <if test="!unlimited and userIds != null">
+            AND a.assessor_id IN
+            <foreach collection="userIds" item="uid" open="(" separator="," close=")">#{uid}</foreach>
+        </if>
+    </select>
+
+</mapper>

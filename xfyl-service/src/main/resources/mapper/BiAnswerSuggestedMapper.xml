@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.BiAnswerSuggestedMapper">
+
+    <resultMap id="VoResultMap" type="com.xfyl.vo.BiAnswerVo">
+        <id column="id" property="id"/>
+        <result column="session_id" property="sessionId"/>
+        <result column="metric_code" property="metricCode"/>
+        <result column="question" property="question"/>
+        <result column="answer" property="answer"/>
+        <result column="source" property="source"/>
+        <result column="model" property="model"/>
+        <result column="stream_flag" property="streamFlag"/>
+        <result column="elapsed_ms" property="elapsedMs"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.xfyl.entity.BiAnswerSuggested"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bi_answer_suggested
+            (session_id, metric_code, question, answer, source, model, stream_flag, elapsed_ms,
+             create_by, create_time, update_by, update_time)
+        VALUES
+            (#{sessionId}, #{metricCode}, #{question}, #{answer}, #{source}, #{model},
+             #{streamFlag}, #{elapsedMs}, #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <select id="selectBySessionId" resultMap="VoResultMap">
+        SELECT id, session_id, metric_code, question, answer, source, model, stream_flag, elapsed_ms,
+               DATE_FORMAT(create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+        FROM bi_answer_suggested
+        WHERE session_id = #{sessionId}
+        ORDER BY create_time ASC, id ASC
+    </select>
+
+    <delete id="deleteBySessionId">
+        DELETE FROM bi_answer_suggested WHERE session_id = #{sessionId}
+    </delete>
+
+</mapper>

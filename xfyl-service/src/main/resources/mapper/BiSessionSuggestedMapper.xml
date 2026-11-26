@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.BiSessionSuggestedMapper">
+
+    <resultMap id="VoResultMap" type="com.xfyl.vo.BiSessionVo">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="user_name" property="userName"/>
+        <result column="title" property="title"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="Vo_Columns">
+        s.id, s.user_id,
+        COALESCE(u.nick_name, u.real_name) AS user_name,
+        s.title, s.status,
+        DATE_FORMAT(s.create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+    </sql>
+
+    <sql id="From_Join">
+        FROM bi_session_suggested s
+        LEFT JOIN sys_user u ON u.id = s.user_id AND (u.is_delete = 0 OR u.is_delete IS NULL)
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (s.title LIKE CONCAT('%', #{keyword}, '%')
+                     OR COALESCE(u.nick_name, u.real_name) LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null and status != ''">AND s.status = #{status}</if>
+            <if test="startTime != null">AND s.create_time &gt;= #{startTime}</if>
+            <if test="endTime != null">AND s.create_time &lt;= #{endTime}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="VoResultMap">
+        SELECT <include refid="Vo_Columns"/>
+        <include refid="From_Join"/>
+        <include refid="Query_Where"/>
+        ORDER BY s.update_time DESC, s.id DESC
+    </select>
+
+    <select id="selectById" resultMap="VoResultMap">
+        SELECT <include refid="Vo_Columns"/>
+        <include refid="From_Join"/>
+        WHERE s.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.xfyl.entity.BiSessionSuggested"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO bi_session_suggested
+            (user_id, title, status, remark, create_by, create_time, update_by, update_time)
+        VALUES
+            (#{userId}, #{title}, #{status}, #{remark}, #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <update id="finish">
+        UPDATE bi_session_suggested
+        SET status = '1', update_time = NOW()
+        WHERE id = #{id} AND status = #{fromStatus}
+    </update>
+
+    <update id="update" parameterType="com.xfyl.entity.BiSessionSuggested">
+        UPDATE bi_session_suggested
+        <set>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteByIds">
+        DELETE FROM bi_session_suggested WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+
+</mapper>

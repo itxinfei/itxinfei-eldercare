@@ -20,6 +20,13 @@ export default [
         name: 'AiKnowledge',
         component: () => import('@/pages/ai/knowledge/index.vue'),
         meta: { title: '知识库管理' }
+      },
+      // 对话式 BI（FR-3.26.01）：与智能助手同属 /ai 一级菜单
+      {
+        path: 'bi',
+        name: 'AiBi',
+        component: () => import('@/pages/ai/bi/index.vue'),
+        meta: { title: '对话式BI' }
       }
     ]
   }
