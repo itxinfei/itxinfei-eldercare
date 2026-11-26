@@ -2,6 +2,8 @@
 // 后端：/incident；口径为规划级建议值（Q-191～Q-195 待业务确认）
 import { request } from '@/utils/request'
 
+// 注：GET 空参（undefined/null/空串）由 Axios 拦截器统一剔除，此处直接透传。
+
 /** 事故分页列表 */
 export function getIncidentPage(params?: Record<string, unknown>) {
   return request.get({

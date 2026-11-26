@@ -90,7 +90,11 @@ export class VAxios {
       if (config.method === 'get') {
         let params = '?'
         for (const key in config.params) {
-          params += `${key}=${config.params[key]}&`
+          const value = config.params[key]
+          // 空值（undefined/null/空串）不下发：列表页筛选未填时通常传 undefined，
+          // 直接拼会把字面量 "undefined" 发给后端，导致 DATE 等类型转换报错、接口 500。
+          if (value === undefined || value === null || value === '') continue
+          params += `${key}=${value}&`
         }
         params = params.slice(0, -1)
         config.url += params

@@ -11,29 +11,13 @@ export interface DimensionConfig {
   nationalCode?: string
 }
 
-/**
- * 清理查询参数中的空值（undefined/null/空串）。
- * 项目 Axios 拦截器会把 GET 参数逐项手工拼进 URL（src/utils/request/Axios.ts），
- * undefined 会被拼成字面量 "undefined" 发给后端，导致 SQL 报 DATE 类型错误、接口 500。
- * 这里统一剔除空值，避免各页面重复踩坑。
- */
-function cleanParams(params?: Record<string, unknown>) {
-  if (!params) return undefined
-  const out: Record<string, unknown> = {}
-  Object.keys(params).forEach((key) => {
-    const value = params[key]
-    if (value !== undefined && value !== null && value !== '') {
-      out[key] = value
-    }
-  })
-  return out
-}
+// 注：GET 空参（undefined/null/空串）由 Axios 拦截器统一剔除，此处直接透传。
 
 /** 评估台账分页 */
 export function getAssessmentPage(params?: Record<string, unknown>) {
   return request.get({
     url: '/assessment/page',
-    params: cleanParams(params)
+    params
   })
 }
 
@@ -100,7 +84,7 @@ export function removeAssessment(id: number | string) {
 export function getReviewPage(params?: Record<string, unknown>) {
   return request.get({
     url: '/assessment/review/page',
-    params: cleanParams(params)
+    params
   })
 }
 

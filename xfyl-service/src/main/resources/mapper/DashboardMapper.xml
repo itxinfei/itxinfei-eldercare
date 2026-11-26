@@ -20,7 +20,8 @@
         WHERE t.create_time &gt;= #{start}
           AND t.create_time &lt; #{end}
           AND t.trading_state = 1006
-        GROUP BY DAY(t.create_time)
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(t.create_time), WEEKDAY(t.create_time)
     </select>
 
     <!-- 按小时聚合退款金额（当日，仅成功退款） -->
@@ -41,7 +42,8 @@
         WHERE r.create_time &gt;= #{start}
           AND r.create_time &lt; #{end}
           AND r.refund_status = 2
-        GROUP BY DAY(r.create_time)
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(r.create_time), WEEKDAY(r.create_time)
     </select>
 
     <!-- 按小时统计入住申请数（当日，排除已关闭申请） -->
@@ -61,7 +63,8 @@
         WHERE c.create_time &gt;= #{start}
           AND c.create_time &lt; #{end}
           AND c.status != 3
-        GROUP BY DAY(c.create_time)
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(c.create_time), WEEKDAY(c.create_time)
     </select>
 
     <!-- 按小时统计退住申请数（当日，排除已关闭申请） -->
@@ -81,7 +84,8 @@
         WHERE r.create_time &gt;= #{start}
           AND r.create_time &lt; #{end}
           AND r.status != 3
-        GROUP BY DAY(r.create_time)
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(r.create_time), WEEKDAY(r.create_time)
     </select>
 
     <!-- 按小时统计服务任务数（当日） -->
@@ -99,7 +103,8 @@
         FROM nursing_task t
         WHERE t.create_time &gt;= #{start}
           AND t.create_time &lt; #{end}
-        GROUP BY DAY(t.create_time)
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(t.create_time), WEEKDAY(t.create_time)
     </select>
 
 </mapper>
