@@ -8,7 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * 纯常量枚举（无 lookup/业务逻辑）的冒烟测试，固化 code / name 语义，防止新增或调整枚举项时漏改。
  *
- * <p>覆盖：{@link BillStatus}、{@link BedStatus}、{@link ReservationStatus}、{@link BillType}。
+ * <p>覆盖：{@link BillStatus}、{@link BedStatus}、{@link ReservationStatus}、{@link BillType}、
+ * {@link AssessmentStatus}、{@link AssessmentType}。
  *
  * @author xfyl
  */
@@ -27,12 +28,44 @@ class StatusEnumsSmokeTest {
     }
 
     @Test
-    @DisplayName("BedStatus：床位状态 code/name 固化")
+    @DisplayName("BedStatus：床位状态 code/name 固化（FR-3.27 四态：2=预定中保留，新增 3=待打扫）")
     void bedStatus_constants() {
-        assertEquals(0, BedStatus.UNOCCUPIED.getOrdinal());
-        assertEquals("未入住", BedStatus.UNOCCUPIED.getName());
+        assertEquals(0, BedStatus.FREE.getOrdinal());
+        assertEquals("空闲", BedStatus.FREE.getName());
         assertEquals(1, BedStatus.OCCUPIED.getOrdinal());
         assertEquals("已入住", BedStatus.OCCUPIED.getName());
+        assertEquals(2, BedStatus.RESERVED.getOrdinal());
+        assertEquals("预定中", BedStatus.RESERVED.getName());
+        assertEquals(3, BedStatus.PENDING_CLEAN.getOrdinal());
+        assertEquals("待打扫", BedStatus.PENDING_CLEAN.getName());
+    }
+
+    @Test
+    @DisplayName("AssessmentStatus：能力评估状态 code/name 固化")
+    void assessmentStatus_constants() {
+        assertEquals("0", AssessmentStatus.DRAFT.getCode());
+        assertEquals("草稿", AssessmentStatus.DRAFT.getName());
+        assertEquals("1", AssessmentStatus.SUBMITTED.getCode());
+        assertEquals("已提交", AssessmentStatus.SUBMITTED.getName());
+        assertEquals("2", AssessmentStatus.CONFIRMED.getCode());
+        assertEquals("已确认", AssessmentStatus.CONFIRMED.getName());
+        assertEquals("3", AssessmentStatus.REVIEWED.getCode());
+        assertEquals("已复评", AssessmentStatus.REVIEWED.getName());
+        assertEquals(null, AssessmentStatus.of("9"));
+        assertEquals(AssessmentStatus.CONFIRMED, AssessmentStatus.of("2"));
+    }
+
+    @Test
+    @DisplayName("AssessmentType：能力评估类型 code/name 固化")
+    void assessmentType_constants() {
+        assertEquals("1", AssessmentType.ENTRY.getCode());
+        assertEquals("入院评估", AssessmentType.ENTRY.getName());
+        assertEquals("2", AssessmentType.DISCHARGE.getCode());
+        assertEquals("出院评估", AssessmentType.DISCHARGE.getName());
+        assertEquals("3", AssessmentType.REVIEW.getCode());
+        assertEquals("周期复评", AssessmentType.REVIEW.getName());
+        assertEquals(null, AssessmentType.of("9"));
+        assertEquals(AssessmentType.DISCHARGE, AssessmentType.of("2"));
     }
 
     @Test

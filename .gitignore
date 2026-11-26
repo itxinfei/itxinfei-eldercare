@@ -57,8 +57,15 @@ xfyl-sql.zip
 .atomcode/
 .workbuddy/
 .qoder/
+.cursor/
+.trae/
 settings-linux.xml
 .mvn/maven.config
+
+# AI 规则镜像（含本机绝对路径，仅本地生效，不上公开仓库）
+AGENTS.md
+CLAUDE.md
+GEMINI.md
 
 # ===================== 已归档的压缩包 =====================
 /后台/project-xfyl-admin-vue3-java.zip

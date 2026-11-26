@@ -19,6 +19,8 @@ import com.xfyl.utils.StringUtils;
 import com.xfyl.utils.UserThreadLocal;
 import com.xfyl.vo.*;
 import com.xfyl.vo.retreat.*;
+import cn.hutool.core.util.StrUtil;
+import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,6 +83,9 @@ public class RetreatApprovalServiceImpl implements RetreatApprovalService {
 
     @Autowired
     private BedCleanService bedCleanService;
+
+    @Resource
+    private ElderAssessmentService elderAssessmentService;
 
     @Autowired
     private BalanceService balanceService;
@@ -282,6 +287,15 @@ public class RetreatApprovalServiceImpl implements RetreatApprovalService {
             BigDecimal refundAmount = (retreatBill1 == null || retreatBill1.getRefundAmount() == null)
                     ? BigDecimal.ZERO : retreatBill1.getRefundAmount();
             balanceService.close(retreat.getElderId(), refundAmount);
+
+            // FR-3.30.02：退住结算完成即确保存在出院评估小结（当天幂等）；
+            // 自动生成为增强动作，异常只告警不阻塞退住主流程。
+            try {
+                String operatorName = StrUtil.isNotBlank(user.getNickName()) ? user.getNickName() : user.getRealName();
+                elderAssessmentService.ensureDischargeSummary(retreat.getElderId(), user.getId(), operatorName);
+            } catch (Exception e) {
+                log.warn("退住结算自动生成出院小结失败, elderId={}, retreatId={}", retreat.getElderId(), retreat.getId(), e);
+            }
 
             //老人状态改为禁用
             Elder elder = new Elder();

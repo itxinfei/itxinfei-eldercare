@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.AssessmentReviewPlanMapper">
+
+    <resultMap id="EntityResultMap" type="com.xfyl.entity.AssessmentReviewPlan">
+        <id column="id" property="id"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="elder_name" property="elderName"/>
+        <result column="assessment_id" property="assessmentId"/>
+        <result column="assessment_no" property="assessmentNo"/>
+        <result column="due_date" property="dueDate"/>
+        <result column="status" property="status"/>
+        <result column="overdue_flag" property="overdueFlag"/>
+        <result column="notified" property="notified"/>
+        <result column="finish_time" property="finishTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="del_flag" property="delFlag"/>
+    </resultMap>
+
+    <sql id="Base_Columns">
+        p.id, p.elder_id, e.name AS elder_name, p.assessment_id, a.assessment_no,
+        p.due_date, p.status,
+        CASE WHEN p.status = '0' AND p.due_date &lt; CURDATE() THEN '1' ELSE p.overdue_flag END AS overdue_flag,
+        p.notified, p.finish_time, p.remark,
+        p.create_by, p.create_time, p.update_by, p.update_time, p.del_flag
+    </sql>
+
+    <select id="selectById" resultMap="EntityResultMap">
+        SELECT <include refid="Base_Columns"/>
+        FROM assessment_review_plan_suggested p
+        LEFT JOIN elder e ON e.id = p.elder_id
+        LEFT JOIN elder_assessment_suggested a ON a.id = p.assessment_id
+        WHERE p.id = #{id} AND p.del_flag = '0'
+    </select>
+
+    <select id="selectPage" parameterType="com.xfyl.entity.AssessmentReviewPlan" resultMap="EntityResultMap">
+        SELECT <include refid="Base_Columns"/>
+        FROM assessment_review_plan_suggested p
+        LEFT JOIN elder e ON e.id = p.elder_id
+        LEFT JOIN elder_assessment_suggested a ON a.id = p.assessment_id
+        <where>
+            p.del_flag = '0'
+            <if test="keyword != null and keyword != ''">
+                AND (e.name LIKE CONCAT('%', #{keyword}, '%')
+                     OR a.assessment_no LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null and status != ''">AND p.status = #{status}</if>
+            <if test="overdueOnly != null and overdueOnly == '1'">
+                AND p.status = '0' AND p.due_date &lt; CURDATE()
+            </if>
+            <if test="startDate != null and startDate != ''">AND p.due_date &gt;= #{startDate}</if>
+            <if test="endDate != null and endDate != ''">AND p.due_date &lt;= #{endDate}</if>
+        </where>
+        ORDER BY p.due_date ASC, p.id DESC
+    </select>
+
+    <insert id="insert" parameterType="com.xfyl.entity.AssessmentReviewPlan"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO assessment_review_plan_suggested
+            (elder_id, assessment_id, due_date, status, overdue_flag, notified,
+             finish_time, remark, create_by, create_time, update_by, update_time, del_flag)
+        VALUES
+            (#{elderId}, #{assessmentId}, #{dueDate}, #{status}, #{overdueFlag}, #{notified},
+             #{finishTime}, #{remark}, #{createBy}, NOW(), #{updateBy}, NOW(), #{delFlag})
+    </insert>
+
+    <update id="finish">
+        UPDATE assessment_review_plan_suggested
+        SET status = '1',
+            finish_time = NOW(),
+            update_by = #{operatorId},
+            update_time = NOW()
+        WHERE id = #{id} AND status = '0' AND del_flag = '0'
+    </update>
+
+    <!-- 取消为留痕动作：状态置 2，备注必填（卡 F09 AC4：不得静默消失） -->
+    <update id="cancel">
+        UPDATE assessment_review_plan_suggested
+        SET status = '2',
+            remark = #{remark},
+            update_by = #{operatorId},
+            update_time = NOW()
+        WHERE id = #{id} AND status = '0' AND del_flag = '0'
+    </update>
+
+    <update id="scanOverdue">
+        UPDATE assessment_review_plan_suggested
+        SET overdue_flag = '1', update_time = NOW()
+        WHERE status = '0' AND del_flag = '0'
+          AND due_date &lt; CURDATE()
+          AND overdue_flag = '0'
+    </update>
+
+    <select id="countActiveByElderAndDueDate" resultType="java.lang.Integer">
+        SELECT COUNT(1)
+        FROM assessment_review_plan_suggested
+        WHERE elder_id = #{elderId}
+          AND due_date = #{dueDate}
+          AND del_flag = '0'
+    </select>
+
+</mapper>

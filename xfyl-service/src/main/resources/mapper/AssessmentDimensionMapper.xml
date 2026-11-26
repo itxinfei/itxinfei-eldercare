@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.AssessmentDimensionMapper">
+
+    <resultMap id="EntityResultMap" type="com.xfyl.entity.AssessmentDimension">
+        <id column="id" property="id"/>
+        <result column="assessment_id" property="assessmentId"/>
+        <result column="dimension_code" property="dimensionCode"/>
+        <result column="dimension_name" property="dimensionName"/>
+        <result column="score" property="score"/>
+        <result column="national_code" property="nationalCode"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.xfyl.entity.AssessmentDimension"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO assessment_dimension_suggested
+            (assessment_id, dimension_code, dimension_name, score, national_code, create_time)
+        VALUES
+            (#{assessmentId}, #{dimensionCode}, #{dimensionName}, #{score}, #{nationalCode}, NOW())
+    </insert>
+
+    <insert id="insertBatch" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO assessment_dimension_suggested
+            (assessment_id, dimension_code, dimension_name, score, national_code, create_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.assessmentId}, #{item.dimensionCode}, #{item.dimensionName},
+             #{item.score}, #{item.nationalCode}, NOW())
+        </foreach>
+    </insert>
+
+    <select id="selectByAssessmentId" resultMap="EntityResultMap">
+        SELECT id, assessment_id, dimension_code, dimension_name, score, national_code, create_time
+        FROM assessment_dimension_suggested
+        WHERE assessment_id = #{assessmentId}
+        ORDER BY id ASC
+    </select>
+
+    <delete id="deleteByAssessmentId">
+        DELETE FROM assessment_dimension_suggested
+        WHERE assessment_id = #{assessmentId}
+    </delete>
+
+</mapper>

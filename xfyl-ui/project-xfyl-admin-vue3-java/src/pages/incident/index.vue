@@ -168,20 +168,21 @@
         <div class="drawer-title">事故详情</div>
         <div class="drawer-sub">全流程留痕；责任与整改仅作记录，不产生处分结论</div>
       </div>
-      <template v-if="detail">
-        <div class="detail-section-title">基本信息</div>
-        <t-descriptions :column="2" bordered size="small">
-          <t-descriptions-item label="老人">{{ detail.incident?.elderName || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="类型">{{ detail.incident?.incidentTypeName || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="级别">{{ detail.incident?.severityName || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="状态">{{ detail.incident?.statusName || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="发生时间">{{ detail.incident?.occurTime || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="发生地点">{{ detail.incident?.location || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="上报人">{{ detail.incident?.reporterName || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="结案时间">{{ detail.incident?.closeTime || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="事故经过" :span="2">{{ detail.incident?.description || '--' }}</t-descriptions-item>
-          <t-descriptions-item label="备注" :span="2">{{ detail.incident?.remark || '--' }}</t-descriptions-item>
-        </t-descriptions>
+<template v-if="detail">
+<div class="detail-section-title">基本信息</div>
+<!-- 自绘描述网格：tdesign-vue-next@0.25.0 未提供 Descriptions 组件，不能用 t-descriptions -->
+<div class="desc-grid">
+<div class="desc-item"><span class="desc-label">老人</span><span class="desc-value">{{ detail.incident?.elderName || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">类型</span><span class="desc-value">{{ detail.incident?.incidentTypeName || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">级别</span><span class="desc-value">{{ detail.incident?.severityName || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">状态</span><span class="desc-value">{{ detail.incident?.statusName || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">发生时间</span><span class="desc-value">{{ detail.incident?.occurTime || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">发生地点</span><span class="desc-value">{{ detail.incident?.location || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">上报人</span><span class="desc-value">{{ detail.incident?.reporterName || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">结案时间</span><span class="desc-value">{{ detail.incident?.closeTime || '--' }}</span></div>
+<div class="desc-item span-2"><span class="desc-label">事故经过</span><span class="desc-value">{{ detail.incident?.description || '--' }}</span></div>
+<div class="desc-item span-2"><span class="desc-label">备注</span><span class="desc-value">{{ detail.incident?.remark || '--' }}</span></div>
+</div>
 
         <div class="detail-section-title">处理留痕</div>
         <div v-if="detail.handles?.length" class="handle-list">
@@ -225,14 +226,15 @@
         <div v-else-if="!detail.accountability" class="detail-empty">尚未责任认定（事故未结案不可认定）</div>
 
         <!-- 已认定 -->
-        <div v-if="detail.accountability" class="acc-box">
-          <t-descriptions :column="2" bordered size="small">
-            <t-descriptions-item label="主体类型">{{ detail.accountability.liablePartyTypeName || '--' }}</t-descriptions-item>
-            <t-descriptions-item label="主体ID">{{ detail.accountability.liablePartyId ?? '--' }}</t-descriptions-item>
-            <t-descriptions-item label="认定说明" :span="2">{{ detail.accountability.accountability || '--' }}</t-descriptions-item>
-            <t-descriptions-item label="闭环时间">{{ detail.accountability.closeTime || '--' }}</t-descriptions-item>
-            <t-descriptions-item label="闭环确认人">{{ detail.accountability.closerName || '--' }}</t-descriptions-item>
-          </t-descriptions>
+<div v-if="detail.accountability" class="acc-box">
+<!-- 自绘描述网格：tdesign-vue-next@0.25.0 未提供 Descriptions 组件，不能用 t-descriptions -->
+<div class="desc-grid">
+<div class="desc-item"><span class="desc-label">主体类型</span><span class="desc-value">{{ detail.accountability.liablePartyTypeName || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">主体ID</span><span class="desc-value">{{ detail.accountability.liablePartyId ?? '--' }}</span></div>
+<div class="desc-item span-2"><span class="desc-label">认定说明</span><span class="desc-value">{{ detail.accountability.accountability || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">闭环时间</span><span class="desc-value">{{ detail.accountability.closeTime || '--' }}</span></div>
+<div class="desc-item"><span class="desc-label">闭环确认人</span><span class="desc-value">{{ detail.accountability.closerName || '--' }}</span></div>
+</div>
 
           <div class="rect-head">
             <span class="rect-title">整改措施</span>
@@ -727,9 +729,43 @@ onMounted(() => {
 </script>
 
 <style lang="less" scoped>
+/* 自绘描述网格：tdesign-vue-next@0.25.0 未提供 Descriptions 组件 */
+.desc-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+overflow: hidden;
+border: 1px solid var(--line);
+border-radius: var(--radius-sm);
+
+.desc-item {
+display: flex;
+gap: var(--space-2);
+padding: var(--space-2) var(--space-3);
+border-bottom: 1px solid var(--line);
+
+&:nth-last-child(-n + 2) {
+border-bottom: none;
+}
+
+&.span-2 {
+grid-column: span 2;
+}
+}
+
+.desc-label {
+flex: 0 0 auto;
+color: var(--text-caption);
+}
+
+.desc-value {
+color: var(--text-body);
+word-break: break-all;
+}
+}
+
 .detail-section-title {
-  font-weight: 600;
-  margin: 18px 0 10px;
+font-weight: 600;
+margin: 18px 0 10px;
 
   &::before {
     content: '';
