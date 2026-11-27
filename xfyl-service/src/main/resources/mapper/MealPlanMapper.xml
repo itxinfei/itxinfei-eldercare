@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.MealPlanMapper">
+
+    <resultMap id="BaseResultMap" type="com.xfyl.entity.MealPlan">
+        <id column="id" property="id"/>
+        <result column="week_start" property="weekStart"/>
+        <result column="level_name" property="levelName"/>
+        <result column="meal_type" property="mealType"/>
+        <result column="status" property="status"/>
+        <result column="nutrition_target" property="nutritionTarget"/>
+        <result column="sample_retention" property="sampleRetention"/>
+        <result column="publish_operator_id" property="publishOperatorId"/>
+        <result column="publish_operator_name" property="publishOperatorName"/>
+        <result column="publish_time" property="publishTime"/>
+        <result column="remark" property="remark"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, week_start, level_name, meal_type, status, nutrition_target, sample_retention,
+        publish_operator_id, publish_operator_name, publish_time, remark, del_flag,
+        create_by, create_time, update_by, update_time
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (level_name LIKE CONCAT('%', #{keyword}, '%') OR meal_type LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="levelName != null and levelName != ''">AND level_name = #{levelName}</if>
+            <if test="mealType != null and mealType != ''">AND meal_type = #{mealType}</if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+            <if test="weekFrom != null">AND week_start &gt;= #{weekFrom}</if>
+            <if test="weekTo != null">AND week_start &lt;= #{weekTo}</if>
+            AND del_flag = '0'
+        </where>
+    </sql>
+
+    <insert id="insert" parameterType="com.xfyl.entity.MealPlan" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO meal_plan_suggested
+        (week_start, level_name, meal_type, status, nutrition_target, sample_retention,
+         publish_operator_id, publish_operator_name, publish_time, remark,
+         create_by, create_time, update_by, update_time)
+        VALUES
+        (#{weekStart}, #{levelName}, #{mealType}, #{status}, #{nutritionTarget}, #{sampleRetention},
+         #{publishOperatorId}, #{publishOperatorName}, #{publishTime}, #{remark},
+         #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <select id="countByUk" resultType="int">
+        SELECT COUNT(1) FROM meal_plan_suggested
+        WHERE week_start = #{weekStart}
+          AND level_name = #{levelName}
+          AND meal_type = #{mealType}
+          AND del_flag = '0'
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM meal_plan_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM meal_plan_suggested
+        <include refid="Query_Where"/>
+        ORDER BY week_start DESC, level_name ASC, meal_type ASC, id DESC
+    </select>
+
+    <select id="selectActiveLevels" resultType="java.lang.String">
+        SELECT DISTINCT l.level_name
+        FROM assessment_link_suggested l
+        WHERE l.del_flag = '0'
+          AND l.active_flag = '1'
+          AND l.level_name IS NOT NULL
+          AND l.level_name &lt;&gt; ''
+        ORDER BY l.level_name ASC
+    </select>
+
+    <update id="publish">
+        UPDATE meal_plan_suggested
+        SET status = '1',
+            publish_operator_id = #{operatorId},
+            publish_operator_name = #{operatorName},
+            publish_time = NOW(),
+            update_time = NOW()
+        WHERE id = #{id} AND status = '0' AND del_flag = '0'
+    </update>
+
+    <update id="updateStatus">
+        UPDATE meal_plan_suggested
+        SET status = #{status},
+            update_time = NOW()
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+</mapper>
