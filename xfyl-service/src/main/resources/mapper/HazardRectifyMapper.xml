@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.HazardRectifyMapper">
+
+    <resultMap id="BaseResultMap" type="com.xfyl.entity.HazardRectify">
+        <id column="id" property="id"/>
+        <result column="record_id" property="recordId"/>
+        <result column="element_id" property="elementId"/>
+        <result column="element_code" property="elementCode"/>
+        <result column="hit_level" property="hitLevel"/>
+        <result column="rectification" property="rectification"/>
+        <result column="due_date" property="dueDate"/>
+        <result column="status" property="status"/>
+        <result column="finish_time" property="finishTime"/>
+        <result column="close_operator_id" property="closeOperatorId"/>
+        <result column="close_operator_name" property="closeOperatorName"/>
+        <result column="close_remark" property="closeRemark"/>
+        <result column="remark" property="remark"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, record_id, element_id, element_code, hit_level, rectification, due_date, status,
+        finish_time, close_operator_id, close_operator_name, close_remark, remark, del_flag,
+        create_by, create_time, update_by, update_time
+    </sql>
+
+    <insert id="insert" parameterType="com.xfyl.entity.HazardRectify" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO hazard_rectify_suggested
+        (record_id, element_id, element_code, hit_level, rectification, due_date, status,
+         close_operator_id, close_operator_name, close_remark, remark,
+         create_by, create_time, update_by, update_time)
+        VALUES
+        (#{recordId}, #{elementId}, #{elementCode}, #{hitLevel}, #{rectification}, #{dueDate}, #{status},
+         #{closeOperatorId}, #{closeOperatorName}, #{closeRemark}, #{remark},
+         #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM hazard_rectify_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <select id="selectByRecordId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM hazard_rectify_suggested
+        WHERE record_id = #{recordId} AND del_flag = '0'
+        LIMIT 1
+    </select>
+
+    <select id="selectByRecordIds" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM hazard_rectify_suggested
+        WHERE del_flag = '0'
+          AND record_id IN
+        <foreach collection="recordIds" item="rid" open="(" separator="," close=")">#{rid}</foreach>
+    </select>
+
+    <update id="updateMeasure" parameterType="com.xfyl.entity.HazardRectify">
+        UPDATE hazard_rectify_suggested
+        SET rectification = #{rectification},
+            due_date = #{dueDate},
+            remark = #{remark},
+            update_by = #{updateBy},
+            update_time = NOW()
+        WHERE id = #{id} AND status IN ('0', '1') AND del_flag = '0'
+    </update>
+
+    <update id="close" parameterType="com.xfyl.entity.HazardRectify">
+        UPDATE hazard_rectify_suggested
+        SET status = '2',
+            finish_time = NOW(),
+            close_operator_id = #{closeOperatorId},
+            close_operator_name = #{closeOperatorName},
+            close_remark = #{closeRemark},
+            update_by = #{updateBy},
+            update_time = NOW()
+        WHERE id = #{id} AND status IN ('0', '1') AND del_flag = '0'
+    </update>
+
+</mapper>

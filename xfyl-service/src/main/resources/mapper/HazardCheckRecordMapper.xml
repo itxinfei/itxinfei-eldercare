@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.HazardCheckRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.xfyl.entity.HazardCheckRecord">
+        <id column="id" property="id"/>
+        <result column="element_id" property="elementId"/>
+        <result column="element_code" property="elementCode"/>
+        <result column="element_name" property="elementName"/>
+        <result column="element_type" property="elementType"/>
+        <result column="check_period_start" property="checkPeriodStart"/>
+        <result column="check_period_end" property="checkPeriodEnd"/>
+        <result column="result" property="result"/>
+        <result column="evidence" property="evidence"/>
+        <result column="operator_id" property="operatorId"/>
+        <result column="operator_name" property="operatorName"/>
+        <result column="check_time" property="checkTime"/>
+        <result column="hit_level" property="hitLevel"/>
+        <result column="status" property="status"/>
+        <result column="rectify_deadline" property="rectifyDeadline"/>
+        <result column="remark" property="remark"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, element_id, element_code, element_name, element_type, check_period_start, check_period_end,
+        result, evidence, operator_id, operator_name, check_time, hit_level, status, rectify_deadline,
+        remark, del_flag, create_by, create_time, update_by, update_time
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (element_name LIKE CONCAT('%', #{keyword}, '%') OR element_code LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="elementCode != null and elementCode != ''">AND element_code = #{elementCode}</if>
+            <if test="elementType != null and elementType != ''">AND element_type = #{elementType}</if>
+            <if test="result != null and result != ''">AND result = #{result}</if>
+            <if test="hitLevel != null and hitLevel != ''">AND hit_level = #{hitLevel}</if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+            <if test="periodStartFrom != null">AND check_period_start &gt;= #{periodStartFrom}</if>
+            <if test="periodStartTo != null">AND check_period_start &lt;= #{periodStartTo}</if>
+            AND del_flag = '0'
+        </where>
+    </sql>
+
+    <insert id="insert" parameterType="com.xfyl.entity.HazardCheckRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO hazard_check_record_suggested
+        (element_id, element_code, element_name, element_type, check_period_start, check_period_end,
+         result, evidence, operator_id, operator_name, check_time, hit_level, status, rectify_deadline,
+         remark, create_by, create_time, update_by, update_time)
+        VALUES
+        (#{elementId}, #{elementCode}, #{elementName}, #{elementType}, #{checkPeriodStart}, #{checkPeriodEnd},
+         #{result}, #{evidence}, #{operatorId}, #{operatorName}, NOW(), #{hitLevel}, #{status}, #{rectifyDeadline},
+         #{remark}, #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <select id="countByUk" resultType="int">
+        SELECT COUNT(1) FROM hazard_check_record_suggested
+        WHERE element_id = #{elementId}
+          AND check_period_start = #{checkPeriodStart}
+          AND del_flag = '0'
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM hazard_check_record_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM hazard_check_record_suggested
+        <include refid="Query_Where"/>
+        ORDER BY check_period_start DESC, id DESC
+    </select>
+
+    <!-- 综合判定不符合去重要素数（GB 48014 第7章：≥6 项提示，阈值可配） -->
+    <select id="countComprehensiveFail" resultType="int">
+        SELECT COUNT(DISTINCT element_id) FROM hazard_check_record_suggested
+        WHERE check_period_start = #{checkPeriodStart}
+          AND element_type = '2'
+          AND result = '2'
+          AND del_flag = '0'
+    </select>
+
+    <!-- 本周期综合判定不符合、且尚未生成工单的记录（达到阈值后批量补单） -->
+    <select id="selectFailRecordIdsWithoutRectify" resultType="java.lang.Long">
+        SELECT r.id FROM hazard_check_record_suggested r
+        LEFT JOIN hazard_rectify_suggested c ON c.record_id = r.id AND c.del_flag = '0'
+        WHERE r.check_period_start = #{checkPeriodStart}
+          AND r.element_type = '2'
+          AND r.result = '2'
+          AND r.del_flag = '0'
+          AND c.id IS NULL
+        ORDER BY r.id
+    </select>
+
+    <update id="markHit">
+        UPDATE hazard_check_record_suggested
+        SET hit_level = #{hitLevel},
+            status = '4',
+            rectify_deadline = #{rectifyDeadline},
+            update_time = NOW()
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <update id="markClosed">
+        UPDATE hazard_check_record_suggested
+        SET status = '5', update_time = NOW()
+        WHERE id = #{id} AND status IN ('3', '4') AND del_flag = '0'
+    </update>
+
+</mapper>

@@ -1,12 +1,15 @@
 import Layout from '@/layouts/index.vue'
 import ComplianceIcon from '@/assets/test-img/icon_menu_shuju.svg'
 
-// 合规监管（14.5 FR-3.30.01 / FR-3.30.02 / FR-3.30.06）
+// 合规监管（14.5 FR-3.30.01 / FR-3.30.02 / FR-3.30.06 / FR-3.30.07）
 // 拍板：新建一级目录「合规监管」（FR-3.30 菜单归属 Q=a）
-// 菜单由后端菜单树控制：合规监管 > 安全巡查 > 巡查计划 / 逾期清单
+// 菜单由后端菜单树控制：
+//   安全巡查 > 巡查计划 / 逾期清单
+//   隐患判定 > 要素库 / 核查记录
 //   /compliance、/compliance/assessment/index、/compliance/assessment/review、
-//   /compliance/patrol/index、/compliance/patrol/overdue
-//   （见 docs/sql/fr330_assessment.sql、docs/sql/fr33006_patrol.sql）
+//   /compliance/patrol/index、/compliance/patrol/overdue、
+//   /compliance/hazard/element、/compliance/hazard/record
+//   （见 docs/sql/fr330_assessment.sql、fr33006_patrol.sql、fr33007_hazard.sql）
 // 子路由 path 为相对路径，与父级 /compliance 拼接后即完整菜单路径
 export default [
   {
@@ -39,6 +42,18 @@ export default [
         name: 'compliancePatrolOverdue',
         component: () => import('@/pages/compliance/patrol/overdue.vue'),
         meta: { title: '逾期清单' }
+      },
+      {
+        path: 'hazard/element',
+        name: 'complianceHazardElement',
+        component: () => import('@/pages/compliance/hazard/element.vue'),
+        meta: { title: '隐患要素库' }
+      },
+      {
+        path: 'hazard/record',
+        name: 'complianceHazardRecord',
+        component: () => import('@/pages/compliance/hazard/record.vue'),
+        meta: { title: '隐患核查记录' }
       }
     ]
   }
