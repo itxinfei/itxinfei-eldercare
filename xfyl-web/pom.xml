@@ -21,6 +21,15 @@
             <groupId>com.github.oshi</groupId>
             <artifactId>oshi-core</artifactId>
         </dependency>
+
+        <!-- 单元/集成测试：仅 test 作用域，与 xfyl-service 保持同一口径（JUnit5 + Spring Boot Test）。
+             缺失会导致 src/test 下 @Test / @DisplayName / @SpringBootTest 全部「找不到符号」，
+             mvn test-compile 失败（此前一直靠 -Dmaven.test.skip=true 打包绕过） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
     <build>
         <finalName>xfyl-web</finalName>
