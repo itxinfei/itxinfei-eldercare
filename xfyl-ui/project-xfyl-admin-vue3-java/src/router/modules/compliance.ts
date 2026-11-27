@@ -1,11 +1,12 @@
 import Layout from '@/layouts/index.vue'
 import ComplianceIcon from '@/assets/test-img/icon_menu_shuju.svg'
 
-// 合规监管（14.5 FR-3.30.01 / FR-3.30.02）
+// 合规监管（14.5 FR-3.30.01 / FR-3.30.02 / FR-3.30.06）
 // 拍板：新建一级目录「合规监管」（FR-3.30 菜单归属 Q=a）
-// 菜单由后端菜单树控制：合规监管 > 能力评估 > 评估台账 / 复评计划
-//   /compliance、/compliance/assessment/index、/compliance/assessment/review
-//   （见 docs/sql/fr330_assessment.sql 第 7 节）
+// 菜单由后端菜单树控制：合规监管 > 安全巡查 > 巡查计划 / 逾期清单
+//   /compliance、/compliance/assessment/index、/compliance/assessment/review、
+//   /compliance/patrol/index、/compliance/patrol/overdue
+//   （见 docs/sql/fr330_assessment.sql、docs/sql/fr33006_patrol.sql）
 // 子路由 path 为相对路径，与父级 /compliance 拼接后即完整菜单路径
 export default [
   {
@@ -26,6 +27,18 @@ export default [
         name: 'complianceAssessmentReview',
         component: () => import('@/pages/compliance/assessment/review.vue'),
         meta: { title: '复评计划' }
+      },
+      {
+        path: 'patrol/index',
+        name: 'compliancePatrolIndex',
+        component: () => import('@/pages/compliance/patrol/index.vue'),
+        meta: { title: '巡查计划' }
+      },
+      {
+        path: 'patrol/overdue',
+        name: 'compliancePatrolOverdue',
+        component: () => import('@/pages/compliance/patrol/overdue.vue'),
+        meta: { title: '逾期清单' }
       }
     ]
   }

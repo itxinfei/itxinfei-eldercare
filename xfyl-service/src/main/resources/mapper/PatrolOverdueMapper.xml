@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xfyl.mapper.PatrolOverdueMapper">
+
+    <resultMap id="BaseResultMap" type="com.xfyl.entity.PatrolOverdue">
+        <id column="id" property="id"/>
+        <result column="plan_id" property="planId"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="elder_name" property="elderName"/>
+        <result column="bed_number" property="bedNumber"/>
+        <result column="level_name" property="levelName"/>
+        <result column="plan_time" property="planTime"/>
+        <result column="overdue_time" property="overdueTime"/>
+        <result column="owner_name" property="ownerName"/>
+        <result column="status" property="status"/>
+        <result column="handle_operator_id" property="handleOperatorId"/>
+        <result column="handle_operator_name" property="handleOperatorName"/>
+        <result column="handle_time" property="handleTime"/>
+        <result column="handle_remark" property="handleRemark"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, plan_id, elder_id, elder_name, bed_number, level_name, plan_time, overdue_time,
+        owner_name, status, handle_operator_id, handle_operator_name, handle_time, handle_remark,
+        del_flag, create_by, create_time, update_by, update_time
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (elder_name LIKE CONCAT('%', #{keyword}, '%') OR bed_number LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+            <if test="overdueTimeStart != null">AND overdue_time &gt;= #{overdueTimeStart}</if>
+            <if test="overdueTimeEnd != null">AND overdue_time &lt;= #{overdueTimeEnd}</if>
+            AND del_flag = '0'
+        </where>
+    </sql>
+
+    <!-- uk_plan 幂等：同一计划只保留一条逾期，重复扫描忽略 -->
+    <insert id="insertIgnore" parameterType="com.xfyl.entity.PatrolOverdue" useGeneratedKeys="true" keyProperty="id">
+        INSERT IGNORE INTO patrol_overdue_suggested
+        (plan_id, elder_id, elder_name, bed_number, level_name, plan_time, overdue_time, owner_name, status,
+         create_by, create_time, update_by, update_time)
+        VALUES
+        (#{planId}, #{elderId}, #{elderName}, #{bedNumber}, #{levelName}, #{planTime}, #{overdueTime}, #{ownerName}, #{status},
+         #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM patrol_overdue_suggested
+        <include refid="Query_Where"/>
+        ORDER BY overdue_time DESC, id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM patrol_overdue_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <update id="handle">
+        UPDATE patrol_overdue_suggested
+        SET status = '1',
+            handle_remark = #{handleRemark},
+            handle_operator_id = #{operatorId},
+            handle_operator_name = #{operatorName},
+            handle_time = NOW(),
+            update_time = NOW()
+        WHERE id = #{id} AND status = '0' AND del_flag = '0'
+    </update>
+
+    <!-- 补执行联动闭环：逾期待处理 → 已处理，避免清单悬挂 -->
+    <update id="closeByPlanId">
+        UPDATE patrol_overdue_suggested
+        SET status = '1',
+            handle_remark = #{handleRemark},
+            handle_operator_id = #{operatorId},
+            handle_operator_name = #{operatorName},
+            handle_time = NOW(),
+            update_time = NOW()
+        WHERE plan_id = #{planId} AND status = '0' AND del_flag = '0'
+    </update>
+
+</mapper>

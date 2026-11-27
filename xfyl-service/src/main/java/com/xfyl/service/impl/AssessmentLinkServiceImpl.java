@@ -15,6 +15,7 @@ import com.xfyl.mapper.ElderAssessmentMapper;
 import com.xfyl.service.AssessmentLinkService;
 import com.xfyl.service.ConsentService;
 import com.xfyl.service.OpsRuleConfigService;
+import com.xfyl.service.PatrolFreqConfig;
 import com.xfyl.vo.AssessmentLinkVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -40,22 +41,11 @@ import java.util.Map;
 @Service
 public class AssessmentLinkServiceImpl implements AssessmentLinkService {
 
-    /** 等级 → 巡查频次映射规则键（FR-3.21 配置化） */
-    private static final String RULE_PATROL_FREQ = "assessment.levelPatrolFreq";
-
     /** 等级 → 护理计划建议项规则键（值为 JSON 数组串） */
     private static final String RULE_PLAN_ITEMS = "assessment.levelPlanItems";
 
     /** 告知授权用途：复用 FR-3.28.01「AI 健康报告」（评估结论类），不新增用途枚举 */
     private static final String CONSENT_PURPOSE = ConsentPurpose.AI_HEALTH_REPORT.name();
-
-    /** 默认巡查频次映射：与 docs/sql/fr330_assessment_link.sql 种子一致；建议值待业务确认（Q-233） */
-    private static final Map<String, String> DEFAULT_PATROL_FREQ = Map.of(
-            "能力完好", "每日1次",
-            "轻度失能", "每日2次",
-            "中度失能", "每日3次",
-            "中重度失能", "每2小时1次",
-            "重度失能", "每小时1次");
 
     /** 默认护理计划建议项：与 SQL 种子一致；建议值待业务确认（Q-232） */
     private static final Map<String, String> DEFAULT_PLAN_ITEMS = Map.of(
@@ -73,6 +63,8 @@ public class AssessmentLinkServiceImpl implements AssessmentLinkService {
     private OpsRuleConfigService opsRuleConfigService;
     @Resource
     private ConsentService consentService;
+    @Resource
+    private PatrolFreqConfig patrolFreqConfig;
 
     // ==================== 查询 ====================
 
@@ -210,11 +202,11 @@ public class AssessmentLinkServiceImpl implements AssessmentLinkService {
             throw new BaseException("缺少护理等级，不能生成联动建议");
         }
 
-        String patrolFreq = opsRuleConfigService.getString(RULE_PATROL_FREQ, levelName,
-                DEFAULT_PATROL_FREQ.get(levelName));
+        // FR-3.30.06 起与排程共用 PatrolFreqConfig：同一键、同一解析器，避免两套口径
+        String patrolFreq = patrolFreqConfig.resolveFreqText(levelName);
         if (StrUtil.isBlank(patrolFreq)) {
             throw new BaseException("等级[" + levelName + "]未配置巡查频次映射，请先在运营配置中心维护规则 "
-                    + RULE_PATROL_FREQ);
+                    + PatrolFreqConfig.RULE_PATROL_FREQ);
         }
 
         String planItemsRaw = opsRuleConfigService.getString(RULE_PLAN_ITEMS, levelName,
