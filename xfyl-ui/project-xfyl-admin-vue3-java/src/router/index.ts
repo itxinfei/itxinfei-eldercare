@@ -34,9 +34,12 @@ const defaultRouterList: Array<RouteRecordRaw> = [
     redirect: '/dashboard/base'
   },
   {
+    // 兜底路由：原实现 redirect('/result/404')，但 result 缺省页路由整体未注册（others.ts 已注释），
+    // 导致 /result/404 再次命中本兜底，无限重定向直至栈溢出（Maximum call stack size exceeded）。
+    // 改为直接渲染 404 页面。
     path: '/:w+',
     name: '404Page',
-    redirect: '/result/404'
+    component: () => import('@/pages/default/404.vue')
   }
 ]
 // 所有路由合并
