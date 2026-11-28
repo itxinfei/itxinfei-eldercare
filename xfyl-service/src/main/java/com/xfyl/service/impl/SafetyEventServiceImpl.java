@@ -26,7 +26,6 @@ import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 安全监测事件 ServiceImpl（14.5.115 / FR-3.30.04）。
@@ -226,7 +225,7 @@ public class SafetyEventServiceImpl implements SafetyEventService {
     private String resolveLevel(String eventType) {
         String raw = opsRuleConfigService.getString(RULE_LEVEL_MAPPING, "mapping", "{}");
         try {
-            Object level = ((Map<?, ?>) JSONUtil.parseObj(raw).get("mapping")).get(eventType);
+            Object level = JSONUtil.parseObj(raw).get(eventType);
             return level == null ? "P3" : level.toString();
         } catch (Exception e) {
             log.warn("解析分级映射失败，兜底 P3：{}", raw, e);
