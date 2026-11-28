@@ -8,6 +8,8 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDateTime;
 
 /**
@@ -70,10 +72,12 @@ public class PatrolOverdue extends BaseEntity {
 
     // ---------- 查询条件（不落库） ----------
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonIgnore
     @ApiModelProperty(hidden = true)
     private LocalDateTime overdueTimeStart;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonIgnore
     @ApiModelProperty(hidden = true)
     private LocalDateTime overdueTimeEnd;

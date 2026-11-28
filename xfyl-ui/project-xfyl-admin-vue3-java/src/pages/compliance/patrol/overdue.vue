@@ -142,8 +142,9 @@ const handleRules = {
 const statusName = (code?: string) => OVERDUE_STATUS_OPTIONS.find((s) => s.value === code)?.label || code || '--'
 
 /** 发现日期拼成后端 LocalDateTime 可解析的 ISO 串（T 分隔，Spring 默认支持） */
-const isoStart = (d: string) => `${d}T00:00:00`
-const isoEnd = (d: string) => `${d}T23:59:59`
+// 统一口径：后端时间区间参数一律 yyyy-MM-dd HH:mm:ss（与其他列表页一致）
+const dayStart = (d: string) => `${d} 00:00:00`
+const dayEnd = (d: string) => `${d} 23:59:59`
 
 const loadList = async () => {
   loading.value = true
@@ -153,8 +154,8 @@ const loadList = async () => {
       pageSize: pagination.pageSize,
       keyword: query.keyword || undefined,
       status: query.status,
-      overdueTimeStart: dateRange.value?.[0] ? isoStart(dateRange.value[0]) : undefined,
-      overdueTimeEnd: dateRange.value?.[1] ? isoEnd(dateRange.value[1]) : undefined
+      overdueTimeStart: dateRange.value?.[0] ? dayStart(dateRange.value[0]) : undefined,
+      overdueTimeEnd: dateRange.value?.[1] ? dayEnd(dateRange.value[1]) : undefined
     })
     const data = res?.data || {}
     list.value = data?.records || []

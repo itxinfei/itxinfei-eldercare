@@ -4,6 +4,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDateTime;
 
 /**
@@ -64,10 +66,12 @@ public class OperationLog {
     private LocalDateTime operateTime;
 
     /** 查询条件：起始时间（不映射列） */
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty(hidden = true)
     private LocalDateTime startTime;
 
     /** 查询条件：结束时间（不映射列） */
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty(hidden = true)
     private LocalDateTime endTime;
 }

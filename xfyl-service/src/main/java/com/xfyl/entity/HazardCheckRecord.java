@@ -8,6 +8,8 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -80,10 +82,12 @@ public class HazardCheckRecord extends BaseEntity {
     @ApiModelProperty(hidden = true)
     private String keyword;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonIgnore
     @ApiModelProperty(hidden = true)
     private LocalDate periodStartFrom;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonIgnore
     @ApiModelProperty(hidden = true)
     private LocalDate periodStartTo;

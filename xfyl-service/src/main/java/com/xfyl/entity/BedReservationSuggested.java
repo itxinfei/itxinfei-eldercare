@@ -7,6 +7,8 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -60,11 +62,13 @@ public class BedReservationSuggested extends BaseEntity {
     private String keyword;
 
     /** 创建/提交时间下限 */
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonIgnore
     @ApiModelProperty(hidden = true)
     private LocalDateTime startTime;
 
     /** 创建/提交时间上限 */
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonIgnore
     @ApiModelProperty(hidden = true)
     private LocalDateTime endTime;

@@ -7,6 +7,8 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -65,10 +67,12 @@ public class PatrolPlan extends BaseEntity {
 
     // ---------- 查询条件（不落库） ----------
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonIgnore
     @ApiModelProperty(hidden = true)
     private LocalDate shiftDateStart;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonIgnore
     @ApiModelProperty(hidden = true)
     private LocalDate shiftDateEnd;
