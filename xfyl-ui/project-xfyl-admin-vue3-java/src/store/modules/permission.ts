@@ -123,20 +123,41 @@ export const usePermissionStore = defineStore('permission', {
       const routeStore = useUserStore()
       // 后端菜单树：Login.vue 登录成功后 setRouters(res.data) 存入；persist 恢复时兜底取 userStore.roles
       const menuTree: Array<any> =
-        (this.dynamic && this.dynamic.length ? this.dynamic : routeStore.roles) || []
-      // 收集后端菜单树中全部叶子（type=C 菜单）的完整路径，用于与本地路由 path 匹配
+        (this.dynamic && this.dynamic.length
+          ? this.dynamic
+          : routeStore.roles) || []
+      // 匹配口径（唯一真源，改这里前先读）：
+      // 后端菜单树的中间层是「分组别名」（如 /enterQuit/enter、/serve/hljh-1、/client/khxx），
+      // 不是真实路由层级；真实页面路径只体现在叶子上。因此保留条件为两条，任一命中即可：
+      //   1) 全路径相等：兼容扁平结构（marketing、compliance、material 等）；
+      //   2) 模块 + 叶子末段：route.path 出现在叶子祖先链中，且 child.path == 叶子末段。
+      // 反例：enterQuit 菜单为 /enterQuit/enter/enterManage，本地为 /enterQuit/enterManage，
+      // 只用全路径相等会把整个模块误删（用户从菜单点进去只剩 404）。
+      const normalize = (p: string) =>
+        `/${p.split('/').filter(Boolean).join('/')}`
+      const ancestorsOf = (fullPath: string): string[] => {
+        const segs = fullPath.split('/').filter(Boolean)
+        const out: string[] = []
+        for (let i = 1; i <= segs.length; i++)
+          out.push(`/${segs.slice(0, i).join('/')}`)
+        return out
+      }
       const menuPaths = new Set<string>()
+      const leaves: Array<{ ancestors: string[]; base: string }> = []
       const collect = (nodes: Array<any>, parentPath = '') => {
         nodes.forEach((node: any) => {
           const nodePath = node && node.path ? node.path : ''
           // 本地路由 path 形如 /video/device；后端菜单 path 可能带 / 前缀，统一拼接后归一化
-          const fullPath = nodePath.startsWith('/')
-            ? nodePath
-            : parentPath
-              ? `${parentPath}/${nodePath}`
-              : nodePath
-          if (node.type === 'C' || (!node.children || !node.children.length)) {
+          let fullPath = nodePath
+          if (!nodePath.startsWith('/') && parentPath) {
+            fullPath = `${parentPath}/${nodePath}`
+          }
+          if (node.type === 'C' || !node.children || !node.children.length) {
             menuPaths.add(fullPath)
+            leaves.push({
+              ancestors: ancestorsOf(fullPath),
+              base: nodePath.split('/').filter(Boolean).pop() || ''
+            })
           }
           if (node.children && node.children.length) {
             collect(node.children, fullPath)
@@ -145,27 +166,40 @@ export const usePermissionStore = defineStore('permission', {
       }
       collect(menuTree)
 
+      // 单条子路由是否保留：hidden 详情页随所属模块保留（列表页按钮要跳它们，不能因无菜单入口被删）
+      const matchChild = (routePath: string, child: any) => {
+        if (child.meta?.hidden) return true
+        const childPath: string = child.path
+        let fullPath = childPath
+        if (!childPath.startsWith('/')) fullPath = `${routePath}/${childPath}`
+        if (menuPaths.has(fullPath)) return true
+        const base = childPath.split('/').filter(Boolean).pop() || ''
+        const rp = normalize(routePath)
+        return leaves.some((l) => l.base === base && l.ancestors.includes(rp))
+      }
+
       // 本地静态路由（含 component 映射）按后端菜单过滤
-      let accessedRouters: Array<RouteRecordRaw> = []
+      const accessedRouters: Array<RouteRecordRaw> = []
       const removeRoutes: Array<RouteRecordRaw> = []
       asyncRouterList.forEach((route) => {
         // 有子路由：子路由 path 拼接父 path 与菜单匹配；全部不匹配则整个模块移除
         if (route.children && route.children.length) {
-          const keptChildren = route.children.filter((child: any) => {
-            const childPath = child.path
-            const fullPath = childPath.startsWith('/')
-              ? childPath
-              : `${route.path}/${childPath}`
-            return menuPaths.has(fullPath)
-          })
+          const keptChildren = route.children.filter((child: any) =>
+            matchChild(route.path, child)
+          )
           if (keptChildren.length > 0) {
             accessedRouters.push({ ...route, children: keptChildren })
           } else {
             removeRoutes.push(route)
           }
         } else {
-          // 单页路由：path 直接匹配
-          if (menuPaths.has(route.path)) {
+          // 单页路由：全路径相等，或模块 + 叶子末段命中
+          const base = route.path.split('/').filter(Boolean).pop() || ''
+          const rp = normalize(route.path)
+          if (
+            menuPaths.has(route.path) ||
+            leaves.some((l) => l.base === base && l.ancestors.includes(rp))
+          ) {
             accessedRouters.push(route)
           } else {
             removeRoutes.push(route)
