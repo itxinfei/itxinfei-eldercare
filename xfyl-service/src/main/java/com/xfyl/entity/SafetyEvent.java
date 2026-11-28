@@ -3,6 +3,7 @@ package com.xfyl.entity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
@@ -73,9 +74,11 @@ public class SafetyEvent {
     @ApiModelProperty(value = "更新时间")
     private LocalDateTime updateTime;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty(value = "查询条件：起始时刻（occur_time >=）", hidden = true)
     private LocalDateTime startTime;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ApiModelProperty(value = "查询条件：结束时刻（occur_time <=）", hidden = true)
     private LocalDateTime endTime;
 }
