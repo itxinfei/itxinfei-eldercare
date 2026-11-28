@@ -15,7 +15,7 @@ import { useSettingStore } from '@/store'
 import { CreateAxiosOptions } from './AxiosTransform'
 import { AxiosCanceler } from './AxiosCancel'
 import { AxiosRequestConfigRetry, RequestOptions, Result } from '@/types/axios'
-import { getUrlParams, uuid } from '@/utils/index'
+import { getUrlParams, uuid, cloneParams } from '@/utils/index'
 import { TOKEN_NAME } from '@/config/global'
 
 // 修改点：并发 401 去重标志，避免同一时刻多个接口同时 401 时重复弹窗、重复跳登录
@@ -223,12 +223,10 @@ export class VAxios {
         config.url.indexOf('?') !== -1 ? config.url.split('?')[0] : config.url
     })
     // 处理掉参数中出现undefined的选项
-    // 修复点：使用 structuredClone 替代 JSON.parse(JSON.stringify())，性能更优
-    config.params = config.params
-      ? (typeof structuredClone === 'function'
-        ? structuredClone(config.params)
-        : JSON.parse(JSON.stringify(config.params)))
-      : config.params
+    // 优先 structuredClone（保留 Date/Map/Set）；但页面传下来的常是 Vue 响应式 Proxy，
+    // structuredClone 对 Proxy 直接抛 DataCloneError（列表页因此整页发不出请求），
+    // 因此必须回退到 JSON 拷贝，不能只判 typeof。
+    config.params = config.params ? cloneParams(config.params) : config.params
     let conf: CreateAxiosOptions = cloneDeep(config)
     const transform = this.getTransform()
 

@@ -331,13 +331,26 @@ function routerForm(data, tag?: string, par?: string, parentData?: any) {
   })
   return removeUndefined(baseUrl)
 }
+/**
+ * 克隆请求参数等普通对象：优先 structuredClone（保留 Date/Map/Set），
+ * 失败时回退 JSON 拷贝。页面传下来的常是 Vue 响应式 Proxy，
+ * structuredClone(Proxy) 会抛 DataCloneError，不能只判 typeof。
+ */
+export function cloneParams<T>(data: T): T {
+  if (typeof structuredClone === 'function') {
+    try {
+      return structuredClone(data)
+    } catch {
+      // Proxy、含函数或循环引用的对象无法 structuredClone，落到 JSON 拷贝
+    }
+  }
+  return JSON.parse(JSON.stringify(data))
+}
+
 // 清空对象里的undefined和对象里的null
 function removeUndefined(data) {
-  // 修复点：使用 structuredClone 替代 JSON.parse(JSON.stringify())，性能更优且支持 Date/Map/Set 等类型
-  // 降级方案：不支持 structuredClone 的浏览器使用 JSON 方法
-  const baseData = typeof structuredClone === 'function'
-    ? structuredClone(data)
-    : JSON.parse(JSON.stringify(data))
+  // 优先 structuredClone，失败（Vue 响应式 Proxy 等）回退 JSON 拷贝
+  const baseData = cloneParams(data)
   if (!Array.isArray(baseData)) {
     for (const key in data) {
       if (data[key] !== undefined && data[key] !== null)
