@@ -22,6 +22,12 @@ public class SafetyEventReportVo {
     @ApiModelProperty(value = "是否窗口内重复上报（true 表示幂等返回既有事件）")
     private Boolean duplicated;
 
+    @ApiModelProperty(value = "事件分级（P1/P2/P3，缺失映射兜底 P3，Q-235 待确认）")
+    private String level;
+
+    @ApiModelProperty(value = "事件状态（NOTIFIED/HANDLING/RESOLVED/INVALID）")
+    private String status;
+
     @ApiModelProperty(value = "提示信息")
     private String message;
 }

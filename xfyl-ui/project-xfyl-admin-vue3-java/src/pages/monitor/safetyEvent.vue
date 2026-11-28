@@ -147,6 +147,7 @@
           <t-radio-group v-model="actionForm.action">
             <t-radio :value="1">转人（进入处置中）</t-radio>
             <t-radio :value="2">解除</t-radio>
+            <t-radio :value="3">标记误报（作废）</t-radio>
           </t-radio-group>
         </t-form-item>
         <template v-if="actionForm.action === 1">
@@ -157,11 +158,11 @@
             <t-input v-model="actionForm.handlerRole" placeholder="如 护理员 / 值班组长" class="wt-320" />
           </t-form-item>
         </template>
-        <t-form-item v-else label="解除结果">
+        <t-form-item v-else :label="actionForm.action === 3 ? '误报依据' : '解除结果'">
           <t-textarea
             v-model="actionForm.result"
             :autosize="{ minRows: 3, maxRows: 5 }"
-            placeholder="必填：解除依据 / 误报原因（F08）"
+            :placeholder="actionForm.action === 3 ? '必填：误报依据，供阈值调优（Q-235）' : '必填：解除依据（F08）'"
             class="wt-320"
           />
         </t-form-item>
@@ -257,7 +258,8 @@ const STATUS_THEME: Record<string, string> = {
 const ACTION_LABEL: Record<string, string> = {
   NOTIFY: '通知',
   HANDLER_CHANGE: '转人',
-  RESOLVE: '解除'
+  RESOLVE: '解除',
+  INVALID: '标记误报'
 }
 
 const COLUMNS = [
@@ -402,8 +404,8 @@ const handleActionConfirm = async () => {
     MessagePlugin.warning('请填写处置人姓名')
     return
   }
-  if (actionForm.action === 2 && !String(actionForm.result || '').trim()) {
-    MessagePlugin.warning('解除结果说明不能为空（误报须有依据）')
+  if ((actionForm.action === 2 || actionForm.action === 3) && !String(actionForm.result || '').trim()) {
+    MessagePlugin.warning(actionForm.action === 3 ? '请填写误报依据' : '解除结果说明不能为空（误报须有依据）')
     return
   }
   saving.value = true

@@ -54,6 +54,8 @@ public class SafetyEventServiceImpl implements SafetyEventService {
     private static final String ACTION_NOTIFY = "NOTIFY";
     private static final String ACTION_HANDLER_CHANGE = "HANDLER_CHANGE";
     private static final String ACTION_RESOLVE = "RESOLVE";
+    /** 标记误报作废轨迹 */
+    private static final String ACTION_INVALID = "INVALID";
 
     @Resource
     private SafetyEventMapper eventMapper;
@@ -105,6 +107,8 @@ public class SafetyEventServiceImpl implements SafetyEventService {
                 SafetyEventReportVo dup = new SafetyEventReportVo();
                 dup.setId(latest.getId());
                 dup.setEventNo(latest.getEventNo());
+                dup.setLevel(latest.getLevel());
+                dup.setStatus(latest.getStatus());
                 dup.setDuplicated(Boolean.TRUE);
                 dup.setMessage("去重窗口内重复上报，已返回既有事件（不重复生成）");
                 return dup;
@@ -143,6 +147,8 @@ public class SafetyEventServiceImpl implements SafetyEventService {
         SafetyEventReportVo vo = new SafetyEventReportVo();
         vo.setId(entity.getId());
         vo.setEventNo(entity.getEventNo());
+        vo.setLevel(entity.getLevel());
+        vo.setStatus(entity.getStatus());
         vo.setDuplicated(Boolean.FALSE);
         vo.setMessage("事件已建档并通知（留痕）");
         return vo;
@@ -155,12 +161,14 @@ public class SafetyEventServiceImpl implements SafetyEventService {
         if (event == null) {
             throw new BaseException("安全事件不存在");
         }
+        // 先校验动作合法性，再判状态，避免非法动作被状态提示掩盖
+        if (dto == null || dto.getAction() == null
+                || (dto.getAction() != 1 && dto.getAction() != 2 && dto.getAction() != 3)) {
+            throw new BaseException("动作不合法：仅支持 1转人 / 2解除 / 3标记误报作废");
+        }
         String from = event.getStatus();
         if (STATUS_RESOLVED.equals(from) || STATUS_INVALID.equals(from)) {
             throw new BaseException("已解除或已作废的事件不可再处置");
-        }
-        if (dto == null || dto.getAction() == null || (dto.getAction() != 1 && dto.getAction() != 2)) {
-            throw new BaseException("动作不合法：仅支持 1转人 / 2解除");
         }
         LocalDateTime now = LocalDateTime.now();
         UserVo user = currentUser();
@@ -181,6 +189,15 @@ public class SafetyEventServiceImpl implements SafetyEventService {
             track.setRemark("转人给 " + dto.getHandler() + "（角色：" + (isBlank(dto.getHandlerRole()) ? "未填" : dto.getHandlerRole()) + "）"
                     + (isBlank(dto.getRemark()) ? "" : "；备注：" + dto.getRemark()));
             eventMapper.updateStatus(id, STATUS_HANDLING, null);
+        } else if (dto.getAction() == 3) {
+            if (isBlank(dto.getResult())) {
+                throw new BaseException("标记误报必须填写误报依据（供阈值调优，Q-235）");
+            }
+            track.setAction(ACTION_INVALID);
+            track.setToStatus(STATUS_INVALID);
+            track.setRemark("标记误报：" + dto.getResult()
+                    + (isBlank(dto.getRemark()) ? "" : "；备注：" + dto.getRemark()));
+            eventMapper.updateStatus(id, STATUS_INVALID, null);
         } else {
             if (isBlank(dto.getResult())) {
                 throw new BaseException("解除结果说明不能为空（误报须有依据）");

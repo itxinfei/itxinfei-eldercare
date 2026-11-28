@@ -55,7 +55,7 @@ public class SafetyEventController {
 
     @OperationLog(module = "安全监测", operation = "处置安全事件")
     @PostMapping("/{id}/handle")
-    @ApiOperation(value = "处置：action=1 转人 / action=2 解除（留痕）")
+    @ApiOperation(value = "处置：action=1 转人 / 2 解除 / 3 标记误报作废（均留痕）")
     public ResponseResult handle(@PathVariable Long id, @RequestBody SafetyEventActionDto dto) {
         safetyEventService.handle(id, dto);
         return ResponseResult.success();
