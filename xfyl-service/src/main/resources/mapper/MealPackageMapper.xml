@@ -39,4 +39,36 @@
         where status = 1
         order by create_time desc
     </select>
+
+    <!-- 覆盖 MyBatis-Plus 内置语句：实体继承的 BaseEntity 含 creator/updater/params，
+         但 meal_package 表无这些列，用内置 insert/updateById/selectById 会拼出不存在的列导致 500 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from meal_package
+        where id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.xfyl.entity.MealPackage" useGeneratedKeys="true" keyProperty="id">
+        insert into meal_package
+        (package_name, price, dish_ids, status, create_by, create_time, update_by, update_time, remark)
+        values
+        (#{packageName}, #{price}, #{dishIds}, #{status}, #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
+    </insert>
+
+    <!-- 内置 updateById 的入参是 @Param("et")，属性必须写 et. 前缀 -->
+    <update id="updateById" parameterType="com.xfyl.entity.MealPackage">
+        update meal_package
+        <set>
+            <if test="et.packageName != null">package_name = #{et.packageName},</if>
+            <if test="et.price != null">price = #{et.price},</if>
+            <if test="et.dishIds != null">dish_ids = #{et.dishIds},</if>
+            <if test="et.status != null">status = #{et.status},</if>
+            <if test="et.createBy != null">create_by = #{et.createBy},</if>
+            <if test="et.remark != null">remark = #{et.remark},</if>
+            <if test="et.updateBy != null">update_by = #{et.updateBy},</if>
+            update_time = NOW()
+        </set>
+        where id = #{et.id}
+    </update>
 </mapper>

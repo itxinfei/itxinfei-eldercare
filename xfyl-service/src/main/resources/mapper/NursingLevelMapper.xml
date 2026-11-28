@@ -144,8 +144,7 @@
     <update id="updateStatus">
         UPDATE nursing_level
         SET status      = #{status},
-            update_time = #{updateTime},
-            update_by   = #{updateBy}
+            update_time = NOW()
         WHERE id = #{id}
     </update>
 
