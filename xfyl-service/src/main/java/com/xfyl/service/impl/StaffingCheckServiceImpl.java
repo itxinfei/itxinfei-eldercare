@@ -88,11 +88,22 @@ public class StaffingCheckServiceImpl implements StaffingCheckService {
 
         if (!pass) {
             LocalDateTime now = LocalDateTime.now();
+            LocalDate shiftDate = parseShiftDate(dto.getShiftDate());
+            String shiftCode = trimToNull(dto.getShiftCode());
+            // F10 幂等：同班次同等级已有未处理预警则不再重复生成（需求建议按 thresholdVersion，
+            // 现表未存版本字段，以「阈值快照值相同」为前提；DB 唯一约束会误伤豁免后重新预警，故应用层判定）
+            StaffingAlert pending = alertMapper.selectPendingAlert(dto.getShiftId(), shiftDate, shiftCode, grade.name());
+            if (pending != null) {
+                vo.setAlertId(pending.getId());
+                vo.setMessage("同班次同等级已存在未处理预警 " + pending.getAlertNo() + "，本次校验不重复生成（F10 幂等）");
+                return vo;
+            }
+
             StaffingAlert alert = new StaffingAlert();
             alert.setAlertNo(generateAlertNo(now));
             alert.setShiftId(dto.getShiftId());
-            alert.setShiftDate(parseShiftDate(dto.getShiftDate()));
-            alert.setShiftCode(trimToNull(dto.getShiftCode()));
+            alert.setShiftDate(shiftDate);
+            alert.setShiftCode(shiftCode);
             alert.setShiftName(trimToNull(dto.getShiftName()));
             alert.setCareLevel(grade.name());
             alert.setElderCount(elderCount);
