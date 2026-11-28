@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "ui:check": "node scripts/ui-style.mjs",
+    "ui:baseline": "node scripts/ui-style.mjs --update-baseline",
     "dev:mock": "vite --mode mock",
     "dev": "vite --mode mock ",
     "dev:linux": "vite --mode release",
