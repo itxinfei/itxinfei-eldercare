@@ -354,9 +354,11 @@ public class CheckInServiceImpl implements CheckInService {
 
     @Override
     public ResponseResult<PageResponse<CheckInVo>> selectByPage(String checkInCode, String name, String idCardNo, LocalDateTime start, LocalDateTime end, Integer pageNum, Integer pageSize, String deptNo, Long userId) {
-        PageHelper.startPage(pageNum, pageSize);
         // 数据范围：运营配置中心可改（checkin.data.scope），未配置 / 停用时默认 SELF_OR_DEPT（14.5.112 F12）
+        // 必须在 startPage 之前读取：配置走 OpsRuleConfigMapper.selectByCode（SQL 末尾带 LIMIT 1），
+        // 若置于分页上下文中会被 PageHelper 追加 LIMIT ?，导致 SQL 语法错误（List 接口整体 500）。
         String scope = opsRuleConfigService.getString("checkin.data.scope", "scope", "SELF_OR_DEPT");
+        PageHelper.startPage(pageNum, pageSize);
         Page<CheckIn> lists = checkInMapper.selectByPage(checkInCode, name, idCardNo, start, end, userId, deptNo, scope);
         return ResponseResult.success(PageResponse.of(lists, CheckInVo.class));
     }
