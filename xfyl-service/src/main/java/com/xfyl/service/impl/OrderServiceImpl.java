@@ -267,6 +267,24 @@ public class OrderServiceImpl implements OrderService {
             throw new BaseException("订单不存在");
         }
         assertOwnedByCurrentMember(order);
+        return toOrderVo(order);
+    }
+
+    /** 把 id 为空的关联对象清成 null，避免 LEFT JOIN 未命中时被误判为存在 */
+    private void clearEmptyAssociations(Order order) {
+        if (order.getElderVo() != null && order.getElderVo().getId() == null) order.setElderVo(null);
+        if (order.getBedVo() != null && order.getBedVo().getId() == null) order.setBedVo(null);
+        if (order.getMemberVo() != null && order.getMemberVo().getId() == null) order.setMemberVo(null);
+        if (order.getNursingProjectVo() != null && order.getNursingProjectVo().getId() == null) order.setNursingProjectVo(null);
+        if (order.getTradingVo() != null && order.getTradingVo().getId() == null) order.setTradingVo(null);
+        if (order.getRefundRecordVo() != null && order.getRefundRecordVo().getId() == null) order.setRefundRecordVo(null);
+        // 实体字段是单个对象（非 List），按单对象清洗
+        if (order.getNursingTaskVo() != null && order.getNursingTaskVo().getId() == null) order.setNursingTaskVo(null);
+    }
+
+    private OrderVo toOrderVo(Order order) {
+        // 必须先清洗再拷贝：BeanUtil 是引用拷贝，先拷后清会把 vo 里的嵌套一并清空
+        clearEmptyAssociations(order);
         return BeanUtil.toBean(order, OrderVo.class);
     }
 
@@ -293,6 +311,9 @@ public class OrderServiceImpl implements OrderService {
         Long userId = UserThreadLocal.getUserId();
         Page<Order> lists =
                 orderMapper.searchOrders(status, orderNo, elderlyName, creator, startTime, endTime, userId);
+        // LEFT JOIN 无关联数据时，resultMap 仍会构造出 id 为空的嵌套对象（collection 特性），
+        // 这里统一清洗成 null，否则前端「退款」等按 !row.xxxVo 判定的按钮会恒禁用。
+        lists.forEach(this::clearEmptyAssociations);
         return PageResponse.of(lists, OrderVo.class);
     }
 

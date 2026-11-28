@@ -24,7 +24,7 @@
         <result column="remark" jdbcType="VARCHAR" property="remark"/>
         <result column="o_create_type" property="createType"/>
         <collection property="elderVo" ofType="com.xfyl.vo.retreat.ElderVo">
-            <id column="id" jdbcType="BIGINT" property="id"/>
+            <id column="elder_join_id" jdbcType="BIGINT" property="id"/>
             <result column="ename" jdbcType="VARCHAR" property="name"/>
             <result column="image" jdbcType="VARCHAR" property="image"/>
             <result column="id_card_no" jdbcType="VARCHAR" property="idCardNo"/>
@@ -33,10 +33,11 @@
             <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
         </collection>
         <collection property="nursingProjectVo" ofType="com.xfyl.vo.NursingProjectVo">
-            <id column="id" property="id"/>
+            <id column="project_join_id" property="id"/>
             <result column="pname" property="name"/>
-            <result column="unit" property="unit"/>
-            <result column="price" property="price"/>
+            <!-- 单价/单位原样取列名会与其它表同名列相冲或未 select，统一走别名 -->
+            <result column="punit" property="unit"/>
+            <result column="pprice" property="price"/>
             <result column="pimage" property="image"/>
             <result column="nursing_requirement" property="nursingRequirement"/>
             <result column="status" property="status"/>
@@ -45,7 +46,7 @@
             <result column="creator" property="creator"/>
         </collection>
         <collection property="bedVo" ofType="com.xfyl.vo.BedVo">
-            <id column="id" property="id"/>
+            <id column="bed_join_id" property="id"/>
             <result column="bed_number" property="bedNumber"/>
             <result column="bed_status" property="bedStatus"/>
             <result column="room_id" property="roomId"/>
@@ -54,7 +55,8 @@
             <result column="update_by" property="updateBy"/>
         </collection>
         <collection property="memberVo" ofType="com.xfyl.vo.MemberVo">
-            <id column="id" property="id"/>
+            <!-- 关联主键统一改用 join 专属别名（xxx_join_id），否则 <id column="id"> 会命中主表 o.id：LEFT JOIN 无数据时也构造出非空对象 -->
+            <id column="member_join_id" property="id"/>
             <result column="auth_id" property="authId"/>
             <result column="id_card_no" property="idCardNo"/>
             <result column="id_card_no_verify" property="idCardNoVerify"/>
@@ -69,7 +71,7 @@
         </collection>
 
         <collection property="tradingVo" ofType="com.xfyl.vo.TradingVo">
-            <id column="id" jdbcType="BIGINT" property="id"/>
+            <id column="trading_join_id" jdbcType="BIGINT" property="id"/>
             <result column="product_order_no" jdbcType="BIGINT" property="productOrderNo"/>
             <result column="trading_order_no" jdbcType="BIGINT" property="tradingOrderNo"/>
             <result column="trading_channel" jdbcType="VARCHAR" property="tradingChannel"/>
@@ -96,7 +98,8 @@
         </collection>
 
         <collection property="refundRecordVo" ofType="com.xfyl.vo.RefundRecordVo">
-            <id column="id" jdbcType="BIGINT" property="id"/>
+            <!-- 原 column="id" 命中 o.id：无退款记录时仍非空，前端 (!row.refundRecordVo || refundStatus===3) 判定永不成立 -> 退款按钮恒禁用 -->
+            <id column="refund_join_id" jdbcType="BIGINT" property="id"/>
             <result column="trading_order_no" jdbcType="BIGINT" property="tradingOrderNo"/>
             <result column="product_order_no" jdbcType="BIGINT" property="productOrderNo"/>
             <result column="refund_no" jdbcType="BIGINT" property="refundNo"/>
@@ -117,7 +120,7 @@
         </collection>
 
         <collection property="nursingTaskVo" ofType="com.xfyl.vo.NursingTaskVo">
-            <id column="id" jdbcType="BIGINT" property="id"/>
+            <id column="task_join_id" jdbcType="BIGINT" property="id"/>
             <result column="nursing_id" jdbcType="BIGINT" property="nursingId"/>
             <result column="project_id" jdbcType="INTEGER" property="projectId"/>
             <result column="elder_id" jdbcType="BIGINT" property="elderId"/>
@@ -145,14 +148,19 @@
     </sql>
     <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
         SELECT o.*,
+               m.id             as member_join_id,
                m.name           as mname,
                m.phone,
+               e.id             as elder_join_id,
                e.name           as ename,
+               p.id             as project_join_id,
                p.name           as pname,
                p.image          as pimage,
-               p.unit           as unit,
+               p.unit           as punit,
+               p.price          as pprice,
+               bed.id           as bed_join_id,
                bed.*,
-               t.id,
+               t.id             as trading_join_id,
                t.product_order_no,
                t.trading_order_no,
                t.trading_channel,
@@ -181,6 +189,7 @@
                t.qr_code,
                t.create_time    as tcreate_time,
                t.update_time    as tupdate_time,
+               rr.id            as refund_join_id,
                rr.memo          as rrmemo,
                rr.refund_status as refund_status,
                rr.create_by     as rrcreate_by,
@@ -197,7 +206,7 @@
                mtk.name         as member_creator,
                s.real_name      as creator,
                u.real_name      as updater,
-               n.id,
+               n.id             as task_join_id,
                n.nursing_id,
                n.project_id,
                n.elder_id,
@@ -465,10 +474,17 @@
     </update>
 
     <select id="searchOrders" parameterType="map" resultMap="BaseResultMap">
-        SELECT o.*, m.name as mname, m.phone, e.name as ename, p.name as pname ,p.image as pimage , bed.*
-        , t.*
-        , rr.memo as rrmemo , rr.refund_status as refund_status, rr.create_by as rrcreate_by,rr.refund_code,
-        rr.refund_no, rr.refund_amount, rr.refund_msg, rr.refund_code, rr.refund_msg
+        -- 关联主键统一用 *_join_id 别名，避免与 o.id/bed.id/t.id 同名导致嵌套对象恒非空
+        SELECT o.*,
+               m.id    as member_join_id, m.name as mname, m.phone,
+               e.id    as elder_join_id, e.name as ename,
+               p.id    as project_join_id, p.name as pname, p.image as pimage,
+               p.unit  as punit, p.price as pprice,
+               bed.id  as bed_join_id, bed.*,
+               t.id    as trading_join_id, t.*,
+               rr.id   as refund_join_id,
+               rr.memo as rrmemo, rr.refund_status as refund_status, rr.create_by as rrcreate_by, rr.refund_code,
+               rr.refund_no, rr.refund_amount, rr.refund_msg
         FROM `order` o
 
         left join member m on o.member_id = m.id
