@@ -18,7 +18,7 @@
         <!-- end -->
         <!-- 床位 -->
         <template #checkInConfigVo="{ row }">
-          {{ row.bedVo.bedNumber }}
+          {{ row.bedVo?.bedNumber }}
         </template>
         <!-- end -->
         <!-- 欠款金额 -->

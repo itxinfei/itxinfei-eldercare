@@ -29,16 +29,19 @@
         <result column="type_name" property="typeName"/>
         <result column="total" property="total"/>
         <collection property="elderVo" ofType="com.xfyl.vo.retreat.ElderVo">
-            <id column="id" jdbcType="BIGINT" property="id"/>
+            <!-- 关联主键改用 join 专属别名，避免命中 bill.id -->
+            <id column="elder_join_id" jdbcType="BIGINT" property="id"/>
             <result column="ename" jdbcType="VARCHAR" property="name"/>
             <result column="id_card_no" jdbcType="VARCHAR" property="idCardNo"/>
         </collection>
         <collection property="bedVo" ofType="com.xfyl.vo.BedVo">
-            <id column="id" property="id"/>
+            <!-- 关联主键改用 join 专属别名，避免命中 bill.id -->
+            <id column="bed_join_id" property="id"/>
             <result column="bed_number" property="bedNumber"/>
         </collection>
         <collection property="checkInConfigVo" ofType="com.xfyl.vo.CheckInConfigVo">
-            <id column="id" jdbcType="BIGINT" property="id"/>
+            <!-- 关联主键改用 join 专属别名，避免命中 bill.id -->
+            <id column="cc_join_id" jdbcType="BIGINT" property="id"/>
             <result column="elder_id" jdbcType="BIGINT" property="elderId"/>
             <result column="check_in_start_time" jdbcType="TIMESTAMP" property="checkInStartTime"/>
             <result column="check_in_end_time" jdbcType="TIMESTAMP" property="checkInEndTime"/>
@@ -64,8 +67,8 @@
     <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
-        , e.name as ename, e.id_card_no as id_card_no, s.real_name as bcreator, u.real_name as bupdater
-        , cc.*
+        , e.name as ename, e.id_card_no as id_card_no, e.id as elder_join_id, s.real_name as bcreator, u.real_name as bupdater
+        , cc.*, cc.id as cc_join_id
         , t.id as tid, t.product_order_no, t.trading_order_no,
         t.trading_channel, t.trading_type, t.trading_state,
         t.payee_name, t.payee_id, t.payer_name,
@@ -387,7 +390,7 @@
     <select id="page" resultMap="BaseResultMap">
         SELECT
         <include refid="Base_Column_List"/>
-        , e.name as ename, e.id_card_no as id_card_no
+        , e.name as ename, e.id_card_no as id_card_no, e.id as elder_join_id
         FROM
         bill b
         left join elder e on b.elder_id = e.id
@@ -439,7 +442,7 @@
     <select id="arrears" resultMap="BaseResultMap">
         SELECT agg.elder_id, agg.payment_deadline, agg.total,
                e.name AS ename, e.id_card_no AS id_card_no,
-               bed.*
+               e.id AS elder_join_id, bed.id AS bed_join_id, bed.bed_number AS bed_number
         FROM (
             SELECT b.elder_id AS elder_id,
                    SUM(b.payable_amount) AS total,

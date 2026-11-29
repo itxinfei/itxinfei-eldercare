@@ -347,6 +347,20 @@ public class BillServiceImpl implements BillService {
     private OrderMapper orderMapper;
 
     /**
+     * 把 id 为空的关联对象清成 null。
+     * 关联主键已改用 join 专属别名，LEFT JOIN 未命中时 MyBatis 仍会构造对象但 id 为空，
+     * 不清洗会被误判为存在（例：详情页误显示空的入住配置）。
+     */
+    private void clearEmptyAssociations(Bill bill) {
+        if (bill == null) {
+            return;
+        }
+        if (bill.getElderVo() != null && bill.getElderVo().getId() == null) bill.setElderVo(null);
+        if (bill.getBedVo() != null && bill.getBedVo().getId() == null) bill.setBedVo(null);
+        if (bill.getCheckInConfigVo() != null && bill.getCheckInConfigVo().getId() == null) bill.setCheckInConfigVo(null);
+    }
+
+    /**
      * C 端场景下校验当前会员是否绑定了指定老人
      */
     private void assertMemberOwnsElder(Long elderId) {
@@ -372,6 +386,8 @@ public class BillServiceImpl implements BillService {
             throw new BaseException("账单不存在");
         }
         assertMemberOwnsElder(bill.getElderId());
+        // 必须先清洗再拷贝：BeanUtil 是引用拷贝，先拷后清会把 vo 里的嵌套一并清空
+        clearEmptyAssociations(bill);
         BillVo billVo = BeanUtil.toBean(bill, BillVo.class);
         // 修改点：入住配置为左连接结果，费用账单/无配置时可能为空，各费用项也可能为 null，全部做兜底
         CheckInConfigVo checkInConfigVo = billVo.getCheckInConfigVo();
@@ -526,6 +542,12 @@ public class BillServiceImpl implements BillService {
         // 导致 billMapper.page 实际不分页、返回全量数据（C 端账单页泄漏）。
         PageHelper.startPage(pageNum, pageSize);
         Page<BillVo> page = billMapper.page(billNo, elderName, elderIdCard, startTime, endTime, transactionStatus, elderIds);
+        // resultMap type=com.xfyl.entity.Bill，运行时为 Bill；先清空关联再转 BillVo
+        for (Object row : page) {
+            if (row instanceof Bill b) {
+                clearEmptyAssociations(b);
+            }
+        }
         return PageResponse.of(page, BillVo.class);
     }
 
@@ -541,6 +563,11 @@ public class BillServiceImpl implements BillService {
     public PageResponse<BillVo> arrears(String bedNo, String elderName, Integer pageNum, Integer pageSize) {
         PageHelper.startPage(pageNum, pageSize);
         Page<BillVo> page =  billMapper.arrears(bedNo, elderName);
+        for (Object row : page) {
+            if (row instanceof Bill b) {
+                clearEmptyAssociations(b);
+            }
+        }
         return PageResponse.of(page, BillVo.class);
     }
 

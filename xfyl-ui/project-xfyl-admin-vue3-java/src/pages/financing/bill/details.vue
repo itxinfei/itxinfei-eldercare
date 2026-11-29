@@ -78,7 +78,13 @@ onMounted(() => {
 const getBaseData = async () => {
   const res: any = await billDetail(billId.value) // 获取列表数据
   if (res.code === 200) {
-    baseData.value = res.data
+    // 关联对象为 LEFT JOIN 结果，未命中时为 null；这里补齐默认壳，模板可直接取属性
+    baseData.value = {
+      ...res.data,
+      elderVo: res.data.elderVo ?? {},
+      bedVo: res.data.bedVo ?? {},
+      checkInConfigVo: res.data.checkInConfigVo ?? {}
+    }
     if (baseData.value.billType === 1) {
       getOrderBaseData(baseData.value.orderId)
     }

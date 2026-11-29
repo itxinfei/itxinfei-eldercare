@@ -93,7 +93,7 @@ const getCurrent = (val) => {
 }
 // 打开账单弹层
 const handleOpen = (val) => {
-  elderName.value = val.elderVo.name
+  elderName.value = val.elderVo?.name || ''
   visible.value = true
 }
 // 关闭账单弹层
