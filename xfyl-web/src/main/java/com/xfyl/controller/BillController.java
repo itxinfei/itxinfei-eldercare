@@ -67,9 +67,14 @@ public class BillController {
 
     /**
      * 根据id查询账单
+     * 路径说明：详情接口放在 /bill/detail/{id} 而不是 /bill/{id}，
+     * 是因为鉴权资源按 AntPathMatcher 匹配，单层通配（/bill/**、/bill/{id}、/bill/*）
+     * 无法把详情与同级的 page/arrears/balance/prepaidRechargeRecord 区分开
+     * （尾斜杠会被 trim，/bill/page 会被 /bill/{id} 命中）。
+     * 挪到多段路径后，「查看」权限才能精确收窄为 GET/bill/detail/**。
      */
     @ApiOperation("根据id查询账单")
-    @GetMapping("/{id}")
+    @GetMapping("/detail/{id}")
     public ResponseResult<BillVo> getById(@PathVariable Long id) {
         BillVo billVo = billService.selectByPrimaryKey(id);
         return ResponseResult.success(billVo);

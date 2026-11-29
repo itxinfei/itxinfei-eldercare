@@ -9,10 +9,10 @@ export const getBillList = (params) =>
 		method: 'get',
 		params,
 	});
-// 订单详情
+// 订单详情（后端详情接口为 /bill/detail/{id}，与分页等单段端点区分，避免鉴权通配过宽）
 export const getBillDetail = (id) =>
 	request({
-		url: `/bill/${id}`,
+		url: `/bill/detail/${id}`,
 		method: 'get'
 	});
 // 支付

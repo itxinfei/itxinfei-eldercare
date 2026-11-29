@@ -49,10 +49,10 @@ export function cancelBill(params, id) {
     data: params
   })
 }
-// 账单详情
+// 账单详情（后端详情接口为 /bill/detail/{id}，与分页/欠费/余额等单段端点区分，避免鉴权通配过宽）
 export function billDetail(id) {
   return request.get({
-    url: `/bill/${id}`
+    url: `/bill/detail/${id}`
   })
 }
 // 创建充值记录
