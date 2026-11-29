@@ -1,35 +1,16 @@
 package com.xfyl.config;
 
-import com.xfyl.client.Config;
 import com.xfyl.client.TradeCenterProperties;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * @ClassName WeChatPayConfig.java
- *  微信配置类
+ * 支付配置入口。
+ * <p>
+ * 商户号、appId 等仍由 {@link WechatPayProperties} 承载（支付中心用作 enterpriseId）；
+ * 渠道私钥、证书、验签参数已全部迁到支付中心，本模块不再持有。
  */
 @Configuration
 @EnableConfigurationProperties({WechatPayProperties.class, TradeCenterProperties.class})
 public class WechatPayConfig {
-
-    @Autowired
-    WechatPayProperties wechatPayProperties;
-
-    /***
-     *  获得配置
-     * @return
-     */
-    public Config config(){
-        return Config.builder()
-            .appid(wechatPayProperties.getAppid())
-            .domain(wechatPayProperties.getDomain())
-            .mchId(wechatPayProperties.getMchId())
-            .mchSerialNo(wechatPayProperties.getMchSerialNo())
-            .apiV3Key(wechatPayProperties.getApiV3Key())
-            .privateKey(wechatPayProperties.getPrivateKey())
-            .notifyUrl(wechatPayProperties.getNotifyUrl())
-            .build();
-    }
 }
