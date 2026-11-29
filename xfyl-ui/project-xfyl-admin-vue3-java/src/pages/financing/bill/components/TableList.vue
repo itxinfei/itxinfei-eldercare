@@ -15,27 +15,79 @@
         <!-- 序号 -->
         <template #rowIndex="{ rowIndex }">{{ rowIndex + 1 }}</template>
         <!-- end -->
-        <!-- 账单 -->
-        <template #billType="{ row }">
-          {{ row.billType === 1 ? '费用账单' : '月度账单' }}
+        <!-- 账单编号（超长省略，悬停显示完整值） -->
+        <template #billNo="{ row }">
+          <div class="xfyl-mono xfyl-ellipsis" :title="row.billNo">{{ row.billNo }}</div>
         </template>
         <!-- end -->
-        <!-- 账单金额 -->
-        <template #billAmount="{ row }">
-          {{
-            isDecimals(row.billAmount)
-              ? decimalsReplenish(row.billAmount)
-              : row.billAmount + '.00'
-          }}
+        <!-- 类型 / 月份 -->
+        <template #billTypeMonth="{ row }">
+          <div class="cell-main">
+            <span class="cell-main__text">
+              {{ row.billType === 1 ? '费用账单' : '月度账单' }}
+            </span>
+            <span class="cell-main__sub">{{ row.billMonth || '-' }}</span>
+          </div>
         </template>
         <!-- end -->
-        <!-- 应付金额 -->
-        <template #payableAmount="{ row }">
-          {{
-            isDecimals(row.payableAmount)
-              ? decimalsReplenish(row.payableAmount)
-              : row.payableAmount + '.00'
-          }}
+        <!-- 老人信息（姓名 + 身份证号） -->
+        <template #elderInfo="{ row }">
+          <div class="cell-main">
+            <span class="cell-main__text">{{ row.elderVo?.name || '-' }}</span>
+            <span class="cell-main__sub xfyl-mono">
+              {{ row.elderVo?.idCardNo || '-' }}
+            </span>
+          </div>
+        </template>
+        <!-- end -->
+        <!-- 金额（主：应付，副：账单金额） -->
+        <template #amountPair="{ row }">
+          <div class="cell-main">
+            <span class="cell-main__text xfyl-num">
+              {{
+                isDecimals(row.payableAmount)
+                  ? decimalsReplenish(row.payableAmount)
+                  : row.payableAmount + '.00'
+              }}
+            </span>
+            <span class="cell-main__sub xfyl-num">
+              账单
+              {{
+                isDecimals(row.billAmount)
+                  ? decimalsReplenish(row.billAmount)
+                  : row.billAmount + '.00'
+              }}
+            </span>
+          </div>
+        </template>
+        <!-- end -->
+        <!-- 支付截止 / 创建 -->
+        <template #timePair="{ row }">
+          <div class="cell-main">
+            <span class="cell-main__text" :title="row.paymentDeadline">
+              {{ row.paymentDeadline }}
+            </span>
+            <span class="cell-main__sub" :title="row.createTime">
+              {{ row.createTime }}
+            </span>
+          </div>
+        </template>
+        <!-- end -->
+        <!-- 交易状态 -->
+        <template #transactionStatus="{ row }">
+          <t-tag theme="warning" variant="light" size="small" v-if="row.transactionStatus === 0"
+            >待支付</t-tag
+          >
+          <t-tag
+            theme="success"
+            variant="light"
+            size="small"
+            v-else-if="row.transactionStatus === 1"
+            >已支付</t-tag
+          >
+          <t-tag theme="default" variant="light" size="small" v-else
+            >已关闭</t-tag
+          >
         </template>
         <!-- end -->
         <!-- 操作栏 -->

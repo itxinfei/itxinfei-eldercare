@@ -1,87 +1,54 @@
 export const COLUMNS = [
+  // 列宽预算：内容区在 1280 视口下约 993px（扣除 208 侧栏与页面内边距），
+  // 下列 8 列合计 963px，留余量给 t-table 均分；超预算时先合并从属字段为双行，不压缩文字
   {
     title: '序号',
     align: 'left',
-    width: 80,
-    minWidth: 80,
+    width: 64,
+    minWidth: 64,
     colKey: 'rowIndex'
   },
   {
     title: '账单编号',
-    minWidth: 240,
+    width: 145,
+    minWidth: 145,
     colKey: 'billNo'
   },
   {
-    title: '账单类型',
-    minWidth: 180,
-    colKey: 'billType'
+    title: '类型/月份',
+    width: 100,
+    minWidth: 100,
+    colKey: 'billTypeMonth'
   },
   {
-    title: '账单月份',
-    minWidth: 180,
-    colKey: 'billMonth'
+    title: '老人信息',
+    width: 170,
+    minWidth: 170,
+    colKey: 'elderInfo'
   },
   {
-    title: '老人姓名',
-    minWidth: 180,
-    colKey: 'elderVo.name'
+    title: '金额（元）',
+    width: 112,
+    minWidth: 112,
+    colKey: 'amountPair'
   },
   {
-    title: '老人身份证号',
-    minWidth: 200,
-    colKey: 'elderVo.idCardNo'
-  },
-  {
-    title: '账单金额（元）',
-    minWidth: 180,
-    colKey: 'billAmount'
-  },
-  {
-    title: '应付金额（元）',
-    minWidth: 180,
-    colKey: 'payableAmount'
-  },
-  {
-    title: '支付截止时间',
-    minWidth: 300,
-    colKey: 'paymentDeadline'
+    title: '截止/创建',
+    width: 165,
+    minWidth: 165,
+    colKey: 'timePair'
   },
   {
     title: '交易状态',
-    minWidth: 120,
-    colKey: 'transactionStatus',
-    cell: (h, { row }) => {
-      const statusList = {
-        0: {
-          label: '待支付'
-        },
-        1: {
-          label: '已支付'
-        },
-        2: {
-          label: '已关闭'
-        }
-      }
-      return h(
-        'span',
-        {
-          class: `status-dot status-contract-${row.transactionStatus}`
-        },
-        statusList[row.transactionStatus].label
-      )
-    }
+    width: 92,
+    minWidth: 92,
+    colKey: 'transactionStatus'
   },
   {
-    title: '创建时间',
-    minWidth: 300,
-    colKey: 'createTime'
-  },
-  {
+    title: '操作',
     align: 'left',
-    fixed: 'right',
-    width: 155,
-    minWidth: '155px',
-    colKey: 'op',
-    title: '操作'
+    width: 115,
+    minWidth: 115,
+    colKey: 'op'
   }
 ]

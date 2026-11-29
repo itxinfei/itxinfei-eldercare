@@ -15,13 +15,33 @@
         <!-- 序号 -->
         <template #rowIndex="{ rowIndex }">{{ rowIndex + 1 }}</template>
         <!-- end -->
-        <!-- 充值金额 -->
-        <template #rechargeAmount="{ row }">
-          {{
-            isDecimals(row.rechargeAmount)
-              ? row.rechargeAmount
-              : row.rechargeAmount + '.00'
-          }}
+        <!-- 预缴款编号（超长省略，悬停显示完整值） -->
+        <template #prepaidRechargeNo="{ row }">
+          <div class="xfyl-mono xfyl-ellipsis" :title="row.prepaidRechargeNo">
+            {{ row.prepaidRechargeNo }}
+          </div>
+        </template>
+        <!-- end -->
+        <!-- 老人信息（姓名 + 床位号） -->
+        <template #elderInfo="{ row }">
+          <div class="cell-main">
+            <span class="cell-main__text">{{ row.elderName || '-' }}</span>
+            <span class="cell-main__sub">{{ row.bedNo || '-' }}</span>
+          </div>
+        </template>
+        <!-- end -->
+        <!-- 金额/方式（主：金额，副：充值方式） -->
+        <template #amountMethod="{ row }">
+          <div class="cell-main">
+            <span class="cell-main__text xfyl-num">
+              {{
+                isDecimals(row.rechargeAmount)
+                  ? row.rechargeAmount
+                  : row.rechargeAmount + '.00'
+              }}
+            </span>
+            <span class="cell-main__sub">{{ row.rechargeMethod || '-' }}</span>
+          </div>
         </template>
         <!-- end -->
         <!-- 凭证 -->
@@ -45,6 +65,16 @@
                   </div>
                 </template>
               </t-image-viewer>
+            </span>
+          </div>
+        </template>
+        <!-- end -->
+        <!-- 创建人/时间 -->
+        <template #creatorTime="{ row }">
+          <div class="cell-main">
+            <span class="cell-main__text">{{ row.creator || '-' }}</span>
+            <span class="cell-main__sub" :title="row.createTime">
+              {{ row.createTime }}
             </span>
           </div>
         </template>

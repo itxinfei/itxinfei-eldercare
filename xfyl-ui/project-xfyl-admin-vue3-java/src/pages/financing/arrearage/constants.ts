@@ -1,36 +1,40 @@
 export const COLUMNS = [
+  // 列宽预算：内容区在 1280 视口下约 993px，下列合计 754px，留余量给 t-table 均分
   {
     title: '序号',
     align: 'left',
-    width: 80,
-    minWidth: 80,
+    width: 64,
+    minWidth: 64,
     colKey: 'rowIndex'
   },
   {
     title: '老人姓名',
-    minWidth: 180,
+    width: 160,
+    minWidth: 160,
     colKey: 'elderVo.name'
   },
   {
     title: '床位号',
-    minWidth: 200,
+    width: 120,
+    minWidth: 120,
     colKey: 'bedVo.bedNumber'
   },
   {
     title: '欠款金额（元）',
-    minWidth: 180,
+    width: 150,
+    minWidth: 150,
     colKey: 'total'
   },
   {
     title: '支付截止时间',
-    minWidth: 300,
+    width: 190,
+    minWidth: 190,
     colKey: 'paymentDeadline'
   },
   {
     align: 'left',
-    fixed: 'right',
-    width: 65,
-    minWidth: '65px',
+    width: 70,
+    minWidth: 70,
     colKey: 'op',
     title: '操作'
   }

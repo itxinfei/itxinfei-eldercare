@@ -1,57 +1,48 @@
 export const COLUMNS = [
+  // 列宽预算：内容区在 1280 视口下约 993px，下列合计 989px，留余量给 t-table 均分；
+  // 从属字段（床位号 / 充值方式 / 创建时间）并入双行主副信息，不压缩为横向滚动
   {
     title: '序号',
     align: 'left',
-    width: 80,
-    minWidth: 80,
+    width: 64,
+    minWidth: 64,
     colKey: 'rowIndex'
   },
   {
     title: '预缴款编号',
-    width: 200,
-    minWidth: 200,
+    width: 165,
+    minWidth: 165,
     colKey: 'prepaidRechargeNo'
   },
   {
-    title: '老人姓名',
-    minWidth: 200,
-    colKey: 'elderName'
+    title: '老人信息',
+    width: 160,
+    minWidth: 160,
+    colKey: 'elderInfo'
   },
   {
-    title: '床位号',
-    minWidth: 120,
-    colKey: 'bedNo'
-  },
-  {
-    title: '充值方式',
-    minWidth: 120,
-    colKey: 'rechargeMethod'
-  },
-  {
-    title: '充值金额（元）',
-    minWidth: 180,
-    colKey: 'rechargeAmount'
+    title: '金额/方式',
+    width: 150,
+    minWidth: 150,
+    colKey: 'amountMethod'
   },
   {
     title: '充值凭证',
-    minWidth: 120,
+    width: 100,
+    minWidth: 100,
     colKey: 'rechargeVoucher'
   },
   {
     title: '充值备注',
-    minWidth: 180,
+    width: 160,
+    minWidth: 160,
     ellipsis: true,
     colKey: 'remark'
   },
   {
-    title: '创建人',
-    minWidth: 120,
-    colKey: 'creator'
-  },
-  {
-    align: 'left',
-    title: '创建时间',
-    width: 185,
-    colKey: 'createTime'
+    title: '创建人/时间',
+    width: 190,
+    minWidth: 190,
+    colKey: 'creatorTime'
   }
 ]

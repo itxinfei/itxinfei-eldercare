@@ -421,9 +421,10 @@ li.t-menu__item {
   // max-width: calc(100vw - 305px);
 }
 
-.t-layout.t-layout--with-sider>.t-layout {
-  min-width: 1000px;
-  flex: 1;
+// 与 top.less 同元素规则保持一致：内容层不设最小宽，避免 1280 CSS 视口整页横向溢出
+.t-layout.t-layout--with-sider > .t-layout {
+  min-width: 0;
+  flex: 1 1 0%;
 }
 
 //左侧菜单收起后列表自适应

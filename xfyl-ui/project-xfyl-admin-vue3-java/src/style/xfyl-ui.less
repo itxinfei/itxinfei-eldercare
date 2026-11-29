@@ -35,7 +35,7 @@
   padding: 12px 16px;
   margin-bottom: 16px;
   background: var(--td-bg-color-container);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-1);
 
   &__left,
@@ -60,7 +60,7 @@
 .xfyl-card {
   padding: 16px;
   background: var(--td-bg-color-container);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-1);
 
   &__head {
@@ -104,4 +104,28 @@
 // 工具条按钮宽度（UI 规范基线 v1.0 §6.2：搜索/重置 ≥ 72px）
 .wt-72 {
   width: 72px;
+}
+
+// 单元格双行主副信息：列宽预算不足时把从属字段并入同一列（主行=关键信息，副行=补充信息）
+.cell-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+
+  &__text,
+  &__sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__text {
+    color: var(--text-title);
+  }
+
+  &__sub {
+    color: var(--text-caption);
+    font-size: var(--font-size-12);
+  }
 }

@@ -353,8 +353,10 @@
   }
 }
 
-// 修改点：最小宽由 1000px 改为统一 --min-width-app，消除与 body/顶栏三处冲突（UI 规范基线 v1.0）
+// 内容层不设最小宽：侧栏(208) + 1200 会在 1280 CSS 视口（150% 缩放的 1920 屏）造成整页横向溢出。
+// 应用最小宽度由 body / 顶栏的 --min-width-app 兜底，内容区按需收缩，表格自身可横向滚动。
+// 同步改 componentsReast/index.less 中同元素的后代/子选择器版本，两处必须一致。
 .t-layout.t-layout--with-sider .t-layout {
-  min-width: var(--min-width-app);
-  flex: 1;
+  min-width: 0;
+  flex: 1 1 0%;
 }

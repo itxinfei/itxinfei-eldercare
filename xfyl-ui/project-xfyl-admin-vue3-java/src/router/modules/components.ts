@@ -392,7 +392,9 @@ const normalRouter = [
       {
         path: 'billDetails',
         name: 'details',
-        parent: 'prestoreParent',
+        // 详情归属「财务」一级菜单（账单管理），原挂 prestoreParent 会让进入详情后
+        // 左侧高亮跳到「预存管理」，与实际所在模块不符
+        parent: 'financeParent',
         component: () => import('@/pages/financing/bill/details.vue'),
         meta: {
           title: '账单详情',
