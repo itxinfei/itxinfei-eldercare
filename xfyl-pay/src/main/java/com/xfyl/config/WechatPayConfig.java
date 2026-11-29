@@ -1,6 +1,7 @@
 package com.xfyl.config;
 
 import com.xfyl.client.Config;
+import com.xfyl.client.TradeCenterProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
@@ -10,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
  *  微信配置类
  */
 @Configuration
-@EnableConfigurationProperties(WechatPayProperties.class)
+@EnableConfigurationProperties({WechatPayProperties.class, TradeCenterProperties.class})
 public class WechatPayConfig {
 
     @Autowired

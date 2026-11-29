@@ -1,14 +1,9 @@
 package com.xfyl.handler.wechat;
 
-import cn.hutool.core.util.CharsetUtil;
-import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.json.JSONUtil;
 import com.alibaba.fastjson.JSONObject;
-import com.wechat.pay.contrib.apache.httpclient.util.PemUtil;
-import com.xfyl.client.Config;
-import com.xfyl.client.Factory;
-import com.xfyl.client.response.WapPayResponse;
+import com.xfyl.client.TradeCenterClient;
+import com.xfyl.config.WechatPayProperties;
 import com.xfyl.constant.SuperConstant;
 import com.xfyl.constant.TradingConstant;
 import com.xfyl.entity.Trading;
@@ -18,112 +13,74 @@ import com.xfyl.handler.WapPayHandler;
 import com.xfyl.utils.BeanConv;
 import com.xfyl.utils.EmptyUtil;
 import com.xfyl.utils.ExceptionsUtil;
-import com.xfyl.utils.ResponseChecker;
 import com.xfyl.vo.TradingVo;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.io.ByteArrayInputStream;
-import java.security.PrivateKey;
-import java.security.Signature;
-import java.util.Base64;
-
 /**
- * @ClassName WechatWapPayHandler.java
- *  Jsapi支付处理
+ * 小程序/JSAPI 支付（支付中心版）。
+ * <p>
+ * 调起支付所需的 timeStamp/nonceStr/package/paySign 由支付中心用商户私钥生成，
+ * 本类不再持有商户证书，也不解析 PEM。
  */
 @Slf4j
 @Component
 public class WechatWapPayHandler extends WechatCommonPayHandler implements WapPayHandler {
 
+    @Autowired
+    TradeCenterClient tradeCenterClient;
+
+    @Autowired
+    WechatPayProperties wechatPayProperties;
+
     @Override
-    public TradingVo wapTrading(TradingVo tradingVo){
-        //1、交易前置处理：检测交易单参数
+    public TradingVo wapTrading(TradingVo tradingVo) {
         Boolean flag = beforePayHandler.checkeCreateTrading(tradingVo);
-        if (!flag){
+        if (!flag) {
             throw new ProjectException(TradingEnum.CHECK_TRADING_FAIL);
         }
-        //2、交易前置处理：幂等性处理
         beforePayHandler.idempotentCreateTrading(tradingVo);
-        //3、获得微信客户端
-        Config config = wechatPayConfig.config();
-        //4、配置如果为空，抛出异常
-        if (EmptyUtil.isNullOrEmpty(config)){
-            throw new ProjectException(TradingEnum.CONFIG_EMPTY);
-        }
-        //5、指定配置文件
-        Factory factory = new Factory();
-        factory.setOptions(config);
 
+        Long enterpriseId = resolveEnterpriseId();
         try {
-            //6、调用接口
-            WapPayResponse wapPayResponse = factory.Wap().pay(
-                String.valueOf(tradingVo.getTradingOrderNo()),
-                String.valueOf(tradingVo.getTradingAmount()),
-                tradingVo.getMemo(),
-                tradingVo.getOpenId());
-            //7、检查网关响应结果
-            boolean success = ResponseChecker.success(wapPayResponse);
-            if (success&&!EmptyUtil.isNullOrEmpty(wapPayResponse.getPrepayId())){
-                tradingVo.setIsRefund(SuperConstant.NO);
-                tradingVo.setEnterpriseId(Long.valueOf(config.getMchId()));
-                tradingVo.setPlaceOrderCode(wapPayResponse.getCode());
-                tradingVo.setPlaceOrderMsg(wapPayResponse.getMessage());
-                //封装JSAPI调起支付的参数（给前端使用）
-                Long timeStamp = System.currentTimeMillis() / 1000;
-                String nonceStr = IdUtil.simpleUUID();
-                String packages = "prepay_id=" + wapPayResponse.getPrepayId();
-                JsapiPayParam jsapiPayParam = JsapiPayParam.builder()
-                        .timeStamp(timeStamp)
-                        .appId(config.getAppid())
-                        .nonceStr(nonceStr)
-                        .packages(packages)
-                        .paySign(this.createPaySign(config, timeStamp, nonceStr, packages))
-                        .build();
-
-
-                //设置jsapi调起支付的参数
-                tradingVo.setPlaceOrderJson(JSONUtil.toJsonStr(jsapiPayParam));
-//                tradingVo.setPlaceOrderJson(wapPayResponse.getPrepayId());
-                tradingVo.setTradingState(TradingConstant.TRADE_WAIT_BUYER_PAY_1);
-                Trading trading = BeanConv.toBean(tradingVo, Trading.class);
-                trading.setTradingChannel("小程序支付");
-                tradingService.saveOrUpdate(trading);
-                return BeanConv.toBean(trading, TradingVo.class);
-            }else {
-                log.error("网关：支付宝手机网页支付统一下单创建：{},结果：{}", tradingVo.getTradingOrderNo(),
-                        JSONObject.toJSONString(wapPayResponse));
+            JSONObject result = tradeCenterClient.createJsapi(tradingVo, enterpriseId);
+            Long tradingOrderNo = result.getLong("tradingOrderNo");
+            String placeOrderJson = result.getString("placeOrderJson");
+            if (tradingOrderNo == null || EmptyUtil.isNullOrEmpty(placeOrderJson)) {
+                log.error("支付中心 JSAPI 下单返回不完整：{}", result.toJSONString());
                 throw new ProjectException(TradingEnum.NATIVE_PAY_FAIL);
             }
+            // 统一使用支付中心生成的交易单号，保证后续查单、退款、回调路由一致
+            tradingVo.setTradingOrderNo(tradingOrderNo);
+            tradingVo.setEnterpriseId(enterpriseId);
+            tradingVo.setPlaceOrderCode(result.getString("placeOrderCode"));
+            tradingVo.setPlaceOrderMsg(result.getString("placeOrderMsg"));
+            tradingVo.setPlaceOrderJson(placeOrderJson);
+            tradingVo.setIsRefund(SuperConstant.NO);
+            tradingVo.setTradingState(TradingConstant.TRADE_WAIT_BUYER_PAY_1);
+
+            Trading trading = BeanConv.toBean(tradingVo, Trading.class);
+            trading.setTradingChannel("微信支付");
+            tradingService.saveOrUpdate(trading);
+            return BeanConv.toBean(trading, TradingVo.class);
+        } catch (ProjectException e) {
+            throw e;
         } catch (Exception e) {
-            log.error("微信手机网页支付统一下单创建失败：{}", ExceptionsUtil.getStackTraceAsString(e));
+            log.error("支付中心 JSAPI 下单失败：{}", ExceptionsUtil.getStackTraceAsString(e));
             throw new ProjectException(TradingEnum.NATIVE_PAY_FAIL);
         }
     }
 
     /**
-     * 生成
-     *
-     * @param client    微信client对象
-     * @param timeStamp 时间戳
-     * @param nonceStr  随机数
-     * @param packages  预支付字符串
-     * @return 签名字符串
-     * @throws Exception 不处理异常，全部抛出
+     * 支付中心的 enterpriseId 就是微信商户号，配置缺失时直接拒绝下单，避免带着空商户号请求。
      */
-    private String createPaySign(Config client, Long timeStamp, String nonceStr, String packages) throws Exception {
-        Signature sign = Signature.getInstance("SHA256withRSA");
-        // 加载商户私钥
-        PrivateKey privateKey = PemUtil
-                .loadPrivateKey(new ByteArrayInputStream(client.getPrivateKey().getBytes(CharsetUtil.CHARSET_UTF_8)));
-        sign.initSign(privateKey);
-        String message = StrUtil.format("{}\n{}\n{}\n{}\n",
-                client.getAppid(),
-                timeStamp,
-                nonceStr,
-                packages);
-        sign.update(message.getBytes());
-        return Base64.getEncoder().encodeToString(sign.sign());
+    private Long resolveEnterpriseId() {
+        String mchId = wechatPayProperties.getMchId();
+        if (StrUtil.isBlank(mchId) || !mchId.chars().allMatch(Character::isDigit)) {
+            log.error("微信商户号未配置或非数字，mchId={}", mchId);
+            throw new ProjectException(TradingEnum.CONFIG_EMPTY);
+        }
+        return Long.valueOf(mchId);
     }
-
 }
