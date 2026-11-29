@@ -15,12 +15,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="Java">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
-  <img src="https://img.shields.io/badge/MySQL-8.0.33-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/MySQL-8.4.13-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue3">
   <img src="https://img.shields.io/badge/TDesign-UI-0052D9.svg" alt="TDesign">
   <img src="https://img.shields.io/badge/Flowable-7.2.0-2B6CB0.svg" alt="Flowable">
-  <img src="https://img.shields.io/badge/Redis-6.x-DC382D.svg?logo=redis&logoColor=white" alt="Redis">
+  <img src="https://img.shields.io/badge/Redis-8.10.3-DC382D.svg?logo=redis&logoColor=white" alt="Redis">
   <img src="https://img.shields.io/badge/UniApp-app-2B9939.svg" alt="UniApp">
 </p>
 
@@ -71,9 +71,9 @@
 
 | 层 | 选型 |
 |---|---|
-| 后端 | Spring Boot 4.1.3、JDK 25、Spring Security |
+| 后端 | Spring Boot 4.0.10、JDK 25、Spring Security |
 | 持久 | MyBatis-Plus 3.5.17（Boot4 starter）、PageHelper 6.1.1、Druid 1.2.28 |
-| 缓存 | Redis 6.x、Redisson 4.8.0 |
+| 缓存 | Redis 8.10.3、Redisson 4.8.0 |
 | 工作流 | Flowable 7.2.0 |
 | 调度 | XXL-JOB 3.5.0 |
 | 云 | 阿里云 OSS 3.17.4、阿里云 IoT（AMQP，对接硬件） |
@@ -89,9 +89,9 @@
 |---|---|---|
 | JDK | 25 | 字节码目标 25，`<release>25</release>` 已配置，构建机必须是 JDK 25 |
 | Maven | 3.6+ | 需能访问 Flowable 专用仓库 |
-| MySQL | 8.0 | 脚本用 `utf8mb4_0900_ai_ci` 排序规则，5.7 导入直接报错 |
-| Redis | 6.x | — |
-| Node | 16.20.0 | 前端构建 |
+| MySQL | 8.4.13 | 脚本用 `utf8mb4_0900_ai_ci` 排序规则，5.7 导入直接报错 |
+| Redis | 8.10.3 | — |
+| Node | 26.13.1 | 前端构建 |
 
 MySQL 版本这条不是建议，是硬门槛。用 5.7 建库会在导入 SQL 时失败，报的错还跟字符集无关，容易查半天。
 
