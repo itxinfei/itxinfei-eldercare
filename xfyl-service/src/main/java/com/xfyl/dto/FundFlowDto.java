@@ -7,6 +7,10 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
+/**
+ * 资金流水 DTO。<b>FR-3.08.06 不纳入首版，当前未接线</b>（详见 {@link com.xfyl.entity.FundFlow}
+ * 类注释中的需求依据）。字段为预留草稿，无对应表与接口。
+ */
 @Data
 @ApiModel(description = "资金流水信息")
 public class FundFlowDto extends BaseDto {
