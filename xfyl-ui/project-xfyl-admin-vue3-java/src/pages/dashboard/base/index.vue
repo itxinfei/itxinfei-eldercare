@@ -55,9 +55,9 @@ onMounted(() => {
   cursor: pointer;
 }
 :deep(a:active) {
-  color: #1c55cf;
+  color: var(--brand-active);
 }
 :deep(a:hover) {
-  color: rgba(0, 97, 253, 0.8);
+  color: var(--brand);
 }
 </style>

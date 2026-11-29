@@ -198,7 +198,7 @@ const goHome = () => {
 }
 .logo {
   width: 24px;
-  height: 27px;
+  height: 24px;
 }
 :deep(.t-default-menu__inner .t-menu--scroll) {
   // padding-top: 24px !important;

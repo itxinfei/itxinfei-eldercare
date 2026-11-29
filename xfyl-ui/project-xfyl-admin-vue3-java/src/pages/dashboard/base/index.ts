@@ -3,6 +3,9 @@ import dayjs from 'dayjs'
 import { getChartListColor } from '@/utils/color'
 import { getRandomArray } from '@/utils/charts'
 import { TODAY_NUM_A, TODAY_TIME } from './constants'
+
+// 环形图配色：统一心飞橙（底环浅橙 + 主环品牌橙），去掉原蓝/紫/绿/红彩虹区分
+const RING_COLORS = ['#FFE3CC', '#F0530A']
 /** 首页 dashboard 折线图 */
 export function constructInitDashboardDataset(type: string) {
   const dateArray: Array<string> = [
@@ -199,7 +202,7 @@ export function getLineChartDataSet(
   time
 ) {
   const dataSet = {
-    color: ['#2563EB', '#60A5FA'],
+    color: ['#F0530A', '#FF8A3D'],
     tooltip: {
       trigger: 'axis',
       formatter(params) {
@@ -274,7 +277,7 @@ export function getIncomeChartDataSet(
   time
 ) {
   const dataSet = {
-    color: ['#2563EB', '#60A5FA'],
+    color: ['#F0530A', '#FF8A3D'],
     tooltip: {
       trigger: 'axis',
       formatter(params) {
@@ -363,7 +366,7 @@ export function getServeChartDataSet(
   time
 ) {
   const dataSet = {
-    color: ['#2563EB'],
+    color: ['#F0530A'],
     tooltip: {
       trigger: 'axis',
       formatter(params) {
@@ -477,7 +480,7 @@ export function getOldPieChartDataSet({ textColor, containerColor }, data) {
 // 床位数量
 export function getBedPieChartDataSet({ textColor, containerColor }, data) {
   return {
-    color: ['#d7f1ed', '#689FFF'],
+    color: RING_COLORS,
     tooltip: {
       trigger: 'item',
       formatter: '{b}: {c} 个'
@@ -526,7 +529,7 @@ export function getBedPieChartDataSet({ textColor, containerColor }, data) {
 // 服务数量
 export function getservePieChartDataSet({ textColor, containerColor }, data) {
   return {
-    color: ['#d7f1ed', '#ADA5EE'],
+    color: RING_COLORS,
     tooltip: {
       trigger: 'item',
       formatter: '{b}: {c} w笔'
@@ -577,7 +580,7 @@ export function getservePieChartDataSet({ textColor, containerColor }, data) {
 // 员工数量
 export function getStaffPieChartDataSet({ textColor, containerColor }, data) {
   return {
-    color: ['#d7f1ed', '#FFB056'],
+    color: RING_COLORS,
     tooltip: {
       trigger: 'item',
       formatter: '{b}: {c} 人'
@@ -626,7 +629,7 @@ export function getStaffPieChartDataSet({ textColor, containerColor }, data) {
 // 收入金额
 export function getMoneyPieChartDataSet({ textColor, containerColor }, data) {
   return {
-    color: ['#d7f1ed', '#FE8585'],
+    color: RING_COLORS,
     tooltip: {
       trigger: 'item',
       formatter: '{b}: {c} w元'

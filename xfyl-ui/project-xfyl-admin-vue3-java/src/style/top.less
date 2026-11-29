@@ -47,6 +47,21 @@
   .topBox {
     display: flex;
     width: 100%;
+    // 布局链每层可收缩：避免表格/表单按内容最小宽度把整页顶宽（见 CLAUDE.md 7.6）
+    min-width: 0;
+
+    > .t-layout {
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
+      max-width: 100%;
+
+      .xfyl-content-layout {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+    }
 
     .t-layout__sider {
       margin-top: 56px;
@@ -60,17 +75,11 @@
         }
       }
     }
-
-    .t-layout {
-      .xfyl-content-layout {
-        // padding-top: 24px;
-      }
-    }
   }
 
   .t-head-menu {
-    // 顶栏品牌渐变（方案 A 石板蓝灰：#2563EB → #1D4ED8，与主色同源）
-    background-image: linear-gradient(204deg, #2563EB 0%, #1D4ED8 100%);
+    // 顶栏品牌渐变（心飞橙 #F0530A → hover 档 #D94A08，与主色同源）
+    background-image: linear-gradient(204deg, #F0530A 0%, #D94A08 100%);
     box-shadow: var(--shadow-float);
   }
 }

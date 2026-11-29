@@ -8,7 +8,7 @@
           class="header-logo-container"
           @click="handleNav('/dashboard/base')"
         >
-          <logo-full v-if="settingStore.mode === 'light'" class="t-logo" />
+          <img v-if="settingStore.mode === 'light'" class="t-logo" src="@/assets/test-img/assets-logo-full.svg?url" alt="心飞养老" />
           <img v-else src="@/assets/logBlackTemFull.png" alt="" />
         </span>
         <div v-else class="header-operate-left">
@@ -129,7 +129,6 @@ import { MessagePlugin } from 'tdesign-vue-next'
 import { useSettingStore, useUserStore } from '@/store'
 import { getActive } from '@/router'
 import { prefix } from '@/config/global'
-import LogoFull from '@/assets/test-img/assets-logo-full.svg?component'
 import type { MenuRoute } from '@/types/interface'
 import topMenuContent from './topMenuContent.vue'
 import PaddWord from '../components/PaddWord.vue'

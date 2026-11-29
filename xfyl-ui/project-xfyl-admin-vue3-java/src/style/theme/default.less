@@ -1,12 +1,12 @@
 :root,
 :root[theme-color='default'] {
-  // 主题色板（石板蓝灰 · 方案 A：主色 #2563EB，克制、简约、无 AI 味）
-  --color-main: #2563EB;
-  --color-aux1: #3B82F6;
-  --color-aux2: #93C5FD;
-  --color-aux3: #EFF6FF;
-  --color-aux4: #F8FAFF;
-  --color-aux5: #DBEAFE;
+  // 主题色板（心飞橙 · 与 logo/图标/favicon 同一品牌色 #F0530A）
+  --color-main: #F0530A;
+  --color-aux1: #FF8A3D;
+  --color-aux2: #FFC79E;
+  --color-aux3: #FFF4EC;
+  --color-aux4: #FFFBF7;
+  --color-aux5: #FFE3CC;
 
   --color-success: #16A34A;
   --color-warning: #D97706;
@@ -30,17 +30,17 @@
   --color-bk12: #F1F5F9;
   --color-bk13: #64748B;
   --color-bk14: #F1F5F9;
-  --color-bk15: #DBEAFE;
+  --color-bk15: #FFE3CC;
   --color-white: #ffffff;
   --color-bk: #94A3B8;
   --color-border: #E2E8F0;
   --color-border1: #CBD5E1;
   --color-border2: #E2E8F0;
-  --color-link: #2563EB;
-  --color-active: #1E40AF;
-  --color-hover: #1D4ED8;
-  --color-disable: rgba(37, 99, 235, 0.4);
-  --color-button-hover: #1D4ED8;
+  --color-link: #F0530A;
+  --color-active: #C2410C;
+  --color-hover: #D94A08;
+  --color-disable: rgba(240, 83, 10, 0.4);
+  --color-button-hover: #D94A08;
   --color-font1: #475569;
   --color-font2: #64748B;
   --color-font3: #64748B;
@@ -53,7 +53,7 @@
   // 面板 / 区块浅底
   --color-surface-subtle: #F1F5F9;
   // 主色极浅底（选中 / 高亮背景）
-  --color-main-soft: #EFF6FF;
+  --color-main-soft: #FFF4EC;
   // 卡片阴影（默认启用 1，叠加 2 用于浮层）
   --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.08);
@@ -66,14 +66,14 @@
   // 字号阶梯补档：表格正文紧凑档
   --font-size-13: 13px;
 
-  // TDesign 组件桥接（全局统一为蓝，消除「主色薄荷绿 + 组件 TDesign 蓝」混用）
-  --td-brand-color: #2563EB;
-  --td-brand-color-hover: #1D4ED8;
-  --td-brand-color-active: #1E40AF;
-  --td-brand-color-focus: rgba(37, 99, 235, 0.28);
-  --td-brand-color-light: #DBEAFE;
-  --td-brand-color-light-hover: #BFDBFE;
-  --td-brand-color-disabled: rgba(37, 99, 235, 0.4);
+  // TDesign 组件桥接（全局统一为心飞橙，与 logo/图标同一口径）
+  --td-brand-color: #F0530A;
+  --td-brand-color-hover: #D94A08;
+  --td-brand-color-active: #C2410C;
+  --td-brand-color-focus: rgba(240, 83, 10, 0.28);
+  --td-brand-color-light: #FFE3CC;
+  --td-brand-color-light-hover: #FFC79E;
+  --td-brand-color-disabled: rgba(240, 83, 10, 0.4);
   --td-bg-color-page: #F8FAFC;
   --td-bg-color-container: #FFFFFF;
   --td-bg-color-secondarycontainer: #F1F5F9;
@@ -90,7 +90,7 @@
   --td-warning-color-light: #FFFBEB;
   --td-error-color: #DC2626;
   --td-error-color-light: #FEF2F2;
-  --td-shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.28);
+  --td-shadow-focus: 0 0 0 3px rgba(240, 83, 10, 0.28);
   // 间距
   --space-main-min: 0px;
   --space-main: 20px;
@@ -204,11 +204,11 @@ a {
   margin-left: 10px;
   font-size: var(--font-size-11);
   color: var(--color-link);
-  background: #DBEAFE;
+  background: var(--color-aux5);
   cursor: default;
   &:hover,
   &:active {
-    background: #DBEAFE;
+    background: var(--color-aux5);
   }
 }
 .warBtn {

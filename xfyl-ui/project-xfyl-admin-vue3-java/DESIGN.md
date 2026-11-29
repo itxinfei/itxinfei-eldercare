@@ -13,10 +13,10 @@
 ## 2. 色彩
 | Token | 值 | 用途 |
 |---|---|---|
-| `--brand` | `#2563EB`（= `--color-main`） | 主按钮、链接、选中、关键操作 |
-| `--brand-hover` | `#1D4ED8` | 悬停 |
-| `--brand-active` | `#1E40AF` | 按下 |
-| `--brand-tint` | `#DBEAFE` | 浅底、选中底、浅色标签 |
+| `--brand` | `#F0530A`（= `--color-main`，心飞橙） | 主按钮、链接、选中、关键操作 |
+| `--brand-hover` | `#D94A08` | 悬停 |
+| `--brand-active` | `#C2410C` | 按下 |
+| `--brand-tint` | `#FFE3CC` | 浅底、选中底、浅色标签 |
 | `--text-title` | `#0F172A` | 标题、关键数值 |
 | `--text-body` | `#475569` | 正文 |
 | `--text-caption` | `#64748B` | 次要说明（≥14px 才能用） |
@@ -27,9 +27,9 @@
 | `--state-success` | `#16A34A` | 成功、已完成 |
 | `--state-warning` | `#D97706` | 待处理、预警 |
 | `--state-danger` | `#DC2626` | 危险、失败、删除 |
-| `--state-info` | `#2563EB` | 信息、进行中（沿用主色，项目无独立 info 色板） |
+| `--state-info` | `#F0530A` | 信息、进行中（沿用主色，项目无独立 info 色板） |
 
-规则：全站只有一个强调色（蓝）；状态色只表达状态，不当装饰；正文对比度 ≥ 4.5:1。
+规则：全站只有一个强调色（心飞橙）；状态色只表达状态，不当装饰；正文对比度 ≥ 4.5:1。
 
 ## 3. 字体
 - 字族：`-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif`（`--font-sans`）。
@@ -59,7 +59,7 @@
 
 ## 7. 落地位置
 - token 定义：`src/style/tokens.less`（语义层）→ 字面色板 `src/style/theme/default.less`
-- 组件库接线：`src/style/theme/lib-bridge.less`（蓝色阶，由 ui-kit 骨架改造）
+- 组件库接线：`src/style/theme/lib-bridge.less`（心飞橙色阶，由 ui-kit 骨架改造）
 - 通用类库：`src/style/xfyl-ui.less`
 - 页面局部样式：各页面 scoped 样式，只允许 `var()` 取值
 - 守卫：`stylelint.config.js`（裸值必须为 0；迁移期可先 warning，清零后切 error）
