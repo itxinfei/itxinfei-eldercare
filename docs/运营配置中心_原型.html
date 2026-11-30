@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运营配置中心 · 高保真原型 v1.1-36</title>
+<style>
+/* ============================================================
+   设计 tokens —— 来源：ui-ux-pro-max「Accessible & Ethical」
+   养老后台 / Operate 模式 / 高密度
+   ============================================================ */
+:root{
+  --c-primary:#0369A1;        /* 主色：冷静蓝 */
+  --c-primary-hover:#075985;
+  --c-on-primary:#FFFFFF;
+  --c-accent:#16A34A;         /* 强调：开关 / 小色块（不承白字） */
+  --c-accent-strong:#15803D;  /* 成功提示底（白字 5.0:1） */
+  --c-on-accent:#FFFFFF;
+  --c-bg:#F0F9FF;             /* 页面底色 */
+  --c-surface:#FFFFFF;        /* 卡片 */
+  --c-fg:#0C4A6E;             /* 主文本 */
+  --c-fg-2:#475569;           /* 次要文本（≥4.5:1） */
+  --c-fg-3:#64748B;           /* 辅助（仅 ≥14px 次要） */
+  --c-muted:#E7EFF5;
+  --c-border:#E0F2FE;
+  --c-destructive:#DC2626;
+  --c-warn:#B45309;
+  --c-warn-bg:#FFFBEB;
+  --c-ring:#0369A1;
+  --radius:12px;              /* 卡片 12-16px */
+  --radius-sm:8px;
+  --space:16px;
+  --border:1px solid var(--c-border);   /* 只用边框，不叠宽阴影 */
+  --shadow-menu:0 1px 2px rgba(12,74,110,.06);
+  --focus-ring:0 0 0 3px rgba(3,105,161,.28);
+  --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,"Segoe UI",sans-serif;
+  --mono:"Fira Code","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);font-size:14px;line-height:1.55;color:var(--c-fg);
+  background:var(--c-bg);font-variant-numeric:tabular-nums;
+}
+/* 浏览器表面主题化 */
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:6px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#BAE6FD;border:2px solid var(--c-bg);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#7DD3FC}
+::-webkit-scrollbar-track{background:transparent}
+a{color:var(--c-primary);text-decoration:none}
+button{font-family:inherit;font-size:13px;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:13px;color:var(--c-fg)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  height:56px;background:var(--c-surface);border-bottom:var(--border);
+  display:flex;align-items:center;gap:16px;padding:0 20px;position:sticky;top:0;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--c-fg)}
+.brand .mark{
+  width:32px;height:32px;border-radius:10px;background:var(--c-primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.brand .mark svg{width:18px;height:18px}
+.brand small{color:var(--c-fg-3);font-weight:400;font-size:12px;margin-left:2px}
+.topbar .spacer{flex:1}
+.org{
+  display:flex;align-items:center;gap:8px;border:var(--border);border-radius:var(--radius-sm);
+  padding:6px 10px;background:var(--c-surface);color:var(--c-fg-2);min-width:168px;
+}
+.org select{border:none;background:transparent;font-size:13px;color:var(--c-fg);width:100%;outline:none}
+.avatar{
+  width:32px;height:32px;border-radius:50%;background:var(--c-muted);color:var(--c-fg-2);
+  display:flex;align-items:center;justify-content:center;font-size:13px;border:var(--border);
+}
+
+/* ---------- 布局 ---------- */
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.side{
+  width:216px;flex-shrink:0;background:var(--c-surface);border-right:var(--border);
+  padding:12px 10px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;
+}
+.side .group{padding:14px 12px 6px;color:var(--c-fg-3);font-size:12px;letter-spacing:.02em}
+.side .item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+  color:var(--c-fg-2);cursor:pointer;border:1px solid transparent;
+}
+.side .item svg{width:18px;height:18px;stroke:currentColor;flex-shrink:0}
+.side .item:hover{background:var(--c-muted);color:var(--c-fg)}
+.side .item.active{background:#E0F2FE;color:var(--c-primary);font-weight:500;border-color:#BAE6FD}
+.side .item.active svg{stroke:var(--c-primary)}
+.main{flex:1;min-width:0;padding:24px 28px 48px}
+
+/* ---------- 页头 ---------- */
+.page-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:18px}
+.page-head h1{font-size:20px;font-weight:600;letter-spacing:-0.01em}
+.page-head .sub{color:var(--c-fg-2);font-size:13px;margin-top:4px}
+.page-head .spacer{flex:1}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--c-surface);border:var(--border);border-radius:var(--radius);padding:18px}
+.card + .card{margin-top:16px}
+
+/* ---------- 工具条 ---------- */
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.toolbar .spacer{flex:1}
+.input,.select{
+  border:var(--border);border-radius:var(--radius-sm);padding:8px 10px;background:var(--c-surface);
+  color:var(--c-fg);min-width:0;
+}
+.input::placeholder{color:var(--c-fg-3)}
+.input:focus,.select:focus,.btn:focus-visible{border-color:#7DD3FC;box-shadow:var(--focus-ring);outline:none}
+.select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.search{position:relative}
+.search .input{padding-left:32px;width:240px}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--c-fg-3)}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;border-radius:var(--radius-sm);
+  padding:8px 14px;border:var(--border);background:var(--c-surface);color:var(--c-fg);
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.btn:hover{background:var(--c-muted);border-color:#BAE6FD}
+.btn svg{width:16px;height:16px;stroke:currentColor}
+.btn.primary{background:var(--c-primary);border-color:var(--c-primary);color:var(--c-on-primary)}
+.btn.primary:hover{background:var(--c-primary-hover);border-color:var(--c-primary-hover)}
+.btn.danger{color:var(--c-destructive)}
+.btn.danger:hover{background:#FEF2F2;border-color:#FECACA}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.link{border:none;background:none;padding:2px 6px;color:var(--c-primary);border-radius:6px}
+.btn.link:hover{background:#E0F2FE}
+.btn.link.danger{color:var(--c-destructive)}
+.btn.link.danger:hover{background:#FEF2F2}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+
+/* ---------- 标签 ---------- */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:6px;font-size:12px;line-height:18px;border:1px solid transparent}
+.tag.green{background:#DCFCE7;color:#166534;border-color:#BBF7D0}
+.tag.gray{background:var(--c-muted);color:var(--c-fg-2);border-color:#E2E8F0}
+.tag.blue{background:#E0F2FE;color:#075985;border-color:#BAE6FD}
+.tag.orange{background:var(--c-warn-bg);color:var(--c-warn);border-color:#FDE68A}
+.tag.red{background:#FEF2F2;color:var(--c-destructive);border-color:#FECACA}
+.tag svg{width:12px;height:12px;stroke:currentColor}
+
+/* ---------- 表格 ---------- */
+.tbl-wrap{overflow-x:auto;border:var(--border);border-radius:var(--radius-sm)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--c-border);white-space:nowrap;vertical-align:middle}
+th{color:var(--c-fg-2);font-weight:500;background:#F8FBFE;font-size:12px;letter-spacing:.01em}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background-color .15s ease}
+tbody tr:hover{background:#F8FBFE}
+td .muted{color:var(--c-fg-3)}
+td .strong{font-weight:500;color:var(--c-fg)}
+.row-actions{display:flex;gap:2px}
+
+/* ---------- 分页 ---------- */
+.pager{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:14px;color:var(--c-fg-2);font-size:13px}
+.pager .pg{min-width:30px;height:30px;padding:0 8px;border:var(--border);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--c-surface);color:var(--c-fg-2)}
+.pager .pg:hover{border-color:#BAE6FD;background:var(--c-muted)}
+.pager .pg.active{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+.pager .total{color:var(--c-fg-3)}
+
+/* ---------- 字典页 ---------- */
+.dict-wrap{display:grid;grid-template-columns:264px 1fr;gap:16px;align-items:start}
+.tree .node{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;cursor:pointer;
+  color:var(--c-fg-2);border:1px solid transparent;
+}
+.tree .node svg{width:16px;height:16px;stroke:currentColor;flex-shrink:0}
+.tree .node:hover{background:var(--c-muted);color:var(--c-fg)}
+.tree .node.active{background:#E0F2FE;color:var(--c-primary);font-weight:500;border-color:#BAE6FD}
+.tree .node .cnt{margin-left:auto;color:var(--c-fg-3);font-size:12px}
+
+/* ---------- 分组页签 ---------- */
+.tabs{display:flex;gap:4px;border-bottom:var(--border);margin-bottom:16px;overflow-x:auto}
+.tabs .tab{padding:9px 14px;cursor:pointer;color:var(--c-fg-2);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs .tab:hover{color:var(--c-fg)}
+.tabs .tab.active{color:var(--c-primary);border-bottom-color:var(--c-primary);font-weight:500}
+
+/* ---------- 提醒条 ---------- */
+.alert{display:flex;gap:10px;padding:10px 14px;border:var(--border);border-radius:var(--radius-sm);font-size:13px;margin-bottom:14px;background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+.alert svg{width:18px;height:18px;stroke:currentColor;flex-shrink:0;margin-top:1px}
+
+/* ---------- 抽屉 ---------- */
+.mask{position:fixed;inset:0;background:rgba(12,74,110,.32);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s;z-index:20}
+.mask.show{opacity:1;visibility:visible}
+.drawer{
+  position:fixed;top:0;right:0;width:460px;max-width:92vw;height:100%;background:var(--c-surface);
+  box-shadow:-8px 0 30px rgba(12,74,110,.14);z-index:21;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.16,1,.3,1);
+}
+.drawer.show{transform:translateX(0)}
+.drawer .dhead{padding:18px 22px;border-bottom:var(--border);display:flex;align-items:flex-start;gap:12px}
+.drawer .dhead h3{font-size:16px;font-weight:600}
+.drawer .dhead .key{margin-top:3px;color:var(--c-fg-3);font-family:var(--mono);font-size:12px}
+.drawer .dhead .x{margin-left:auto;cursor:pointer;color:var(--c-fg-3);border:none;background:none;padding:4px;border-radius:8px}
+.drawer .dhead .x:hover{background:var(--c-muted);color:var(--c-fg)}
+.drawer .dbody{padding:20px 22px;flex:1;overflow:auto}
+.drawer .dfoot{padding:14px 22px;border-top:var(--border);display:flex;justify-content:flex-end;gap:8px;background:#F8FBFE}
+.form-item{margin-bottom:18px}
+.form-item label{display:block;font-size:13px;color:var(--c-fg-2);margin-bottom:6px;font-weight:500}
+.form-item label .req{color:var(--c-destructive);margin-right:3px}
+.form-item .ctrl{width:100%}
+.form-item textarea{resize:vertical;min-height:76px;padding:8px 10px}
+.form-item .hint{font-size:12px;color:var(--c-fg-3);margin-top:5px}
+.form-item .err{font-size:12px;color:var(--c-destructive);margin-top:5px;display:none}
+.form-item.invalid .err{display:block}
+.form-item.invalid .ctrl{border-color:#FCA5A5}
+.inline-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* 开关 */
+.switch{position:relative;display:inline-block;width:40px;height:22px}
+.switch input{opacity:0;width:0;height:0}
+.switch .sl{position:absolute;inset:0;background:#CBD5E1;border-radius:999px;transition:background .18s}
+.switch .sl:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .18s}
+.switch input:checked + .sl{background:var(--c-accent)}
+.switch input:checked + .sl:before{transform:translateX(18px)}
+
+/* ---------- diff ---------- */
+.diff-box{display:inline-block;min-width:220px;vertical-align:top;background:#F8FBFE;border:var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:var(--mono);font-size:12px;white-space:pre-wrap;word-break:break-word;color:var(--c-fg-2)}
+.diff-add{color:#166534;font-weight:500}
+.diff-del{color:var(--c-destructive);text-decoration:line-through}
+
+/* ---------- 空状态 ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 20px;color:var(--c-fg-3);text-align:center}
+.empty svg{width:40px;height:40px;stroke:#CBD5E1}
+.empty .t{color:var(--c-fg-2);font-size:14px;font-weight:500}
+.empty .d{font-size:12px}
+
+/* ---------- toast ---------- */
+.tip{
+  position:fixed;top:72px;left:50%;transform:translate(-50%,-8px);background:var(--c-accent-strong);color:#fff;
+  padding:9px 16px;border-radius:10px;font-size:13px;z-index:30;opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;box-shadow:0 6px 18px rgba(21,128,61,.28);
+}
+.tip.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+@media (max-width:900px){
+  .side{width:64px;padding:12px 8px}
+  .side .item span,.side .group{display:none}
+  .side .item{justify-content:center;padding:10px}
+  .main{padding:18px}
+  .dict-wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+    </span>
+    心飞养老 <small>智慧管理系统</small>
+  </div>
+  <div class="spacer"></div>
+  <label class="org">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <select aria-label="选择机构"><option>心飞养老院（总院）</option><option>心飞养老院（分院）</option></select>
+  </label>
+  <div class="avatar" title="管理员">管</div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="主导航">
+    <div class="group">运营配置中心</div>
+    <div class="item active" data-page="dict">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>字典管理</span>
+    </div>
+    <div class="item" data-page="param">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg><span>参数管理</span>
+    </div>
+    <div class="item" data-page="rule">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg><span>运营规则</span>
+    </div>
+    <div class="item" data-page="audit">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 8v4l2.5 2.5"/><circle cx="12" cy="12" r="9"/></svg><span>配置审计</span>
+    </div>
+    <div class="group">其他</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>工作台</span></div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M8 21h8M12 17v4M4 4h16v10a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V4Z"/></svg><span>入住退住</span></div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg><span>账单结算</span></div>
+  </nav>
+
+  <main class="main">
+    <!-- 字典 -->
+    <section id="page-dict">
+      <div class="page-head">
+        <div><h1>字典管理</h1><div class="sub">供各模块下拉复用；停用项不会出现在业务选项中</div></div>
+        <div class="spacer"></div>
+        <button class="btn" onclick="toast('原型示意：导出字典')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>导出</button>
+        <button class="btn primary" onclick="toast('原型示意：新增字典类型')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>新增类型</button>
+      </div>
+      <div class="dict-wrap">
+        <div class="card tree">
+          <div class="toolbar" style="margin-bottom:8px">
+            <label class="search" style="flex:1">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input" style="width:100%" placeholder="搜索字典类型" aria-label="搜索字典类型">
+            </label>
+          </div>
+          <div class="node active"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>老人状态<span class="cnt num">5</span></div>
+          <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>护理等级<span class="cnt num">6</span></div>
+          <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>房型<span class="cnt num">8</span></div>
+          <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>费用项<span class="cnt num">12</span></div>
+          <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>退住原因<span class="cnt num">7</span></div>
+          <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>退住类型<span class="cnt num">4</span></div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div><span class="strong">老人状态</span> <span class="muted" style="font-size:12px">编码 elder_status</span></div>
+            <div class="spacer"></div>
+            <button class="btn primary sm" onclick="toast('原型示意：新增字典数据')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>新增数据</button>
+            <button class="btn sm">批量启用</button>
+            <button class="btn sm">批量停用</button>
+          </div>
+          <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>字典标签</th><th>字典值</th><th>排序</th><th>状态</th><th>备注</th><th style="width:130px">操作</th></tr></thead>
+            <tbody>
+              <tr><td class="strong">意向</td><td class="num">1</td><td class="num">1</td><td><span class="tag green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>启用</span></td><td class="muted">—</td><td><div class="row-actions"><button class="btn link">编辑</button><button class="btn link danger">删除</button></div></td></tr>
+              <tr><td class="strong">入住中</td><td class="num">4</td><td class="num">2</td><td><span class="tag green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>启用</span></td><td class="muted">—</td><td><div class="row-actions"><button class="btn link">编辑</button><button class="btn link danger">删除</button></div></td></tr>
+              <tr><td class="strong">已退住</td><td class="num">5</td><td class="num">3</td><td><span class="tag green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>启用</span></td><td class="muted">—</td><td><div class="row-actions"><button class="btn link">编辑</button><button class="btn link danger">删除</button></div></td></tr>
+              <tr><td class="strong">暂停入住</td><td class="num">9</td><td class="num">4</td><td><span class="tag gray">停用</span></td><td class="muted">临时下线</td><td><div class="row-actions"><button class="btn link">编辑</button><button class="btn link danger">删除</button></div></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="pager"><span class="total">共 4 条</span><button class="pg" aria-label="上一页"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button><button class="pg active">1</button><button class="pg" aria-label="下一页"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><span class="muted">20 条/页</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 参数 -->
+    <section id="page-param" class="hidden">
+      <div class="page-head">
+        <div><h1>参数管理</h1><div class="sub">系统运行时参数，保存后即时生效；内置参数不可修改</div></div>
+        <div class="spacer"></div>
+        <button class="btn primary" onclick="toast('原型示意：新增参数')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>新增参数</button>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="paramSearch" placeholder="参数键 / 参数名" aria-label="搜索参数"></label>
+          <select class="select" aria-label="生效范围"><option>全部范围</option><option>全局</option><option>本机构</option></select>
+          <button class="btn">查询</button>
+        </div>
+        <div id="paramResult">
+        <div class="tbl-wrap">
+        <table id="paramTable">
+          <thead><tr><th>参数键</th><th>参数名</th><th>参数值</th><th>生效范围</th><th>内置</th><th>更新时间</th><th style="width:130px">操作</th></tr></thead>
+          <tbody>
+            <tr><td class="num">system.name</td><td class="strong">系统名称</td><td>心飞养老院智慧管理系统</td><td><span class="tag blue">全局</span></td><td><span class="tag gray">内置</span></td><td class="muted">2026-11-01 10:00</td><td><span class="muted" style="font-size:12px">不可编辑</span></td></tr>
+            <tr><td class="num">bill.overdue.days</td><td class="strong">缴费期限（天）</td><td class="num">6</td><td><span class="tag blue">全局</span></td><td><span class="tag gray">内置</span></td><td class="muted">2026-11-20 09:12</td><td><div class="row-actions"><button class="btn link">编辑</button><button class="btn link danger">删除</button></div></td></tr>
+            <tr><td class="num">refund.max.count</td><td class="strong">单笔最多退款次数</td><td class="num">20</td><td><span class="tag blue">全局</span></td><td><span class="tag gray">内置</span></td><td class="muted">2026-11-20 09:12</td><td><div class="row-actions"><button class="btn link">编辑</button><button class="btn link danger">删除</button></div></td></tr>
+            <tr><td class="num">dining.publish.days</td><td class="strong">菜单提前发布天数</td><td class="num">7</td><td><span class="tag orange">本机构</span></td><td><span class="muted">—</span></td><td class="muted">2026-11-22 14:30</td><td><div class="row-actions"><button class="btn link">编辑</button><button class="btn link danger">删除</button></div></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="pager"><span class="total">共 4 条</span><button class="pg" aria-label="上一页"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button><button class="pg active">1</button><button class="pg" aria-label="下一页"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><span class="muted">20 条/页</span></div>
+        </div>
+        <div class="empty hidden" id="paramEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6"/></svg>
+          <div class="t">没有匹配的参数</div>
+          <div class="d">换个关键词，或新增一个参数</div>
+          <button class="btn primary sm" onclick="toast('原型示意：新增参数')">新增参数</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 运营规则 -->
+    <section id="page-rule" class="hidden">
+      <div class="page-head">
+        <div><h1>运营规则</h1><div class="sub">后台修改后即时生效，全部变更留审计</div></div>
+        <div class="spacer"></div>
+        <button class="btn" onclick="toast('原型示意：导出规则')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>导出</button>
+        <button class="btn primary" onclick="toast('原型示意：新增规则')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>新增规则</button>
+      </div>
+      <div class="card">
+        <div class="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          <div>「计费 / 退款 / 审批 / 数据范围」类为高风险规则，保存前需二次确认，且必须填写变更原因。</div>
+        </div>
+        <div class="tabs">
+          <div class="tab active">计费口径</div><div class="tab">价格与折扣</div><div class="tab">评估映射</div><div class="tab">审批与状态</div><div class="tab">数据范围</div>
+        </div>
+        <div class="toolbar">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" placeholder="规则名 / 规则键" aria-label="搜索规则"></label>
+          <select class="select" aria-label="状态"><option>全部状态</option><option>已配置</option><option>默认值</option></select>
+          <button class="btn">查询</button>
+        </div>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>规则名</th><th>规则键</th><th>当前值</th><th>默认值</th><th>范围</th><th>更新时间</th><th style="width:150px">操作</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="strong">月费折算口径</td><td class="num">bill.prorate.bed</td><td><span class="tag green">已配置</span> 按天 / 含头不含尾</td><td class="muted">按天 / 含头不含尾</td><td><span class="tag blue">全局</span></td><td class="muted">2026-11-22 11:20</td>
+              <td><div class="row-actions"><button class="btn link" onclick="openDrawer()">编辑</button><button class="btn link" onclick="toast('原型示意：查看历史')">历史</button></div></td>
+            </tr>
+            <tr>
+              <td class="strong">退住退款账户</td><td class="num">refund.account</td><td><span class="tag green">已配置</span> 对公账户</td><td class="muted">对公账户</td><td><span class="tag blue">全局</span></td><td class="muted">2026-11-22 11:20</td>
+              <td><div class="row-actions"><button class="btn link" onclick="openDrawer()">编辑</button><button class="btn link" onclick="toast('原型示意：查看历史')">历史</button></div></td>
+            </tr>
+            <tr>
+              <td class="strong">评估分→护理等级</td><td class="num">assess.level.map</td><td class="muted">未配置</td><td class="muted">按分区间映射</td><td><span class="tag orange">本机构</span></td><td class="muted">—</td>
+              <td><div class="row-actions"><button class="btn link" onclick="openDrawer()">编辑</button><button class="btn link" onclick="toast('原型示意：查看历史')">历史</button></div></td>
+            </tr>
+            <tr>
+              <td class="strong">入住审批节点</td><td class="num">enter.approval.nodes</td><td><span class="tag green">已配置</span> 顾问→院长</td><td class="muted">顾问→院长</td><td><span class="tag orange">本机构</span></td><td class="muted">2026-11-18 16:00</td>
+              <td><div class="row-actions"><button class="btn link" onclick="openDrawer()">编辑</button><button class="btn link" onclick="toast('原型示意：查看历史')">历史</button></div></td>
+            </tr>
+            <tr>
+              <td class="strong">账单查询数据范围</td><td class="num">bill.data.scope</td><td class="muted">未配置</td><td class="muted">本部门及以下</td><td><span class="tag blue">全局</span></td><td class="muted">—</td>
+              <td><div class="row-actions"><button class="btn link" onclick="openDrawer()">编辑</button><button class="btn link" onclick="toast('原型示意：查看历史')">历史</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="pager"><span class="total">共 5 条</span><button class="pg" aria-label="上一页"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button><button class="pg active">1</button><button class="pg" aria-label="下一页"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><span class="muted">20 条/页</span></div>
+      </div>
+    </section>
+
+    <!-- 审计 -->
+    <section id="page-audit" class="hidden">
+      <div class="page-head">
+        <div><h1>配置审计</h1><div class="sub">配置变更流水，只读不可删除</div></div>
+        <div class="spacer"></div>
+        <button class="btn" onclick="toast('原型示意：导出审计')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>导出</button>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <input class="input" type="date" value="2026-11-01" aria-label="开始时间"><span class="muted">~</span>
+          <input class="input" type="date" value="2026-11-22" aria-label="结束时间">
+          <select class="select" aria-label="配置类型"><option>全部类型</option><option>参数</option><option>规则</option><option>字典</option></select>
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" placeholder="操作人 / 配置项" aria-label="搜索操作人"></label>
+          <button class="btn">查询</button>
+        </div>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>操作人</th><th>配置项</th><th>变更</th><th>原因</th><th>范围</th></tr></thead>
+          <tbody>
+            <tr><td class="muted num">2026-11-22 11:20</td><td>王财务</td><td class="num">bill.prorate.bed</td><td><div class="diff-box"><span class="diff-del">按天/含头含尾</span> → <span class="diff-add">按天/含头不含尾</span></div></td><td>财务口径统一</td><td><span class="tag blue">全局</span></td></tr>
+            <tr><td class="muted num">2026-11-22 10:05</td><td>李院长</td><td class="num">enter.approval.nodes</td><td><div class="diff-box"><span class="diff-del">仅顾问</span> → <span class="diff-add">顾问→院长</span></div></td><td>加强审批</td><td><span class="tag orange">本机构</span></td></tr>
+            <tr><td class="muted num">2026-11-20 09:12</td><td>系统</td><td class="num">refund.max.count</td><td><div class="diff-box"><span class="diff-add">20</span></div></td><td>初始化</td><td><span class="tag blue">全局</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="pager"><span class="total">共 3 条</span><button class="pg" aria-label="上一页"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button><button class="pg active">1</button><button class="pg" aria-label="下一页"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><span class="muted">20 条/页</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 编辑抽屉 -->
+<div class="mask" id="mask" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="dhead">
+    <div><h3 id="drawerTitle">编辑规则</h3><div class="key">bill.prorate.bed</div></div>
+    <button class="x" onclick="closeDrawer()" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dbody">
+    <div class="alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <div>该规则涉及资金口径，保存后立即生效，请确认无误。</div>
+    </div>
+    <div class="form-item">
+      <label for="fName">规则名</label>
+      <input class="input ctrl" id="fName" value="月费折算口径">
+    </div>
+    <div class="form-item">
+      <label for="fKey">规则键</label>
+      <input class="input ctrl num" id="fKey" value="bill.prorate.bed" disabled>
+      <div class="hint">键名创建后不可修改</div>
+    </div>
+    <div class="form-item">
+      <label for="fValue"><span class="req">*</span>规则值</label>
+      <select class="select ctrl" id="fValue">
+        <option>按天 / 含头不含尾</option><option>按天 / 含头含尾</option><option>按月整月</option>
+      </select>
+      <div class="hint">按规则类型渲染控件（数字 / 开关 / 枚举 / 区间 / JSON）</div>
+    </div>
+    <div class="inline-2">
+      <div class="form-item">
+        <label for="fScope">生效范围</label>
+        <select class="select ctrl" id="fScope"><option>全局</option><option>本机构</option></select>
+      </div>
+      <div class="form-item">
+        <label>状态</label>
+        <label class="switch"><input type="checkbox" checked><span class="sl"></span><span class="sr-only">启用</span></label>
+      </div>
+    </div>
+    <div class="form-item" id="reasonItem">
+      <label for="fReason"><span class="req">*</span>变更原因</label>
+      <textarea class="input ctrl" id="fReason" placeholder="高风险规则必填，将写入审计日志"></textarea>
+      <div class="hint">例：财务口径统一，入住当日计费、退住当日不计</div>
+      <div class="err" id="reasonErr">请填写变更原因后再保存</div>
+    </div>
+  </div>
+  <div class="dfoot">
+    <button class="btn" onclick="closeDrawer()">取消</button>
+    <button class="btn primary" onclick="saveRule()">保存并生效</button>
+  </div>
+</aside>
+
+<div class="tip" id="tip" role="status" aria-live="polite">配置已更新 · 立即生效</div>
+
+<script>
+  const pages=['dict','param','rule','audit'];
+  document.querySelectorAll('.side .item[data-page]').forEach(el=>{
+    el.onclick=()=>{
+      document.querySelectorAll('.side .item[data-page]').forEach(x=>x.classList.remove('active'));
+      el.classList.add('active');
+      pages.forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
+      document.getElementById('page-'+el.dataset.page).classList.remove('hidden');
+    };
+  });
+  document.querySelectorAll('.tabs .tab').forEach(t=>{
+    t.onclick=()=>{document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');toast('原型示意：切换到分组「'+t.textContent+'」');};
+  });
+  function openDrawer(){document.getElementById('mask').classList.add('show');document.getElementById('drawer').classList.add('show');}
+  function closeDrawer(){document.getElementById('mask').classList.remove('show');document.getElementById('drawer').classList.remove('show');}
+  function saveRule(){
+    const reason=document.getElementById('fReason');
+    const item=document.getElementById('reasonItem');
+    if(!reason.value.trim()){item.classList.add('invalid');reason.focus();return;}
+    item.classList.remove('invalid');
+    closeDrawer();toast('配置已更新 · 立即生效（原型示意）');
+  }
+  let timer=null;
+  function toast(msg){const t=document.getElementById('tip');t.textContent=msg;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2200);}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+  const pSearch=document.getElementById('paramSearch');
+  if(pSearch){
+    pSearch.addEventListener('input',()=>{
+      const q=pSearch.value.trim().toLowerCase();let shown=0;
+      document.querySelectorAll('#paramTable tbody tr').forEach(r=>{
+        const hit=!q||r.textContent.toLowerCase().includes(q);
+        r.classList.toggle('hidden',!hit);if(hit)shown++;
+      });
+      document.getElementById('paramEmpty').classList.toggle('hidden',shown>0);
+      document.getElementById('paramResult').classList.toggle('hidden',shown===0);
+    });
+  }
+</script>
+</body>
+</html>
