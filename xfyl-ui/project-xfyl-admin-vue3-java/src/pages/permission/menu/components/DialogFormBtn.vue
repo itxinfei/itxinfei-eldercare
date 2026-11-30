@@ -267,7 +267,7 @@ watchEffect(() => {
 .dialog-form {
   .t-dialog__wrap {
     .t-dialog__position .t-dialog--top {
-      background-color: #fff;
+      background-color: var(--color-white);
     }
   }
 }

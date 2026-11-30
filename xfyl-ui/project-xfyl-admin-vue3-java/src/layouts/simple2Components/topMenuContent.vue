@@ -278,7 +278,7 @@ const openHref = (url: string) => {
 .sideNav {
   :deep(.t-submenu) {
     .t-menu__item {
-      color: #151515;
+      color: var(--color-bk1);
     }
   }
   // .t-default-menu .t-menu__item {
@@ -287,7 +287,7 @@ const openHref = (url: string) => {
 }
 
 :deep(.t-submenu__item) {
-  color: #151515;
+  color: var(--color-bk1);
   .t-icon {
     display: none;
   }

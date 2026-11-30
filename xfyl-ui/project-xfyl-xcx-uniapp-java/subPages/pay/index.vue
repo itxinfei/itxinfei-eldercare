@@ -22,7 +22,7 @@
 				                    }}</text>
  								</view>
  								<view class="uni-list-item__extra">
- 									<radio :value="item" color="#FE6A3D" :checked="index == activeRadio" class="radioIcon" />
+								<radio :value="item" color="#F0530A" :checked="index == activeRadio" class="radioIcon" />
  								</view>
  							</view>
  						</view>

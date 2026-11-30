@@ -86,7 +86,7 @@ watch(
   right: 20px;
   top: 17px;
   cursor: pointer;
-  color: #000;
+  color: var(--color-black);
   padding: 3px 7px;
   z-index: 1002;
   padding-bottom: 5px;

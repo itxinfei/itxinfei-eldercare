@@ -333,13 +333,13 @@ const getCurrent = (val) => {
 .userAdmin {
   .left {
     width: 223px;
-    background: #ffffff;
+    background: var(--color-white);
     padding: var(--space-main);
     border-right: 1px solid var(--color-border);
   }
   .right {
     width: 100%;
-    background: #ffffff;
+    background: var(--color-white);
   }
 }
 </style>

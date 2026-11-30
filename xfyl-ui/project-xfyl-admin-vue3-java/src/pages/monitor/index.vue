@@ -148,7 +148,7 @@ onMounted(() => {
 .monitor-item {
   padding: 12px;
   border: 1px solid var(--td-component-stroke);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .item-label {
   color: var(--td-text-color-secondary);

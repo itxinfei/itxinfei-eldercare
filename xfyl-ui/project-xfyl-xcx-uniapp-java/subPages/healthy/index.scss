@@ -49,10 +49,10 @@
           margin-right: 12rpx;
         }
         .relation{
-          background: #FFECE7;
+          background: var(--essential-color-tint);
           border-radius: 16px;
           font-size: 22rpx;
-          color:#FE6A3D ;
+          color: var(--essential-color-red);
           padding: 1px 6px;
           line-height: 36rpx;
         }
@@ -98,18 +98,18 @@
       }
       .normal{
         display: inline-block;
-        background: #DFFBEC;
+        background: #DCFCE7;
         border-radius: 40rpx;
         font-size: 22rpx;
-        color:#1DC779 ;
+        color: var(--assist-color-green);
         padding: 4rpx 20rpx;
         line-height: 40rpx;
         margin-bottom: 50rpx;
         // min-width:84rpx ;
       }
       .unNormal{
-        background: #FFECE7;
-        color: #FE6A3D;
+        background: var(--essential-color-tint);
+        color: var(--essential-color-red);
       }
       .data{
         font-size: 48rpx;

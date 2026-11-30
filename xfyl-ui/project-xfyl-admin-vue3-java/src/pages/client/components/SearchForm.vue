@@ -1,48 +1,39 @@
 <!-- 搜索框区域 -->
 <template>
-  <div class="xfyl-toolbar">
-    <t-form ref="form" :model="searchData" :label-width="98">
-      <t-row>
-        <t-col>
-          <t-form-item label="客户昵称：" name="nickname">
-            <t-input
-              v-model="searchData.nickname"
-              class="form-item-content"
-              type="search"
-              placeholder="请输入"
-              clearable
-              @clear="handleClear('nickname')"
-            />
-          </t-form-item>
-        </t-col>
-        <t-col>
-          <t-form-item label="客户手机号：" name="phone">
-            <t-input
-              v-model="searchData.phone"
-              class="form-item-content"
-              type="search"
-              placeholder="请输入"
-              clearable
-              @clear="handleClear('phone')"
-            />
-          </t-form-item>
-        </t-col>
-        <!-- 按钮区域 -->
-        <t-col class="searchBtn">
-          <button type="button" class="bt-grey wt-72" @click="handleReset()">
-            重置
-          </button>
-          <button type="button" class="bt wt-72" @click="handleSearch()">
-            搜索
-          </button>
-        </t-col>
-      </t-row>
+  <div class="xfyl-toolbar client-search">
+    <t-form layout="inline" :label-width="98" @submit.prevent="handleSearch">
+      <t-form-item label="客户昵称：">
+        <t-input
+          v-model="searchData.nickname"
+          type="search"
+          placeholder="请输入"
+          clearable
+          @enter="handleSearch"
+          @clear="handleClear('nickname')"
+        />
+      </t-form-item>
+      <t-form-item label="客户手机号：">
+        <t-input
+          v-model="searchData.phone"
+          type="search"
+          placeholder="请输入"
+          clearable
+          @enter="handleSearch"
+          @clear="handleClear('phone')"
+        />
+      </t-form-item>
+      <!-- 按钮区域 -->
+      <t-form-item>
+        <t-space>
+          <t-button theme="default" @click="handleReset">重置</t-button>
+          <t-button theme="primary" @click="handleSearch">搜索</t-button>
+        </t-space>
+      </t-form-item>
     </t-form>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 // 获取父组件值、方法
 const props = defineProps({
   // 搜索对象
@@ -57,10 +48,8 @@ const emit: Function = defineEmits([
   'handleReset',
   'handleClear'
 ])
-const form = ref(null)
-// 重置表单
+// 重置：字段清空由父组件 handleReset 统一重置，这里只转发事件
 const handleReset = () => {
-  form.value.reset()
   emit('handleReset')
 }
 // 搜索表单
@@ -72,3 +61,16 @@ const handleClear = (v) => {
   emit('handleClear', v)
 }
 </script>
+
+<style lang="less" scoped>
+/* 筛选条限宽：避免 inline 表单项总宽超出内容区被裁 */
+.client-search {
+  width: 100%;
+
+  .t-form {
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: var(--space-3);
+  }
+}
+</style>

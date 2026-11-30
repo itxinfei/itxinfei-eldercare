@@ -298,7 +298,7 @@ const subPermissionData = async () => {
 <style lang="less" scoped>
 .roleAdmin {
   .permissionCont {
-    background-color: #fff;
+    background-color: var(--color-white);
     .btnContent {
       display: flex;
       .bt-grey {

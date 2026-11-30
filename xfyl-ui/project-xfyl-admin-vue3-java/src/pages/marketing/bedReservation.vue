@@ -400,37 +400,37 @@ onMounted(() => {
 
 <style scoped>
 .stat-card {
-  border: 1px solid var(--td-border-level-1-color, #e7e7e7);
-  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   padding: 10px 12px;
 }
 .stat-label {
   font-size: 13px;
-  color: var(--td-text-color-secondary, #666);
+  color: var(--color-font2);
 }
 .stat-value {
   font-size: 22px;
   margin-top: 4px;
 }
 .stat-rate {
-  background: var(--td-brand-light-focus, #f0f6ff);
+  background: var(--brand-tint);
 }
 .stat-sub {
   font-size: 13px;
-  color: var(--td-text-color-secondary, #666);
+  color: var(--color-font2);
   margin-left: 4px;
 }
 .c-primary {
-  color: var(--td-brand-color, #0052d9);
+  color: var(--color-onbrand);
 }
 .c-success {
-  color: var(--td-success-color, #00a870);
+  color: var(--color-success);
 }
 .c-warning {
-  color: var(--td-warning-color, #ed7b2f);
+  color: var(--color-warning);
 }
 .c-danger {
-  color: var(--td-error-color, #d54941);
+  color: var(--color-error);
 }
 .mt-4 {
   margin-top: 4px;

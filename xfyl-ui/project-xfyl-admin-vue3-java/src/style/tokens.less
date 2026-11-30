@@ -3,12 +3,17 @@
  * 说明：圆角采用项目 P0 拍板档 4/8/12（卡片 8，soft），而非 ui-kit 模板的 4/6/12。
  */
 :root {
-  /* 品牌（映射项目主色心飞橙 #F0530A，与 logo/图标同一口径） */
+  /* 品牌（映射项目主色心飞橙 #F0530A，与 logo/图标同一口径；仅用于图形/选中底/图标） */
   --brand: var(--color-main);
   --brand-hover: var(--color-hover);
   --brand-active: var(--color-active);
   --brand-tint: var(--color-aux5);
   --brand-ring: rgba(240, 83, 10, 0.18);
+
+  /* 承白档：白字橙底 / 浅底深橙文字（WCAG AA ≥4.5:1）；TDesign 组件桥接统一用这套 */
+  --brand-on: var(--color-onbrand);
+  --brand-on-hover: var(--color-onbrand-hover);
+  --brand-on-active: var(--color-onbrand-active);
 
   /* 文字 */
   --text-title: var(--color-bk1);

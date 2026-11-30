@@ -192,13 +192,13 @@ onMounted(loadList)
 </script>
 
 <style lang="less" scoped>
-.ops-sep { margin: 0 8px; color: #999; }
+.ops-sep { margin: 0 8px; color: var(--color-bk9); }
 .detail-grid { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 4px 0 24px; }
 .detail-item { display: flex; align-items: flex-start; width: calc(50% - 12px); font-size: 13px; }
 .detail-item.full { width: 100%; flex-direction: column; gap: 6px; }
-.detail-item .label { width: 110px; flex: none; color: #888; }
+.detail-item .label { width: 110px; flex: none; color: var(--color-font2); }
 .json-view {
   margin: 0; padding: 10px 12px; max-height: 260px; overflow: auto;
-  background: #f6f7f9; border-radius: 4px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-all;
+  background: var(--color-surface-subtle); border-radius: var(--radius-sm); font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-all;
 }
 </style>

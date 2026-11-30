@@ -44,12 +44,12 @@ defineExpose({
   font-weight: 400;
   font-size: 16px;
   color: var(--color-bk3);
-  background-color: #f2f2f2;
+  background-color: var(--color-surface-subtle);
   height: 38px;
   display: flex;
   align-items: center;
   // width: 300px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   padding-left: 5px;
   padding-right: 5px;
   .title {
@@ -58,7 +58,7 @@ defineExpose({
     cursor: pointer;
     width: 98px;
     margin-right: 0;
-    color: #999;
+    color: var(--color-bk9);
     font-size: 14px;
     // 左右居中
     display: flex;
@@ -72,9 +72,9 @@ defineExpose({
     color: var(--color-main);
     height: 28px;
     line-height: 28px;
-    background: #ffffff;
+    background: var(--color-white);
     box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     font-weight: 500;
     color: var(--color-bk2) !important;
   }

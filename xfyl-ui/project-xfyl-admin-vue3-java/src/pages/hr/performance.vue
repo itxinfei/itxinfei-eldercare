@@ -432,7 +432,7 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   padding: 8px 0;
-  border-bottom: 1px dashed var(--td-border-level-1-color, #e7e7e7);
+  border-bottom: 1px dashed var(--color-border);
 
   .perf-name {
     width: 120px;
@@ -440,7 +440,7 @@ onMounted(async () => {
   }
 
   .perf-weight {
-    color: var(--td-text-color-secondary, #888);
+    color: var(--color-font2);
     font-size: 12px;
   }
 }
@@ -460,7 +460,7 @@ onMounted(async () => {
 
   .rules-tip {
     margin-top: 12px;
-    color: var(--td-text-color-secondary, #888);
+    color: var(--color-font2);
     font-size: 12px;
   }
 }

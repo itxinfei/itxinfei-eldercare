@@ -194,10 +194,10 @@ onMounted(loadList)
 </script>
 
 <style lang="less" scoped>
-.ops-sep { margin: 0 8px; color: #999; }
-.ops-ua { color: #666; font-size: 12px; }
+.ops-sep { margin: 0 8px; color: var(--color-bk9); }
+.ops-ua { color: var(--color-font2); font-size: 12px; }
 .detail-grid { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 4px 0 24px; }
 .detail-item { display: flex; align-items: flex-start; width: calc(50% - 12px); font-size: 13px; }
 .detail-item.full { width: 100%; }
-.detail-item .label { width: 80px; flex: none; color: #888; }
+.detail-item .label { width: 80px; flex: none; color: var(--color-font2); }
 </style>

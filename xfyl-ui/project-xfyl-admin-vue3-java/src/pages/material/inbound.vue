@@ -476,7 +476,7 @@ onMounted(async () => {
     gap: 8px;
 
     .meta-label {
-      color: #888;
+      color: var(--color-font2);
     }
   }
 }

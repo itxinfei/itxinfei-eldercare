@@ -54,7 +54,7 @@ const changeId = (id) => {
       content: '';
       width: 100%;
       height: 2px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       bottom: -10px;
       background: var(--color-main);
     }

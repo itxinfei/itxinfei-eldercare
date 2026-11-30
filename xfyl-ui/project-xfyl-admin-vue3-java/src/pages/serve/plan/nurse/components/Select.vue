@@ -82,25 +82,24 @@ const outSelect = (e) => {
   .flavorSelect {
     position: absolute;
     width: 100%;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     // border: solid 1px #e4e7ed;
     line-height: 30px;
     text-align: center;
-    background: #fff;
+    background: var(--color-white);
     top: 38px;
     z-index: 99;
     padding: 6px;
     height: 150px;
     overflow-y: auto;
-    box-shadow: 0 3px 14px 2px rgba(0, 0, 0, 0.05),
-      0 8px 10px 1px rgba(0, 0, 0, 6%), 0 5px 5px -3px rgba(0, 0, 0, 10%);
+    box-shadow: var(--shadow-2);
     .items {
       cursor: pointer;
       display: inline-block;
       width: 100%;
       line-height: 28px;
       //   border-bottom: solid 1px #f4f4f4;
-      color: #666;
+      color: var(--color-font2);
       margin: 0 !important;
       &:hover {
         background: var(--color-tableHeader-bg);

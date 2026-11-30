@@ -70,7 +70,7 @@ const selectedRowKeys = ref([1, 2])
 }
 :deep(.t-dialog__header) {
   height: 52px;
-  background-color: #fff;
+  background-color: var(--color-white);
   // 内容位于底部
   align-items: baseline;
   padding-top: 20px;

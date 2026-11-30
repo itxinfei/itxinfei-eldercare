@@ -1,6 +1,6 @@
 <!-- 基础表格组件 -->
 <template>
-  <div class="baseList xfyl-card">
+  <div class="baseList xfyl-card client-list">
     <div class="tableBoxs">
       <t-table
         class="xfyl-table"
@@ -11,7 +11,6 @@
         :hover="true"
         :loading="dataLoading"
         table-layout="fixed"
-        table-content-width="100%"
       >
         <!-- 序号 -->
         <template #rowIndex="{ rowIndex }">{{ rowIndex + 1 }}</template>
@@ -19,18 +18,6 @@
         <!-- 绑定老人-->
         <template #elderNames="{ row }">
           {{ row.elderNames ? row.elderNames : '--' }}
-        </template>
-        <!-- end -->
-        <!-- 在操作栏查看三种操作 -->
-        <template #op="{ row }">
-          <div class="operateCon">
-            <a
-              class="font-bt"
-              :class="row.status === 0 ? '' : 'disabled'"
-              @click="handleOpen(row)"
-              >查看</a
-            >
-          </div>
         </template>
         <!-- end -->
         <!-- 暂无数据 -->
@@ -53,7 +40,6 @@
 </template>
 
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
 import { COLUMNS } from '../constants' // 表格列
 // 组件
 import NoData from '@/components/noData/index.vue'
@@ -84,18 +70,27 @@ const props = defineProps({
   }
 })
 // ------定义变量------
-const router = useRouter() // 获取全局
 // 行的key
 const rowKey = 'index'
-const emit = defineEmits(['handleOpen', 'getCurrent'])
-// 打开操作弹窗
-const handleOpen = (val) => {
-  router.push({
-    path: `/liveIn/details/${val.id}`
-  })
-}
+const emit = defineEmits(['getCurrent'])
 // 点击翻页
 const onPageChange = (pageInfo) => {
   emit('getCurrent', pageInfo)
 }
 </script>
+
+<style lang="less" scoped>
+/* 宽度链：防止表格列宽把整页顶宽；超出预算时表格区域内部横滚（见 CLAUDE.md 7.6） */
+.client-list {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  .tableBoxs {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+}
+</style>

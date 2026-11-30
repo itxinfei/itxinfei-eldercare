@@ -19,7 +19,7 @@
     .t-transfer__list-source,
     .t-transfer__list-target {
         border: 1px solid var(--color-border1); //边框线
-        border-radius: 3px; //圆角
+        border-radius: var(--radius-sm); //圆角
     }
 
     // 标题的宽度与高度
@@ -34,7 +34,7 @@
 
     //当前选中的背景底色
     .t-transfer__list-item {
-        border-radius: 2px;
+        border-radius: var(--radius-sm);
         height: 32px;
         line-height: 32px;
 
@@ -69,15 +69,15 @@
     .t-button--variant-outline {
 
         &:hover {
-            border: 1px solid var(--color-main);
-            background: var(--color-main);
+            border: 1px solid var(--color-onbrand);
+            background: var(--color-onbrand);
             color: var(--color-white);
         }
 
         &.t-is-disabled {
-            background: #eee;
+            background: var(--color-border);
             border-color: var(--color-border1);
-            color: #ccc;
+            color: var(--color-bk9);
         }
 
     }
@@ -97,9 +97,9 @@
             height: 54px;
             line-height: 54px;
             background: var(--color-aux3);
-            border: 1px solid #DBE4F2;
+            border: 1px solid var(--color-border);
             color: var(--color-bk2);
-            border-radius: 2px;
+            border-radius: var(--radius-sm);
             font-weight: 600;
             padding: 0 18px 0 12px;
             margin-bottom: 24px;
@@ -115,7 +115,7 @@
                 background: var(--color-white);
                 color: var(--color-bk3);
                 box-shadow: 0 2px 13px 0 rgba(0, 0, 0, 0.07);
-                border-radius: 2px;
+                border-radius: var(--radius-sm);
                 margin-bottom: 24px;
                 position: relative;
                 align-items: center;
@@ -158,7 +158,7 @@
             img {
                 width: 32px;
                 height: 32px;
-                border-radius: 4px;
+                border-radius: var(--radius-sm);
                 vertical-align: middle;
 
             }

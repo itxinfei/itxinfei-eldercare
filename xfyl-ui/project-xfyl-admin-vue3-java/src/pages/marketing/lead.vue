@@ -554,20 +554,20 @@ onMounted(() => {
 
 <style scoped>
 .funnel-cell {
-  border: 1px solid var(--td-border-level-1-color, #e7e7e7);
-  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   padding: 10px 12px;
 }
 .funnel-name {
   font-size: 13px;
-  color: var(--td-text-color-secondary, #666);
+  color: var(--color-font2);
 }
 .funnel-count {
   font-size: 22px;
   margin-top: 4px;
 }
 .funnel-total {
-  background: var(--td-brand-light-focus, #f0f6ff);
+  background: var(--brand-tint);
 }
 .rate-item {
   margin-right: 16px;
@@ -578,7 +578,7 @@ onMounted(() => {
 }
 .timeline-item {
   padding: 8px 0;
-  border-bottom: 1px dashed var(--td-border-level-1-color, #eee);
+  border-bottom: 1px dashed var(--color-border);
 }
 .timeline-head {
   display: flex;

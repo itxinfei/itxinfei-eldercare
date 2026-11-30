@@ -290,7 +290,7 @@ defineExpose({ fetchData })
 <style lang="less" scoped>
 .roleAdmin {
   .roleCont {
-    background-color: #f2f2f2;
+    background-color: var(--color-surface-subtle);
     flex: 1;
     min-width: 392px;
     .fx-1 {
@@ -306,7 +306,7 @@ defineExpose({ fetchData })
       line-height: 50px;
       .tabHead {
         font-weight: 500;
-        color: #262626;
+        color: var(--color-bk2);
         border-bottom: solid 1px var(--color-border);
         .fx-1:last-child {
           text-align: left;
@@ -344,8 +344,8 @@ defineExpose({ fetchData })
       }
       .activeRow {
         position: absolute;
-        background-color: #fff;
-        border-radius: 8px 0 0 8px;
+        background-color: var(--color-white);
+        border-radius: var(--radius-md) 0 0 var(--radius-md);
         width: calc(100% + 20px);
         height: 50px;
         right: -20;
@@ -354,7 +354,7 @@ defineExpose({ fetchData })
           position: absolute;
           width: 8px;
           height: 8px;
-          background-color: #fff;
+          background-color: var(--color-white);
           top: -8px;
           right: 0;
           &::after {
@@ -363,15 +363,15 @@ defineExpose({ fetchData })
             display: block;
             width: 8px;
             height: 8px;
-            border-radius: 0 0 8px 0;
-            background-color: #f2f2f2;
+            border-radius: 0 0 var(--radius-md) 0;
+            background-color: var(--color-surface-subtle);
           }
         }
         .botTag {
           top: auto;
           bottom: -8px;
           &::after {
-            border-radius: 0 8px 0 0;
+            border-radius: 0 var(--radius-md) 0 0;
           }
         }
       }

@@ -36,7 +36,12 @@
   --color-border: #E2E8F0;
   --color-border1: #CBD5E1;
   --color-border2: #E2E8F0;
-  --color-link: #F0530A;
+  /* 承白档：白字或浅底上使用的深橙三档，均满足 WCAG AA（白字对比 ≥4.5:1）
+     #C2410C=5.2  #B23A0A=6.0  #9A3408=7.3（图形场景仍用 --color-main #F0530A） */
+  --color-onbrand: #C2410C;
+  --color-onbrand-hover: #B23A0A;
+  --color-onbrand-active: #9A3408;
+  --color-link: var(--color-onbrand);
   --color-active: #C2410C;
   --color-hover: #D94A08;
   --color-disable: rgba(240, 83, 10, 0.4);
@@ -57,19 +62,16 @@
   // 卡片阴影（默认启用 1，叠加 2 用于浮层）
   --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.08);
-  // 圆角阶梯
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 12px;
+  // 圆角阶梯（唯一口径在 tokens.less：--radius-sm/md/lg = 4/8/12；此处不再重复定义）
   // 应用最小宽度（全局统一，替代原 1024/1000/1300 三处冲突值）
   --min-width-app: 1200px;
   // 字号阶梯补档：表格正文紧凑档
   --font-size-13: 13px;
 
-  // TDesign 组件桥接（全局统一为心飞橙，与 logo/图标同一口径）
-  --td-brand-color: #F0530A;
-  --td-brand-color-hover: #D94A08;
-  --td-brand-color-active: #C2410C;
+  // TDesign 组件桥接（承白场景统一走 --color-onbrand 深橙档，保证白字对比 ≥4.5:1）
+  --td-brand-color: var(--color-onbrand);
+  --td-brand-color-hover: var(--color-onbrand-hover);
+  --td-brand-color-active: var(--color-onbrand-active);
   --td-brand-color-focus: rgba(240, 83, 10, 0.28);
   --td-brand-color-light: #FFE3CC;
   --td-brand-color-light-hover: #FFC79E;
@@ -139,7 +141,7 @@ a {
   line-height: 30px;
   width: 100%;
   font-size: 14px;
-  background: var(--color-main);
+  background: var(--color-onbrand);
   color: var(--color-white);
   border-radius: 3px;
   text-align: center;
@@ -147,11 +149,11 @@ a {
   user-select: none;
 
   &:hover {
-    background-color: var(--color-button-hover);
+    background-color: var(--color-onbrand-hover);
   }
 
   &:active {
-    background-color: var(--color-link);
+    background-color: var(--color-onbrand-active);
   }
 }
 
@@ -482,7 +484,7 @@ a {
 }
 
 .br-8 {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 // 公用图片头像
@@ -533,7 +535,7 @@ a {
 }
 // 圆角2px
 .br-2 {
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
 }
 //
 .t-checkbox__label {

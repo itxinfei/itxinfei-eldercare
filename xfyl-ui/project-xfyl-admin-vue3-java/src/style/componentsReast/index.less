@@ -13,7 +13,7 @@ li.t-menu__item {
 .menuBox li {
   .t-icon {
     g g path {
-      fill: #272e49;
+      fill: var(--color-bk2);
     }
 
     path {
@@ -133,11 +133,11 @@ li.t-menu__item {
     // 滚动条样式
     &::-webkit-scrollbar {
       width: 8px;
-      background: #fafafa;
+      background: var(--color-surface-subtle);
     }
 
     &::-webkit-scrollbar-thumb {
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       border: 2px solid transparent;
       background-clip: content-box;
       background-color: var(--color-border);
@@ -169,7 +169,7 @@ li.t-menu__item {
     z-index: 200;
     transition: all 0.3s;
     min-height: 100%;
-    background-color: #f1f4f8;
+    background-color: var(--color-surface-subtle);
 
     &-mix {
       top: var(--td-comp-size-xxxl);
@@ -364,7 +364,7 @@ li.t-menu__item {
   }
 
   .modeStyle &-header-menu-fixed {
-    background-color: #000000 !important;
+    background-color: var(--color-black) !important;
   }
 
   // 暗黑模式 - end
@@ -476,10 +476,10 @@ li.t-menu__item {
 // 表格顶栏
 .t-table__header {
   height: 54px;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 
   tr {
-    border-radius: 4px 4px 0 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   }
 }
 
@@ -487,7 +487,7 @@ li.t-menu__item {
   a {
     margin-left: 8px;
     padding-left: 8px;
-    border-left: 1px solid #e8e8e8;
+    border-left: 1px solid var(--color-border);
 
     &:first-child {
       border: 0 none;
@@ -575,7 +575,7 @@ li.t-menu__item {
 
 .status-dot-0 {
   &::before {
-    background-color: #BFBFBF;
+    background-color: var(--color-bk6);
   }
 }
 
@@ -678,12 +678,12 @@ li.t-menu__item {
 
 // 操作区域文字按钮右分割线
 .btn-split-right {
-  border-right: 1px solid #e8e8e8;
+  border-right: 1px solid var(--color-border);
 }
 
 // 操作区域文字按钮左分割线
 .btn-split-left {
-  border-left: 1px solid #e8e8e8;
+  border-left: 1px solid var(--color-border);
 }
 
 // 排序箭头
@@ -851,24 +851,24 @@ button {
 }
 
 .t-pagination__number.t-is-current {
-  border: 1px solid var(--color-main);
+  border: 1px solid var(--color-onbrand);
   color: var(--color-white);
-  background-color: var(--color-main);
+  background-color: var(--color-onbrand);
 }
 
 // 分页器边框
 .t-pagination__number {
-  border: 1px solid #dcdcdc;
+  border: 1px solid var(--color-border);
   color: var(--color-bk1);
 
   &:hover {
-    color: var(--color-main);
-    border-color: var(--color-main);
+    color: var(--color-onbrand);
+    border-color: var(--color-onbrand);
   }
 
   &:active {
     color: var(--color-white);
-    background-color: var(--color-main);
+    background-color: var(--color-onbrand);
   }
 
   &.t-is-current {
@@ -884,8 +884,8 @@ button {
 // 日期选择器选中状态
 .t-date-picker__cell--active .t-date-picker__cell-inner {
   color: rgba(255, 255, 255, 0.9) !important;
-  background-color: var(--color-main);
-  border-radius: 3px;
+  background-color: var(--color-onbrand);
+  border-radius: var(--radius-sm);
 }
 
 .t-date-picker__cell:hover .t-date-picker__cell-inner {
@@ -1048,7 +1048,7 @@ button {
 // }
 .t-date-picker__cell--hover-end {
   .t-date-picker__cell-inner {
-    background-color: var(--color-main);
+    background-color: var(--color-onbrand);
     color: var(--color-white);
   }
 }
@@ -1114,8 +1114,8 @@ button {
 // 弹窗头部
 .t-dialog__header {
   height: 60px;
-  background: #fafafa;
-  border-radius: 8px 8px 0 0;
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
   padding: 19.5px 25px 19.5px 24px;
 
   // 通知提示框标题
@@ -1217,7 +1217,7 @@ button {
 // 上传图片框
 .t-upload__card-content,
 .t-upload__card-container {
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   width: 144px;
   height: 144px;
 
@@ -1227,7 +1227,7 @@ button {
 }
 
 .t-upload__card-content {
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   border: 0 none;
 }
 
@@ -1312,9 +1312,9 @@ button {
 .upbtn {
   width: 112px;
   height: 32px;
-  background: #ffffff;
-  border: 1px solid #dcdcdc;
-  border-radius: 3px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   color: var(--color-bk1);
   padding: 5px 16px;
   margin-top: 10px;
@@ -1390,7 +1390,7 @@ button {
 .t-input--focused,
 .t-textarea__inner:focus {
   border-color: var(--color-main);
-  box-shadow: 0 0 0 2px #ddf1ef;
+  box-shadow: var(--td-shadow-focus);
 }
 .t-input.t-input--focused {
   .t-input__prefix {
@@ -1437,8 +1437,8 @@ button {
 
 // 头部圆头颜色
 .t-steps .t-steps-item--process .t-steps-item__icon--number {
-  background: var(--color-main);
-  border-color: var(--color-main);
+  background: var(--color-onbrand);
+  border-color: var(--color-onbrand);
 }
 
 .t-steps .t-steps-item__icon {
@@ -1497,8 +1497,8 @@ button {
 }
 
 .t-steps--vertical.t-steps--dot-anchor .t-steps-item--process .t-steps-item__icon {
-  border-color: var(--color-main);
-  background: var(--color-main);
+  border-color: var(--color-onbrand);
+  background: var(--color-onbrand);
 }
 
 // 折叠
@@ -1565,7 +1565,7 @@ button {
   width: 4px;
   height: 36px;
   background: var(--color-main);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   position: absolute;
   left: 0;
 } 
@@ -1576,7 +1576,7 @@ button {
     position: absolute;
     left: 50px;
     top: -40px;
-    border-left: #D2DAD9 solid 1px;
+    border-left: var(--color-border) solid 1px;
     height: calc(100% + 24px);
     z-index: 100;
     background-color: transparent;
@@ -1615,7 +1615,7 @@ button {
         left: 26px;
         // width: 1px;
         top: -58px;
-        border-left: #5b6379 solid 1px;
+        border-left: var(--color-border) solid 1px;
         height: calc(100% + 42px);
         z-index: 100;
       }
@@ -1629,7 +1629,7 @@ button {
           left: 26px;
           // width: 1px;
           top: -40px;
-          border-left: #5b6379 solid 1px;
+          border-left: var(--color-border) solid 1px;
           height: calc(100% + 24px);
           z-index: 100;
         }
@@ -1642,7 +1642,7 @@ button {
         left: 26px;
         width: 9px;
         top: 19px;
-        border-top: #5b6379 solid 1px;
+        border-top: var(--color-border) solid 1px;
         height: calc(100% + 24px);
       }
     }
@@ -1687,10 +1687,10 @@ button {
 }
 // TODO框架修改
 .t-menu__item.t-menu__item-spacer.t-menu__item-spacer--right.t-is-active {
-  background-color: #FFE5D1 !important;
+  background-color: var(--color-aux5) !important;
 
   // background: #FFE5D1  !important; //新框架
-  color: var(--color-main);//新框架
+  color: var(--color-onbrand);//新框架
   .iconfont {
     color: var(--color-main);
   }
@@ -1720,8 +1720,8 @@ button {
 }
 
 .t-menu__item:hover:not(.t-is-active):not(.t-is-opened):not(.t-is-disabled):not(.t-submenu__item) {
-  background-color: #FFE5D1 !important;
-  color: #151515;
+  background-color: var(--color-aux5) !important;
+  color: var(--color-bk1);
 }
 
 .t-default-menu .t-menu__item:first-child {
@@ -1790,8 +1790,8 @@ button {
 }
 
 .t-checkbox.t-is-checked .t-checkbox__input {
-  border-color: var(--color-main);
-  background-color: var(--color-main);
+  border-color: var(--color-onbrand);
+  background-color: var(--color-onbrand);
 }
 
 //hover到多选框旁边的label时，多选框的颜色
@@ -1812,7 +1812,7 @@ button {
 //禁用状态下多选框边框色
 .t-checkbox.t-is-disabled.t-is-checked .t-checkbox__input {
   border-color: transparent;
-  background-color: #ADE8E0;
+  background-color: var(--color-border);
 }
 
 .t-checkbox.t-is-disabled.t-is-checked .t-checkbox__input::after {
@@ -1820,8 +1820,8 @@ button {
 }
 
 .t-checkbox.t-is-disabled:hover .t-checkbox__input {
-  border-color: #D9D9D9;
-  background-color: #EEEEEE;
+  border-color: var(--color-border);
+  background-color: var(--color-border);
 }
 
 //半选
@@ -1830,14 +1830,14 @@ button {
 }
 
 .t-checkbox.t-is-disabled.t-is-indeterminate .t-checkbox__input {
-  background-color: #ADE8E0;
+  background-color: var(--color-border);
   border-color: transparent;
 }
 
 // 选中多选框颜色
 .t-checkbox.t-is-indeterminate .t-checkbox__input {
   border-color: transparent;
-  background-color: var(--color-main);
+  background-color: var(--color-onbrand);
 }
 
 .t-checkbox.t-is-disabled .t-checkbox__input {
@@ -1845,7 +1845,7 @@ button {
 }
 
 .t-radio.t-is-disabled.t-is-checked .t-radio__input::after {
-  background-color: #ADE8E0;
+  background-color: var(--color-border);
 }
 
 .t-radio.t-is-disabled .t-radio__input {
@@ -1854,7 +1854,7 @@ button {
 
 //禁用状态下单选
 .t-radio.t-is-disabled.t-is-checked .t-radio__input {
-  border-color: #ADE8E0;
+  border-color: var(--color-border);
   background-color: var(--color-white);
 }
 
@@ -1868,7 +1868,7 @@ button {
 .t-tooltip--default .t-popup__content {
   width: 100px;
   font-size: 12px;
-  color: #332929;
+  color: var(--color-bk2);
   padding: 14px 16px;
   line-height: 17px;
   background: var(--color-white);
@@ -2040,7 +2040,7 @@ button {
 
 .tdesign-demo-image-viewer__error {
   background-color: var(--td-bg-color-component-disabled);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   color: var(--td-text-color-disabled);
   cursor: inherit;
 }
@@ -2136,7 +2136,7 @@ button {
 .formBox {
   padding: 0 12px var(--space-main);
   margin-bottom: var(--space-main);
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid var(--color-border);
 
   .t-form__item {
     width: 100%;
@@ -2308,7 +2308,7 @@ button {
 //按钮点击，hover样式
 .btn-hover-active {
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   color: var(--color-white);
 
   &:hover {
@@ -2345,7 +2345,7 @@ button {
     width: 100%;
     color: var(--color-bk1);
     background: var(--color-bk7);
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     text-align: center;
     cursor: pointer;
     user-select: none;
@@ -2363,10 +2363,9 @@ button {
     }
   }
 
-  .t-button--variant-base:not(.t-is-disabled):not(.t-button--ghost),
-  .t-button--variant-base.t-button--theme-primary.t-is-disabled {
-    background: var(--color-main);
-    border-color: var(--color-main);
+  .t-button--variant-base:not(.t-is-disabled):not(.t-button--ghost) {
+    background: var(--color-onbrand);
+    border-color: var(--color-onbrand);
     display: inline-block;
     width: auto;
 
@@ -2379,11 +2378,22 @@ button {
     }
 
     &:hover {
-      background-color: var(--color-button-hover);
+      background-color: var(--color-onbrand-hover);
     }
 
     &:active {
-      background-color: var(--color-link);
+      background-color: var(--color-onbrand-active);
+    }
+  }
+
+  .t-button--variant-base.t-button--theme-primary.t-is-disabled {
+    background: var(--color-main);
+    border-color: var(--color-main);
+    display: inline-block;
+    width: auto;
+
+    .t-button__text {
+      color: var(--color-white);
     }
   }
 
@@ -2515,10 +2525,10 @@ button {
 
 // radio框选中的颜色
 .t-radio.t-is-checked .t-radio__input {
-  border-color: var(--color-main);
+  border-color: var(--color-onbrand);
 
   &:after {
-    background-color: var(--color-main);
+    background-color: var(--color-onbrand);
   }
 }
 
@@ -2718,9 +2728,9 @@ button {
     background-color: var(--color-white);
     line-height: 17px;
     box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     padding: 15px;
-    color: #332929;
+    color: var(--color-bk2);
     word-break: break-all;
     z-index: 100;
 
@@ -2820,8 +2830,8 @@ button {
 
   .t-button--variant-base.t-button--theme-primary:not(.t-is-disabled):not(.t-button--ghost) {
     --ripple-color: var(--color-white);
-    background-color: var(--color-main);
-    border-color: var(--color-main);
+    background-color: var(--color-onbrand);
+    border-color: var(--color-onbrand);
   }
 
   .t-button {
@@ -2834,7 +2844,7 @@ button {
 // 开关颜色重置
 .t-switch.t-is-checked,
 .t-switch.t-is-checked:hover {
-  background-color: var(--color-main);
+  background-color: var(--color-onbrand);
 }
 
 .t-pagination-mini__current {
@@ -3064,7 +3074,7 @@ button {
   padding-top: 32px;
   padding-bottom: 32px;
   border-top: 1px solid var(--color-border);
-  border-radius: 0 0 2px 2px;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
 
   button {
     margin: 0 8px;
@@ -3229,7 +3239,7 @@ button {
   .applyRecord {
     margin-top: 22px;
     background: var(--color-bk10);
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     padding: 28px 28px 8px;
 
     .titRecord {
@@ -3284,8 +3294,8 @@ button {
 
   .applyOpinion {
     margin-top: 12px;
-    background: #ECECEC;
-    border-radius: 2px;
+    background: var(--color-border);
+    border-radius: var(--radius-sm);
     padding: 10px;
     line-height: 22px;
     color: var(--color-black);
@@ -3298,15 +3308,15 @@ button {
   }
 
   .t-steps .t-steps-item--finish .t-steps-item__icon--number {
-    background: var(--color-main);
+    background: var(--color-onbrand);
   }
 
   // 审批中
 
   .t-steps .t-steps-item--default.stepApprove .t-steps-item__icon--number {
-    background: url(@/assets/icon-spz.png) no-repeat #0062FE;
+    background: url(@/assets/icon-spz.png) no-repeat var(--color-main);
     background-size: contain;
-    border-color: #0062FE;
+    border-color: var(--color-main);
     font-size: 0;
   }
 
@@ -3457,13 +3467,13 @@ button {
 ::-webkit-scrollbar-thumb {
   background-color: var(--color-border);
 
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 /* 滚动条轨道 */
 ::-webkit-scrollbar-track {
-  background: #fafafa;
-  border-radius: 4px;
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-sm);
 }
 
 #menuFlag0,
@@ -3536,5 +3546,5 @@ button {
 .gentleReminder {
   line-height: 20px;
   font-size: 14px;
-  color: #fd3333;
+  color: var(--color-error);
 }

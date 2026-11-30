@@ -359,7 +359,7 @@ onMounted(loadList)
 
   > span:first-child {
     width: 96px;
-    color: #888;
+    color: var(--color-font2);
     flex: none;
   }
 }
@@ -373,8 +373,8 @@ onMounted(loadList)
 .detail-text {
   margin: 0;
   padding: 10px;
-  background: #f7f8fa;
-  border-radius: 4px;
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-sm);
   white-space: pre-wrap;
   word-break: break-all;
   font-family: inherit;

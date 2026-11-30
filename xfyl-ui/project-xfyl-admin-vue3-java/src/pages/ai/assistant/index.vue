@@ -153,15 +153,15 @@ const scrollToBottom = () => {
 
   .chat-subtitle {
     font-size: 12px;
-    color: #999;
+    color: var(--color-bk9);
   }
 
   .chat-body {
     flex: 1;
     overflow-y: auto;
     padding: 16px;
-    background: #f7f8fa;
-    border-radius: 8px;
+    background: var(--color-surface-subtle);
+    border-radius: var(--radius-md);
   }
 
   .chat-empty {
@@ -170,7 +170,7 @@ const scrollToBottom = () => {
     align-items: center;
     justify-content: center;
     height: 100%;
-    color: #999;
+    color: var(--color-bk9);
 
     .empty-icon {
       font-size: 48px;
@@ -190,9 +190,9 @@ const scrollToBottom = () => {
 
       .tip-item {
         padding: 6px 12px;
-        background: #fff;
-        border: 1px solid #e5e5e5;
-        border-radius: 16px;
+        background: var(--color-white);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
         font-size: 12px;
         cursor: pointer;
 
@@ -213,7 +213,7 @@ const scrollToBottom = () => {
 
       .msg-bubble {
         background: var(--td-brand-color);
-        color: #fff;
+        color: var(--color-white);
       }
 
       .msg-avatar {
@@ -225,7 +225,7 @@ const scrollToBottom = () => {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: #e8e8e8;
+      background: var(--color-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -239,8 +239,8 @@ const scrollToBottom = () => {
 
       .msg-bubble {
         padding: 10px 14px;
-        background: #fff;
-        border-radius: 8px;
+        background: var(--color-white);
+        border-radius: var(--radius-md);
         font-size: 14px;
         line-height: 1.6;
         white-space: pre-wrap;
@@ -249,7 +249,7 @@ const scrollToBottom = () => {
 
       .msg-source {
         font-size: 12px;
-        color: #999;
+        color: var(--color-bk9);
         margin-top: 4px;
       }
     }

@@ -11,7 +11,7 @@
 					<label class="uni-list-cell uni-list-cell-pd" v-for="(item, index) in cancelCauseData" :key="index">
 						<view>{{item.label}}</view>
 						<view>
-							<radio color="#FE6A3D" :value="item.label" />
+							<radio color="#F0530A" :value="item.label" />
 						</view>
 					</label>
 				</radio-group>

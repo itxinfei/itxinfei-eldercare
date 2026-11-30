@@ -133,7 +133,7 @@ onMounted(() => {
   getHeartData();
 });
 const opts = ref({
-  color: ['#FE6A3D', '#6F8FFF'],
+  color: ['#F0530A', '#FFE3CC'],
   padding: [15, 10, 10, 0],
   duration: 1000,
   update: true,

@@ -14,14 +14,14 @@
         }
 
         .t-icon {
-            fill: #FFAD33;
+            fill: var(--color-aux1);
             font-size: 18px;
             margin-left: 10px;
             margin-right: 5px;
         }
 
         .titTip {
-            color: #FFAD33;
+            color: var(--color-aux1);
         }
     }
 
@@ -42,7 +42,7 @@
 // 账单
 :deep(.fillCon) {
     box-shadow: var(--shadow-1);
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     margin-bottom: 10px;
     padding: 0 4px 20px 20px;
     width: 100%;
@@ -96,12 +96,12 @@
 
         /* 滚动条轨道 */
         &::-webkit-scrollbar-track {
-            background: #fff;
+            background: var(--color-white);
         }
 
         ul {
-            background: #F6FBFA;
-            border-radius: 2px;
+            background: var(--color-surface-subtle);
+            border-radius: var(--radius-sm);
             padding: 15px 20px;
             display: flex;
             flex-wrap: wrap;
@@ -112,7 +112,7 @@
             }
 
             &.bg {
-                background: #FCFBF6;
+                background: var(--color-surface-subtle);
             }
 
             li {
@@ -159,12 +159,12 @@
 
                     .t-input-number__decrease,
                     .t-input-number__increase {
-                        background: #eee;
+                        background: var(--color-border);
 
                         &:hover {
 
                             .t-icon {
-                                color: rgb(154, 154, 154);
+                                color: var(--color-bk9);
                             }
                         }
                     }
@@ -175,7 +175,7 @@
 
     .t-is-disabled {
         .t-textarea__limit {
-            background: #eee;
+            background: var(--color-border);
         }
     }
 }

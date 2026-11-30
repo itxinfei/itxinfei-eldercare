@@ -2,7 +2,7 @@
   .bg-wt {
     .headBox {
       padding-bottom: 9.5px;
-      border-bottom: 1px solid #e8e8e8;
+      border-bottom: 1px solid var(--color-border);
       margin-bottom: 23.5px;
       :deep(.sw-box) {
         .title {
@@ -24,17 +24,17 @@
       padding: 24px 32px;
       height: 136px;
       margin-bottom: 24px;
-      border-bottom: 1px solid #e8e8e8;
+      border-bottom: 1px solid var(--color-border);
     }
     .formBox {
       padding: 24px 32px;
       height: 136px;
       margin-bottom: 24px;
-      border-bottom: 1px solid #e8e8e8;
+      border-bottom: 1px solid var(--color-border);
       .btn-search,
     .btn-reset {
       width: 60px;
-      border-radius: 3px;
+      border-radius: var(--radius-sm);
       height: 32px;
     }
     }
@@ -53,7 +53,7 @@
           width: 32px;
           height: 32px;
           vertical-align: bottom;
-          border-radius: 4px;
+          border-radius: var(--radius-sm);
         }
         display: flex;
         align-items: center;
@@ -74,7 +74,7 @@
       .btn-search,
       .btn-reset {
         width: 60px;
-        border-radius: 3px;
+        border-radius: var(--radius-sm);
         height: 32px;
       }
       .btn-search {
@@ -193,12 +193,12 @@
           bottom: -61px;
           width: 334px;
           font-size: 12px;
-          background-color: #fff;
+          background-color: var(--color-white);
           line-height: 17px;
           box-shadow: 0 0 8px 1px rgba(34, 40, 51, 0.12);
-          border-radius: 4px;
+          border-radius: var(--radius-sm);
           padding: 15px;
-          color: #332929;
+          color: var(--color-bk2);
           word-break: break-all;
           z-index: 100;
           &::after {
@@ -209,7 +209,7 @@
             width: 10px;
             height: 10px;
             transform: rotate(45deg);
-            background-color: #fff;
+            background-color: var(--color-white);
             // box-shadow: 0 0 8px 1px rgba(0, 0, 0, 0.05);
           }
         }

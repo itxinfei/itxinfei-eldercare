@@ -424,7 +424,7 @@ const closeModal = () => {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background-color: var(--color-main);
+  background-color: var(--color-onbrand);
   opacity: 0.5;
   z-index: 99999;
   color: var(--color-white);

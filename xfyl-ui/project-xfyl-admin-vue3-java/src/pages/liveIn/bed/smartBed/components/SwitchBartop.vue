@@ -68,7 +68,7 @@ defineExpose({
 <style lang="less" scoped>
 .headBox {
   padding-bottom: 14px;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid var(--color-border);
   line-height: 22px;
   position: relative;
   padding-top: 20px;
@@ -91,7 +91,7 @@ defineExpose({
     // }
 
     // &::-webkit-scrollbar-thumb {
-    //   border-radius: 4px;
+    //   border-radius: var(--radius-sm);
     //   border: 2px solid transparent;
     //   background-clip: content-box;
     //   background-color: var(--color-border);
@@ -144,7 +144,7 @@ defineExpose({
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          background-color: #df4d59;
+          background-color: var(--color-error);
         }
       }
     }
@@ -160,7 +160,7 @@ defineExpose({
         content: '';
         width: 100%;
         height: 2px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         bottom: -15px;
         background: var(--color-main);
       }

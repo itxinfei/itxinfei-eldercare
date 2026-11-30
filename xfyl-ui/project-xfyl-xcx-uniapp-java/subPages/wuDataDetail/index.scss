@@ -68,7 +68,7 @@
           align-items: center;
           display: flex;
           .title::before{
-            background-color: #FE6A3D;
+            background-color: var(--essential-color-red);
           }
         }
       }
@@ -87,7 +87,7 @@
         padding: 9rpx 34rpx;
       }
       .active{
-        color: #FE6A3D;
+        color: var(--essential-color-red);
         background-color: white;
         border-radius: 12.5px;
         padding: 9rpx 34rpx;
@@ -146,7 +146,7 @@
               content:'';
               width:16rpx;
               height: 16rpx;
-              background-color:#F56C6C ;
+              background-color: var(--assist-color-error);
               border-radius: 50%;
               margin-right: 18rpx;
             }

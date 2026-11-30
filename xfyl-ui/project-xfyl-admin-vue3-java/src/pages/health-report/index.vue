@@ -576,15 +576,15 @@ onMounted(async () => {
 
 .stream-tip {
   font-size: 12px;
-  color: var(--td-brand-color, #0052d9);
+  color: var(--td-brand-color, var(--color-onbrand));
   margin-bottom: 8px;
 }
 
 .report-content {
-  border: 1px solid var(--td-border-level-1-color, #e7e7e7);
-  border-radius: 6px;
+  border: 1px solid var(--td-border-level-1-color, var(--color-border));
+  border-radius: var(--radius-md);
   padding: 12px 14px;
-  background: var(--td-bg-color-secondarypage, #fafafa);
+  background: var(--td-bg-color-secondarypage, var(--color-surface-subtle));
 }
 
 .markdown-body {
@@ -603,24 +603,24 @@ onMounted(async () => {
 
     th,
     td {
-      border: 1px solid var(--td-border-level-1-color, #e7e7e7);
+      border: 1px solid var(--td-border-level-1-color, var(--color-border));
       padding: 4px 10px;
       text-align: left;
     }
   }
 
   :deep(pre) {
-    background: var(--td-bg-color-container, #fff);
+    background: var(--td-bg-color-container, var(--color-white));
     padding: 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     overflow-x: auto;
   }
 
   :deep(blockquote) {
     margin: 8px 0;
     padding-left: 10px;
-    border-left: 3px solid var(--td-brand-color, #0052d9);
-    color: var(--td-text-color-secondary, #555);
+    border-left: 3px solid var(--td-brand-color, var(--color-onbrand));
+    color: var(--td-text-color-secondary, var(--color-font2));
   }
 }
 </style>

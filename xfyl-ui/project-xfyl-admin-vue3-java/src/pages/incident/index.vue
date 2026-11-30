@@ -773,19 +773,19 @@ margin: 18px 0 10px;
     width: 3px;
     height: 12px;
     margin-right: 8px;
-    background: var(--td-brand-color, #0052d9);
+    background: var(--brand);
     vertical-align: middle;
   }
 }
 .handle-list {
-  border: 1px solid var(--td-border-level-1-color, #e7e7e7);
-  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 .handle-row {
   display: flex;
   gap: 12px;
   padding: 8px 12px;
-  border-bottom: 1px dashed var(--td-border-level-1-color, #e7e7e7);
+  border-bottom: 1px dashed var(--color-border);
   font-size: 13px;
 
   &:last-child {
@@ -802,17 +802,17 @@ margin: 18px 0 10px;
   }
 
   .handle-meta {
-    color: var(--td-text-color-secondary, #888);
+    color: var(--color-font2);
   }
 }
 .detail-empty {
-  color: var(--td-text-color-secondary, #888);
+  color: var(--color-font2);
   font-size: 13px;
   padding: 8px 0;
 }
 .acc-form {
-  border: 1px dashed var(--td-border-level-1-color, #e7e7e7);
-  border-radius: 6px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
   padding: 12px 12px 0;
 }
 .rect-head {
@@ -827,7 +827,7 @@ margin: 18px 0 10px;
   }
 }
 .loop-done {
-  color: var(--td-success-color, #00b42a);
+  color: var(--color-success);
   font-size: 13px;
 }
 </style>

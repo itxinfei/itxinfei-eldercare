@@ -455,7 +455,7 @@ onMounted(async () => {
   margin-bottom: 8px;
 
   .stock-hint {
-    color: #888;
+    color: var(--color-font2);
     font-size: 12px;
   }
 }
@@ -474,7 +474,7 @@ onMounted(async () => {
       grid-column: span 2;
     }
     .meta-label {
-      color: #888;
+      color: var(--color-font2);
     }
   }
 }

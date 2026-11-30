@@ -248,8 +248,8 @@ const onStokeDataChange = (checkedValues: string[]) => {
     color: var(--color-white);
   }
   .t-button--variant-base.t-button--theme-primary {
-    background: var(--color-main);
-    border-color: var(--color-main);
+    background: var(--color-onbrand);
+    border-color: var(--color-onbrand);
   }
 }
 </style>

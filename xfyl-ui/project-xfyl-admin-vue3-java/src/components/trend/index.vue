@@ -90,7 +90,7 @@ const iconCls = computed(() => ['trend-icon-container'])
     }
 
     &__reverse {
-      color: #ffffff;
+      color: var(--color-white);
       display: inline-flex;
       align-items: center;
       justify-content: center;

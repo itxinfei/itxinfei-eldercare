@@ -300,7 +300,7 @@ async function handleRemoveSession(id: number) {
   width: 260px;
   flex-shrink: 0;
   border: 1px solid var(--td-border-level-1-color, #e7e7e7);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--td-bg-color-container, #fff);
   overflow-y: auto;
 }
@@ -354,7 +354,7 @@ async function handleRemoveSession(id: number) {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--td-border-level-1-color, #e7e7e7);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--td-bg-color-container, #fff);
   overflow: hidden;
 }
@@ -398,7 +398,7 @@ async function handleRemoveSession(id: number) {
 
     .bubble {
       background: var(--td-brand-color-light, #e6f4ff);
-      border-radius: 8px 8px 0 8px;
+      border-radius: var(--radius-md) var(--radius-md) 0 var(--radius-md);
       max-width: 70%;
       padding: 8px 12px;
     }
@@ -409,7 +409,7 @@ async function handleRemoveSession(id: number) {
 
     .bubble {
       background: var(--td-bg-color-secondarypage, #fafafa);
-      border-radius: 8px 8px 8px 0;
+      border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 0;
       max-width: 86%;
       padding: 8px 12px;
     }
@@ -463,7 +463,7 @@ async function handleRemoveSession(id: number) {
   :deep(pre) {
     background: var(--td-bg-color-secondarypage, #f5f5f5);
     padding: 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     overflow-x: auto;
   }
 }

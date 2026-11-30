@@ -265,17 +265,17 @@ onMounted(async () => {
   margin-bottom: 12px;
 
   .stat-card {
-    background: #fff;
-    border: 1px solid #e7e7e7;
-    border-radius: 8px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     padding: 14px 16px;
 
     &.warn {
-      border-color: #ffcf8b;
-      background: #fffaf2;
+      border-color: var(--color-aux2);
+      background: var(--color-aux3);
     }
     .stat-label {
-      color: #888;
+      color: var(--color-font2);
       font-size: 13px;
     }
     .stat-value {
@@ -284,13 +284,13 @@ onMounted(async () => {
       line-height: 1.4;
     }
     .stat-sub {
-      color: #aaa;
+      color: var(--color-bk9);
       font-size: 12px;
     }
   }
 }
 .qty-low {
-  color: #d54941;
+  color: var(--color-error);
 }
 .stat-panels {
   display: grid;
@@ -298,9 +298,9 @@ onMounted(async () => {
   gap: 16px;
 
   .stat-panel {
-    background: #fff;
-    border: 1px solid #e7e7e7;
-    border-radius: 8px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     padding: 12px;
 
     .panel-title {

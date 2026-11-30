@@ -109,7 +109,7 @@ defineExpose({
     // }
 
     // &::-webkit-scrollbar-thumb {
-    //   border-radius: 4px;
+    //   border-radius: var(--radius-sm);
     //   border: 2px solid transparent;
     //   background-clip: content-box;
     //   background-color: var(--color-border);
@@ -165,7 +165,7 @@ defineExpose({
         content: '';
         width: 100%;
         height: 2px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         bottom: -15px;
         background: var(--color-main);
       }
