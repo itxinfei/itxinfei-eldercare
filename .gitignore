@@ -109,3 +109,8 @@ unpackage/
 __pycache__/
 *.pyc
 
+
+# --- docs 内部文档不上传（只保留 README / 架构图 / 截图 / 品牌物料）---
+/docs/**/*.md
+!/docs/README.md
+!/docs/README.en.md
