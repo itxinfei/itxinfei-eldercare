@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="心飞养老院智慧管理系统" width="300"/>
+  <img src="docs/brand/banner.png" alt="心飞养老 · XINFEI ELDERCARE" width="100%"/>
 </p>
 
 <h1 align="center">心飞养老院智慧管理系统 · xfyl</h1>
