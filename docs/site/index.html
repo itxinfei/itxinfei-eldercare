@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心飞养老 xfyl · 养老院智慧管理系统</title>
+<meta name="description" content="心飞养老 xfyl：从长者入住到退住的完整业务系统，院方用管理后台，家属用小程序。Spring Boot 4.0.10 / JDK 25 / Vue 3 + TDesign / UniApp。">
+<link rel="icon" href="banner.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">心飞养老 <span class="nav-logo-sub">XINFEI ELDERCARE</span></div>
+    <nav class="nav-links">
+      <a href="#ends">两端</a>
+      <a href="#domains">业务域</a>
+      <a href="#stack">技术栈</a>
+      <a href="#license">许可</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="https://gitee.com/itxinfei/xfyl">Gitee 仓库</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badges">
+        <span class="tag">Spring Boot 4.0.10</span>
+        <span class="tag">JDK 25</span>
+        <span class="tag">Vue 3 + TDesign</span>
+        <span class="tag">UniApp 小程序</span>
+        <span class="tag">Flowable 7.2.0</span>
+        <span class="tag">BUSL-1.1</span>
+      </div>
+      <h1>从长者入住到退住，一套系统管到底</h1>
+      <p class="lead">管理后台给院方员工用，家属端在小程序里看老人、缴费、下单服务。两端共用一套接口，权限模型不同：后台能改数据，家属端只能看自己的。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://gitee.com/itxinfei/xfyl">查看源码</a>
+        <a class="btn btn-outline" href="#license">开源边界</a>
+      </div>
+      <div class="stats">
+        <div><div class="num">6</div><div class="lab">后端 Maven 模块</div></div>
+        <div><div class="num">2</div><div class="lab">端应用</div></div>
+        <div><div class="num">4</div><div class="lab">类外部系统对接</div></div>
+      </div>
+    </div>
+    <figure class="hero-shot">
+      <img src="banner.png" alt="心飞养老 banner：长者入住 · 护理排班 · 健康监测 · 费用结算">
+      <figcaption>长者入住 · 护理排班 · 健康监测 · 费用结算，一条业务链走到底。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="ends">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">TWO ENDS</span>
+      <h2>两端，共用一套接口</h2>
+      <p>同一套后端接口，两种权限模型：院方后台能改数据，家属小程序只能看自己的。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>管理后台（Vue 3 + TDesign）</h3>
+        <ul class="card-list">
+          <li>来访与接待、入住与退住、在住长者档案</li>
+          <li>护理服务记录、服务派单、排班</li>
+          <li>费用账单、押金、缴费记录</li>
+          <li>请假与外出审批（Flowable 工作流）</li>
+          <li>健康数据记录、异常提醒</li>
+          <li>房间与床位管理、数据看板</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>家属端（UniApp 小程序）</h3>
+        <ul class="card-list">
+          <li>查看老人档案与在院情况</li>
+          <li>在线缴费、查看账单</li>
+          <li>服务下单、请假申请</li>
+          <li>与护理人员沟通</li>
+        </ul>
+        <p class="card-note">家属端不在后台的权限范围内越权操作：两端共用接口，靠权限模型隔离。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="domains">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">DOMAINS</span>
+      <h2>后台功能按业务域拆开</h2>
+      <p>以下分组来自 README「二、两端」中管理后台的功能清单，没有额外补充。</p>
+    </div>
+    <div class="card-grid three">
+      <div class="card">
+        <h3>接待与档案</h3>
+        <p>来访与接待、入住与退住、在住长者档案。</p>
+      </div>
+      <div class="card">
+        <h3>护理</h3>
+        <p>护理服务记录、服务派单、排班。</p>
+      </div>
+      <div class="card">
+        <h3>费用</h3>
+        <p>费用账单、押金、缴费记录。</p>
+      </div>
+      <div class="card">
+        <h3>审批</h3>
+        <p>请假与外出审批，走 Flowable 工作流。</p>
+      </div>
+      <div class="card">
+        <h3>健康</h3>
+        <p>健康数据记录、异常提醒。</p>
+      </div>
+      <div class="card">
+        <h3>房间与床位</h3>
+        <p>房间与床位管理。</p>
+      </div>
+      <div class="card">
+        <h3>数据看板</h3>
+        <p>README 功能清单中的后台模块之一。</p>
+      </div>
+    </div>
+    <div class="notice">
+      为什么用 Flowable 而不是自写状态机：请假、外出、退住这些流程会改——院方换个审批层级，改配置比改代码便宜。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stack">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">STACK</span>
+      <h2>技术栈与运行门槛</h2>
+      <p>版本按仓库 README「三、技术栈」「四、环境要求」原样列出。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>层</th><th>选型</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>后端</td><td>Spring Boot 4.0.10、JDK 25、Spring Security</td></tr>
+          <tr><td>持久</td><td>MyBatis-Plus 3.5.17（Boot4 starter）、PageHelper 6.1.1、Druid 1.2.28</td></tr>
+          <tr><td>缓存</td><td>Redis 8.10.3、Redisson 4.8.0</td></tr>
+          <tr><td>工作流</td><td>Flowable 7.2.0</td></tr>
+          <tr><td>调度</td><td>XXL-JOB 3.5.0</td></tr>
+          <tr><td>云</td><td>阿里云 OSS 3.17.4、阿里云 IoT（AMQP，对接硬件）</td></tr>
+          <tr><td>支付</td><td>微信支付 0.4.7</td></tr>
+          <tr><td>文档</td><td>springdoc-openapi 3.1.1（Swagger UI）</td></tr>
+          <tr><td>前端</td><td>Vue 3 + TypeScript + Vite + TDesign；小程序用 UniApp</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>环境项</th><th>要求</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>JDK</td><td>25</td><td>字节码目标 25，构建机必须是 JDK 25</td></tr>
+          <tr><td>Maven</td><td>3.6+</td><td>需能访问 Flowable 专用仓库</td></tr>
+          <tr><td>MySQL</td><td>8.4.13</td><td>脚本用 utf8mb4_0900_ai_ci，5.7 导入直接报错</td></tr>
+          <tr><td>Redis</td><td>8.10.3</td><td>—</td></tr>
+          <tr><td>Node</td><td>26.13.1</td><td>前端构建</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre class="code-block"><code>xfyl/
+├── xfyl-common      统一响应、基类、异常体系、工具类
+├── xfyl-framework   配置、拦截器、OSS / Swagger / MyBatis 集成
+├── xfyl-security    权限认证、JWT
+├── xfyl-pay         微信扫码支付
+├── xfyl-service     业务逻辑与 MyBatis 映射
+├── xfyl-web         RESTful 接口与启动入口
+└── xfyl-ui          管理后台（Vue3）+ 家属端（UniApp）</code></pre>
+    <div class="notice">
+      后端端口 <code>9995</code>，接口文档 <code>http://localhost:9995/swagger-ui/index.html</code>；MySQL 版本是硬门槛，不是建议。配置文件不入库，仓库只有脱敏模板 <code>application-example.yml</code>。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="license">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">STATUS &amp; LICENSE</span>
+      <h2>先看数据性质，再看许可边界</h2>
+      <p>这是软件项目，不是某家真实养老院的介绍。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>演示数据声明</h3>
+        <p>仓库内的机构信息、长者档案、费用数据全部为演示数据，机构名称与规模描述不指向任何真实主体。</p>
+      </div>
+      <div class="card">
+        <h3>许可：BUSL 1.1</h3>
+        <p>源码可见，但不是 OSI 认证的开源协议。个人学习、研究、教学、毕业设计免费；自有开发、测试、演示环境免费；生产部署、商业运营、对外提供服务（SaaS、私有化交付、二次开发转售、接单收费）需书面商业授权。Change Date 或该版本首次发布满四年（以较早者为准）后自动转为 GPL-2.0。</p>
+      </div>
+    </div>
+    <div class="notice notice-warning">
+      安全约定：<code>application.yml</code> 在 .gitignore 里，克隆后自行建配置；不要把含真实密钥的配置贴到 Issue 或 PR；若密钥曾误入仓库，去阿里云 RAM、微信公众平台轮换并清理 Git 历史。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      仓库：<a href="https://gitee.com/itxinfei/xfyl">gitee.com/itxinfei/xfyl</a>
+      　部署与建库步骤见仓库《部署文档.md》
+    </div>
+    <div>作者：心飞为你飞（itxinfei） · BUSL-1.1</div>
+  </div>
+</footer>
+
+</body>
+</html>
