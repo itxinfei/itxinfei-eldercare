@@ -7,6 +7,16 @@
 <h4 align="center">从长者入住到退住的完整业务系统 —— 院方用后台，家属用小程序</h4>
 
 <p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/xfyl/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://xfyl.pages.dev/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
   <a href="https://gitee.com/itxinfei/xfyl/stargazers"><img src="https://gitee.com/itxinfei/xfyl/badge/star.svg?theme=gvp" alt="star"></a>
   <a href="https://gitee.com/itxinfei/xfyl/members"><img src="https://gitee.com/itxinfei/xfyl/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/business-elderly%20care-important.svg" alt="business">
