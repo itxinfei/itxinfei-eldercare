@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>心飞养老 · XINFEI ELDERCARE｜从长者入住到退住</title>
+<meta name="description" content="心飞养老 XINFEI ELDERCARE：从长者入住到退住的完整业务系统。管理后台给院方员工用，家属端在小程序里看老人、缴费、下单服务。">
+<style>
+:root{
+  --bg:#FAF7F1;
+  --surface:#FFFFFF;
+  --ink:#2B2A26;
+  --body:#5A564E;
+  --muted:#8C8578;
+  --line:#E7E0D3;
+  --line-strong:#D5CCBC;
+  --brand:#6B8E4E;
+  --brand-deep:#4E6B37;
+  --brand-soft:#EEF3E7;
+  --brown:#8A6A4F;
+  --brown-soft:#F3ECE3;
+  --code-bg:#26241F;
+  --code-ink:#EFEAE0;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono",Consolas,monospace;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-8:32px; --sp-12:48px; --sp-16:64px; --sp-24:96px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--body);
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--sp-6);width:100%;min-width:0}
+.mono{font-family:var(--mono)}
+
+/* ---------- 顶栏 ---------- */
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-inner{display:flex;align-items:center;gap:var(--sp-6);height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:var(--sp-2);font-weight:700;font-size:16px;color:var(--ink);letter-spacing:.02em}
+.brand-mark{width:24px;height:24px;flex:0 0 auto}
+.nav{display:flex;align-items:center;gap:var(--sp-4);margin-left:auto;flex-wrap:wrap}
+.nav a{font-size:14px;color:var(--body);padding:var(--sp-1) 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--brand-deep);border-bottom-color:var(--brand)}
+.station-links{display:flex;align-items:center;gap:var(--sp-2);font-size:13px;color:var(--muted)}
+.station-links a{font-family:var(--mono);color:var(--body);border:1px solid var(--line-strong);border-radius:8px;padding:var(--sp-1) var(--sp-2)}
+.station-links a:hover{border-color:var(--brand);color:var(--brand-deep)}
+
+/* ---------- Hero ---------- */
+.hero{padding:var(--sp-16) 0 var(--sp-12);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--sp-12);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--sp-2);font-family:var(--mono);font-size:13px;color:var(--brand-deep);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--brand)}
+.hero h1{font-size:40px;line-height:1.3;color:var(--ink);margin:var(--sp-4) 0 var(--sp-3);font-weight:800;letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--body);max-width:640px}
+.lead b{color:var(--ink)}
+.cta-row{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-6);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:15px;font-weight:600;padding:var(--sp-3) var(--sp-6);border-radius:8px;border:1px solid transparent;transition:background-color .15s ease,border-color .15s ease}
+.btn-primary{background:var(--brand);color:#FFFFFF}
+.btn-primary:hover{background:var(--brand-deep)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep)}
+.btn svg{width:16px;height:16px}
+.subline{margin-top:var(--sp-4);font-size:14px;color:var(--muted)}
+.subline b{color:var(--body)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-6);margin-top:var(--sp-12);padding-top:var(--sp-8);border-top:1px solid var(--line)}
+.stat-num{font-family:var(--mono);font-size:32px;line-height:1.2;color:var(--brand-deep);font-weight:700}
+.stat-label{font-size:15px;color:var(--ink);font-weight:600;margin-top:var(--sp-1)}
+.stat-note{font-size:13px;color:var(--muted);margin-top:var(--sp-1)}
+
+/* 关怀时间轴卡片 */
+.care-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:var(--sp-6);box-shadow:0 2px 8px rgba(43,42,38,.04)}
+.care-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.care-title{font-size:15px;font-weight:700;color:var(--ink)}
+.care-badge{font-family:var(--mono);font-size:12px;color:var(--brown)}
+.care-line{list-style:none;position:relative;padding-left:var(--sp-6)}
+.care-line::before{content:"";position:absolute;left:9px;top:var(--sp-3);bottom:var(--sp-3);width:2px;background:var(--line);border-radius:2px}
+.care-item{position:relative;padding:var(--sp-3) 0}
+.care-item::before{content:"";position:absolute;left:calc(-1 * var(--sp-6) + 3px);top:var(--sp-6);width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--brand)}
+.care-item:nth-child(even)::before{border-color:var(--brown)}
+.care-item h3{font-size:15px;color:var(--ink);font-weight:700}
+.care-item p{font-size:13px;color:var(--muted);margin-top:var(--sp-1)}
+.figure-cap{font-size:12px;color:var(--muted);margin-top:var(--sp-3);text-align:center}
+
+/* ---------- 段落 ---------- */
+.section{padding:var(--sp-16) 0}
+.section-head{margin-bottom:var(--sp-8)}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--brand-deep);letter-spacing:.08em}
+.section-head h2{font-size:30px;color:var(--ink);font-weight:800;margin-top:var(--sp-2);letter-spacing:-.01em}
+.section-head p{margin-top:var(--sp-3);max-width:760px}
+
+/* ---------- 能力卡片 ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-3)}
+.card-icon{width:32px;height:32px;color:var(--brand);flex:0 0 auto}
+.card h3{font-size:17px;color:var(--ink);font-weight:700}
+.card p{font-size:14px;color:var(--body)}
+
+/* ---------- 业务链路（横向时间轴） ---------- */
+.timeline{list-style:none;display:flex;align-items:flex-start;gap:var(--sp-2);flex-wrap:wrap;position:relative;padding-top:var(--sp-6)}
+.timeline::before{content:"";position:absolute;top:8px;left:var(--sp-6);right:var(--sp-6);height:2px;background:var(--line);border-radius:2px}
+.tl-step{flex:1 1 110px;min-width:0;position:relative;padding-top:var(--sp-6)}
+.tl-dot{position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--brand)}
+.tl-step:nth-child(odd) .tl-dot{border-color:var(--brown)}
+.tl-no{font-family:var(--mono);font-size:12px;color:var(--brown);letter-spacing:.06em}
+.tl-step h3{font-size:15px;color:var(--ink);margin-top:var(--sp-1);font-weight:700}
+.tl-step p{font-size:13px;color:var(--muted);margin-top:var(--sp-1)}
+.note{margin-top:var(--sp-8);padding:var(--sp-4) var(--sp-6);background:var(--brand-soft);border:1px solid #D9E4CB;border-radius:12px;font-size:14px;color:var(--body)}
+.note b{color:var(--brand-deep)}
+
+/* ---------- 技术栈 ---------- */
+.stack-groups{display:grid;gap:var(--sp-6)}
+.stack-group h3{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.08em;font-weight:600;margin-bottom:var(--sp-3);text-transform:uppercase}
+.badges{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.badge{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:var(--sp-2) var(--sp-3);display:inline-flex;align-items:baseline;gap:var(--sp-1)}
+.badge span{color:var(--muted)}
+.badge b{color:var(--brand-deep);font-weight:700}
+
+/* ---------- 快速开始 ---------- */
+.code-panel{background:var(--code-bg);border-radius:12px;overflow:hidden;border:1px solid #3A372F}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) var(--sp-4);border-bottom:1px solid #3A372F}
+.code-title{font-family:var(--mono);font-size:13px;color:#C4BCAF}
+.copy-btn{font-family:var(--mono);font-size:13px;color:var(--code-ink);background:#33302A;border:1px solid #4A463E;border-radius:8px;padding:var(--sp-1) var(--sp-3);cursor:pointer}
+.copy-btn:hover{background:#3C3931;border-color:var(--brand);color:#FFFFFF}
+.copy-btn.copied{color:#CFE3B8;border-color:#5E7A45}
+.code-panel pre{padding:var(--sp-6);overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.8;color:var(--code-ink)}
+.code-panel pre code{font-family:inherit}
+.todo-list{margin-top:var(--sp-6);display:grid;gap:var(--sp-2);font-size:14px;color:var(--body)}
+.todo-list li{list-style:none;display:flex;gap:var(--sp-2);align-items:flex-start;flex-wrap:wrap}
+.todo-list li::before{content:"—";color:var(--brand);font-family:var(--mono);flex:0 0 auto}
+.todo-list code{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 var(--sp-2);color:var(--ink)}
+
+/* ---------- 页脚 ---------- */
+.footer{border-top:1px solid var(--line);background:var(--surface);padding:var(--sp-12) 0 var(--sp-8)}
+.footer-grid{display:flex;flex-wrap:wrap;gap:var(--sp-6);align-items:flex-start;justify-content:space-between}
+.footer-brand{font-size:14px;color:var(--muted);max-width:440px}
+.footer-brand b{display:block;color:var(--ink);font-size:16px;margin-bottom:var(--sp-2)}
+.footer-links{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:14px}
+.footer-links a{border:1px solid var(--line);border-radius:8px;padding:var(--sp-2) var(--sp-3);color:var(--body);background:var(--bg)}
+.footer-links a:hover{border-color:var(--brand);color:var(--brand-deep)}
+.license{margin-top:var(--sp-6);padding-top:var(--sp-6);border-top:1px solid var(--line);font-size:13px;color:var(--muted);font-family:var(--mono)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1280px){
+  .hero h1{font-size:34px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:1fr;gap:var(--sp-8)}
+}
+@media (max-width:768px){
+  .hero{padding:var(--sp-12) 0 var(--sp-8)}
+  .hero h1{font-size:28px}
+  .lead{font-size:16px}
+  .stats{grid-template-columns:1fr;gap:var(--sp-4);margin-top:var(--sp-8);padding-top:var(--sp-6)}
+  .stat-num{font-size:28px}
+  .section{padding:var(--sp-12) 0}
+  .section-head h2{font-size:24px}
+  .cards{grid-template-columns:1fr}
+  .timeline{flex-direction:column;gap:var(--sp-2);padding-top:0;padding-left:var(--sp-6)}
+  .timeline::before{left:8px;right:auto;top:var(--sp-3);bottom:var(--sp-3);width:2px;height:auto}
+  .tl-step{padding-top:0;padding-left:var(--sp-6)}
+  .tl-dot{top:var(--sp-1)}
+  .topbar-inner{height:auto;padding:var(--sp-3) 0;gap:var(--sp-3)}
+  .nav{margin-left:0;width:100%}
+  .station-links{width:100%}
+  .footer-grid{flex-direction:column}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="心飞养老顶部">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="#6B8E4E" stroke-width="1.8"/>
+        <path d="M12 7v5l3.5 2.5" stroke="#8A6A4F" stroke-width="1.8"/>
+      </svg>
+      心飞养老
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#capabilities">核心能力</a>
+      <a href="#flow">业务链路</a>
+      <a href="#stack">技术栈</a>
+      <a href="#start">快速开始</a>
+      <span class="station-links">
+        <a href="https://itxinfei.github.io/xfyl/" target="_blank" rel="noopener">GitHub Pages</a>
+        <a href="https://xfyl.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">XINFEI ELDERCARE · 养老机构业务系统</span>
+        <h1>从长者入住到退住，<br>院方与家属各用一套端</h1>
+        <p class="lead">管理后台给院方员工用，家属端在小程序里看老人、缴费、下单服务。两端共用一套接口，权限模型不同：<b>后台能改数据，家属端只能看自己的</b>。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://xfyl.pages.dev/" target="_blank" rel="noopener">
+            打开 Cloudflare Pages 站点
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/itxinfei/xfyl" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub 仓库
+          </a>
+        </div>
+        <p class="subline">说明：README 没有给出模块数或表数汇总，这里只列能核实到的工程结构数字。</p>
+      </div>
+      <figure class="care-card">
+        <div class="care-head">
+          <span class="care-title">一位长者的在院路径</span>
+          <span class="care-badge">DEMO DATA</span>
+        </div>
+        <ol class="care-line">
+          <li class="care-item"><h3>来访接待</h3><p>登记意向与初步评估</p></li>
+          <li class="care-item"><h3>入住评估</h3><p>能力等级、费用方案与合同</p></li>
+          <li class="care-item"><h3>房间与床位</h3><p>分配房间床位，建立长者档案</p></li>
+          <li class="care-item"><h3>护理与照护</h3><p>服务记录、派单与排班</p></li>
+          <li class="care-item"><h3>费用与退住</h3><p>账单缴费、请假外出审批、退住结算</p></li>
+        </ol>
+        <figcaption class="figure-cap">机构与长者信息均为演示数据，不指向任何真实主体</figcaption>
+      </figure>
+    </div>
+
+    <div class="stats">
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">个端</div>
+        <div class="stat-note">管理后台（Vue 3 + TDesign）+ 家属端（UniApp 小程序）</div>
+      </div>
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">个后端 Maven 模块</div>
+        <div class="stat-note">common / framework / security / pay / service / web</div>
+      </div>
+      <div>
+        <div class="stat-num">1</div>
+        <div class="stat-label">套共享接口</div>
+        <div class="stat-note">两端共用，权限模型各自独立</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 核心能力 ============ -->
+<section class="section" id="capabilities">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">01 / CAPABILITIES</div>
+      <h2>核心能力</h2>
+      <p>覆盖院方日常经营与家属侧的查看、缴费、下单，流程改动走配置而不是改代码。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <svg class="card-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25V11l8-5 8 5v14" stroke="currentColor" stroke-width="1.8"/><path d="M5 25h22M13 25v-8h6v8" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>入退住管理</h3>
+        <p>来访与接待、入住与退住、在住长者档案，房间与床位管理。</p>
+      </article>
+      <article class="card">
+        <svg class="card-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="5" width="20" height="22" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M11 12h10M11 17h10M11 22h6" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>护理服务</h3>
+        <p>护理服务记录、服务派单与排班，健康数据记录与异常提醒。</p>
+      </article>
+      <article class="card">
+        <svg class="card-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.8"/><path d="M16 9v7l5 3" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>费用账单</h3>
+        <p>押金、费用账单与缴费记录，支持在线缴费与微信支付。</p>
+      </article>
+      <article class="card">
+        <svg class="card-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 26V8l8-4 8 4v18" stroke="currentColor" stroke-width="1.8"/><path d="M3 26h26M13 14h6M13 19h6" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>审批流转</h3>
+        <p>请假与外出走 Flowable 工作流；换审批层级改配置比改代码便宜。</p>
+      </article>
+      <article class="card">
+        <svg class="card-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 22l6-7 5 4 11-12" stroke="currentColor" stroke-width="1.8"/><path d="M21 7h6v6" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>数据看板</h3>
+        <p>在住、费用、护理等经营数据汇总到看板。</p>
+      </article>
+      <article class="card">
+        <svg class="card-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M14 22h4" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>家属端小程序</h3>
+        <p>查看老人档案与在院情况、在线缴费看账单、服务下单、请假申请、与护理人员沟通。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 业务链路 ============ -->
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">02 / BUSINESS FLOW</div>
+      <h2>业务链路</h2>
+      <p>从第一次来访到退住结清，一条线走完；中间的请假与外出作为旁支审批并入。</p>
+    </div>
+    <ol class="timeline">
+      <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><div class="tl-no">01</div><h3>来访接待</h3><p>登记意向，初步了解长者情况</p></li>
+      <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><div class="tl-no">02</div><h3>入住评估</h3><p>能力等级评估，定费用方案</p></li>
+      <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><div class="tl-no">03</div><h3>房间床位</h3><p>分配房间与床位，建立档案</p></li>
+      <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><div class="tl-no">04</div><h3>护理计划</h3><p>制定护理等级与服务内容</p></li>
+      <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><div class="tl-no">05</div><h3>日常照护</h3><p>服务记录、派单排班、健康记录</p></li>
+      <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><div class="tl-no">06</div><h3>费用结算</h3><p>账单生成、在线缴费、押金处理</p></li>
+      <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><div class="tl-no">07</div><h3>请假 / 退住</h3><p>请假外出审批，退住结算归档</p></li>
+    </ol>
+    <div class="note">
+      <b>流程引擎：</b>请假、外出、退住这些流程会随院方管理变化调整，因此选 Flowable 而不是自己写状态机；院方换个审批层级，改配置即可。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 技术栈 ============ -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">03 / TECH STACK</div>
+      <h2>技术栈</h2>
+      <p>版本取自 README「三、技术栈」与「四、环境要求」。</p>
+    </div>
+    <div class="stack-groups">
+      <div class="stack-group">
+        <h3>后端</h3>
+        <div class="badges">
+          <span class="badge">Spring Boot <b>4.0.10</b></span>
+          <span class="badge">JDK <b>25</b></span>
+          <span class="badge">Spring Security</span>
+          <span class="badge">MyBatis-Plus <b>3.5.17</b></span>
+          <span class="badge">PageHelper <b>6.1.1</b></span>
+          <span class="badge">Druid <b>1.2.28</b></span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h3>缓存与调度</h3>
+        <div class="badges">
+          <span class="badge">Redis <b>8.10.3</b></span>
+          <span class="badge">Redisson <b>4.8.0</b></span>
+          <span class="badge">XXL-JOB <b>3.5.0</b></span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h3>工作流 / 云 / 支付</h3>
+        <div class="badges">
+          <span class="badge">Flowable <b>7.2.0</b></span>
+          <span class="badge">阿里云 OSS <b>3.17.4</b></span>
+          <span class="badge">阿里云 IoT（AMQP）</span>
+          <span class="badge">微信支付 <b>0.4.7</b></span>
+          <span class="badge">springdoc-openapi <b>3.1.1</b></span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h3>前端</h3>
+        <div class="badges">
+          <span class="badge">Vue 3</span>
+          <span class="badge">TypeScript</span>
+          <span class="badge">Vite</span>
+          <span class="badge">TDesign</span>
+          <span class="badge">UniApp</span>
+          <span class="badge">Node <b>26.13.1</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 快速开始 ============ -->
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">04 / QUICK START</div>
+      <h2>快速开始</h2>
+      <p>前后端同仓：后端 Maven 多模块，前端在 xfyl-ui/。配置文件不入库，只有脱敏模板 application-example.yml。MySQL 必须 8.4.13，用 5.7 导入 SQL 会直接报错。</p>
+    </div>
+    <div class="code-panel">
+      <div class="code-head">
+        <span class="code-title">bash · 后端启动</span>
+        <button class="copy-btn" id="copyBtn" type="button">复制命令</button>
+      </div>
+      <pre><code id="quickstartCode">git clone https://gitee.com/itxinfei/xfyl.git
+cd xfyl
+cp xfyl-web/src/main/resources/application-example.yml \
+   xfyl-web/src/main/resources/application.yml
+mvn clean package -DskipTests
+java -jar xfyl-web/target/xfyl-web.jar    # 端口 9995</code></pre>
+    </div>
+    <ul class="todo-list">
+      <li>配置项要填：数据源、Redis、JWT 密钥、阿里云 OSS 与 IoT、微信小程序 appId/appSecret；能走环境变量就别写明文。</li>
+      <li>接口文档 <code>http://localhost:9995/swagger-ui/index.html</code></li>
+      <li>管理后台 <code>cd xfyl-ui/project-xfyl-admin-vue3-java && npm install && npm run dev</code></li>
+      <li>家属端小程序在 <code>xfyl-ui/project-xfyl-xcx-uniapp-java/</code>，用 HBuilderX 打开，「发行 → 微信小程序」，产物在 mp-weixin。</li>
+      <li>库名 <code>xfyl-auth</code> 带连字符，建库语句里记得加反引号。</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <b>心飞养老 · XINFEI ELDERCARE</b>
+        同一份静态站点部署在 GitHub Pages 与 Cloudflare Pages，内容一致，按自己的网络选一个打得开的。
+      </div>
+      <div class="footer-links">
+        <a href="https://gitee.com/itxinfei/xfyl" target="_blank" rel="noopener">Gitee</a>
+        <a href="https://github.com/itxinfei/xfyl" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://itxinfei.github.io/xfyl/" target="_blank" rel="noopener">GitHub Pages</a>
+        <a href="https://xfyl.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages</a>
+      </div>
+    </div>
+    <div class="license">License: BUSL-1.1 · 个人学习、研究、教学、毕设免费；生产环境与商业运营需书面商业授权 · 以仓库 LICENSE 为准</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var pre = document.getElementById('quickstartCode');
+  if (!btn || !pre) return;
+  var timer = null;
+  function markDone() {
+    btn.textContent = '已复制';
+    btn.classList.add('copied');
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () {
+      btn.textContent = '复制命令';
+      btn.classList.remove('copied');
+    }, 1600);
+  }
+  function fallbackCopy() {
+    var range = document.createRange();
+    range.selectNodeContents(pre);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { document.execCommand('copy'); markDone(); } catch (e) {}
+    sel.removeAllRanges();
+  }
+  btn.addEventListener('click', function () {
+    var text = pre.innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markDone, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+})();
+</script>
+</body>
+</html>
