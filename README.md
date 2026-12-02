@@ -13,7 +13,7 @@
 
 <p align="center">
   <b>Cloudflare</b>　
-  <a href="https://xfyl.pages.dev/"><b>🌐 官网</b></a>
+  <a href="https://itxinfei-xfyl.pages.dev/xfyl/"><b>🌐 官网</b></a>
 </p>
 
 <p align="center">
