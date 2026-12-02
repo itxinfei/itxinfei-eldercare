@@ -20,7 +20,7 @@
   <a href="https://gitee.com/itxinfei/xfyl/stargazers"><img src="https://gitee.com/itxinfei/xfyl/badge/star.svg?theme=gvp" alt="star"></a>
   <a href="https://gitee.com/itxinfei/xfyl/members"><img src="https://gitee.com/itxinfei/xfyl/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/business-elderly%20care-important.svg" alt="business">
-  <img src="https://img.shields.io/badge/license-BUSL--1.1-blue.svg" alt="license">
+  <img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="license">
 </p>
 
 <p align="center">
@@ -163,16 +163,14 @@ xfyl/
 
 ## 八、开源协议
 
-本项目以 **Business Source License 1.1**（SPDX `BUSL-1.1`）授权，协议全文见 [LICENSE](./LICENSE)。它不是 OSI 认证的开源协议，是"源码可见"：代码可以读、可以改、可以跑，但商业使用的门槛和开源不同。
+本项目采用**双许可**：默认 [AGPL-3.0](./LICENSE)，是 OSI 认证的开源协议。可免费使用、修改、分发，包括商业用途；通过网络向用户提供服务时，须按协议第 13 条公开修改后的完整源码。闭源商用需购买商业许可，见 [LICENSE-COMMERCIAL.md](./LICENSE-COMMERCIAL.md)。
 
-| 用途 | 是否需要授权 |
+| 用途 | 许可选择 |
 |---|---|
-| 个人学习、研究、教学、毕业设计 | 免费 |
-| 自有的开发、测试、演示环境 | 免费 |
-| 生产环境部署、商业运营 | 需书面商业授权 |
-| 对外提供服务（SaaS、私有化交付、二次开发转售、接单收费） | 需书面商业授权 |
-
-Change Date 或该版本首次发布满四年（以较早者为准）之后，自动转为 GPL-2.0，上述商用限制随之解除。授权范围、Licensor 与 Change Date 的准确表述以 LICENSE 为准。
+| 个人学习、研究、教学、毕业设计 | AGPL-3.0，免费 |
+| 自有的开发、测试、演示环境 | AGPL-3.0，免费 |
+| 生产环境部署、商业运营 | AGPL-3.0（公开修改后的源码）或商业许可（闭源） |
+| 对外提供服务（SaaS、私有化交付、二次开发转售、接单收费） | AGPL-3.0（公开修改后的源码）或商业许可（闭源） |
 
 ## 九、交流
 
