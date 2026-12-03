@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.ContractMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Contract">
+<mapper namespace="com.itxinfei.xfyl.mapper.ContractMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Contract">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="name" jdbcType="VARCHAR" property="name"/>
         <result column="contract_no" jdbcType="VARCHAR" property="contractNo"/>
@@ -27,7 +27,7 @@
         <result column="release_date" property="releaseDate"/>
         <result column="release_pdf_url" jdbcType="VARCHAR" property="releasePdfUrl"/>
 
-        <collection property="elderVo" ofType="com.xfyl.vo.retreat.ElderVo">
+        <collection property="elderVo" ofType="com.itxinfei.xfyl.vo.retreat.ElderVo">
             <id column="id" jdbcType="BIGINT" property="id"/>
             <result column="ename" jdbcType="VARCHAR" property="name"/>
             <result column="image" jdbcType="VARCHAR" property="image"/>
@@ -39,7 +39,7 @@
             <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
             <result column="remark" jdbcType="VARCHAR" property="remark"/>
         </collection>
-        <collection property="roomVo" ofType="com.xfyl.vo.RoomVo">
+        <collection property="roomVo" ofType="com.itxinfei.xfyl.vo.RoomVo">
             <id property="id" column="id"/>
             <result property="code" column="code"/>
             <result property="sort" column="sort"/>
@@ -86,7 +86,7 @@
         from contract
         where id = #{id,jdbcType=BIGINT}
     </delete>
-    <insert id="insert" parameterType="com.xfyl.entity.Contract">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Contract">
         insert into contract (id, name, contract_no,
                               pdf_url, member_phone, member_name, elder_name, elder_id,
                               start_time, end_time, status,
@@ -104,7 +104,7 @@
                 #{releaseSubmitter,jdbcType=VARCHAR}, #{releaseDate,jdbcType=TIMESTAMP},
                 #{releasePdfUrl,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.Contract">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.Contract">
         insert into contract
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -237,7 +237,7 @@
             </if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.Contract">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.Contract">
         update contract
         <set>
             <if test="name != null">
@@ -303,7 +303,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.Contract">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.Contract">
         update contract
         set name              = #{name,jdbcType=VARCHAR},
             contract_no       = #{contractNo,jdbcType=VARCHAR},

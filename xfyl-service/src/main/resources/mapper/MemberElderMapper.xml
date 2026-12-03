@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.MemberElderMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.MemberElderMapper">
 
-    <resultMap id="memberElderResultMap" type="com.xfyl.entity.MemberElder">
+    <resultMap id="memberElderResultMap" type="com.itxinfei.xfyl.entity.MemberElder">
         <id property="id" column="mid"/>
         <result property="memberId" column="member_id"/>
         <result property="elderId" column="elder_id"/>
@@ -12,7 +12,7 @@
         <result property="createBy" column="create_by"/>
         <result property="updateBy" column="update_by"/>
         <result property="remark" column="mremark"/>
-        <collection property="elderVo" ofType="com.xfyl.vo.retreat.ElderVo">
+        <collection property="elderVo" ofType="com.itxinfei.xfyl.vo.retreat.ElderVo">
             <id column="eid" jdbcType="BIGINT" property="id"/>
             <result column="name" jdbcType="VARCHAR" property="name"/>
             <result column="image" jdbcType="VARCHAR" property="image"/>
@@ -24,7 +24,7 @@
             <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
         </collection>
 
-        <collection property="bedVo" ofType="com.xfyl.vo.BedVo">
+        <collection property="bedVo" ofType="com.itxinfei.xfyl.vo.BedVo">
             <id column="bid" property="id"/>
             <result column="bed_number" property="bedNumber"/>
             <result column="bed_status" property="bedStatus"/>
@@ -35,7 +35,7 @@
             <result column="create_time" property="createTime"/>
             <result column="update_time" property="updateTime"/>
         </collection>
-        <collection property="roomVo" ofType="com.xfyl.vo.RoomVo">
+        <collection property="roomVo" ofType="com.itxinfei.xfyl.vo.RoomVo">
             <id property="id" column="rid"/>
             <result property="code" column="code"/>
             <result property="sort" column="sort"/>
@@ -48,7 +48,7 @@
             <result column="update_time" property="updateTime"/>
         </collection>
 
-        <collection property="deviceVos" ofType="com.xfyl.vo.DeviceVo">
+        <collection property="deviceVos" ofType="com.itxinfei.xfyl.vo.DeviceVo">
             <id column="did" jdbcType="BIGINT" property="id"/>
             <result column="device_id" jdbcType="VARCHAR" property="deviceId"/>
             <result column="binding_location" jdbcType="VARCHAR" property="bindingLocation"/>

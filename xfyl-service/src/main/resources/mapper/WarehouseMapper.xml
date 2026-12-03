@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.WarehouseMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.WarehouseMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Warehouse">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Warehouse">
         <id column="id" property="id"/>
         <result column="warehouse_name" property="warehouseName"/>
         <result column="status" property="status"/>
@@ -57,14 +57,14 @@
         <if test="id != null">AND id != #{id}</if>
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.Warehouse" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Warehouse" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO warehouse_suggested
         (warehouse_name, status, del_flag, create_by, create_time, update_by, update_time, remark)
         VALUES
         (#{warehouseName}, #{status}, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.Warehouse">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.Warehouse">
         UPDATE warehouse_suggested
         <set>
             <if test="warehouseName != null">warehouse_name = #{warehouseName},</if>

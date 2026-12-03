@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.NursingTaskMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.NursingTask">
+<mapper namespace="com.itxinfei.xfyl.mapper.NursingTaskMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.NursingTask">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="nursing_id" jdbcType="BIGINT" property="nursingId"/>
         <result column="project_id" jdbcType="INTEGER" property="projectId"/>
@@ -28,7 +28,7 @@
         <result column="pname" jdbcType="VARCHAR" property="projectName"/>
         <result column="ne_elder_id" jdbcType="VARCHAR"/>
         <collection property="nursingName" ofType="java.lang.String" column="ne_elder_id"
-                    select="com.xfyl.mapper.NursingElderMapper.selectNameByElderId">
+                    select="com.itxinfei.xfyl.mapper.NursingElderMapper.selectNameByElderId">
         </collection>
     </resultMap>
 
@@ -78,7 +78,7 @@
         from nursing_task
         where id = #{id,jdbcType=BIGINT}
     </delete>
-    <delete id="deleteByExample" parameterType="com.xfyl.entity.NursingTask">
+    <delete id="deleteByExample" parameterType="com.itxinfei.xfyl.entity.NursingTask">
         delete from nursing_task
         <where>
             <if test="elderId != null">
@@ -89,7 +89,7 @@
             </if>
         </where>
     </delete>
-    <insert id="insert" parameterType="com.xfyl.entity.NursingTask">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.NursingTask">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -106,7 +106,7 @@
         #{updateTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT},
         #{remark,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.NursingTask">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.NursingTask">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -213,7 +213,7 @@
         </trim>
     </insert>
 
-    <select id="selectByIds" resultType="com.xfyl.entity.NursingTask">
+    <select id="selectByIds" resultType="com.itxinfei.xfyl.entity.NursingTask">
         select
         <include refid="Base_Column_List"/>
         from nursing_task
@@ -223,7 +223,7 @@
         </foreach>
     </select>
 
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.NursingTask">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.NursingTask">
         update nursing_task
         <set>
             <if test="nursingId != null">
@@ -277,7 +277,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.NursingTask">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.NursingTask">
         update nursing_task
         set nursing_id            = #{nursingId,jdbcType=BIGINT},
             project_id            = #{projectId,jdbcType=INTEGER},

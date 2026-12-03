@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.ResourceMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Resource">
+<mapper namespace="com.itxinfei.xfyl.mapper.ResourceMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Resource">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="resource_no" jdbcType="VARCHAR" property="resourceNo"/>
         <result column="parent_resource_no" jdbcType="VARCHAR" property="parentResourceNo"/>
@@ -18,7 +18,7 @@
         <result column="create_by" jdbcType="BIGINT" property="createBy"/>
         <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
     </resultMap>
-    <resultMap id="BaseResultVoMap" type="com.xfyl.vo.ResourceVo">
+    <resultMap id="BaseResultVoMap" type="com.itxinfei.xfyl.vo.ResourceVo">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="resource_no" jdbcType="VARCHAR" property="resourceNo"/>
         <result column="parent_resource_no" jdbcType="VARCHAR" property="parentResourceNo"/>
@@ -47,7 +47,7 @@
         from sys_resource
         where id = #{id,jdbcType=BIGINT}
     </select>
-    <select id="selectList" parameterType="com.xfyl.dto.ResourceDto" resultMap="BaseResultMap">
+    <select id="selectList" parameterType="com.itxinfei.xfyl.dto.ResourceDto" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from sys_resource
@@ -126,7 +126,7 @@
         WHERE r.data_state = '0'
           AND ur.user_id = #{userId}
     </select>
-    <insert id="insert" parameterType="com.xfyl.entity.Resource">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Resource">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -141,7 +141,7 @@
         #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{remark,jdbcType=VARCHAR},
         #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.Resource">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.Resource">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -235,7 +235,7 @@
             </if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.Resource">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.Resource">
         update sys_resource
         <set>
             <if test="resourceNo != null">

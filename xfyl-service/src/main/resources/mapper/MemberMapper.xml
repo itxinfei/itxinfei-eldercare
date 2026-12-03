@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.xfyl.mapper.MemberMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Member">
+<mapper namespace="com.itxinfei.xfyl.mapper.MemberMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Member">
         <id column="id" property="id"/>
         <result column="phone" property="phone"/>
         <result column="name" property="name"/>
@@ -32,12 +32,12 @@
         FROM member WHERE open_id = #{openId}
     </select>
 
-    <insert id="save" parameterType="com.xfyl.entity.Member" keyProperty="id" useGeneratedKeys="true">
+    <insert id="save" parameterType="com.itxinfei.xfyl.entity.Member" keyProperty="id" useGeneratedKeys="true">
         INSERT INTO member (phone, name, avatar, open_id, gender, create_by, create_time)
         VALUES (#{phone}, #{name}, #{avatar}, #{openId}, #{gender}, #{createBy}, #{createTime})
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.Member">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.Member">
         UPDATE member
         SET phone       = #{phone},
             name        = #{name},

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.PatrolRecordMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.PatrolRecordMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.PatrolRecord">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.PatrolRecord">
         <id column="id" property="id"/>
         <result column="plan_id" property="planId"/>
         <result column="elder_id" property="elderId"/>
@@ -20,7 +20,7 @@
     </resultMap>
 
     <!-- 追加写：留痕不改不删（F10-1） -->
-    <insert id="insert" parameterType="com.xfyl.entity.PatrolRecord" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.PatrolRecord" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO patrol_record_suggested
         (plan_id, elder_id, operator_id, operator_name, execute_time, evidence, retention_years, remark,
          create_by, create_time, update_by, update_time)

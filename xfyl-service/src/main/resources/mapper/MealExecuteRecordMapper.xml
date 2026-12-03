@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.MealExecuteRecordMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.MealExecuteRecordMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.MealExecuteRecord">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.MealExecuteRecord">
         <id column="id" property="id"/>
         <result column="plan_id" property="planId"/>
         <result column="item_id" property="itemId"/>
@@ -43,7 +43,7 @@
         </where>
     </sql>
 
-    <insert id="insert" parameterType="com.xfyl.entity.MealExecuteRecord" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.MealExecuteRecord" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO meal_execute_record_suggested
         (plan_id, item_id, execute_date, meal_time, meal_time_name, actual, abnormal,
          abnormal_desc, sample_retention, evidence, operator_id, operator_name, execute_time,

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.OrderMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Order">
+<mapper namespace="com.itxinfei.xfyl.mapper.OrderMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Order">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="trading_order_no" jdbcType="BIGINT" property="tradingOrderNo"/>
         <result column="payment_status" jdbcType="TINYINT" property="paymentStatus"/>
@@ -23,7 +23,7 @@
         <result column="updater" property="updater"/>
         <result column="remark" jdbcType="VARCHAR" property="remark"/>
         <result column="o_create_type" property="createType"/>
-        <collection property="elderVo" ofType="com.xfyl.vo.retreat.ElderVo">
+        <collection property="elderVo" ofType="com.itxinfei.xfyl.vo.retreat.ElderVo">
             <id column="elder_join_id" jdbcType="BIGINT" property="id"/>
             <result column="ename" jdbcType="VARCHAR" property="name"/>
             <result column="image" jdbcType="VARCHAR" property="image"/>
@@ -32,7 +32,7 @@
             <result column="create_by" jdbcType="BIGINT" property="createBy"/>
             <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
         </collection>
-        <collection property="nursingProjectVo" ofType="com.xfyl.vo.NursingProjectVo">
+        <collection property="nursingProjectVo" ofType="com.itxinfei.xfyl.vo.NursingProjectVo">
             <id column="project_join_id" property="id"/>
             <result column="pname" property="name"/>
             <!-- 单价/单位原样取列名会与其它表同名列相冲或未 select，统一走别名 -->
@@ -45,7 +45,7 @@
             <result column="update_by" property="updateBy"/>
             <result column="creator" property="creator"/>
         </collection>
-        <collection property="bedVo" ofType="com.xfyl.vo.BedVo">
+        <collection property="bedVo" ofType="com.itxinfei.xfyl.vo.BedVo">
             <id column="bed_join_id" property="id"/>
             <result column="bed_number" property="bedNumber"/>
             <result column="bed_status" property="bedStatus"/>
@@ -54,7 +54,7 @@
             <result column="create_by" property="createBy"/>
             <result column="update_by" property="updateBy"/>
         </collection>
-        <collection property="memberVo" ofType="com.xfyl.vo.MemberVo">
+        <collection property="memberVo" ofType="com.itxinfei.xfyl.vo.MemberVo">
             <!-- 关联主键统一改用 join 专属别名（xxx_join_id），否则 <id column="id"> 会命中主表 o.id：LEFT JOIN 无数据时也构造出非空对象 -->
             <id column="member_join_id" property="id"/>
             <result column="auth_id" property="authId"/>
@@ -70,7 +70,7 @@
             <result column="update_by" property="updateBy"/>
         </collection>
 
-        <collection property="tradingVo" ofType="com.xfyl.vo.TradingVo">
+        <collection property="tradingVo" ofType="com.itxinfei.xfyl.vo.TradingVo">
             <id column="trading_join_id" jdbcType="BIGINT" property="id"/>
             <result column="product_order_no" jdbcType="BIGINT" property="productOrderNo"/>
             <result column="trading_order_no" jdbcType="BIGINT" property="tradingOrderNo"/>
@@ -97,7 +97,7 @@
             <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
         </collection>
 
-        <collection property="refundRecordVo" ofType="com.xfyl.vo.RefundRecordVo">
+        <collection property="refundRecordVo" ofType="com.itxinfei.xfyl.vo.RefundRecordVo">
             <!-- 原 column="id" 命中 o.id：无退款记录时仍非空，前端 (!row.refundRecordVo || refundStatus===3) 判定永不成立 -> 退款按钮恒禁用 -->
             <id column="refund_join_id" jdbcType="BIGINT" property="id"/>
             <result column="trading_order_no" jdbcType="BIGINT" property="tradingOrderNo"/>
@@ -119,7 +119,7 @@
             <result column="create_type" property="createType"/>
         </collection>
 
-        <collection property="nursingTaskVo" ofType="com.xfyl.vo.NursingTaskVo">
+        <collection property="nursingTaskVo" ofType="com.itxinfei.xfyl.vo.NursingTaskVo">
             <id column="task_join_id" jdbcType="BIGINT" property="id"/>
             <result column="nursing_id" jdbcType="BIGINT" property="nursingId"/>
             <result column="project_id" jdbcType="INTEGER" property="projectId"/>
@@ -261,7 +261,7 @@
         set view_status = 1
         where id = #{id,jdbcType=BIGINT}
     </delete>
-    <insert id="insert" parameterType="com.xfyl.entity.Order" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Order" useGeneratedKeys="true" keyProperty="id">
         insert into `order` (id, trading_order_no, payment_status,
                              amount, refund, is_refund,
                              member_id, project_id, elder_id,
@@ -275,7 +275,7 @@
                 #{status,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP},
                 #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT}, #{remark,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.Order">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.Order">
         insert into `order`
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -390,7 +390,7 @@
             </if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.Order" useGeneratedKeys="true"
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.Order" useGeneratedKeys="true"
             keyProperty="id">
         update `order`
         <set>
@@ -451,7 +451,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.Order">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.Order">
         update `order`
         set trading_order_no       = #{tradingOrderNo,jdbcType=BIGINT},
             payment_status         = #{paymentStatus,jdbcType=TINYINT},

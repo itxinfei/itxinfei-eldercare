@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.MealPlanItemMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.MealPlanItemMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.MealPlanItem">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.MealPlanItem">
         <id column="id" property="id"/>
         <result column="plan_id" property="planId"/>
         <result column="meal_time" property="mealTime"/>
@@ -24,7 +24,7 @@
         sort_no, remark, del_flag, create_by, create_time, update_by, update_time
     </sql>
 
-    <insert id="insert" parameterType="com.xfyl.entity.MealPlanItem" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.MealPlanItem" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO meal_plan_item_suggested
         (plan_id, meal_time, meal_time_name, dish, nutrition_target, sample_retention,
          sort_no, remark, create_by, create_time, update_by, update_time)

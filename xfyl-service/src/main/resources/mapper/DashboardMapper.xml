@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.DashboardMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.DashboardMapper">
 
     <!-- 按小时聚合收益金额（当日交易，成功状态） -->
     <select id="selectIncomeByHour" resultType="java.util.Map">

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.DiningOrderMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.DiningOrder">
+<mapper namespace="com.itxinfei.xfyl.mapper.DiningOrderMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.DiningOrder">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="order_no" jdbcType="VARCHAR" property="orderNo"/>
         <result column="elder_id" jdbcType="BIGINT" property="elderId"/>
@@ -55,7 +55,7 @@
         where id = #{id}
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.DiningOrder" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.DiningOrder" useGeneratedKeys="true" keyProperty="id">
         insert into dining_order
         (order_no, elder_id, elder_name, meal_time, order_type, dish_id, package_id,
          quantity, unit_price, total_amount, status, create_by, create_time, update_by, update_time, remark)
@@ -65,7 +65,7 @@
     </insert>
 
     <!-- 内置 updateById 的入参是 @Param("et")，属性必须写 et. 前缀 -->
-    <update id="updateById" parameterType="com.xfyl.entity.DiningOrder">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.DiningOrder">
         update dining_order
         <set>
             <if test="et.orderNo != null">order_no = #{et.orderNo},</if>

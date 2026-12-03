@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>xfyl</artifactId>
-        <groupId>com.xfyl</groupId>
+        <groupId>com.itxinfei</groupId>
         <version>1.0.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -13,7 +13,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.xfyl</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfyl-framework</artifactId>
         </dependency>
         <!-- Boot 4 已移除 spring-boot-starter-aop（最高仅 3.5.3）。

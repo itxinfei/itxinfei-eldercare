@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.BiStatMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.BiStatMapper">
 
     <!--
       BI 指标域统计（FR-3.26.01）。仅预定义只读聚合，不接受任意 SQL。

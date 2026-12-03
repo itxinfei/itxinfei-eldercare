@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.xfyl.mapper.RetreatMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Retreat">
+<mapper namespace="com.itxinfei.xfyl.mapper.RetreatMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Retreat">
         <id column="id" property="id"/>
         <result column="applicat" property="applicat"/>
         <result column="applicat_id" property="applicatId"/>
@@ -28,7 +28,7 @@
         <result column="title" property="title"/>
         <result column="dept_no" property="deptNo"/>
     </resultMap>
-    <insert id="createRetreat" parameterType="com.xfyl.entity.Retreat" useGeneratedKeys="true" keyProperty="id">
+    <insert id="createRetreat" parameterType="com.itxinfei.xfyl.entity.Retreat" useGeneratedKeys="true" keyProperty="id">
         insert into retreat(retreat_code, title, elder_id, name, id_card_no, phone, check_in_start_time,
                             check_in_end_time, nursing_level_name,
                             bed_no, contract_name, contract_url, contract_no, counselor, nursing_name, check_out_time,
@@ -50,7 +50,7 @@
             , create_time, flow_status, status,dept_no
     </sql>
 
-    <update id="update" parameterType="com.xfyl.entity.Retreat">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.Retreat">
         UPDATE retreat
         <set>
             <if test="title != null">title = #{title},</if>

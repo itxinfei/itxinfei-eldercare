@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.OpsRuleConfigMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.OpsRuleConfigMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.OpsRuleConfig">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.OpsRuleConfig">
         <id column="id" property="id"/>
         <result column="rule_code" property="ruleCode"/>
         <result column="rule_name" property="ruleName"/>
@@ -57,7 +57,7 @@
         WHERE rule_code = #{ruleCode} AND del_flag = '0' LIMIT 1
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.OpsRuleConfig" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.OpsRuleConfig" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO rule_config_suggested
         (rule_code, rule_name, rule_type, rule_value, effective_scope, status, version,
          remark, del_flag, create_by, create_time, update_by, update_time)
@@ -66,7 +66,7 @@
          #{remark}, '0', #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.OpsRuleConfig">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.OpsRuleConfig">
         UPDATE rule_config_suggested
         <set>
             <if test="ruleName != null">rule_name = #{ruleName},</if>

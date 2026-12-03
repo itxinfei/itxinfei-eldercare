@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.xfyl.mapper.LeaveMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Leave">
+<mapper namespace="com.itxinfei.xfyl.mapper.LeaveMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Leave">
         <id column="id" property="id"/>
         <result column="leave_code" property="leaveCode"/>
         <result column="title" property="title"/>
@@ -25,7 +25,7 @@
         <result column="create_by" property="createBy"/>
     </resultMap>
 
-    <insert id="createLeave" parameterType="com.xfyl.entity.Leave" useGeneratedKeys="true" keyProperty="id">
+    <insert id="createLeave" parameterType="com.itxinfei.xfyl.entity.Leave" useGeneratedKeys="true" keyProperty="id">
         <!-- 修改点：leave 是 MySQL 保留字，必须用反引号包裹，否则报 1064 语法错误 -->
         INSERT INTO `leave`(leave_code, title, elder_id, name, id_card_no, phone, nursing_level_name,
                             bed_no, counselor, leave_start_time, leave_end_time, leave_reason, remark,

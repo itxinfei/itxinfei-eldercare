@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.ContractRenewalMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.ContractRenewalMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.ContractRenewal">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.ContractRenewal">
         <id column="id" property="id"/>
         <result column="contract_id" property="contractId"/>
         <result column="template_id" property="templateId"/>
@@ -78,7 +78,7 @@
         WHERE del_flag = '0' AND status = 0 AND contract_id = #{contractId}
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.ContractRenewal" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.ContractRenewal" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO contract_renewal_suggested
         (contract_id, template_id, renew_start_date, renew_end_date, advance_days,
          trigger_condition, renew_content_text, status, del_flag,
@@ -107,7 +107,7 @@
     </update>
 
     <!-- 扫描候选：生效中且到期日落在 [today, today + advanceDays] 窗口内（触发条件建议值 EXPIRE_DATE，待 Q-184；已过期合同不再生成续签单） -->
-    <select id="selectRenewableContracts" resultType="com.xfyl.entity.Contract">
+    <select id="selectRenewableContracts" resultType="com.itxinfei.xfyl.entity.Contract">
         SELECT id, name, contract_no, elder_name, member_name, start_time, end_time
         FROM contract
         WHERE status = 1

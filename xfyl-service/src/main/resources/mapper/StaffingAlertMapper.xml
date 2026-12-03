@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.StaffingAlertMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.StaffingAlertMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.StaffingAlert">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.StaffingAlert">
         <id column="id" property="id"/>
         <result column="alert_no" property="alertNo"/>
         <result column="shift_id" property="shiftId"/>
@@ -71,7 +71,7 @@
         LIMIT 1
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.StaffingAlert" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.StaffingAlert" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO staffing_alert_suggested
         (alert_no, shift_id, shift_date, shift_code, shift_name, care_level,
          elder_count, care_count, required_care_count, gap, max_elders_per_caregiver,

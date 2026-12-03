@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.MealPlanMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.MealPlanMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.MealPlan">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.MealPlan">
         <id column="id" property="id"/>
         <result column="week_start" property="weekStart"/>
         <result column="level_name" property="levelName"/>
@@ -41,7 +41,7 @@
         </where>
     </sql>
 
-    <insert id="insert" parameterType="com.xfyl.entity.MealPlan" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.MealPlan" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO meal_plan_suggested
         (week_start, level_name, meal_type, status, nutrition_target, sample_retention,
          publish_operator_id, publish_operator_name, publish_time, remark,

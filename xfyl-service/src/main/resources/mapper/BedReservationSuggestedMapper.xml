@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.BedReservationSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.BedReservationSuggestedMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.BedReservationSuggested">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.BedReservationSuggested">
         <id column="id" property="id"/>
         <result column="reservation_no" property="reservationNo"/>
         <result column="lead_id" property="leadId"/>
@@ -18,7 +18,7 @@
         <result column="update_time" property="updateTime"/>
     </resultMap>
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.BedReservationVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.BedReservationVo">
         <id column="id" property="id"/>
         <result column="reservation_no" property="reservationNo"/>
         <result column="lead_id" property="leadId"/>
@@ -61,7 +61,7 @@
     </select>
 
     <!-- 原子创建：仅当该床位无有效预定（status∈(0,1) 且未过期）时插入，并发下只有一个请求成功 -->
-    <insert id="insertIfAbsent" parameterType="com.xfyl.entity.BedReservationSuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insertIfAbsent" parameterType="com.itxinfei.xfyl.entity.BedReservationSuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO bed_reservation_suggested
         (reservation_no, lead_id, bed_id, reserve_start_date, keep_days, expire_time, status,
          remark, create_by, create_time, update_by, update_time)

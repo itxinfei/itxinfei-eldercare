@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.ElderAssessmentMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.ElderAssessmentMapper">
 
-    <resultMap id="EntityResultMap" type="com.xfyl.entity.ElderAssessment">
+    <resultMap id="EntityResultMap" type="com.itxinfei.xfyl.entity.ElderAssessment">
         <id column="id" property="id"/>
         <result column="assessment_no" property="assessmentNo"/>
         <result column="elder_id" property="elderId"/>
@@ -45,7 +45,7 @@
         WHERE a.id = #{id} AND a.del_flag = '0'
     </select>
 
-    <select id="selectPage" parameterType="com.xfyl.entity.ElderAssessment" resultMap="EntityResultMap">
+    <select id="selectPage" parameterType="com.itxinfei.xfyl.entity.ElderAssessment" resultMap="EntityResultMap">
         SELECT <include refid="Base_Columns"/>
         FROM elder_assessment_suggested a
         LEFT JOIN elder e ON e.id = a.elder_id
@@ -63,7 +63,7 @@
         ORDER BY a.create_time DESC, a.id DESC
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.ElderAssessment"
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.ElderAssessment"
             useGeneratedKeys="true" keyProperty="id">
         INSERT INTO elder_assessment_suggested
             (assessment_no, elder_id, assessment_type, version_no, total_score, care_level,
@@ -80,7 +80,7 @@
     </insert>
 
     <!-- 草稿态可改：总分/结论/评估人/维度由服务层另行重写 -->
-    <update id="updateDraft" parameterType="com.xfyl.entity.ElderAssessment">
+    <update id="updateDraft" parameterType="com.itxinfei.xfyl.entity.ElderAssessment">
         UPDATE elder_assessment_suggested
         <set>
             <if test="totalScore != null">total_score = #{totalScore},</if>

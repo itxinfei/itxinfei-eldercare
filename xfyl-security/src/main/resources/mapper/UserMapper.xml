@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.UserMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.User">
+<mapper namespace="com.itxinfei.xfyl.mapper.UserMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.User">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="username" jdbcType="VARCHAR" property="username"/>
         <result column="open_id" jdbcType="VARCHAR" property="openId"/>
@@ -22,7 +22,7 @@
         <result column="create_by" jdbcType="BIGINT" property="createBy"/>
         <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
     </resultMap>
-    <resultMap id="BaseResultVoMap" type="com.xfyl.vo.UserVo">
+    <resultMap id="BaseResultVoMap" type="com.itxinfei.xfyl.vo.UserVo">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="username" jdbcType="VARCHAR" property="username"/>
         <result column="open_id" jdbcType="VARCHAR" property="openId"/>
@@ -49,7 +49,7 @@
     mobile, sex, data_state, create_time, update_time, remark, create_by, update_by,dept_no,post_no
     </sql>
 
-    <select id="selectPage" parameterType="com.xfyl.dto.UserDto" resultMap="BaseResultMap">
+    <select id="selectPage" parameterType="com.itxinfei.xfyl.dto.UserDto" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from sys_user
@@ -84,7 +84,7 @@
         </where>
         order by create_time desc
     </select>
-    <select id="selectList" parameterType="com.xfyl.vo.UserVo" resultMap="BaseResultMap">
+    <select id="selectList" parameterType="com.itxinfei.xfyl.vo.UserVo" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from sys_user
@@ -177,7 +177,7 @@
         WHERE ur.role_id = #{roleId}
           AND u.data_state = '0'
     </select>
-    <select id="findUserVoForLogin" parameterType="com.xfyl.vo.UserVo" resultMap="BaseResultMap">
+    <select id="findUserVoForLogin" parameterType="com.itxinfei.xfyl.vo.UserVo" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from sys_user
@@ -196,7 +196,7 @@
             </if>
         </where>
     </select>
-    <insert id="insert" parameterType="com.xfyl.entity.User">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.User">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -213,7 +213,7 @@
         #{updateTime,jdbcType=TIMESTAMP}, #{remark,jdbcType=VARCHAR}, #{createBy,jdbcType=BIGINT},
         #{updateBy,jdbcType=BIGINT}, #{deptNo,jdbcType=VARCHAR}, #{postNo,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.User">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.User">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -331,7 +331,7 @@
             </if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.User">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.User">
         update sys_user
         <set>
             <if test="username != null">

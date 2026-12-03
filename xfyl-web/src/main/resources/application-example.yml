@@ -51,7 +51,7 @@ spring:
 mybatis:
   #mapper配置文件
   mapper-locations: classpath*:mapper*/*Mapper.xml
-  type-aliases-package: com.xfyl.entity
+  type-aliases-package: com.itxinfei.xfyl.entity
   configuration:
     # 这个配置会将执行的sql打印出来，在开发或测试的时候可以用
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
@@ -63,7 +63,7 @@ mybatis:
 # MyBatis-Plus 配置（渐进引入，兼容原生 XML Mapper）
 mybatis-plus:
   mapper-locations: classpath*:mapper*/*Mapper.xml
-  type-aliases-package: com.xfyl.entity
+  type-aliases-package: com.itxinfei.xfyl.entity
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     map-underscore-to-camel-case: true
@@ -117,7 +117,7 @@ xfyl:
       rate: 10
       interval: 1
     swagger:
-      swagger-path: com.xfyl.controller
+      swagger-path: com.itxinfei.xfyl.controller
       title: 心飞养老智慧管理系统
       description: 心飞养老
       contact-name: 心飞养老

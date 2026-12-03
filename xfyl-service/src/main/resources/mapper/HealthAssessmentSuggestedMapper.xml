@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.HealthAssessmentSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.HealthAssessmentSuggestedMapper">
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.HealthAssessmentVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.HealthAssessmentVo">
         <id column="id" property="id"/>
         <result column="assessment_no" property="assessmentNo"/>
         <result column="elder_id" property="elderId"/>
@@ -69,7 +69,7 @@
         WHERE status = '1' AND assessment_date &gt;= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.HealthAssessmentSuggested"
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.HealthAssessmentSuggested"
             useGeneratedKeys="true" keyProperty="id">
         INSERT INTO health_assessment_suggested
             (assessment_no, elder_id, assessment_date, scale_code, total_score, conclusion, items,
@@ -80,7 +80,7 @@
              #{updateBy}, NOW())
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.HealthAssessmentSuggested">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.HealthAssessmentSuggested">
         UPDATE health_assessment_suggested
         <set>
             <if test="assessmentNo != null and assessmentNo != ''">assessment_no = #{assessmentNo},</if>

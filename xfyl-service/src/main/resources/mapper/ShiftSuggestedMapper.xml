@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.ShiftSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.ShiftSuggestedMapper">
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.ShiftVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.ShiftVo">
         <id column="id" property="id"/>
         <result column="staff_id" property="staffId"/>
         <result column="staff_name" property="staffName"/>
@@ -16,7 +16,7 @@
         <result column="create_time" property="createTime"/>
     </resultMap>
 
-    <resultMap id="EntityResultMap" type="com.xfyl.entity.ShiftSuggested">
+    <resultMap id="EntityResultMap" type="com.itxinfei.xfyl.entity.ShiftSuggested">
         <id column="id" property="id"/>
         <result column="staff_id" property="staffId"/>
         <result column="shift_date" property="shiftDate"/>
@@ -65,7 +65,7 @@
         WHERE s.id = #{id}
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.ShiftSuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.ShiftSuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO shift_suggested
         (staff_id, shift_date, shift_code, dept_no, status, publish_time, remark,
          create_by, create_time, update_by, update_time)
@@ -74,7 +74,7 @@
          #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.ShiftSuggested">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.ShiftSuggested">
         UPDATE shift_suggested
         <set>
             <if test="staffId != null">staff_id = #{staffId},</if>

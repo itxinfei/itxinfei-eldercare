@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.OperationLogMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.OperationLogMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.OperationLog">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.OperationLog">
         <id column="id" property="id"/>
         <result column="operator_id" property="operatorId"/>
         <result column="operator_name" property="operatorName"/>
@@ -25,7 +25,7 @@
         request_uri, request_method, ip, operate_time
     </sql>
 
-    <insert id="insert" parameterType="com.xfyl.entity.OperationLog" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.OperationLog" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO operation_log_suggested
         (operator_id, operator_name, module, operation, target_id,
          before_value, after_value, result, error_msg,

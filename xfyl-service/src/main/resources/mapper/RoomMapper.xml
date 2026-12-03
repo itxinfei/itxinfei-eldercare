@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.RoomMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.RoomMapper">
 
-    <resultMap id="roomResultMap" type="com.xfyl.entity.Room">
+    <resultMap id="roomResultMap" type="com.itxinfei.xfyl.entity.Room">
         <id property="id" column="id"/>
         <result property="code" column="code"/>
         <result property="sort" column="sort"/>
@@ -15,7 +15,7 @@
         <result column="update_time" property="updateTime"/>
     </resultMap>
 
-    <resultMap id="roomVoResultMap" type="com.xfyl.vo.RoomVo">
+    <resultMap id="roomVoResultMap" type="com.itxinfei.xfyl.vo.RoomVo">
         <id property="id" column="id"/>
         <result property="code" column="code"/>
         <result property="sort" column="sort"/>
@@ -29,7 +29,7 @@
         <result column="create_time" property="createTime"/>
         <result column="update_time" property="updateTime"/>
         <result column="price" property="price"/>
-        <collection property="bedVoList" ofType="com.xfyl.vo.BedVo">
+        <collection property="bedVoList" ofType="com.itxinfei.xfyl.vo.BedVo">
             <id column="bid" property="id"/>
             <result column="bed_number" property="bedNumber"/>
             <result column="bed_status" property="bedStatus"/>
@@ -37,7 +37,7 @@
             <result column="lname" property="lname"/>
             <result column="ename" property="name"/>
             <result column="eid" property="elderId"/>
-            <collection property="checkInConfigVo" ofType="com.xfyl.vo.CheckInConfigVo">
+            <collection property="checkInConfigVo" ofType="com.itxinfei.xfyl.vo.CheckInConfigVo">
                 <result column="elder_id" jdbcType="BIGINT" property="elderId"/>
                 <result column="check_in_start_time" jdbcType="TIMESTAMP" property="checkInStartTime"/>
                 <result column="check_in_end_time" jdbcType="TIMESTAMP" property="checkInEndTime"/>
@@ -54,7 +54,7 @@
             </collection>
         </collection>
     </resultMap>
-    <resultMap id="roomVoWithNurResultMap" type="com.xfyl.vo.RoomVo">
+    <resultMap id="roomVoWithNurResultMap" type="com.itxinfei.xfyl.vo.RoomVo">
         <id property="id" column="id"/>
         <result property="code" column="code"/>
         <result property="sort" column="sort"/>
@@ -68,15 +68,15 @@
         <result column="create_time" property="createTime"/>
         <result column="update_time" property="updateTime"/>
         <result column="price" property="price"/>
-        <collection property="bedVoList" ofType="com.xfyl.vo.BedVo">
+        <collection property="bedVoList" ofType="com.itxinfei.xfyl.vo.BedVo">
             <id column="bid" property="id"/>
             <result column="bed_number" property="bedNumber"/>
             <result column="bed_status" property="bedStatus"/>
             <result column="room_id" property="roomId"/>
             <result column="ename" property="name"/>
             <result column="eid" property="elderId"/>
-            <collection property="userVos" ofType="com.xfyl.vo.UserVo" column="eid"
-                        select="com.xfyl.mapper.NursingElderMapper.selectUserByElderId">
+            <collection property="userVos" ofType="com.itxinfei.xfyl.vo.UserVo" column="eid"
+                        select="com.itxinfei.xfyl.mapper.NursingElderMapper.selectUserByElderId">
                 <result column="real_name" property="realName"/>
                 <result column="uid" property="id"/>
             </collection>
@@ -95,13 +95,13 @@
         order by sort
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.Room">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Room">
         INSERT INTO room (code, sort, type_name, floor_id, create_by, update_by, remark, create_time, update_time)
         VALUES (#{code}, #{sort}, #{typeName}, #{floorId}, #{createBy}, #{updateBy}, #{remark}, #{createTime},
                 #{updateTime})
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.Room">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.Room">
         UPDATE room
         SET code        = #{code},
             sort        = #{sort},
@@ -116,7 +116,7 @@
         FROM room
         WHERE id = #{id}
     </delete>
-    <select id="selectRoomsByFloorId" parameterType="java.lang.Long" resultType="com.xfyl.entity.Room">
+    <select id="selectRoomsByFloorId" parameterType="java.lang.Long" resultType="com.itxinfei.xfyl.entity.Room">
         SELECT *
         FROM room
         WHERE floor_id = #{floorId}
@@ -182,7 +182,7 @@
         order by r.sort, r.create_time desc
     </select>
 
-    <resultMap id="roomVoWithDeviceResultMap" type="com.xfyl.vo.RoomVo">
+    <resultMap id="roomVoWithDeviceResultMap" type="com.itxinfei.xfyl.vo.RoomVo">
         <id property="id" column="id"/>
         <result property="code" column="code"/>
         <result property="sort" column="sort"/>
@@ -195,14 +195,14 @@
         <result column="create_time" property="createTime"/>
         <result column="update_time" property="updateTime"/>
         <result column="price" property="price"/>
-        <collection property="bedVoList" ofType="com.xfyl.vo.BedVo">
+        <collection property="bedVoList" ofType="com.itxinfei.xfyl.vo.BedVo">
             <id column="bid" property="id"/>
             <result column="bed_number" property="bedNumber"/>
             <result column="bed_status" property="bedStatus"/>
             <result column="room_id" property="roomId"/>
             <result column="ename" property="name"/>
             <result column="eid" property="elderId"/>
-            <collection property="deviceVos" ofType="com.xfyl.vo.DeviceVo">
+            <collection property="deviceVos" ofType="com.itxinfei.xfyl.vo.DeviceVo">
                 <id column="b_did" jdbcType="BIGINT" property="id"/>
                 <result column="b_device_id" jdbcType="VARCHAR" property="deviceId"/>
                 <result column="b_device_name" jdbcType="VARCHAR" property="deviceName"/>
@@ -210,7 +210,7 @@
                 <result column="b_produce_name" jdbcType="BIT" property="productName"/>
             </collection>
         </collection>
-        <collection property="deviceVos" ofType="com.xfyl.vo.DeviceVo">
+        <collection property="deviceVos" ofType="com.itxinfei.xfyl.vo.DeviceVo">
             <id column="r_did" jdbcType="BIGINT" property="id"/>
             <result column="device_id" jdbcType="VARCHAR" property="deviceId"/>
             <result column="device_name" jdbcType="VARCHAR" property="deviceName"/>

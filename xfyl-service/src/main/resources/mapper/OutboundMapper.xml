@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.OutboundMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.OutboundMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Outbound">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Outbound">
         <id column="id" property="id"/>
         <result column="outbound_no" property="outboundNo"/>
         <result column="warehouse_id" property="warehouseId"/>
@@ -68,7 +68,7 @@
         WHERE o.id = #{id} AND o.del_flag = '0'
     </select>
 
-    <resultMap id="ItemResultMap" type="com.xfyl.entity.OutboundItem">
+    <resultMap id="ItemResultMap" type="com.itxinfei.xfyl.entity.OutboundItem">
         <id column="id" property="id"/>
         <result column="outbound_id" property="outboundId"/>
         <result column="material_id" property="materialId"/>
@@ -86,7 +86,7 @@
         ORDER BY t.id
     </select>
 
-    <insert id="insertMaster" parameterType="com.xfyl.entity.Outbound" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insertMaster" parameterType="com.itxinfei.xfyl.entity.Outbound" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO outbound_suggested
         (outbound_no, warehouse_id, location_id, department, recipient, usage_purpose,
          status, del_flag, create_by, create_time, update_by, update_time, remark)
@@ -95,7 +95,7 @@
          0, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
     </insert>
 
-    <insert id="insertItem" parameterType="com.xfyl.entity.OutboundItem" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insertItem" parameterType="com.itxinfei.xfyl.entity.OutboundItem" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO outbound_item_suggested
         (outbound_id, material_id, quantity)
         VALUES

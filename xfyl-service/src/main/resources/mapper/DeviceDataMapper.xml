@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.DeviceDataMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.DeviceData">
+<mapper namespace="com.itxinfei.xfyl.mapper.DeviceDataMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.DeviceData">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="device_name" jdbcType="VARCHAR" property="deviceName"/>
         <result column="note_name" jdbcType="VARCHAR" property="noteName"/>
@@ -41,7 +41,7 @@
         where id = #{id,jdbcType=INTEGER}
     </delete>
 
-    <insert id="insert" parameterType="com.xfyl.entity.DeviceData">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.DeviceData">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -59,7 +59,7 @@
         #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=BIGINT},
         #{updateBy,jdbcType=BIGINT}, #{remark,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.DeviceData">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.DeviceData">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -172,7 +172,7 @@
         </trim>
     </insert>
 
-    <select id="page" resultType="com.xfyl.vo.DeviceDataVo">
+    <select id="page" resultType="com.itxinfei.xfyl.vo.DeviceDataVo">
         select
         <include refid="Base_Column_List"/>
         from device_data
@@ -206,7 +206,7 @@
          ② 原 "GROUP BY data ... ORDER BY create_time DESC" 中 create_time 非聚合列，
          在 ONLY_FULL_GROUP_BY 下直接报错，且时间序列用 DESC 会使图表倒置；
          周报应按报警时间正序连接，改为 ORDER BY MIN(alarm_time) ASC。 -->
-    <select id="pageWeek" resultType="com.xfyl.vo.DeviceDataVo">
+    <select id="pageWeek" resultType="com.itxinfei.xfyl.vo.DeviceDataVo">
         select
         DATE_FORMAT(`alarm_time`, '%m月%d日') AS `data`,
         AVG(CAST(`data_value` AS DECIMAL(20,4))) AS `data_value`
@@ -239,7 +239,7 @@
 
     </select>
 
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.DeviceData">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.DeviceData">
         update device_data
         <set>
             <if test="deviceName != null">
@@ -296,7 +296,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.DeviceData">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.DeviceData">
         update device_data
         set device_name       = #{deviceName,jdbcType=VARCHAR},
             note_name         = #{noteName,jdbcType=VARCHAR},

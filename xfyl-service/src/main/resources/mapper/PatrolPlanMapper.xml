@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.PatrolPlanMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.PatrolPlanMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.PatrolPlan">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.PatrolPlan">
         <id column="id" property="id"/>
         <result column="elder_id" property="elderId"/>
         <result column="elder_name" property="elderName"/>
@@ -45,7 +45,7 @@
     </sql>
 
     <!-- 幂等：uk_elder_date_time 命中时不做任何变更（计划不覆盖已有状态） -->
-    <insert id="insert" parameterType="com.xfyl.entity.PatrolPlan" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.PatrolPlan" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO patrol_plan_suggested
         (elder_id, elder_name, bed_number, shift_date, shift_code, shift_id, duty_staff_name,
          level_name, patrol_time, interval_hours, night_required, status, remark,

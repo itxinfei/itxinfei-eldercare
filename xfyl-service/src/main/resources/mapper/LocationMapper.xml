@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.LocationMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.LocationMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Location">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Location">
         <id column="id" property="id"/>
         <result column="location_code" property="locationCode"/>
         <result column="warehouse_id" property="warehouseId"/>
@@ -68,14 +68,14 @@
         <if test="id != null">AND id != #{id}</if>
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.Location" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Location" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO location_suggested
         (location_code, warehouse_id, status, del_flag, create_by, create_time, update_by, update_time, remark)
         VALUES
         (#{locationCode}, #{warehouseId}, #{status}, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.Location">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.Location">
         UPDATE location_suggested
         <set>
             <if test="locationCode != null">location_code = #{locationCode},</if>

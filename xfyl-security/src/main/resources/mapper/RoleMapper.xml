@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.RoleMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Role">
+<mapper namespace="com.itxinfei.xfyl.mapper.RoleMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Role">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="role_name" jdbcType="VARCHAR" property="roleName"/>
         <result column="label" jdbcType="VARCHAR" property="label"/>
@@ -14,7 +14,7 @@
         <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
         <result column="data_scope" jdbcType="CHAR" property="dataScope"/>
     </resultMap>
-    <resultMap id="BaseResultVoMap" type="com.xfyl.vo.RoleVo">
+    <resultMap id="BaseResultVoMap" type="com.itxinfei.xfyl.vo.RoleVo">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="role_name" jdbcType="VARCHAR" property="roleName"/>
         <result column="label" jdbcType="VARCHAR" property="label"/>
@@ -35,7 +35,7 @@
     update_by, data_scope
     </sql>
 
-    <insert id="insert" parameterType="com.xfyl.entity.Role">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Role">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -48,7 +48,7 @@
         #{remark,jdbcType=VARCHAR}, #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT},
         #{dataScope,jdbcType=CHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.Role">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.Role">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -118,7 +118,7 @@
             </if>
         </trim>
     </insert>
-    <select id="selectPage" parameterType="com.xfyl.dto.RoleDto" resultMap="BaseResultMap">
+    <select id="selectPage" parameterType="com.itxinfei.xfyl.dto.RoleDto" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from sys_role
@@ -135,7 +135,7 @@
         </where>
         order by create_time desc
     </select>
-    <select id="selectList" resultType="com.xfyl.entity.Role">
+    <select id="selectList" resultType="com.itxinfei.xfyl.entity.Role">
         select
         <include refid="Base_Column_List"/>
         from sys_role
@@ -197,7 +197,7 @@
         WHERE r.data_state = '0'
           AND rr.resource_no = #{resourceNo}
     </select>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.Role">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.Role">
         update sys_role
         <set>
             <if test="roleName != null">

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.NursingLevelMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.NursingLevelMapper">
 
-    <resultMap id="NursingLevelResultMap" type="com.xfyl.entity.NursingLevel">
+    <resultMap id="NursingLevelResultMap" type="com.itxinfei.xfyl.entity.NursingLevel">
         <id column="id" property="id"/>
         <result column="name" property="name"/>
         <result column="lplan_id" property="planId"/>
@@ -84,7 +84,7 @@
     </select>
 
     <!-- 更新护理等级信息 -->
-    <update id="update" parameterType="com.xfyl.entity.NursingLevel">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.NursingLevel">
         UPDATE nursing_level
         SET name        = #{name},
             lplan_id    = #{planId},
@@ -105,7 +105,7 @@
     </delete>
 
     <!-- 新增护理等级信息 -->
-    <insert id="insert" parameterType="com.xfyl.entity.NursingLevel">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.NursingLevel">
         INSERT INTO nursing_level (name, lplan_id, fee, status, description, create_by, update_by, remark, create_time,
                                    update_time)
         VALUES (#{name}, #{planId}, #{fee}, #{status}, #{description}, #{createBy}, #{updateBy}, #{remark},
