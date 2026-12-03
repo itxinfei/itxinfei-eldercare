@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.ContractTemplateMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.ContractTemplateMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.ContractTemplate">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.ContractTemplate">
         <id column="id" property="id"/>
         <result column="template_name" property="templateName"/>
         <result column="template_code" property="templateCode"/>
@@ -63,7 +63,7 @@
         <if test="id != null">AND id != #{id}</if>
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.ContractTemplate" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.ContractTemplate" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO contract_template_suggested
         (template_name, template_code, content_text, file_url, variables, version, status,
          del_flag, create_by, create_time, update_by, update_time, remark)
@@ -72,7 +72,7 @@
          #{version}, #{status}, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.ContractTemplate">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.ContractTemplate">
         UPDATE contract_template_suggested
         <set>
             <if test="templateName != null">template_name = #{templateName},</if>

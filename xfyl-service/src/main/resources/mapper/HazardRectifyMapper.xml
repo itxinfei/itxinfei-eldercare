@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.HazardRectifyMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.HazardRectifyMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.HazardRectify">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.HazardRectify">
         <id column="id" property="id"/>
         <result column="record_id" property="recordId"/>
         <result column="element_id" property="elementId"/>
@@ -29,7 +29,7 @@
         create_by, create_time, update_by, update_time
     </sql>
 
-    <insert id="insert" parameterType="com.xfyl.entity.HazardRectify" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.HazardRectify" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO hazard_rectify_suggested
         (record_id, element_id, element_code, hit_level, rectification, due_date, status,
          close_operator_id, close_operator_name, close_remark, remark,
@@ -61,7 +61,7 @@
         <foreach collection="recordIds" item="rid" open="(" separator="," close=")">#{rid}</foreach>
     </select>
 
-    <update id="updateMeasure" parameterType="com.xfyl.entity.HazardRectify">
+    <update id="updateMeasure" parameterType="com.itxinfei.xfyl.entity.HazardRectify">
         UPDATE hazard_rectify_suggested
         SET rectification = #{rectification},
             due_date = #{dueDate},
@@ -71,7 +71,7 @@
         WHERE id = #{id} AND status IN ('0', '1') AND del_flag = '0'
     </update>
 
-    <update id="close" parameterType="com.xfyl.entity.HazardRectify">
+    <update id="close" parameterType="com.itxinfei.xfyl.entity.HazardRectify">
         UPDATE hazard_rectify_suggested
         SET status = '2',
             finish_time = NOW(),

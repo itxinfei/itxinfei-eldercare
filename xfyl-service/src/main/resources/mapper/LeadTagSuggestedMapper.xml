@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.LeadTagSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.LeadTagSuggestedMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.LeadTagSuggested">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.LeadTagSuggested">
         <id column="id" property="id"/>
         <result column="lead_id" property="leadId"/>
         <result column="tag" property="tag"/>
@@ -14,7 +14,7 @@
         DELETE FROM lead_tag_suggested WHERE lead_id = #{leadId}
     </delete>
 
-    <insert id="insert" parameterType="com.xfyl.entity.LeadTagSuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.LeadTagSuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO lead_tag_suggested (lead_id, tag, create_by, create_time)
         VALUES (#{leadId}, #{tag}, #{createBy}, NOW())
     </insert>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.AccraditationRecordMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.AccraditationRecord">
+<mapper namespace="com.itxinfei.xfyl.mapper.AccraditationRecordMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.AccraditationRecord">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="opinion" jdbcType="VARCHAR" property="opinion"/>
         <result column="type" jdbcType="TINYINT" property="type"/>
@@ -10,7 +10,7 @@
         <result column="bussniess_id" jdbcType="BIGINT" property="bussniessId"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
     </resultMap>
-    <insert id="insert" parameterType="com.xfyl.entity.AccraditationRecord">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.AccraditationRecord">
         insert into accraditation_record
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="opinion != null">

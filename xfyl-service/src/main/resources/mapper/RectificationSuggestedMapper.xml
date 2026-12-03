@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.RectificationSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.RectificationSuggestedMapper">
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.RectificationVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.RectificationVo">
         <id column="id" property="id"/>
         <result column="incident_id" property="incidentId"/>
         <result column="accountability_id" property="accountabilityId"/>
@@ -14,7 +14,7 @@
         <result column="create_time" property="createTime"/>
     </resultMap>
 
-    <insert id="insert" parameterType="com.xfyl.entity.RectificationSuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.RectificationSuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO rectification_suggested
         (incident_id, accountability_id, rectification, due_date, status, finish_time, remark,
          create_by, create_time, update_by, update_time)
@@ -23,7 +23,7 @@
          #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.RectificationSuggested">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.RectificationSuggested">
         UPDATE rectification_suggested
         <set>
             <if test="rectification != null">rectification = #{rectification},</if>

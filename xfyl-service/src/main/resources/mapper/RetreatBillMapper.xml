@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.RetreatBillMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.RetreatBillMapper">
     <!-- 通用查询映射结果 -->
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.RetreatBill">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.RetreatBill">
         <id column="id" property="id"/>
         <result column="bill_json" property="billJson"/>
         <result column="create_by" property="createBy"/>
@@ -24,7 +24,7 @@
     </sql>
 
     <!-- 添加记录 -->
-    <insert id="insert" parameterType="com.xfyl.entity.RetreatBill">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.RetreatBill">
         INSERT INTO retreat_bill
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">id,</if>
@@ -59,7 +59,7 @@
     </insert>
 
     <!-- 更新记录 -->
-    <update id="update" parameterType="com.xfyl.entity.RetreatBill">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.RetreatBill">
         UPDATE retreat_bill
         <set>
             <if test="billJson != null">bill_json = #{billJson},</if>

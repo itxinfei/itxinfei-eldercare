@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.SupplierMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.SupplierMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Supplier">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Supplier">
         <id column="id" property="id"/>
         <result column="supplier_name" property="supplierName"/>
         <result column="contact" property="contact"/>
@@ -60,14 +60,14 @@
         <if test="id != null">AND id != #{id}</if>
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.Supplier" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Supplier" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO supplier_suggested
         (supplier_name, contact, status, del_flag, create_by, create_time, update_by, update_time, remark)
         VALUES
         (#{supplierName}, #{contact}, #{status}, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.Supplier">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.Supplier">
         UPDATE supplier_suggested
         <set>
             <if test="supplierName != null">supplier_name = #{supplierName},</if>

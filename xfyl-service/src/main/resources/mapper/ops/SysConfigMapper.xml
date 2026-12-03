@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.SysConfigMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.SysConfigMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.SysConfig">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.SysConfig">
         <id column="id" property="id"/>
         <result column="config_key" property="configKey"/>
         <result column="config_value" property="configValue"/>
@@ -55,7 +55,7 @@
         WHERE config_key = #{configKey} AND del_flag = '0' LIMIT 1
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.SysConfig" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.SysConfig" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO config_suggested
         (config_key, config_value, config_name, config_type, is_encrypted, status, remark, del_flag,
          create_by, create_time, update_by, update_time)
@@ -64,7 +64,7 @@
          #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.SysConfig">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.SysConfig">
         UPDATE config_suggested
         <set>
             <if test="configValue != null">config_value = #{configValue},</if>

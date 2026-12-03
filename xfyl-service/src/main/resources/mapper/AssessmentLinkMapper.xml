@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.AssessmentLinkMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.AssessmentLinkMapper">
 
-    <resultMap id="EntityResultMap" type="com.xfyl.entity.AssessmentLink">
+    <resultMap id="EntityResultMap" type="com.itxinfei.xfyl.entity.AssessmentLink">
         <id column="id" property="id"/>
         <result column="assessment_id" property="assessmentId"/>
         <result column="elder_id" property="elderId"/>
@@ -64,7 +64,7 @@
         ORDER BY l.active_flag DESC, l.id DESC
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.AssessmentLink"
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.AssessmentLink"
             useGeneratedKeys="true" keyProperty="id">
         INSERT INTO assessment_link_suggested
             (assessment_id, elder_id, assessment_no, version_no, level_name, total_score,

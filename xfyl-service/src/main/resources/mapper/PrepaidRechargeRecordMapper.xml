@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.PrepaidRechargeRecordMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.PrepaidRechargeRecord">
+<mapper namespace="com.itxinfei.xfyl.mapper.PrepaidRechargeRecordMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.PrepaidRechargeRecord">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="recharge_amount" jdbcType="DECIMAL" property="rechargeAmount"/>
         <result column="recharge_voucher" jdbcType="VARCHAR" property="rechargeVoucher"/>
@@ -27,7 +27,7 @@
         from prepaid_recharge_record p
         where p.id = #{id,jdbcType=BIGINT}
     </select>
-    <select id="prepaidRechargeRecordPage" resultType="com.xfyl.entity.PrepaidRechargeRecord">
+    <select id="prepaidRechargeRecordPage" resultType="com.itxinfei.xfyl.entity.PrepaidRechargeRecord">
         select
         <include refid="Base_Column_List"/>
         , e.name as elder_name
@@ -52,7 +52,7 @@
         from prepaid_recharge_record
         where id = #{id,jdbcType=BIGINT}
     </delete>
-    <insert id="insert" parameterType="com.xfyl.entity.PrepaidRechargeRecord">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.PrepaidRechargeRecord">
         insert into prepaid_recharge_record (id, recharge_amount, recharge_voucher,
                                              recharge_method, elder_id, create_time, update_time,
                                              create_by, update_by, remark, prepaid_recharge_no)
@@ -62,7 +62,7 @@
                 #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT}, #{remark,jdbcType=VARCHAR},
                 #{prepaidRechargeNo,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.PrepaidRechargeRecord">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.PrepaidRechargeRecord">
         insert into prepaid_recharge_record
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -131,7 +131,7 @@
             </if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.PrepaidRechargeRecord">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.PrepaidRechargeRecord">
         update prepaid_recharge_record
         <set>
             <if test="rechargeAmount != null">
@@ -164,7 +164,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.PrepaidRechargeRecord">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.PrepaidRechargeRecord">
         update prepaid_recharge_record
         set recharge_amount  = #{rechargeAmount,jdbcType=DECIMAL},
             recharge_voucher = #{rechargeVoucher,jdbcType=VARCHAR},

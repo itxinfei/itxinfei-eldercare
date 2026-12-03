@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.StaffSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.StaffSuggestedMapper">
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.StaffVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.StaffVo">
         <id column="id" property="id"/>
         <result column="staff_no" property="staffNo"/>
         <result column="name" property="name"/>
@@ -81,7 +81,7 @@
         ORDER BY s.staff_no ASC
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.StaffSuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.StaffSuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO staff_suggested
         (staff_no, name, sex, phone, id_card, position_code, dept_no, team_no, user_id,
          entry_date, status, leave_date, emergency_contact, emergency_phone, remark,
@@ -92,7 +92,7 @@
          #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.StaffSuggested">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.StaffSuggested">
         UPDATE staff_suggested
         <set>
             <if test="staffNo != null">staff_no = #{staffNo},</if>

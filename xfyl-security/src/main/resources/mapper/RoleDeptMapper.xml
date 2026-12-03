@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.RoleDeptMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.RoleDept">
+<mapper namespace="com.itxinfei.xfyl.mapper.RoleDeptMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.RoleDept">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="role_id" jdbcType="BIGINT" property="roleId"/>
         <result column="dept_no" jdbcType="VARCHAR" property="deptNo"/>
@@ -41,7 +41,7 @@
             #{roleId}
         </foreach>
     </delete>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.RoleDept">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.RoleDept">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -87,7 +87,7 @@
             </if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.RoleDept">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.RoleDept">
         update sys_role_dept
         <set>
             <if test="roleId != null">

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.DictDataMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.DictDataMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.DictData">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.DictData">
         <id column="id" property="id"/>
         <result column="dict_type" property="dictType"/>
         <result column="dict_value" property="dictValue"/>
@@ -49,7 +49,7 @@
         WHERE id = #{id} AND del_flag = '0'
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.DictData" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.DictData" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO dict_data_suggested
         (dict_type, dict_value, dict_label, dict_sort, status, remark, del_flag,
          create_by, create_time, update_by, update_time)
@@ -58,7 +58,7 @@
          #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.DictData">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.DictData">
         UPDATE dict_data_suggested
         <set>
             <if test="dictValue != null">dict_value = #{dictValue},</if>

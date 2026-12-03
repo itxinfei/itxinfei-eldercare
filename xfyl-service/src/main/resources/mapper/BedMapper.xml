@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.BedMapper">
-    <resultMap id="BedResultMap" type="com.xfyl.entity.Bed">
+<mapper namespace="com.itxinfei.xfyl.mapper.BedMapper">
+    <resultMap id="BedResultMap" type="com.itxinfei.xfyl.entity.Bed">
         <id column="id" property="id"/>
         <result column="bed_number" property="bedNumber"/>
         <result column="bed_status" property="bedStatus"/>
@@ -15,7 +15,7 @@
         <result column="update_time" property="updateTime"/>
     </resultMap>
 
-    <resultMap id="BedVoResultMap" type="com.xfyl.vo.BedVo">
+    <resultMap id="BedVoResultMap" type="com.itxinfei.xfyl.vo.BedVo">
         <id column="id" property="id"/>
         <result column="bed_number" property="bedNumber"/>
         <result column="bed_status" property="bedStatus"/>
@@ -31,7 +31,7 @@
         <result column="eid" property="elderId"/>
         <result column="price" property="price"/>
 
-        <collection property="checkInConfigVo" ofType="com.xfyl.vo.CheckInConfigVo">
+        <collection property="checkInConfigVo" ofType="com.itxinfei.xfyl.vo.CheckInConfigVo">
             <id column="id" jdbcType="BIGINT" property="id"/>
             <result column="elder_id" jdbcType="BIGINT" property="elderId"/>
             <result column="check_in_start_time" jdbcType="TIMESTAMP" property="checkInStartTime"/>
@@ -55,7 +55,7 @@
     </resultMap>
 
 
-    <insert id="addBed" parameterType="com.xfyl.entity.Bed">
+    <insert id="addBed" parameterType="com.itxinfei.xfyl.entity.Bed">
         insert into bed(bed_number, sort, bed_status, room_id, create_by, update_by, remark, create_time, update_time)
         values (#{bedNumber}, #{sort}, #{bedStatus}, #{roomId}, #{createBy}, #{updateBy}, #{remark}, #{createTime},
                 #{updateTime})
@@ -65,7 +65,7 @@
         from bed
         where id = #{id}
     </delete>
-    <update id="updateBed" parameterType="com.xfyl.entity.Bed">
+    <update id="updateBed" parameterType="com.itxinfei.xfyl.entity.Bed">
         update bed
         set bed_number  = #{bedNumber},
             sort        = #{sort},
@@ -100,7 +100,7 @@
         where b.room_id = #{roomId}
         order by b.sort, b.create_time desc
     </select>
-    <select id="getBedByNum" resultType="com.xfyl.entity.Bed">
+    <select id="getBedByNum" resultType="com.itxinfei.xfyl.entity.Bed">
         select id, bed_number, sort, bed_status, room_id
         from bed
         where bed_number = #{bedNumber}

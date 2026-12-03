@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.ConsentRecordMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.ConsentRecordMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.ConsentRecord">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.ConsentRecord">
         <id column="id" property="id"/>
         <result column="subject_type" property="subjectType"/>
         <result column="subject_id" property="subjectId"/>
@@ -60,7 +60,7 @@
           AND (expire_time IS NULL OR expire_time &gt; NOW())
     </select>
 
-    <select id="selectPage" resultMap="BaseResultMap" parameterType="com.xfyl.entity.ConsentRecord">
+    <select id="selectPage" resultMap="BaseResultMap" parameterType="com.itxinfei.xfyl.entity.ConsentRecord">
         SELECT <include refid="Base_Column_List"/> FROM consent_record_suggested
         <include refid="Query_Where"/>
         ORDER BY update_time DESC, id DESC
@@ -71,7 +71,7 @@
         WHERE id = #{id} AND del_flag = '0'
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.ConsentRecord" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.ConsentRecord" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO consent_record_suggested
         (subject_type, subject_id, elder_id, purpose, data_scope, consent_version,
          status, grant_time, withdraw_time, expire_time, content_hash, version,

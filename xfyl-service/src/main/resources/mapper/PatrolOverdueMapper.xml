@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.PatrolOverdueMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.PatrolOverdueMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.PatrolOverdue">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.PatrolOverdue">
         <id column="id" property="id"/>
         <result column="plan_id" property="planId"/>
         <result column="elder_id" property="elderId"/>
@@ -43,7 +43,7 @@
     </sql>
 
     <!-- uk_plan 幂等：同一计划只保留一条逾期，重复扫描忽略 -->
-    <insert id="insertIgnore" parameterType="com.xfyl.entity.PatrolOverdue" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insertIgnore" parameterType="com.itxinfei.xfyl.entity.PatrolOverdue" useGeneratedKeys="true" keyProperty="id">
         INSERT IGNORE INTO patrol_overdue_suggested
         (plan_id, elder_id, elder_name, bed_number, level_name, plan_time, overdue_time, owner_name, status,
          create_by, create_time, update_by, update_time)

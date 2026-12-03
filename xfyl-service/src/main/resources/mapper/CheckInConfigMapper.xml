@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.CheckInConfigMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.CheckInConfig">
+<mapper namespace="com.itxinfei.xfyl.mapper.CheckInConfigMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.CheckInConfig">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="elder_id" jdbcType="BIGINT" property="elderId"/>
         <result column="check_in_start_time" jdbcType="TIMESTAMP" property="checkInStartTime"/>
@@ -35,7 +35,7 @@
         where id = #{id,jdbcType=BIGINT}
     </select>
 
-    <select id="findCurrentConfigByElderId" parameterType="java.lang.Long" resultType="com.xfyl.entity.CheckInConfig">
+    <select id="findCurrentConfigByElderId" parameterType="java.lang.Long" resultType="com.itxinfei.xfyl.entity.CheckInConfig">
         select
         <include refid="Base_Column_List"/>
         from check_in_config
@@ -53,7 +53,7 @@
         from check_in_config
         where elder_id = #{elderId,jdbcType=BIGINT}
     </delete>
-    <insert id="insert" parameterType="com.xfyl.entity.CheckInConfig">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.CheckInConfig">
         insert into check_in_config (id, elder_id, check_in_start_time,
                                      check_in_end_time, nursing_level_id, bed_no,
                                      cost_start_time, cost_end_time, deposit_amount,
@@ -70,7 +70,7 @@
                 #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=BIGINT},
                 #{updateBy,jdbcType=BIGINT}, #{remark,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.CheckInConfig">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.CheckInConfig">
         insert into check_in_config
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -191,7 +191,7 @@
             </if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.CheckInConfig">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.CheckInConfig">
         update check_in_config
         <set>
             <if test="elderId != null">
@@ -251,7 +251,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.CheckInConfig">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.CheckInConfig">
         update check_in_config
         set elder_id                  = #{elderId,jdbcType=BIGINT},
             check_in_start_time       = #{checkInStartTime,jdbcType=TIMESTAMP},

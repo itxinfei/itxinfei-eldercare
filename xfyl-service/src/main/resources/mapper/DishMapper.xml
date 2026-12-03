@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.DishMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Dish">
+<mapper namespace="com.itxinfei.xfyl.mapper.DishMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Dish">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="dish_name" jdbcType="VARCHAR" property="dishName"/>
         <result column="category" jdbcType="VARCHAR" property="category"/>
@@ -62,7 +62,7 @@
         where id = #{id}
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.Dish" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Dish" useGeneratedKeys="true" keyProperty="id">
         insert into dish
         (dish_name, category, price, status, create_by, create_time, update_by, update_time, remark)
         values
@@ -70,7 +70,7 @@
     </insert>
 
     <!-- 内置 updateById 的入参是 @Param("et")，属性必须写 et. 前缀 -->
-    <update id="updateById" parameterType="com.xfyl.entity.Dish">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.Dish">
         update dish
         <set>
             <if test="et.dishName != null">dish_name = #{et.dishName},</if>

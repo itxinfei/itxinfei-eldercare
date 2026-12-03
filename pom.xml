@@ -4,7 +4,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.xfyl</groupId>
+    <parent>
+        <groupId>com.itxinfei</groupId>
+        <artifactId>xinfei-parent</artifactId>
+        <version>1.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.itxinfei</groupId>
     <artifactId>xfyl</artifactId>
     <packaging>pom</packaging>
     <version>1.0.1</version>
@@ -229,27 +236,27 @@
                 <version>${jwt.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xfyl</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfyl-common</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xfyl</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfyl-framework</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xfyl</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfyl-service</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xfyl</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfyl-pay</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.xfyl</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfyl-security</artifactId>
                 <version>${retirement.version}</version>
             </dependency>

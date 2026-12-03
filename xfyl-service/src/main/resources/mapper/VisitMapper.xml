@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.xfyl.mapper.VisitMapper">
-    <resultMap id="VisitMap" type="com.xfyl.entity.Visit">
+<mapper namespace="com.itxinfei.xfyl.mapper.VisitMapper">
+    <resultMap id="VisitMap" type="com.itxinfei.xfyl.entity.Visit">
         <id column="id" property="id"/>
         <result column="name" property="name"/>
         <result column="mobile" property="mobile"/>
@@ -17,12 +17,12 @@
         <result column="creator" property="creator"/>
     </resultMap>
 
-    <insert id="insert" parameterType="com.xfyl.entity.Visit" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Visit" useGeneratedKeys="true" keyProperty="id">
         insert into visit(name, mobile, time, visitor, type, status, create_by, remark, create_time)
         values (#{name}, #{mobile}, #{time}, #{visitor}, #{type}, #{status}, #{createBy}, #{remark}, #{createTime})
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.Visit">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.Visit">
         update visit
         set name        = #{name},
             mobile      = #{mobile},
@@ -41,7 +41,7 @@
         where id = #{id}
     </delete>
 
-    <select id="findById" parameterType="java.lang.Long" resultType="com.xfyl.entity.Visit">
+    <select id="findById" parameterType="java.lang.Long" resultType="com.itxinfei.xfyl.entity.Visit">
         select *
         from visit
         where id = #{id}
@@ -56,7 +56,7 @@
         order by create_time desc
     </select>
 
-    <select id="findByPage" parameterType="java.util.Map" resultType="com.xfyl.entity.Visit">
+    <select id="findByPage" parameterType="java.util.Map" resultType="com.itxinfei.xfyl.entity.Visit">
         select v.name, v.mobile, v.time, v.visitor, v.type, v.status, v.create_by, v.remark, v.create_time, s.real_name
         as creator from visit v
         LEFT JOIN sys_user s ON v.create_by = s.id

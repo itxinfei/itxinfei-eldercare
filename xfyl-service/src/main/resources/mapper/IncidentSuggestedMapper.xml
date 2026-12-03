@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.IncidentSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.IncidentSuggestedMapper">
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.IncidentVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.IncidentVo">
         <id column="id" property="id"/>
         <result column="elder_id" property="elderId"/>
         <result column="elder_name" property="elderName"/>
@@ -20,7 +20,7 @@
         <result column="create_time" property="createTime"/>
     </resultMap>
 
-    <resultMap id="EntityResultMap" type="com.xfyl.entity.IncidentSuggested">
+    <resultMap id="EntityResultMap" type="com.itxinfei.xfyl.entity.IncidentSuggested">
         <id column="id" property="id"/>
         <result column="elder_id" property="elderId"/>
         <result column="incident_type" property="incidentType"/>
@@ -76,7 +76,7 @@
         WHERE i.id = #{id}
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.IncidentSuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.IncidentSuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO incident_suggested
         (elder_id, incident_type, severity, occur_time, location, description, evidence_urls,
          status, reporter_id, close_time, remark, create_by, create_time, update_by, update_time)
@@ -85,7 +85,7 @@
          #{status}, #{reporterId}, #{closeTime}, #{remark}, #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.IncidentSuggested">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.IncidentSuggested">
         UPDATE incident_suggested
         <set>
             <if test="elderId != null">elder_id = #{elderId},</if>

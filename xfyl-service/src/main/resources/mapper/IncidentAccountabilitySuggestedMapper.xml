@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.IncidentAccountabilitySuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.IncidentAccountabilitySuggestedMapper">
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.AccountabilityVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.AccountabilityVo">
         <id column="id" property="id"/>
         <result column="incident_id" property="incidentId"/>
         <result column="liable_party_type" property="liablePartyType"/>
@@ -16,7 +16,7 @@
         <result column="create_time" property="createTime"/>
     </resultMap>
 
-    <insert id="insert" parameterType="com.xfyl.entity.IncidentAccountabilitySuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.IncidentAccountabilitySuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO incident_accountability_suggested
         (incident_id, liable_party_type, liable_party_id, accountability,
          closed_loop_status, closer_id, close_time, remark,

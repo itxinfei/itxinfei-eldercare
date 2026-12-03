@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.NursingPlanMapper">
-    <resultMap id="NursingPlanMap" type="com.xfyl.entity.NursingPlan">
+<mapper namespace="com.itxinfei.xfyl.mapper.NursingPlanMapper">
+    <resultMap id="NursingPlanMap" type="com.itxinfei.xfyl.entity.NursingPlan">
         <id property="id" column="id"/>
         <result property="planName" column="plan_name"/>
         <result property="sortNo" column="sort_no"/>
@@ -13,7 +13,7 @@
         <result column="update_time" property="updateTime"/>
         <result column="creator" property="creator"/>
         <result column="lid" property="lid"/>
-        <collection property="projectPlans" ofType="com.xfyl.vo.NursingProjectPlanVo">
+        <collection property="projectPlans" ofType="com.itxinfei.xfyl.vo.NursingProjectPlanVo">
             <!---<id property="id" column="pid"/> 这里的pid和sql里的对应 用于正确映射 -->
             <id property="id" column="pid"/>
             <result property="planId" column="plan_id"/>
@@ -30,14 +30,14 @@
         </collection>
     </resultMap>
 
-    <insert id="insert" parameterType="com.xfyl.entity.NursingPlan" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.NursingPlan" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO nursing_plan(status, sort_no, plan_name, create_by, update_by, remark, create_time, update_time)
         VALUES (#{status}, #{sortNo}, #{planName}, #{createBy}, #{updateBy}, #{remark}, #{createTime}, #{updateTime});
     </insert>
 
     <insert id="insertProjectPlanList"></insert>
 
-    <update id="update" parameterType="com.xfyl.entity.NursingPlan">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.NursingPlan">
         UPDATE nursing_plan
         SET plan_name   = #{planName},
             update_time = #{updateTime},

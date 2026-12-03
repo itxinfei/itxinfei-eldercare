@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.TrainingRecordSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.TrainingRecordSuggestedMapper">
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.TrainingRecordVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.TrainingRecordVo">
         <id column="id" property="id"/>
         <result column="plan_id" property="planId"/>
         <result column="plan_title" property="planTitle"/>
@@ -14,7 +14,7 @@
         <result column="create_time" property="createTime"/>
     </resultMap>
 
-    <resultMap id="EntityResultMap" type="com.xfyl.entity.TrainingRecordSuggested">
+    <resultMap id="EntityResultMap" type="com.itxinfei.xfyl.entity.TrainingRecordSuggested">
         <id column="id" property="id"/>
         <result column="plan_id" property="planId"/>
         <result column="staff_id" property="staffId"/>
@@ -45,7 +45,7 @@
         WHERE r.id = #{id}
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.TrainingRecordSuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.TrainingRecordSuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO training_record_suggested
         (plan_id, staff_id, attendance, certificate_no, remark,
          create_by, create_time, update_by, update_time)
@@ -54,7 +54,7 @@
          #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.TrainingRecordSuggested">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.TrainingRecordSuggested">
         UPDATE training_record_suggested
         <set>
             <if test="attendance != null">attendance = #{attendance},</if>

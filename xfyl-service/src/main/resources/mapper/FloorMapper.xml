@@ -3,9 +3,9 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.xfyl.mapper.FloorMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.FloorMapper">
 
-    <resultMap id="floorResultMap" type="com.xfyl.entity.Floor">
+    <resultMap id="floorResultMap" type="com.itxinfei.xfyl.entity.Floor">
         <id column="id" property="id"/>
         <result column="name" property="name"/>
         <result column="code" property="code"/>
@@ -16,7 +16,7 @@
         <result column="update_time" property="updateTime"/>
     </resultMap>
 
-    <resultMap id="floorResultMapWithRoomAndBed" type="com.xfyl.vo.FloorVo">
+    <resultMap id="floorResultMapWithRoomAndBed" type="com.itxinfei.xfyl.vo.FloorVo">
         <id column="id" property="id"/>
         <result column="name" property="name"/>
         <result column="create_by" property="createBy"/>
@@ -24,7 +24,7 @@
         <result column="remark" property="remark"/>
         <result column="create_time" property="createTime"/>
         <result column="update_time" property="updateTime"/>
-        <collection property="roomVoList" ofType="com.xfyl.vo.RoomVo">
+        <collection property="roomVoList" ofType="com.itxinfei.xfyl.vo.RoomVo">
             <id property="id" column="rid"/>
             <result property="code" column="code"/>
             <result property="sort" column="sort"/>
@@ -36,7 +36,7 @@
             <result column="create_time" property="createTime"/>
             <result column="update_time" property="updateTime"/>
             <result column="price" property="price"/>
-            <collection property="bedVoList" ofType="com.xfyl.vo.BedVo">
+            <collection property="bedVoList" ofType="com.itxinfei.xfyl.vo.BedVo">
                 <id column="bid" property="id"/>
                 <result column="bed_number" property="bedNumber"/>
                 <result column="bed_status" property="bedStatus"/>
@@ -48,7 +48,7 @@
         </collection>
     </resultMap>
 
-    <insert id="insert" parameterType="com.xfyl.entity.Floor">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Floor">
         insert into floor(name, code, create_by, update_by, remark, create_time, update_time)
         values (#{name}, #{code}, #{createBy}, #{updateBy}, #{remark}, #{createTime}, #{updateTime})
     </insert>
@@ -59,7 +59,7 @@
         where id = #{id}
     </delete>
 
-    <update id="updateById" parameterType="com.xfyl.entity.Floor">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.Floor">
         update floor
         set name        = #{name},
             code        = #{code},
@@ -74,7 +74,7 @@
         where id = #{id}
     </select>
 
-    <select id="selectAll" resultType="com.xfyl.vo.FloorVo">
+    <select id="selectAll" resultType="com.itxinfei.xfyl.vo.FloorVo">
         select f.*
         from floor f
                  left join room r on r.floor_id = f.id
@@ -84,7 +84,7 @@
 
     </select>
 
-    <select id="selectAllByNur" resultType="com.xfyl.vo.FloorVo">
+    <select id="selectAllByNur" resultType="com.itxinfei.xfyl.vo.FloorVo">
         select f.*
         from floor f
                  left join room r on r.floor_id = f.id
@@ -96,7 +96,7 @@
 
     </select>
 
-    <select id="selectAllByDevice" resultType="com.xfyl.vo.FloorVo">
+    <select id="selectAllByDevice" resultType="com.itxinfei.xfyl.vo.FloorVo">
         select f.*
         from floor f
                  left join room r on r.floor_id = f.id

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.BillMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Bill">
+<mapper namespace="com.itxinfei.xfyl.mapper.BillMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Bill">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="bill_no" jdbcType="VARCHAR" property="billNo"/>
         <result column="bill_type" jdbcType="TINYINT" property="billType"/>
@@ -28,18 +28,18 @@
         <result column="lname" property="lname"/>
         <result column="type_name" property="typeName"/>
         <result column="total" property="total"/>
-        <collection property="elderVo" ofType="com.xfyl.vo.retreat.ElderVo">
+        <collection property="elderVo" ofType="com.itxinfei.xfyl.vo.retreat.ElderVo">
             <!-- 关联主键改用 join 专属别名，避免命中 bill.id -->
             <id column="elder_join_id" jdbcType="BIGINT" property="id"/>
             <result column="ename" jdbcType="VARCHAR" property="name"/>
             <result column="id_card_no" jdbcType="VARCHAR" property="idCardNo"/>
         </collection>
-        <collection property="bedVo" ofType="com.xfyl.vo.BedVo">
+        <collection property="bedVo" ofType="com.itxinfei.xfyl.vo.BedVo">
             <!-- 关联主键改用 join 专属别名，避免命中 bill.id -->
             <id column="bed_join_id" property="id"/>
             <result column="bed_number" property="bedNumber"/>
         </collection>
-        <collection property="checkInConfigVo" ofType="com.xfyl.vo.CheckInConfigVo">
+        <collection property="checkInConfigVo" ofType="com.itxinfei.xfyl.vo.CheckInConfigVo">
             <!-- 关联主键改用 join 专属别名，避免命中 bill.id -->
             <id column="cc_join_id" jdbcType="BIGINT" property="id"/>
             <result column="elder_id" jdbcType="BIGINT" property="elderId"/>
@@ -110,7 +110,7 @@
         from bill
         where elder_id = #{id,jdbcType=BIGINT}
     </delete>
-    <insert id="insert" parameterType="com.xfyl.entity.Bill">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Bill">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -132,7 +132,7 @@
         #{lname,jdbcType=VARCHAR} , #{typeName,jdbcType=VARCHAR},
         #{remark,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.Bill">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.Bill">
         <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
             SELECT LAST_INSERT_ID()
         </selectKey>
@@ -257,7 +257,7 @@
         </trim>
     </insert>
 
-    <update id="updateBytradingOrderNoSelective" parameterType="com.xfyl.entity.Bill">
+    <update id="updateBytradingOrderNoSelective" parameterType="com.itxinfei.xfyl.entity.Bill">
         update bill
         <set>
             <if test="billNo != null">
@@ -320,7 +320,7 @@
         </set>
         where trading_order_no = #{tradingOrderNo,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.Bill">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.Bill">
         update bill
         <set>
             <if test="tradingOrderNo != null">
@@ -426,7 +426,7 @@
     </select>
 
 
-    <select id="selectDepositByEldersAndStatus" resultType="com.xfyl.entity.Bill">
+    <select id="selectDepositByEldersAndStatus" resultType="com.itxinfei.xfyl.entity.Bill">
         select * from bill where elder_id in(
         <foreach collection='elderIds' separator=',' item='elderId'>
             #{elderId}
@@ -464,7 +464,7 @@
         </where>
         ORDER BY agg.payment_deadline DESC
     </select>
-    <select id="selectBytradingOrderNo" resultType="com.xfyl.entity.Bill">
+    <select id="selectBytradingOrderNo" resultType="com.itxinfei.xfyl.entity.Bill">
         select * from `bill`
         where trading_order_no in
         <foreach collection="list" item="item" separator="," open="(" close=")">
@@ -511,7 +511,7 @@
             #{item,jdbcType=BIGINT}
         </foreach>
     </update>
-    <update id="updateByIdSelective" parameterType="com.xfyl.entity.Bill">
+    <update id="updateByIdSelective" parameterType="com.itxinfei.xfyl.entity.Bill">
         update bill
         <set>
             <if test="billNo != null">

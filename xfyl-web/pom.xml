@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>xfyl</artifactId>
-        <groupId>com.xfyl</groupId>
+        <groupId>com.itxinfei</groupId>
         <version>1.0.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -13,7 +13,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.xfyl</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfyl-service</artifactId>
         </dependency>
         <!-- 系统监控：OSHI 采集 CPU/内存/磁盘/JVM 指标（版本由根 pom dependencyManagement 管理） -->

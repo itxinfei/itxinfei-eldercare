@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.DictTypeMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.DictTypeMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.DictType">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.DictType">
         <id column="id" property="id"/>
         <result column="dict_type" property="dictType"/>
         <result column="dict_name" property="dictName"/>
@@ -50,14 +50,14 @@
         WHERE dict_type = #{dictType} AND del_flag = '0' LIMIT 1
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.DictType" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.DictType" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO dict_type_suggested
         (dict_type, dict_name, status, remark, del_flag, create_by, create_time, update_by, update_time)
         VALUES
         (#{dictType}, #{dictName}, #{status}, #{remark}, '0', #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="updateById" parameterType="com.xfyl.entity.DictType">
+    <update id="updateById" parameterType="com.itxinfei.xfyl.entity.DictType">
         UPDATE dict_type_suggested
         <set>
             <if test="dictName != null">dict_name = #{dictName},</if>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.RefundRecordMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.RefundRecord">
+<mapper namespace="com.itxinfei.xfyl.mapper.RefundRecordMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.RefundRecord">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="trading_order_no" jdbcType="BIGINT" property="tradingOrderNo"/>
         <result column="product_order_no" jdbcType="BIGINT" property="productOrderNo"/>
@@ -21,7 +21,7 @@
         <result column="rcreator" jdbcType="VARCHAR" property="creator"/>
     </resultMap>
 
-    <resultMap id="RefundRecordVoMap" type="com.xfyl.vo.RefundRecordVo">
+    <resultMap id="RefundRecordVoMap" type="com.itxinfei.xfyl.vo.RefundRecordVo">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="trading_order_no" jdbcType="BIGINT" property="tradingOrderNo"/>
         <result column="product_order_no" jdbcType="BIGINT" property="productOrderNo"/>
@@ -44,7 +44,7 @@
         <result column="create_type" property="createType"/>
     </resultMap>
 
-    <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.xfyl.entity.RefundRecord">
+    <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.itxinfei.xfyl.entity.RefundRecord">
         <result column="refund_msg" jdbcType="LONGVARCHAR" property="refundMsg"/>
     </resultMap>
     <sql id="Base_Column_List">
@@ -73,7 +73,7 @@
         from refund_record
         where id = #{id,jdbcType=BIGINT}
     </delete>
-    <insert id="insert" parameterType="com.xfyl.entity.RefundRecord">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.RefundRecord">
         insert into refund_record (id, trading_order_no, product_order_no,
                                    refund_no, enterprise_id, trading_channel,
                                    refund_status, refund_code, memo,
@@ -87,7 +87,7 @@
                 #{updateTime,jdbcType=TIMESTAMP}, #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT},
                 #{remark,jdbcType=VARCHAR}, #{refundMsg,jdbcType=LONGVARCHAR}, #{createType,jdbcType=INTEGER})
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.RefundRecord">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.RefundRecord">
         insert into refund_record
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -216,7 +216,7 @@
             #{item.createType,jdbcType=INTEGER})
         </foreach>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.RefundRecord">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.RefundRecord">
         update refund_record
         <set>
             <if test="tradingOrderNo != null">
@@ -270,7 +270,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.xfyl.entity.RefundRecord">
+    <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.itxinfei.xfyl.entity.RefundRecord">
         update refund_record
         set trading_order_no = #{tradingOrderNo,jdbcType=BIGINT},
             product_order_no = #{productOrderNo,jdbcType=BIGINT},
@@ -290,7 +290,7 @@
             refund_msg       = #{refundMsg,jdbcType=LONGVARCHAR}
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.RefundRecord">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.RefundRecord">
         update refund_record
         set trading_order_no = #{tradingOrderNo,jdbcType=BIGINT},
             product_order_no = #{productOrderNo,jdbcType=BIGINT},

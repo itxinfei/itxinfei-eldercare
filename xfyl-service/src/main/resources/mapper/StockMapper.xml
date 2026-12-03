@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.StockMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.StockMapper">
 
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.MaterialStock">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.MaterialStock">
         <id column="id" property="id"/>
         <result column="material_id" property="materialId"/>
         <result column="location_id" property="locationId"/>
@@ -80,7 +80,7 @@
     </select>
 
     <!-- 统计维度（建议值待 Q-171）：按仓库 / 按分类汇总库存数量与种类数 -->
-    <select id="sumByWarehouse" resultType="com.xfyl.vo.StockStatVo">
+    <select id="sumByWarehouse" resultType="com.itxinfei.xfyl.vo.StockStatVo">
         SELECT IFNULL(w.warehouse_name, '未分配仓库') AS dimension_name,
                SUM(k.quantity) AS total_qty,
                COUNT(DISTINCT k.material_id) AS kind_count
@@ -89,7 +89,7 @@
         ORDER BY total_qty DESC
     </select>
 
-    <select id="sumByCategory" resultType="com.xfyl.vo.StockStatVo">
+    <select id="sumByCategory" resultType="com.itxinfei.xfyl.vo.StockStatVo">
         SELECT IFNULL(c.category_name, '未分类') AS dimension_name,
                SUM(k.quantity) AS total_qty,
                COUNT(DISTINCT k.material_id) AS kind_count

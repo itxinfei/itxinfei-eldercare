@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.PerformanceSuggestedMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.PerformanceSuggestedMapper">
 
-    <resultMap id="VoResultMap" type="com.xfyl.vo.PerformanceVo">
+    <resultMap id="VoResultMap" type="com.itxinfei.xfyl.vo.PerformanceVo">
         <id column="id" property="id"/>
         <result column="staff_id" property="staffId"/>
         <result column="staff_name" property="staffName"/>
@@ -16,7 +16,7 @@
         <result column="create_time" property="createTime"/>
     </resultMap>
 
-    <resultMap id="EntityResultMap" type="com.xfyl.entity.PerformanceSuggested">
+    <resultMap id="EntityResultMap" type="com.itxinfei.xfyl.entity.PerformanceSuggested">
         <id column="id" property="id"/>
         <result column="staff_id" property="staffId"/>
         <result column="period" property="period"/>
@@ -59,7 +59,7 @@
         WHERE p.id = #{id}
     </select>
 
-    <insert id="insert" parameterType="com.xfyl.entity.PerformanceSuggested" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.PerformanceSuggested" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO performance_suggested
         (staff_id, period, score, indicator_items, grade, perf_status, confirm_time, remark,
          create_by, create_time, update_by, update_time)
@@ -68,7 +68,7 @@
          #{createBy}, NOW(), #{updateBy}, NOW())
     </insert>
 
-    <update id="update" parameterType="com.xfyl.entity.PerformanceSuggested">
+    <update id="update" parameterType="com.itxinfei.xfyl.entity.PerformanceSuggested">
         UPDATE performance_suggested
         <set>
             <if test="score != null">score = #{score},</if>

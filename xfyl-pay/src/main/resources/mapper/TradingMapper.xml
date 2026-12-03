@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.TradingMapper">
-    <resultMap id="BaseResultMap" type="com.xfyl.entity.Trading">
+<mapper namespace="com.itxinfei.xfyl.mapper.TradingMapper">
+    <resultMap id="BaseResultMap" type="com.itxinfei.xfyl.entity.Trading">
         <id column="id" jdbcType="BIGINT" property="id"/>
         <result column="product_order_no" jdbcType="BIGINT" property="productOrderNo"/>
         <result column="trading_order_no" jdbcType="BIGINT" property="tradingOrderNo"/>
@@ -30,7 +30,7 @@
         <result column="update_by" jdbcType="BIGINT" property="updateBy"/>
         <result column="remark" jdbcType="VARCHAR" property="remark"/>
     </resultMap>
-    <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.xfyl.entity.Trading">
+    <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.itxinfei.xfyl.entity.Trading">
         <result column="place_order_json" jdbcType="LONGVARCHAR" property="placeOrderJson"/>
         <result column="qr_code" jdbcType="LONGVARCHAR" property="qrCode"/>
     </resultMap>
@@ -58,7 +58,7 @@
         from trading
         where id = #{id,jdbcType=BIGINT}
     </delete>
-    <insert id="insert" parameterType="com.xfyl.entity.Trading">
+    <insert id="insert" parameterType="com.itxinfei.xfyl.entity.Trading">
         insert into trading (id, product_order_no, trading_order_no,
                              trading_channel, trading_type, trading_state,
                              payee_name, payee_id, payer_name,
@@ -122,7 +122,7 @@
             #{item.updateBy}, #{item.remark}, #{item.placeOrderJson}, #{item.qrCode})
         </foreach>
     </insert>
-    <insert id="insertSelective" parameterType="com.xfyl.entity.Trading">
+    <insert id="insertSelective" parameterType="com.itxinfei.xfyl.entity.Trading">
         insert into trading
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -303,7 +303,7 @@
             </if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.xfyl.entity.Trading">
+    <update id="updateByPrimaryKeySelective" parameterType="com.itxinfei.xfyl.entity.Trading">
         update trading
         <set>
             <if test="productOrderNo != null">
@@ -393,7 +393,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.xfyl.entity.Trading">
+    <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.itxinfei.xfyl.entity.Trading">
         update trading
         set product_order_no = #{productOrderNo,jdbcType=BIGINT},
             trading_order_no = #{tradingOrderNo,jdbcType=BIGINT},
@@ -425,7 +425,7 @@
             qr_code          = #{qrCode,jdbcType=LONGVARCHAR}
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.xfyl.entity.Trading">
+    <update id="updateByPrimaryKey" parameterType="com.itxinfei.xfyl.entity.Trading">
         update trading
         set product_order_no = #{productOrderNo,jdbcType=BIGINT},
             trading_order_no = #{tradingOrderNo,jdbcType=BIGINT},

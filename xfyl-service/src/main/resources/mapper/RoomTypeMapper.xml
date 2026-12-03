@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xfyl.mapper.RoomTypeMapper">
+<mapper namespace="com.itxinfei.xfyl.mapper.RoomTypeMapper">
 
-    <resultMap id="roomTypeMap" type="com.xfyl.entity.RoomType">
+    <resultMap id="roomTypeMap" type="com.itxinfei.xfyl.entity.RoomType">
         <id column="id" property="id"/>
         <result column="name" property="name"/>
         <result column="bed_count" property="bedCount"/>
