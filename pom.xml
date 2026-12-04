@@ -313,10 +313,9 @@
                 <version>3.14.1</version>
                 <configuration>
                     <release>${java.version}</release>
-                    <!-- 修改点：保留方法参数名（MethodParameters）。项目以 import 方式引入
-                         spring-boot-dependencies，未继承 spring-boot-starter-parent，因此拿不到其
-                         compiler plugin 默认的 parameters=true；缺少该参数后，MyBatis Mapper 接口中
-                         未加 @Param 的 #{xxx} 在运行期报 "Name for argument ... not specified"。 -->
+                    <!-- 修改点：保留方法参数名（MethodParameters）。项目已继承 spring-boot-starter-parent，
+                         此处显式声明 parameters=true，不依赖 parent 的默认值；缺少该参数后，
+                         MyBatis Mapper 接口中未加 @Param 的 #{xxx} 在运行期报 "Name for argument ... not specified"。 -->
                     <parameters>true</parameters>
                     <!-- JDK 23+ 起 javac 默认不再从 classpath 发现注解处理器，必须显式开启，
                          否则 Lombok 不生成 getter/setter，报错表现为毫无关联的"找不到符号" -->
