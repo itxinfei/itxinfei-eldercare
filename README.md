@@ -8,12 +8,16 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/xfyl/"><b>🌐 官网</b></a>
+  <a href="https://itxinfei.github.io/xfyl/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/xfyl/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/xfyl/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
 </p>
 
 <p align="center">
   <b>Cloudflare</b>　
-  <a href="https://itxinfei-xfyl.pages.dev/xfyl/"><b>🌐 官网</b></a>
+  <a href="https://itxinfei-xfyl.pages.dev/xfyl/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfyl.pages.dev/xfyl/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfyl.pages.dev/xfyl/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
 </p>
 
 <p align="center">
