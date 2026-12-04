@@ -63,11 +63,19 @@
         <dependency>
             <groupId>org.redisson</groupId>
             <artifactId>redisson-spring-boot-starter</artifactId>
+            <exclusions>
+                <!-- starter 4.8.0 默认传递面向 spring-data-redis 4.1 的适配模块，
+                     本项目走 Boot 4.0.10（spring-data-redis 4.0.9），必须换成 40 系列 -->
+                <exclusion>
+                    <groupId>org.redisson</groupId>
+                    <artifactId>redisson-spring-data-41</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
-        <!-- 与 Spring Boot 4.1.1（spring-data-redis 4.1.1）匹配的 Redisson 连接层适配模块；与 starter 传递依赖同构件，Maven 会去重，类路径仅保留一份 -->
+        <!-- 与 Spring Boot 4.0.10（spring-data-redis 4.0.9）匹配的 Redisson 连接层适配模块，版本由根 POM dependencyManagement 提供 -->
         <dependency>
             <groupId>org.redisson</groupId>
-            <artifactId>redisson-spring-data-41</artifactId>
+            <artifactId>redisson-spring-data-40</artifactId>
         </dependency>
         <dependency>
             <groupId>com.google.zxing</groupId>
