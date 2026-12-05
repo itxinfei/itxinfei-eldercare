@@ -99,5 +99,9 @@
       "git add ."
     ]
   },
-  "description": "xfyl"
+  "description": "xfyl",
+  "engines": {
+    "node": ">=24.16.0",
+    "npm": ">=11.0.0"
+  }
 }
