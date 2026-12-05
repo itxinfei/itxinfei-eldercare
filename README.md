@@ -86,7 +86,7 @@
 | 层 | 选型 |
 |---|---|
 | 后端 | Spring Boot 4.0.10、JDK 25、Spring Security |
-| 持久 | MyBatis-Plus 3.5.17（Boot4 starter）、PageHelper 6.1.1、Druid 1.2.28 |
+| 持久 | MyBatis-Plus 3.5.18.1（Boot4 starter）、PageHelper 6.1.1、Druid 1.2.28 |
 | 缓存 | Redis 8.10.3、Redisson 4.8.0 |
 | 工作流 | Flowable 7.2.0 |
 | 调度 | XXL-JOB 3.5.0 |
