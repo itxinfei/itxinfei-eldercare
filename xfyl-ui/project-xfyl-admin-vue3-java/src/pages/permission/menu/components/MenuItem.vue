@@ -133,7 +133,7 @@ const props = defineProps({
     default: true
   },
   index: {
-    type: Number
+    type: [Number, String]
   },
   clickIndex: {
     type: Number

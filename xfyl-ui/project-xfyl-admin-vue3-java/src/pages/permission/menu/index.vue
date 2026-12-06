@@ -85,7 +85,7 @@ import ProdDisabled from '@/components/Message/ProdDisabled.vue' // 删除弹窗
 import Delete from '@/components/OperateDialog/index.vue' // 删除弹层
 import Disable from '@/components/OperateDialog/disable.vue' // 禁用启用弹窗
 import MenuList from './components/MenuList.vue' // 左侧菜单列表
-import BtnList from './components/BtnList.vue' // 左侧菜单列表
+import BtnList from './components/btnList.vue' // 按钮列表
 
 const visibleBtn = ref(false) // 按钮新增、编辑弹窗
 const visible = ref(false) // 新增，编辑弹窗

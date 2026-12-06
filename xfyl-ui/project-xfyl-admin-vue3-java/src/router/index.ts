@@ -8,7 +8,8 @@ import uniq from 'lodash/uniq'
 // 去重
 
 // 自动导入modules文件夹下所有ts文件
-const modules = import.meta.globEager('./modules/**/*.ts')
+// @ts-expect-error Vite 8 glob types bug
+const modules = import.meta.glob('./modules/**/*.ts', { eager: true }) as Record<string, any>
 // 路由暂存
 const routeModuleList: Array<RouteRecordRaw> = []
 

@@ -273,7 +273,7 @@ const onMaterialChange = (item: Record<string, any>, val: any) => {
 const addItem = () => {
   form.items.push({ materialId: undefined, quantity: 1, unitPrice: undefined })
 }
-const removeItem = (idx: number) => {
+const removeItem = (idx: number | string) => {
   form.items.splice(idx, 1)
 }
 
