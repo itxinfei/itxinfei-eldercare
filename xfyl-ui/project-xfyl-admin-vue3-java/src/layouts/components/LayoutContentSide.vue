@@ -97,12 +97,12 @@ const tabsRouterStore = useTabsRouterStore()
 const tabRouters = computed(() =>
   tabsRouterStore.tabRouters.filter((route) => route.isAlive || route.isHome)
 )
-const activeTabPath = ref('')
+const activeTabPath = ref<string | null>('')
 // 生命周期
 onMounted(() => {
   // 监听页面滚动事件
   document
-    .querySelector('.xfyl-layout')
+    .querySelector('.xfyl-layout')!
     .addEventListener('scroll', scrolling, true)
 })
 // 页面滚动，根据滚动距离显示隐藏tab
@@ -118,7 +118,7 @@ const scrolling = (e) => {
 // 处理tab操作后的效果
 const handleChangeCurrentTab = (path: string) => {
   const { tabRouters } = tabsRouterStore
-  const route = tabRouters.find((i) => i.path === path)
+  const route = tabRouters.find((i) => i.path === path)!
   router.push({ path, query: route.query })
 }
 // handleRemove是关闭tab的回调

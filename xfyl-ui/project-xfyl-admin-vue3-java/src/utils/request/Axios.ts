@@ -206,11 +206,10 @@ export class VAxios {
   ): Promise<T> {
     // 放在最上面初始化会报错Cannot access 'useSettingStore' before initialization
     const settingStore = useSettingStore()
-    const url = this.options.requestOptions.urlPrefix
-      ? window.location.origin +
-        this.options.requestOptions.urlPrefix +
-        config.url
-      : window.location.origin + config.url
+    const urlPrefix = this.options.requestOptions?.urlPrefix
+    const url = urlPrefix
+      ? window.location.origin + urlPrefix + (config.url ?? '')
+      : window.location.origin + (config.url ?? '')
     // 组装所需接口数据
     settingStore.addRequestList({
       uuid: uuid(8, 16),
@@ -220,7 +219,9 @@ export class VAxios {
       body: config.data ? { ...toRaw(config.data) } : {},
       params: getUrlParams(url),
       label:
-        config.url.indexOf('?') !== -1 ? config.url.split('?')[0] : config.url
+        (config.url ?? '').indexOf('?') !== -1
+          ? (config.url ?? '').split('?')[0]
+          : (config.url ?? '')
     })
     // 处理掉参数中出现undefined的选项
     // 优先 structuredClone（保留 Date/Map/Set）；但页面传下来的常是 Vue 响应式 Proxy，

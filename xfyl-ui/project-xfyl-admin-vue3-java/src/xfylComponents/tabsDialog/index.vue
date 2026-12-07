@@ -114,7 +114,8 @@ const props = defineProps({
   },
   //
   pagination: {
-    type: Object
+    type: Object,
+    default: () => ({ total: 0 })
   },
   // 详情获取的已选项
   selectData: {
@@ -135,7 +136,7 @@ const emit = defineEmits([
   'handleSubmit'
 ]) // 子组件获取父组件事件传值
 const dialogVisible = ref(false)
-const selectedRowKeys = ref([]) // 选中的数据
+const selectedRowKeys = ref<any[]>([]) // 选中的数据
 const checkTableList: Object | any = reactive([]) // 选中的list
 const activeValue = ref(2) // tab当前
 const paginationInfo = ref({

@@ -177,7 +177,7 @@ const staffNumData = ref(STAFF_NUM_A)
 const moneyNumData = ref(MONEY_NUM_A)
 const renderCountChart = () => {
   if (!oldContainer) {
-    oldContainer = document.getElementById('oldContainer')
+    oldContainer = document.getElementById('oldContainer') as HTMLElement
   }
   const countChart = echarts.init(oldContainer)
   chartList.push(countChart)
@@ -188,7 +188,7 @@ const renderCountChart = () => {
 // 床位数量
 const bedCountChart = () => {
   if (!bedContainer) {
-    bedContainer = document.getElementById('bedContainer')
+    bedContainer = document.getElementById('bedContainer') as HTMLElement
   }
   const bedChart = echarts.init(bedContainer)
   chartList.push(bedChart)
@@ -199,7 +199,7 @@ const bedCountChart = () => {
 // 服务数量
 const serveCountChart = () => {
   if (!serveContainer) {
-    serveContainer = document.getElementById('serveContainer')
+    serveContainer = document.getElementById('serveContainer') as HTMLElement
   }
   const serveChart = echarts.init(serveContainer)
   chartList.push(serveChart)
@@ -210,7 +210,7 @@ const serveCountChart = () => {
 // 员工数量
 const staffCountChart = () => {
   if (!staffContainer) {
-    staffContainer = document.getElementById('staffContainer')
+    staffContainer = document.getElementById('staffContainer') as HTMLElement
   }
   const staffChart = echarts.init(staffContainer)
   chartList.push(staffChart)
@@ -221,7 +221,7 @@ const staffCountChart = () => {
 // 收入金额
 const moneyCountChart = () => {
   if (!moneyContainer) {
-    moneyContainer = document.getElementById('moneyContainer')
+    moneyContainer = document.getElementById('moneyContainer') as HTMLElement
   }
   const moneyChart = echarts.init(moneyContainer)
   chartList.push(moneyChart)

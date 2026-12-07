@@ -103,16 +103,16 @@ defineProps({
     default: () => ({})
   }
 })
-const timeData = ref([]) // 时间选择
+const timeData = ref<any[]>([]) // 时间选择
 // 护理员下拉数据
-const nurseList = ref([])
+const nurseList = ref<any[]>([])
 // 触发父组件的方法
 const emit: Function = defineEmits([
   'handleSearch',
   'handleReset',
   'handleClear'
 ])
-const form = ref(null)
+const form = ref<any>(null)
 onMounted(async () => {
   const res: any = await getAllUserList({ deptNo: '100001008000000' })
   nurseList.value = res.data

@@ -24,7 +24,8 @@ const crumbs = computed(() => {
   const pathArray = route.path.split('/')
   pathArray.shift()
   // 通过reduce方法将pathArray转换为面包屑数组
-  const breadcrumbs = pathArray.reduce((breadcrumbArray, path, idx) => {
+  type Crumb = { path: string; to: string; title: string }
+  const breadcrumbs = pathArray.reduce<Crumb[]>((breadcrumbArray, path, idx) => {
     // 如果路由下有hiddenBreadcrumb或当前遍历到参数则隐藏
     if (
       route.matched[idx]?.meta?.hiddenBreadcrumb ||
@@ -38,7 +39,7 @@ const crumbs = computed(() => {
       to: breadcrumbArray[idx - 1]
         ? `/${breadcrumbArray[idx - 1].path}/${path}`
         : `/${path}`,
-      title: route.matched[idx]?.meta?.title ?? path
+      title: (route.matched[idx]?.meta?.title as string) ?? path
     })
     return breadcrumbArray
   }, [])

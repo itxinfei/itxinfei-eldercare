@@ -54,24 +54,24 @@ import CheckRoom from './components/CheckRoom.vue'
 const userStore = useUserStore()
 const route = useRoute() // 获取局部
 // 楼层变量
-const tabBar = ref(null) // 楼层的ref
-const tabData = ref([]) // 定义tab切换数据
-const roomVoList = ref([])
+const tabBar = ref<any>(null) // 楼层的ref
+const tabData = ref<any[]>([]) // 定义tab切换数据
+const roomVoList = ref<any[]>([])
 const floorId = ref('') // 楼层id
-const floorIndex = ref(null)
+const floorIndex = ref<any>(null)
 // 房间变量
 const checkVisible = ref(false) // 查看房间弹层显示/隐藏
 const dataLoading = ref(false) // 加载loading
 
-const routeType = ref(null)
+const routeType = ref<any>(null)
 
 // 设置护理员的老人
-const selectOlder = ref([])
-const singleNurse = ref([])
-const formRef = ref(null)
+const selectOlder = ref<any[]>([])
+const singleNurse = ref<any[]>([])
+const formRef = ref<any>(null)
 
 // 护理员下拉数据
-const nurseList = ref([])
+const nurseList = ref<any[]>([])
 // 默认加载数据
 onMounted(() => {
   if (route.query.type !== undefined) {

@@ -100,11 +100,11 @@ const title = ref('填写取消原因') // 弹窗标题
 const dialogDeleteVisible = ref(false) // 控制删除弹层显示隐藏
 const dialogVisible = ref(false) // 改期弹窗
 const typeId = ref('') // 设置删除id
-const typeStatus = ref(null) // 禁用启用
+const typeStatus = ref<number | null>(null) // 禁用启用
 const statusText = ref('') // 启用禁用提示
 const total = ref(0) // 总条数
 const nursProjectData = ref([]) // 护理计划数据
-const formRef = ref(null)
+const formRef = ref<any>(null)
 const taskId = ref(null) // 护理任务ID
 const timeData = ref('')
 // 分页

@@ -94,9 +94,9 @@ const props = defineProps({
 // 表单数据
 const form = ref() // 表单
 const formData = ref<Object | any>({})
-const approveStatus = ref([])
+const approveStatus = ref<any[]>([])
 const labelText = ref('审批意见')
-const apply = ref(null)
+const apply = ref<HTMLElement | null>(null)
 const height = ref(0) // 右侧高度
 // 表单校验
 const rules = {
@@ -118,7 +118,7 @@ const rules = {
   ]
 }
 onMounted(() => {
-  height.value = apply.value.clientHeight
+  height.value = apply.value!.clientHeight
   approveStatus.value = approveStatusData
 })
 // 清除表单数据

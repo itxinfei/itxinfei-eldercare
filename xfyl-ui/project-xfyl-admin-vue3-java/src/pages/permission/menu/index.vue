@@ -101,7 +101,7 @@ const prodDisabledVisible = ref(false) // 生产环境禁用操作弹窗
 const route = useRoute()
 const url = ref('')
 const currrentData = ref({} as any)
-const btnList = ref(null)
+const btnList = ref<any>(null)
 const isClickBtnDisable = ref()
 
 // 搜索框表单
@@ -177,7 +177,7 @@ const fetchData = async (val?: Record<string, any> | string) => {
 
 // 列表数据处理为树
 const treeData = (items) => {
-  const result = [] // 结果集
+  const result: any[] = [] // 结果集
   const itemMap = {}
   // 先转成map存储
   for (const item of items) {

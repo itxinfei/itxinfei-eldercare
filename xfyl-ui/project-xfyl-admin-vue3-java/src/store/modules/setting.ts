@@ -7,9 +7,9 @@ import { store } from '@/store'
 const state = {
   ...STYLE_CONFIG,
   showSettingPanel: false,
-  colorList: [], // 颜色列表
-  chartColors: [],
-  requestList: [] // 当前页面下所有的请求接口列表
+  colorList: [] as any[], // 颜色列表
+  chartColors: [] as any[],
+  requestList: [] as any[] // 当前页面下所有的请求接口列表
 }
 // TState是state的类型
 export type TState = typeof state

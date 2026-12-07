@@ -113,8 +113,8 @@ export const validateIdentityNum = (value) => {
 
 // 实现自动生成生日，性别，年龄
 export const getBirthday = (val) => {
-  let sex = null
-  let birth = null
+  let sex: string | number | null = null
+  let birth: string | null = null
   const myDate = new Date()
   const month = myDate.getMonth() + 1
   const day = myDate.getDate()
@@ -148,7 +148,7 @@ export const getBirthday = (val) => {
       age++
   }
   // 性别
-  if (sex % 2 === 0) sex = 1
+  if (sex != null && Number(sex) % 2 === 0) sex = 1
   else sex = 0
 
   const info = {
