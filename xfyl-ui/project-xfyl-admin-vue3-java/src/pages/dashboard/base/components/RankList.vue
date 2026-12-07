@@ -84,12 +84,12 @@ import {
   SUBSCRIBE_DATA
 } from '../constants'
 
-const dataObj = ref([])
+const dataObj = ref<any[]>([])
 const isToday = ref(false)
 const selectTime = ref('')
 const dayActive = ref(0)
-const subscribeData = ref([]) // 触发每天的数据
-const subDataArr = ref([]) // 一月的数据
+const subscribeData = ref<any[]>([]) // 触发每天的数据
+const subDataArr = ref<any[]>([]) // 一月的数据
 const backlogData = ref(BACKLOG_DATA_A) // 待办事项
 onMounted(() => {
   // 设置一周的日期

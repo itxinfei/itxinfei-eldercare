@@ -180,7 +180,7 @@ const formVisible = ref(false) // 弹窗
 const formData = ref<Object | any>({}) // 表单数据
 const title = ref() // 弹窗标题
 const asyncLoading = ref('loading-custom')
-const projectBaseData = ref([]) // 护理项目列表
+const projectBaseData = ref<any[]>([]) // 护理项目列表
 const customLoadingNode = (h) => {
   return `已经到底了`
 }
@@ -190,7 +190,7 @@ const loadingNode = computed(() =>
     ? customLoadingNode
     : asyncLoading.value
 )
-const tableRef = ref(null)
+const tableRef = ref<any>(null)
 // 表单校验
 const rules = {
   planName: [
@@ -206,8 +206,8 @@ const rules = {
 const fixedTopAndBottomRows = ref(false)
 const data = ref<Object | any>(getBaseData())
 const paramsData = ref<Object | any>(getBaseData())
-const editableRowKeys = ref([])
-const selectOldData = ref(null)
+const editableRowKeys = ref<any[]>([])
+const selectOldData = ref<any>(null)
 // 处理默认编辑
 const getRowKey = () => {
   editableRowKeys.value = []
@@ -276,7 +276,7 @@ const FROMCOLUMNS = computed(() => {
     }
   ]
 })
-const cashData = ref([]) // 下拉的数据
+const cashData = ref<any[]>([]) // 下拉的数据
 // 监听项目所有数据
 watch(
   () => props.projectData,
@@ -437,7 +437,7 @@ const handleRowAdd = () => {
     data.value,
     paramsData.value,
     formData.value.id
-  )
+  )!
   data.value = objData.data
   paramsData.value = objData.paramsData
   getRowKey()

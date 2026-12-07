@@ -40,7 +40,7 @@ export function getUrlParams(url) {
 export function uuid(len, radix) {
   const chars =
     '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('')
-  const uuid = []
+  const uuid: string[] = []
   let i
   radix = radix || chars.length
 
@@ -68,9 +68,9 @@ export function uuid(len, radix) {
   return uuid.join('')
 }
 
-const transitionJsonToString = (jsonObj, callback) => {
+const transitionJsonToString = (jsonObj: any, callback: (err?: any) => void): string | null => {
   // 转换后的jsonObj受体对象
-  let _jsonObj = null
+  let _jsonObj: string | null = null
   // 判断传入的jsonObj对象是不是字符串，如果是字符串需要先转换为对象，再转换为字符串，这样做是为了保证转换后的字符串为双引号
   if (Object.prototype.toString.call(jsonObj) !== '[object String]') {
     try {
@@ -108,13 +108,13 @@ export const formatJson = (jsonObj, callback) => {
     return jsonString
   }
   // 存储需要特殊处理的字符串段
-  const _index = []
+  const _index: { start: number; end: number }[] = []
   // 存储需要特殊处理的“再数组中的开始位置变量索引
-  let _indexStart = null
+  let _indexStart: number | null = null
   // 存储需要特殊处理的“再数组中的结束位置变量索引
-  let _indexEnd = null
+  let _indexEnd: number | null = null
   // 将jsonString字符串内容通过\r\n符分割成数组
-  let jsonArray = []
+  let jsonArray: string[] = []
   // 正则匹配到{,}符号则在两边添加回车换行
   jsonString = jsonString.replace(/([\{\}])/g, '\r\n$1\r\n')
   // 正则匹配到[,]符号则在两边添加回车换行
@@ -129,7 +129,7 @@ export const formatJson = (jsonObj, callback) => {
   jsonArray = jsonString.split('\r\n')
   jsonArray.forEach(function (node, index) {
     // 获取当前字符串段中"的数量
-    const num = node.match(/\"/g) ? node.match(/\"/g).length : 0
+    const num = node.match(/\"/g)?.length ?? 0
     // 判断num是否为奇数来确定是否需要特殊处理
     if (num % 2 && !_indexStart) {
       _indexStart = index
@@ -236,11 +236,11 @@ function routerForm(data, tag?: string, par?: string, parentData?: any) {
   const baseFormat = {
     path: '',
     name: '',
-    redirect: undefined,
+    redirect: undefined as string | undefined,
     // 修改点：meta 实际会携带 single/fullPath 等扩展字段，放宽类型为 any 避免 TS2322
     meta: { title: '', icon: '' } as any,
-    parent: undefined,
-    children: []
+    parent: undefined as string | undefined,
+    children: [] as (any[] | undefined)
   }
   const baseUrl = data.map((el) => {
     const baseData = { ...baseFormat }
@@ -358,12 +358,12 @@ function removeUndefined(data) {
     }
   }
 
-  const newArray = []
+  const newArray: any[] = []
   // 清理掉数组里的 unll 和undefined
   if (Array.isArray(baseData)) {
     for (let i = 0; i <= baseData.length; i++) {
       if (baseData[i]) {
-        newArray.push(baseData[i])
+        newArray.push(baseData[i] as never)
       }
     }
     return newArray

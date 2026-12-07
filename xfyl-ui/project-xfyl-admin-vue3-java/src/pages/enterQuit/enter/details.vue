@@ -367,10 +367,10 @@ const route = useRoute() // 获取局部
 const router = useRouter() // 获取全局
 const userStore = useUserStore() // 储存器
 const defaultCurrent = ref(0) // step 当前的选择
-const applyForm = ref(null) // 申请表单的ref
-const rightApply = ref(null) // 第二部，申请审批
-const configRef = ref(null) // 入住配置ref
-const assessmentRef = ref(null) // 调整账单ref
+const applyForm = ref<any>(null) // 申请表单的ref
+const rightApply = ref<any>(null) // 第二部，申请审批
+const configRef = ref<any>(null) // 入住配置ref
+const assessmentRef = ref<any>(null) // 调整账单ref
 const isVallidate = ref(true) // 是否校验完成
 const resultTitle = ref('') // 是审批结果还是处理结果
 const dialogVisible = ref(false) // 控制操作弹层显示隐藏
@@ -396,7 +396,7 @@ const localStorageData = ref<any>({}) // 本地信息
 const isShowSave = ref(false) // 显示保存还是提交按钮
 const baseSaveData = ref<any>({}) // 需要保存的表单信息
 const isShowTab3 = ref(false) // 是否显示提交按钮，申请入住和入住评估里面都有3个tab，到第3个tab可以体提交表单
-const transactForm = ref(null) // 签约办理
+const transactForm = ref<any>(null) // 签约办理
 const isSave = ref(false) // 是否触发过保存按钮
 const localData = ref(userStore.$state.enterBaseData) // 本地历史数据
 const isBack = ref(false) // 是否触发了返回按钮
@@ -427,7 +427,7 @@ onUnmounted(() => {
 const height = () => {
   nextTick(() => {
     const val = document.getElementById(`menuFlag${defaultCurrent.value}`)
-    const height = Number(window.getComputedStyle(val).height.slice(0, -2))
+    const height = Number(window.getComputedStyle(val!).height.slice(0, -2))
     const viewHeight =
       window.innerHeight ||
       document.documentElement.clientHeight ||
@@ -1108,7 +1108,7 @@ const handleSave = () => {
         if (valid === true) {
           let value = {}
           const userData = assessmentRef.value.assessmentForm1.familyUserData
-          const newUserData = []
+          const newUserData: typeof userData = []
           userData.forEach((ele) => {
             if (ele.name !== '' || ele.method !== '' || ele.dosage !== '') {
               newUserData.push(ele)

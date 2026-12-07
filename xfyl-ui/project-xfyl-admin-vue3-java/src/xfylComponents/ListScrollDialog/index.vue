@@ -114,7 +114,8 @@ const props = defineProps({
   },
   // 分页内容
   pagination: {
-    type: Object
+    type: Object,
+    default: () => ({ total: 0 })
   },
   // 详情获取的已选项
   selectData: {
@@ -138,11 +139,11 @@ const emit = defineEmits([
   'handleSubmit',
   'gitList'
 ]) // 子组件获取父组件事件传值
-const tableRef = ref(null) // 定义表格ref
-const ruleForm = ref(null) // 定义表单ref
-const formData = ref(props.pagination) // 搜索表单
+const tableRef = ref<any>(null) // 定义表格ref
+const ruleForm = ref<any>(null) // 定义表单ref
+const formData = ref<any>(props.pagination || {}) // 搜索表单
 const dialogVisible = ref(false) // 用来控制弹层显示隐藏
-const selectedRowKeys = ref([]) // 选中的数据
+const selectedRowKeys = ref<any[]>([]) // 选中的数据
 const checkTableList = reactive<Object | any>([]) // 选中的list
 const fixedTopAndBottomRows = ref(false)
 // const pageNume = ref(1) // 当前页

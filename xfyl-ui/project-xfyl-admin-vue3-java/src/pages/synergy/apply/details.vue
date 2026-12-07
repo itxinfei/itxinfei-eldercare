@@ -398,10 +398,10 @@ const route = useRoute() // 获取局部
 const router = useRouter() // 获取全局
 const defaultCurrent = ref(0) // step 当前的选择
 const oldManData = ref([]) // 所有老人的数据
-const applyForm = ref(null) // 申请表单的ref
-const rightApply = ref(null) // 第二部，申请审批
-const contract = ref(null) // 合同ref
-const adjustBillRef = ref(null) // 调整账单ref
+const applyForm = ref<any>(null) // 申请表单的ref
+const rightApply = ref<any>(null) // 第二部，申请审批
+const contract = ref<any>(null) // 合同ref
+const adjustBillRef = ref<any>(null) // 调整账单ref
 const isVallidate = ref(true) // 是否校验完成
 const resultTitle = ref('') // 是审批结果还是处理结果
 const dialogVisible = ref(false) // 控制操作弹层显示隐藏
@@ -458,7 +458,7 @@ onUnmounted(() => {
 const height = () => {
   nextTick(() => {
     const val = document.getElementById(`menuFlag${defaultCurrent.value}`)
-    const height = Number(window.getComputedStyle(val).height.slice(0, -2))
+    const height = Number(window.getComputedStyle(val!).height.slice(0, -2))
     const viewHeight =
       window.innerHeight ||
       document.documentElement.clientHeight ||

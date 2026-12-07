@@ -106,7 +106,8 @@ const props = defineProps({
     default: false
   },
   type: {
-    type: String
+    type: String,
+    default: ''
   },
   defaultData: {
     type: Array<any>,
@@ -135,7 +136,7 @@ watch(
   }
 )
 const pageType = ref('')
-const defaultOpenKey = ref([]) // 默认展开选项
+const defaultOpenKey = ref<any[]>([]) // 默认展开选项
 // 所有展开
 const openAllOption = (row) => {
   defaultOpenKey.value = defaultOpenKey.value.includes(row.resourceNo)
@@ -147,13 +148,13 @@ const openAllOption = (row) => {
       : [row.resourceNo]
   }
 }
-const defaultMenuOpenKey = ref([]) // 默认展开菜单选项
-const btnCheckList = ref([])
+const defaultMenuOpenKey = ref<any[]>([]) // 默认展开菜单选项
+const btnCheckList = ref<any[]>([])
 const emit = defineEmits(['changeHandle'])
 const checkList = ref([]) as any
 
-const activeHandle = (val, All) => {
-  let noSelectList = []
+const activeHandle = (val: any, All: any[]) => {
+  let noSelectList: any[] = []
   noSelectList = All.filter(
     (item) => val.findIndex((item1) => item1 === item) === -1
   )

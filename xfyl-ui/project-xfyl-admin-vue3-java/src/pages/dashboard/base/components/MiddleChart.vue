@@ -184,7 +184,7 @@ const backlogData = ref(BACKLOG_DATA_A) // 待办事项
 const renderMonitorChart = () => {
   // 修改点：切换 tab 前先释放上一个图表实例，避免内存泄漏
   monitorChart?.dispose()
-  monitorContainer = document.getElementById('monitorContainer')
+  monitorContainer = document.getElementById('monitorContainer') as HTMLElement
   monitorChart = echarts.init(monitorContainer)
 
   getDate()
@@ -200,7 +200,7 @@ const renderMonitorChart = () => {
 const enterMonitorChart = () => {
   // 修改点：切换 tab 前先释放上一个图表实例，避免内存泄漏
   monitorChart?.dispose()
-  enterContainer = document.getElementById('enterContainer')
+  enterContainer = document.getElementById('enterContainer') as HTMLElement
   monitorChart = echarts.init(enterContainer)
 
   getDate()
@@ -218,7 +218,7 @@ const serveMonitorChart = () => {
   // 修改点：切换 tab 前先释放上一个图表实例，避免内存泄漏
   monitorChart?.dispose()
   // 修改点：修正容器引用，原代码误用了 enterContainer（入退情况容器）
-  serveContainer = document.getElementById('serveContainer')
+  serveContainer = document.getElementById('serveContainer') as HTMLElement
   monitorChart = echarts.init(serveContainer)
 
   getDate()
@@ -324,12 +324,12 @@ const changeTab = (e) => {
   })
 }
 const getDataInfo = () => {
-  const dayArr = [] // 天数
-  let timeArr = [] // 日、周、月份
-  let dateArr = [] // 数据
-  let todayData = null // 今天数据
-  let weekData = null // 周数据
-  let montyData = null // 月数据
+  const dayArr: any[] = [] // 天数
+  let timeArr: any = [] // 日、周、月份
+  let dateArr: any = [] // 数据
+  let todayData: any = null // 今天数据
+  let weekData: any = null // 周数据
+  let montyData: any = null // 月数据
   if (tabActive.value === 0) {
     todayData = todayNumData.value
     weekData = weekNumData.value

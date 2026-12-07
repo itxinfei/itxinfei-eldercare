@@ -88,13 +88,13 @@ onMounted(() => {
   getTreeData()
 })
 
-const childRole = ref(null)
+const childRole = ref<any>(null)
 const type = ref('')
-const MenuTreeData = ref([]) // 将菜单部门分离报错
+const MenuTreeData = ref<any[]>([]) // 将菜单部门分离报错
 const activeInd = ref('1')
 const dataLoading = ref(false)
 // 获取菜单列表数据
-const MenulistData = ref([])
+const MenulistData = ref<any[]>([])
 const beforeTranslateMenulistData = ref([] as any)
 const getMenuListData = async () => {
   dataLoading.value = true
@@ -137,7 +137,7 @@ const getRowId = (params) => {
 
 // 列表数据处理为树
 const treeData = (items) => {
-  const result = [] // 结果集
+  const result: any[] = [] // 结果集
   const itemMap = {}
 
   // 先转成map存储
@@ -186,7 +186,7 @@ const getTreeData = async () => {
 
 // 树的数据转化
 const treeProps = (value: any[]) => {
-  let data = []
+  let data: any[] = []
   data = value
     ? value.map((el) => ({
         value: el.id,
@@ -200,7 +200,7 @@ const treeProps = (value: any[]) => {
 // 保存菜单权限 - 参数
 const menuPmParams = reactive({
   id: NaN,
-  checkedResourceNos: []
+  checkedResourceNos: [] as any[]
 })
 // 保存菜单权限 - 获取数据
 const menuChangeHandle = (val, noSelect) => {

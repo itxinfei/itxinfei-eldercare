@@ -78,7 +78,7 @@ import DialogFrom from './components/DialogFrom.vue'
 import OldManSelect from '@/components/OldManSelect/index.vue'
 // ------定义变量------
 const visible = ref(false) // 新增，编辑弹窗
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 // 修改点：ref({}) 推断为 Ref<{}>，桥接 any
 const formBaseData = ref<any>({}) // 弹窗表单内容
@@ -90,11 +90,11 @@ const operateText = ref('设备') // 要操作的内容提示
 const total = ref(0) // 总条数
 // 修改点：ref({}) 推断为 Ref<{}>，桥接 any
 const oldManInfo = ref<any>({}) // 选择的老人数据数据
-const formRef = ref(null)
+const formRef = ref<any>(null)
 const dialogOldVisible = ref(false) // 老人选择弹窗
-const listOldManData = ref([]) // 获取所有老人
-const floorData = ref([]) // 楼层信息
-const productData = ref([]) // 产品数据
+const listOldManData = ref<any[]>([]) // 获取所有老人
+const floorData = ref<any[]>([]) // 楼层信息
+const productData = ref<any[]>([]) // 产品数据
 // 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
 const productPagination = ref<any>({
   pageSize: 100,

@@ -173,7 +173,7 @@ import { MessagePlugin } from 'tdesign-vue-next'
 // import { getCollapseList } from '@/api/list'
 // 控制字节数
 import { validateTextLength } from '@/utils/validate'
-import type { PurchaseListResult } from './index'
+import type { PurchaseListResult, PurchaseInfo } from './index'
 // 导入组件
 // 删除弹层
 import Delete from '@/components/OperateDialog/index.vue'
@@ -188,9 +188,9 @@ const dialogDeleteVisible = ref(false) // 控制删除弹层
 const dialogSortVisible = ref(false) // 章排序弹层
 const chapterItem = reactive<Object | any>({}) // 章内容
 const knobData = reactive<Object | any>({}) // 节内容
-const sortValue = ref(null) // 当前的排序值
-const chapterId = ref(null) // 章节id
-const minNum = ref(null)
+const sortValue = ref<number | undefined>(undefined) // 当前的排序值
+const chapterId = ref<string | null>(null) // 章节id
+const minNum = ref<number | undefined>(undefined)
 const itemData: PurchaseListResult[] = reactive([]) // 目录数据
 const defaultValue = ref([0])
 const isShowName = ref(false)
@@ -302,10 +302,9 @@ const handleAddMinutia = (item) => {
       (val.id && val.id === item.id) ||
       (val.subId && val.subId === item.subId)
     ) {
-      let obj = {}
-      obj = {
+      let obj: PurchaseInfo = {
         id: null,
-        subId: val.sections.length + 1, // 给小节添加临时id
+        subId: String(val.sections.length + 1), // 给小节添加临时id
         index: null,
         name: '小节名称',
         isEdit: false,
@@ -372,7 +371,7 @@ const handleUp = (val, index, item) => {
           obj.sections[index]
         )[0]
       } else {
-        obj.sections.push(obj.sections.shift())
+        obj.sections.push(obj.sections.shift()!)
       }
     }
   })

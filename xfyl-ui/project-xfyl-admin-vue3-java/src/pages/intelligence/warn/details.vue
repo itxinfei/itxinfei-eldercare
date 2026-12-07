@@ -257,18 +257,18 @@ import {
 // ------定义变量------
 const route = useRoute() // 获取局部
 const router = useRouter() // 获取全局
-const ruleId = ref(null) // 规则id
+const ruleId = ref<any>(null) // 规则id
 // 修改点：原 ref({...}) 推断过窄，访问子字段报 TS2339，桥接 any
 const formData = ref<any>({
   alertEffectivePeriod: '00:00:00~23:59:59',
   status: 1
 })
-const productData = ref([]) // 产品数据
+const productData = ref<any[]>([]) // 产品数据
 const takeEffect = ref(['00:00:00', '23:59:59']) // 生效时间段
-const form = ref(null) // 定义表单ref
-const publishedData = ref([]) // 功能
-const itemData = ref([]) // 模块
-const listData = ref() // 关联设备
+const form = ref<any>(null) // 定义表单ref
+const publishedData = ref<any[]>([]) // 功能
+const itemData = ref<any[]>([]) // 模块
+const listData = ref<any[]>([]) // 关联设备
 // 修改点：ref({}) 推断为 Ref<{}>，桥接 any
 const statusObj = ref<any>({}) // 获取运行管理所需要的参数
 // 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any

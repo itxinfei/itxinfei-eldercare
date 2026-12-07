@@ -82,7 +82,8 @@ export interface CardProductType {
 
 const props = defineProps({
   product: {
-    type: Object as PropType<CardProductType>
+    type: Object as PropType<CardProductType>,
+    default: () => ({})
   }
 })
 

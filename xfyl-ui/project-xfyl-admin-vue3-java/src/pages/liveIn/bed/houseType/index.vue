@@ -168,9 +168,9 @@ const router = useRouter() // 获取全局
 const route = useRoute() // 获取局部
 const textVal = ref('') // 弹层标题
 // 楼层变量
-const tabBar = ref(null) // 楼层的ref
-const tabData = ref([]) // 定义tab切换数据
-const roomVoList = ref([])
+const tabBar = ref<any>(null) // 楼层的ref
+const tabData = ref<any[]>([]) // 定义tab切换数据
+const roomVoList = ref<any[]>([])
 // 搜索词与视图模式（FR-3.27：列表/房位示意切换）
 const keyword = ref('')
 const viewMode = ref('list')
@@ -199,23 +199,23 @@ const visibleRoomList = computed(() => {
 const floorData = ref<any>({}) // 楼层基本信息
 const floorId = ref('') // 楼层id
 const floorVisible = ref(false) // 添加、编辑楼层弹层显示/隐藏
-const minNum = ref(null) // 最小的排序号
+const minNum = ref<number | null>(null) // 最小的排序号
 const isOperateSuccess = ref(false) // 是否添加成功
-const floorIndex = ref(null)
+const floorIndex = ref<number | undefined>(undefined)
 const isRoomDelete = ref(false) // 判断楼层下是否有房间，如果有删除按钮置灰
 const deleteFloorId = ref('') // 要删除的楼层id
-const floor = ref(null)
+const floor = ref<any>(null)
 // 房间变量
 const roomId = ref('') // 房间id
 const roomVisible = ref(false) // 添加、编辑房间弹层显示/隐藏
 const checkVisible = ref(false) // 查看房间弹层显示/隐藏
 // 修改点：ref({}) 推断为 Ref<{}>，桥接 any
 const roomData = ref<any>({}) // 房间表单信息
-const roomTypeData = ref([]) // 所有房间类型
-const room = ref(null)
+const roomTypeData = ref<any[]>([]) // 所有房间类型
+const room = ref<any>(null)
 const dataLoading = ref(false) // 加载loading
 // 床位变量
-const bed = ref(null)
+const bed = ref<any>(null)
 const bedId = ref('') // 房间id
 const bedVisible = ref(false) // 添加、编辑房间弹层显示/隐藏
 // 修改点：ref({}) 推断为 Ref<{}>，桥接 any
@@ -225,12 +225,12 @@ const tabCheck = ref(false) // 是否触发了tab切换
 // 删除弹层
 const deleteVisible = ref(false) // 删除弹层显示/隐藏
 const operateText = ref('') // 删除信息
-const delectType = ref(null) // 需要删除的类型，因为楼层、房间和床位用的是一个删除弹窗
-const routeType = ref(null)
+const delectType = ref<number | null>(null) // 需要删除的类型，因为楼层、房间和床位用的是一个删除弹窗
+const routeType = ref<string | undefined>(undefined)
 // 默认加载数据
 onMounted(() => {
   if (route.query.type !== undefined) {
-    routeType.value = route.query.type
+    routeType.value = route.query.type as string
   }
   getAllFloorList()
   getHouseType()

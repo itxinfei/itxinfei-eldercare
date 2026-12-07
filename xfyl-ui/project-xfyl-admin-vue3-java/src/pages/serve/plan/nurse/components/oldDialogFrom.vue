@@ -171,7 +171,7 @@ const formVisible = ref(false) // 弹窗
 const formData = ref<Object | any>({}) // 表单数据
 const title = ref() // 弹窗标题
 const asyncLoading = ref('loading-custom')
-const projectBaseData = ref([]) // 护理项目列表
+const projectBaseData = ref<any[]>([]) // 护理项目列表
 const isAddData = ref(false)
 const customLoadingNode = (h) => {
   return `已经到底了`
@@ -182,7 +182,7 @@ const loadingNode = computed(() =>
     ? customLoadingNode
     : asyncLoading.value
 )
-const tableRef = ref(null)
+const tableRef = ref<any>(null)
 // 表单校验
 const rules = {
   planName: [
@@ -208,7 +208,7 @@ const getBaseData = () => {
 }
 const data = ref<Object | any>(getBaseData())
 const paramsData = ref<Object | any>(getBaseData())
-const editableRowKeys = ref([])
+const editableRowKeys = ref<any[]>([])
 // 处理默认编辑
 const getRowKey = () => {
   editableRowKeys.value = []
@@ -277,7 +277,7 @@ const FROMCOLUMNS = computed(() => {
     }
   ]
 })
-const cashData = ref([]) // 下拉的数据
+const cashData = ref<any[]>([]) // 下拉的数据
 // 监听项目所有数据
 watch(
   () => props.projectData,
@@ -306,7 +306,7 @@ watch(
   (val) => {
     formData.value = val
     // 处理后端返回的数据（时间段）
-    const arr = []
+    const arr: any[] = []
     if (val.projectPlans) {
       val.projectPlans.forEach((ele) => {
         // 把数据处理下付给data，用来回显页面数据
@@ -493,7 +493,7 @@ const minNum = (val) => {
   }
   return val
 }
-const selectOldData = ref(null)
+const selectOldData = ref<any>(null)
 const getSelectOldData = (val) => {
   selectOldData.value = val
 }

@@ -221,17 +221,17 @@ const props = defineProps({
 // 触发父级事件
 const emit = defineEmits(['handleClose'])
 // 表单数据
-const costStartTime = ref(null)
-const costEndTime = ref(null)
+const costStartTime = ref<string | null>(null)
+const costEndTime = ref<string | null>(null)
 const formVisible = ref(false) // 弹窗
-const days = ref(null) // 总的天数
-const addSubplan = ref(null) // 添加项
-const deduction = ref(null) // 扣减项
-const monthlyPayment = ref(null) // 每月应付
-const currentPeriod = ref(null) // 本期应付
-const billAmount = ref(null) // 账单金额
-const amountPayable = ref(null) // 应付金额
-const billPeriod = ref(null)
+const days = ref<number | null>(null) // 总的天数
+const addSubplan = ref<number | null>(null) // 添加项
+const deduction = ref<number | null>(null) // 扣减项
+const monthlyPayment = ref<number | string | null>(null) // 每月应付
+const currentPeriod = ref<string | number | null>(null) // 本期应付
+const billAmount = ref<number | null>(null) // 账单金额
+const amountPayable = ref<number | null>(null) // 应付金额
+const billPeriod = ref<string | null>(null)
 // 修改点：ref({}) 推断为 Ref<{}>，桥接 any
 const billDataTime = ref<any>({})
 // -----定义方法------
@@ -268,56 +268,64 @@ watch(
         }
       }
       // 账单周期、共计天数
+      let periodStart: string | undefined
+      let periodDays: number | undefined
       if (
         billDataTime.value.costTime &&
         billDataTime.value.costTime.length > 0
       ) {
         costStartTime.value = billDataTime.value.costTime[0]
         costEndTime.value = billDataTime.value.costTime[1]
-        const startDate = new Date(costStartTime.value)
+        const startTime = costStartTime.value!
+        const endTime = costEndTime.value!
+        periodStart = startTime
+        const startDate = new Date(startTime)
         const startMonth = startDate.getMonth() + 1
 
-        const endDate = new Date(costEndTime.value)
+        const endDate = new Date(endTime)
         const endMonth = endDate.getMonth() + 1
         if (startMonth === endMonth) {
-          billPeriod.value = `${costStartTime.value}~${costEndTime.value}`
+          billPeriod.value = `${startTime}~${endTime}`
           // 总计天数
-          days.value = getDays(costStartTime.value, costEndTime.value)
+          const d = getDays(startTime, endTime)
+          days.value = d
+          periodDays = d
         } else {
-          billPeriod.value = `${costStartTime.value}~${getCurrentMonthLast(
-            costStartTime.value
-          )}`
+          const lastOfMonth = getCurrentMonthLast(startTime)!
+          billPeriod.value = `${startTime}~${lastOfMonth}`
           // 总计天数
-          days.value = getDays(
-            costStartTime.value,
-            getCurrentMonthLast(costStartTime.value)
-          )
+          const d = getDays(startTime, lastOfMonth)
+          days.value = d
+          periodDays = d
         }
       }
       // 添加项
-      addSubplan.value =
+      const subplan =
         Number(baseData.nursingCost) +
         Number(baseData.bedCost) +
         Number(baseData.otherCost === undefined ? '0' : baseData.otherCost)
+      addSubplan.value = subplan
       // 扣减项
-      deduction.value =
+      const ded =
         Number(
           baseData.medicalInsurancePayment
             ? baseData.medicalInsurancePayment
             : 0
         ) + Number(baseData.governmentSubsidy ? baseData.governmentSubsidy : 0)
-      // 每月应付
-      monthlyPayment.value = addSubplan.value - deduction.value
-      if (monthlyPayment.value < 0) {
-        monthlyPayment.value = '0.00'
+      deduction.value = ded
+      // 每月应付：用局部 number 变量完成所有计算，最后再赋值给 ref 以避免 string | number 联合类型的算术问题
+      let monthly = subplan - ded
+      if (monthly < 0) {
+        monthly = 0
       }
+      monthlyPayment.value = monthly === 0 ? '0.00' : monthly
       // 本期应付
-      if (monthlyPayment.value >= 0 && costStartTime.value) {
-        const getDays = getMonthInfo(costStartTime.value)
+      if (periodStart) {
+        const monthInfo = getMonthInfo(periodStart)
         currentPeriod.value = (
-          monthlyPayment.value === '0.00'
+          monthly === 0
             ? 0
-            : (monthlyPayment.value / getDays.days) * days.value
+            : (monthly / monthInfo.days) * (periodDays ?? 0)
         ).toFixed(2)
       }
       // 账单金额

@@ -177,11 +177,11 @@ const emit: Function = defineEmits([
   'handleOpen'
 ])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>(null) // 表单
 const mak = ref(false) // 控制input上下箭头
 const formVisible = ref(false) // 弹窗
 const readonly = ref(false) // 是否只读
-const value = ref([])
+const value = ref<any[]>([])
 // 表单数据
 // 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
 const formData = ref<any>({
@@ -303,7 +303,7 @@ const onSubmit = (result: ValidateResultContext<FormData>) => {
     }
     // 如果选择的接入类别是1，需要传楼层房间id
     if (data.locationType === 1) {
-      const valueArr = []
+      const valueArr: any[] = []
       value.value.forEach((eleObj) => {
         valueArr.push(eleObj.substring(1))
       })
@@ -399,12 +399,12 @@ const handleRadio = () => {
 }
 // 选择楼层、房间、床位
 const handleFloor = () => {
-  const valueArr = []
+  const valueArr: any[] = []
   value.value.forEach((eleObj) => {
     valueArr.push(eleObj.substring(1))
   })
   formData.value.localName = valueArr
-  const data = []
+  const data: any[] = []
   props.floorData.forEach((ele) => {
     if (ele.ids === value.value[0]) {
       data.push(ele.name)

@@ -205,7 +205,7 @@ const route = useRoute() // 获取局部
 const formData = ref<any>({
   depositAmount: '3000.00'
 })
-const nursData = ref([]) // 护理等级列表
+const nursData = ref<any[]>([]) // 护理等级列表
 const billVisible = ref(false) // 账单预览弹层
 // 修改点：原 disableTime 中使用未定义的 pickDate（TS2304），补定义为当前日期，保留"禁止过去时段"语义
 const pickDate = ref(dayjs().format('YYYY-MM-DD'))
@@ -259,11 +259,11 @@ const rules = {
     {
       validator: (val) => {
         const retreatVal = props.baseData.retreat.checkInConfigVo
-        let routeRetreatVal = null
+        let routeRetreatVal: any = null
         if (route.query.obj !== undefined) {
           routeRetreatVal = JSON.parse(decodeURIComponent(route.query.obj as string))
         }
-        let valStr = null
+        let valStr: any = null
         // 如果是地址栏里自带的数据执行
         if (
           routeRetreatVal &&
@@ -438,8 +438,8 @@ const getList = async () => {
   }
 }
 // 监听课程价格
-const textBlurPrice = (val, num) => {
-  let data = null
+const textBlurPrice = (val: any, num: number) => {
+  let data: number = 0
   if (num === 1) {
     data = Number(formData.value.nursingCost)
     formData.value.nursingCost = data < 0 ? '0.00' : formData.value.nursingCost
@@ -483,11 +483,13 @@ const handleClose = () => {
   billVisible.value = false
 }
 // 选择护理等级显示护理费用
-const handleNursing = (val) => {
+const handleNursing = (val: any) => {
   if (val !== undefined) {
     const obj = nursData.value.find((item) => item.id === val)
-    formData.value.nursingCost = obj.fee
-    formData.value.fee = obj.fee
+    if (obj) {
+      formData.value.nursingCost = obj.fee
+      formData.value.fee = obj.fee
+    }
   } else {
     formData.value.nursingCost = ''
     formData.value.fee = ''

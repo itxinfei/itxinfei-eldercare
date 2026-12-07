@@ -223,16 +223,18 @@ import defaultDeviceIcon from '@/assets/test-img/assets-logo-icon.svg'
 defineProps({
   //  基础列表数据
   baseData: {
-    type: Array<Object | any>
+    type: Array as () => Array<Object | any>,
+    default: () => []
   },
   // 楼层数据
   floorData: {
-    type: Array<Object | any>
+    type: Array as () => Array<Object | any>,
+    default: () => []
   }
 })
 // 获取当前房间对应的物模型数据
 const getRoomWuData = (item) => {
-  const wuList = []
+  const wuList: any[] = []
   if (item && item.deviceVos.length) {
     item.deviceVos.forEach((item1) => {
       if (item1.deviceDataVos) {
@@ -257,7 +259,7 @@ const getWuKdyVal = (item) => {
 // 求自定义物模型和设置的物模型的交集
 const getSameRoomData = (array1, array2) => {
   // 创建一个空数组来存储交集结果
-  const intersection = []
+  const intersection: any[] = []
   // 遍历第一个数组
   for (const item1 of array1) {
     // 在第二个数组中查找匹配的对象

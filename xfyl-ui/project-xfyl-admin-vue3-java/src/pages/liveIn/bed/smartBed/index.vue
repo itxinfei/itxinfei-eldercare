@@ -38,18 +38,18 @@ import HouseList from './components/List.vue'
 const route = useRoute() // 获取局部
 const userStore = useUserStore()
 // 楼层变量
-const tabBar = ref(null) // 楼层的ref
-const tabData = ref([]) // 定义tab切换数据
-const roomVoList = ref([])
+const tabBar = ref<any>(null) // 楼层的ref
+const tabData = ref<any[]>([]) // 定义tab切换数据
+const roomVoList = ref<any[]>([])
 const floorId = ref('') // 楼层id
-const floorIndex = ref(null)
+const floorIndex = ref<any>(null)
 // 房间变量
 const dataLoading = ref(false) // 加载loading
-const routeType = ref(null)
+const routeType = ref<any>(null)
 // 获取全部数据
-const allData = ref([])
-const timerId = ref(null)
-const socket = ref(null)
+const allData = ref<any[]>([])
+const timerId = ref<any>(null)
+const socket = ref<WebSocket | null>(null)
 
 // 后端 WebSocket 由 @ServerEndpoint("/ws/{sid}") 提供，与后端同端口。
 // VITE_APP_SOCKET_URL 配了就用它（本机开发直连 9995）；留空则按当前页面地址推导，
@@ -88,7 +88,7 @@ onMounted(() => {
   }, 60000)
   const clientId = Math.random().toString(36).substr(2)
   socket.value = new WebSocket(`${resolveSocketBaseUrl()}/ws/${clientId}`)
-  socket.value.onmessage = (event) => {
+  socket.value!.onmessage = (event) => {
     userStore.setUnusualFloorId(event.data)
   }
 })

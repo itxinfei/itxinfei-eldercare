@@ -293,18 +293,18 @@ const activeIndex = ref(0) // tabindex
 const activeModelIndex = ref(0) //
 const isActive = ref(0) // 默认数据索引值
 const dialogVisible = ref(false) // 查看数据弹层
-const listLookData = ref([]) // 查看数据
-const eventListData = ref([])
+const listLookData = ref<any[]>([]) // 查看数据
+const eventListData = ref<any[]>([])
 const dataLoading = ref(false) // 加载中
 // 修改点：原 ref({}) 推断为 Ref<{}>，访问后端动态返回子字段报 TS2339，桥接 any
 const baseData = ref<any>({}) // 基础信息
-const publishedData = ref([]) // 运行状态 事件管理
+const publishedData = ref<any[]>([]) // 运行状态 事件管理
 const statusObj = ref<any>({}) // 获取运行管理所需要的参数
 const eventObj = ref<any>({}) // 获取事件管理所需要的参数
-const locationData = ref([]) // 获取接入的位置名称分老人和楼层
-const nextValid = ref(null) // 是否还有下一页
-const preValid = ref(null) // 是否还有上一页
-const dateData = ref(null) // 时间戳
+const locationData = ref<any[]>([]) // 获取接入的位置名称分老人和楼层
+const nextValid = ref<any>(null) // 是否还有下一页
+const preValid = ref<any>(null) // 是否还有上一页
+const dateData = ref<any>(null) // 时间戳
 // 查看数据分页
 // 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
 const paginationLook = ref<any>({
@@ -315,7 +315,7 @@ const paginationLook = ref<any>({
 })
 // 行的key
 const rowKey = 'index'
-const itemData = ref([]) // 默认模块数据
+const itemData = ref<any[]>([]) // 默认模块数据
 //
 // 分页
 // 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
@@ -380,7 +380,7 @@ const getPropertyStatus = async (basedata, val) => {
   const res: any = await getPropertyStatusList(statusObj.value) // 获取列表数据
   if (res.code === 200) {
     const data = res.data.list.propertyStatusInfo
-    const arr = []
+    const arr: any[] = []
     // 如果触发的是默认模块需要两个接口合并数据
     if (isActive.value === 0) {
       data.forEach((element) => {
@@ -410,7 +410,7 @@ const getEventStatus = async (basedata, val) => {
   const res: any = await getEventDataList(eventObj.value) // 获取列表数据
   if (res.code === 200) {
     const data = res.data.list.propertyStatusInfo
-    const arr = []
+    const arr: any[] = []
     // 如果触发的是默认模块需要两个接口合并数据
     if (isActive.value === 0) {
       if (data) {

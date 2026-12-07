@@ -217,26 +217,26 @@ const onTreeExpandChange = (context) => {
         j <=
         document
           .querySelectorAll('.t-table__tree-leaf-node')
-          [i].parentNode.parentNode.querySelectorAll('td').length -
+          [i].parentNode!.parentNode!.querySelectorAll('td').length -
           1;
         j++
       ) {
         document
           .querySelectorAll('.t-table__tree-leaf-node')
-          [i].parentNode.parentNode.querySelectorAll('td')[
+          [i].parentNode!.parentNode!.querySelectorAll('td')[
           j
         ].style.borderColor = 'transparent'
         document
           .querySelectorAll('.t-table__tree-leaf-node')
-          [i].parentNode.parentNode.querySelectorAll('td')[j].style.height =
+          [i].parentNode!.parentNode!.querySelectorAll('td')[j].style.height =
           '22px'
         document
           .querySelectorAll('.t-table__tree-leaf-node')
-          [i].parentNode.parentNode.querySelectorAll('td')[j].style.boxSizing =
+          [i].parentNode!.parentNode!.querySelectorAll('td')[j].style.boxSizing =
           'content-box'
         document
           .querySelectorAll('.t-table__tree-leaf-node')
-          [i].parentNode.parentNode.querySelectorAll('td')[
+          [i].parentNode!.parentNode!.querySelectorAll('td')[
           j
         ].style.paddingBottom = '16px'
       }
@@ -255,7 +255,7 @@ const onTreeExpandChange = (context) => {
           j <=
           document
             .querySelectorAll('.tree-icon')
-            [i].parentNode.parentNode.parentNode.parentNode.querySelectorAll(
+            [i].parentNode!.parentNode!.parentNode!.parentNode!.querySelectorAll(
               'td'
             ).length -
             1;
@@ -266,7 +266,7 @@ const onTreeExpandChange = (context) => {
               .querySelectorAll('.tree-icon')
               [
                 i + 1
-              ].parentNode.parentNode.parentNode.parentNode.querySelectorAll(
+              ].parentNode!.parentNode!.parentNode!.parentNode!.querySelectorAll(
                 'td'
               )[j].style.borderTop = '1px solid var(--color-border)'
           } else {
@@ -282,7 +282,7 @@ const onTreeExpandChange = (context) => {
                 j <=
                 document
                   .querySelectorAll('.t-table__tree-leaf-node')
-                  [i].parentNode.parentNode.querySelectorAll('td').length -
+                  [i].parentNode!.parentNode!.querySelectorAll('td').length -
                   1;
                 j++
               ) {
@@ -291,15 +291,15 @@ const onTreeExpandChange = (context) => {
                   [
                     document.querySelectorAll('.t-table__tree-leaf-node')
                       .length - 1
-                  ].parentNode.parentNode.querySelectorAll('td')[
+                  ].parentNode!.parentNode!.querySelectorAll('td')[
                   j
                 ].style.borderBottom = '1px solid var(--color-border)'
               }
             }
           }
           let parentDom = <any>(
-            document.querySelectorAll('.tree-icon')[i].parentNode.parentNode
-              .parentNode.parentNode.nextSibling
+            document.querySelectorAll('.tree-icon')[i].parentNode!.parentNode!
+              .parentNode!.parentNode!.nextSibling
           )
           parentDom.querySelectorAll('td')[j].style.paddingTop = '16px'
         }
@@ -317,7 +317,7 @@ const onTreeExpandChange = (context) => {
             j <=
             document
               .querySelectorAll('.tree-icon')
-              [i].parentNode.parentNode.parentNode.parentNode.querySelectorAll(
+              [i].parentNode!.parentNode!.parentNode!.parentNode!.querySelectorAll(
                 'td'
               ).length -
               1;
@@ -327,7 +327,7 @@ const onTreeExpandChange = (context) => {
               .querySelectorAll('.tree-icon')
               [
                 i + 1
-              ].parentNode.parentNode.parentNode.parentNode.querySelectorAll(
+              ].parentNode!.parentNode!.parentNode!.parentNode!.querySelectorAll(
                 'td'
               )[j].style.borderTop = 'none'
           }

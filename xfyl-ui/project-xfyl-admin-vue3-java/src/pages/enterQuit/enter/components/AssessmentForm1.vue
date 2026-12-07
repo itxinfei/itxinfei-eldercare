@@ -296,7 +296,7 @@ const formData = ref<any>({
 })
 const userStore = useUserStore()
 const autoUpload = ref(true) // 是否在选择文件后自动发起请求上传文件
-const uploadFile = ref([]) // 绑定上传的文件
+const uploadFile = ref<any[]>([]) // 绑定上传的文件
 const oldManName = ref('')
 // 修改点：桥接 any
 const sizeLimit = ref<any>({
@@ -468,7 +468,7 @@ const getBaseData = () => {
 }
 // 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
 const familyUserData = ref<any>(getBaseData())
-const editableRowKeys = ref([])
+const editableRowKeys = ref<any[]>([])
 const isAddData = ref(false)
 const editMap = {}
 // 修改点：Object | any 中 Object 导致子字段无法推断，简化为 any
@@ -477,7 +477,7 @@ const isCheck = ref(false) // 是否可以编辑，展示数据无需编辑
 const isCheckdiagnose = ref(false) // 是否选中了无疾病
 const isCheckWound = ref(false) // 是否选中了无
 const isCheckAfter = ref(false)
-const baseUserData = ref([]) // 要展示的用药情况
+const baseUserData = ref<any[]>([]) // 要展示的用药情况
 const isDrugUsage = ref(false) // 用药情况
 // -----定义方法------
 onMounted(() => {
@@ -645,7 +645,7 @@ const handleLookAfter = (e, val) => {
   isCheckAfter.value = isChange(e, val, formData.value.lookAfterArr)
 }
 // 是否触发了无
-const isChange = (e, val, arr) => {
+const isChange = (e, val, arr): boolean => {
   if (e) {
     if (val === '无') {
       arr.forEach((ele, i) => {
@@ -658,6 +658,7 @@ const isChange = (e, val, arr) => {
   } else {
     return false
   }
+  return false
 }
 // TODO 暂时保留
 // // 合同下载文件
