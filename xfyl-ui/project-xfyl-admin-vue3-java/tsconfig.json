@@ -15,6 +15,7 @@
     "noEmit": true,
     "baseUrl": ".",
     "strict": false,
+    "useUnknownInCatchVariables": true,
     "paths": {
       "@/*": ["src/*"]
     }
