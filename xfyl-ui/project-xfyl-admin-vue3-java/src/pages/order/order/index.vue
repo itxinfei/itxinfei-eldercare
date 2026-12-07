@@ -71,10 +71,10 @@ const total = ref(0) // 总条数
 const visibleCancel = ref(false) // 取消弹层
 const visibleRefund = ref(false) // 退款弹层
 const orderId = ref() // 订单id
-const cancel = ref(null) // 取消弹层 ref
-const refund = ref(null) // 退款弹层ref
+const cancel = ref<any>(null) // 取消弹层 ref
+const refund = ref<any>(null) // 退款弹层ref
 const isChick = ref(false) // 是否触发了提交按钮
-const tabBar = ref(null)
+const tabBar = ref<any>(null)
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10,

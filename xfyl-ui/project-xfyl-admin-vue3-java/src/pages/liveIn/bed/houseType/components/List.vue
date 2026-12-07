@@ -1,6 +1,6 @@
 <!--房型列表-->
 <template>
-  <div v-if="floorData.length">
+  <div v-if="floorData?.length">
     <!-- 床位提示新增房间 -->
     <FloorInfo :routeType="routeType" @handle-add="handleRoomAdd"></FloorInfo>
     <!-- end -->
@@ -144,7 +144,7 @@ watch(
     if (props.routeType === 'config') {
       // 获取从入住配置里拿到的回显数据
       const bedSelectData = props.bedSelectData
-      if (val.length > 0 && bedSelectData) {
+      if (val && val.length > 0 && bedSelectData) {
         val.forEach((ele) => {
           if (
             ele.floorId === bedSelectData.floorId &&

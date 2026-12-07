@@ -84,9 +84,9 @@ const props = defineProps({
 // 表单数据
 const form = ref() // 表单
 const formData = ref<Object | any>({}) // 表单数据
-const approveStatus = ref([]) // 审批选项
+const approveStatus = ref<any[]>([]) // 审批选项
 const labelText = ref('审批意见')
-const apply = ref(null)
+const apply = ref<any>(null)
 const height = ref(0) // 右侧高度
 // 表单校验
 const rules = {

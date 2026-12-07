@@ -104,9 +104,9 @@ export function constructInitDataset({
   borderColor
 }: { dateTime: Array<string> } & any) {
   const divideNum = 10
-  const timeArray = []
-  const inArray = []
-  const outArray = []
+  const timeArray: any[] = []
+  const inArray: any[] = []
+  const outArray: any[] = []
   for (let i = 0; i < divideNum; i++) {
     if (dateTime.length > 0) {
       const dateAbsTime: number =

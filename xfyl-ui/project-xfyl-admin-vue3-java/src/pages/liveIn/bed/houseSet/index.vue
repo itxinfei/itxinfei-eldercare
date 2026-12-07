@@ -70,10 +70,10 @@ const title = ref('') // 弹窗标题
 const dialogDeleteVisible = ref(false) // 控制删除弹层显示隐藏
 const dialogVisible = ref(false) // 禁用弹窗
 const typeId = ref('') // 房型设置id
-const typeStatus = ref(null) // 禁用启用
+const typeStatus = ref<number | null>(null) // 禁用启用
 const statusText = ref('') // 启用禁用提示
 const operateText = ref('房型') // 要操作的内容提示
-const fromRef = ref(null)
+const fromRef = ref<any>(null)
 // 生命周期
 onMounted(() => {
   getList()

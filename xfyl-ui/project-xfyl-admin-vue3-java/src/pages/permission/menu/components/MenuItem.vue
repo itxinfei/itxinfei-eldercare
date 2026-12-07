@@ -136,15 +136,18 @@ const props = defineProps({
     type: [Number, String]
   },
   clickIndex: {
-    type: Number
+    type: Number,
+    default: 0
   },
   // 展开
   defalutOpenKey: {
-    type: String
+    type: String,
+    default: ''
   },
   // active状态
   activeIndex: {
-    type: String
+    type: String,
+    default: ''
   }
 })
 watch(

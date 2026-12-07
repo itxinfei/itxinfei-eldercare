@@ -16,7 +16,7 @@ export const getSeleteData = (
 ) => {
   // selectOldData.value存储的是点击input选择框已经选择的数据，默认是空
   // 选择框不是空的逻辑（当前的选项 加到  cashData   然后 cashData.value.splice(index, 1)）
-  let arr = []
+  let arr: any[] = []
   if (selectOldData) {
     // 1、筛选已经选过的数据，获取已选索引值（需要注意的是这条数据是已经选过老数据而不是新数据）
     const index = projectBaseData.findIndex(
@@ -48,10 +48,10 @@ export const getBaseData = () => {
 }
 // 获取详情信息
 export const getBaseAllData = (projectPlans, cashData) => {
-  const arr = []
-  let cashArr = []
-  let paramsData = []
-  let dataArr = []
+  const arr: any[] = []
+  let cashArr: any[] = []
+  let paramsData: any[] = []
+  let dataArr: any[] = []
   if (projectPlans) {
     projectPlans.forEach((ele, i) => {
       // 把数据处理下赋给data，用来回显页面列表数据

@@ -88,12 +88,12 @@ const listData = ref([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
 const billId = ref('') // 业务系统订单号
-const formRef = ref(null) // 上传支付凭证ref
-const billFormRef = ref(null) // 生成账单ref
-const cancelFormRef = ref(null) // 取消ref
+const formRef = ref<any>(null) // 上传支付凭证ref
+const billFormRef = ref<any>(null) // 生成账单ref
+const cancelFormRef = ref<any>(null) // 取消ref
 const oldManData = ref([]) // 老人数据
 const isCheck = ref(false) // 是否可以触发确认按钮
-const tabBar = ref(null) // tab ref
+const tabBar = ref<any>(null) // tab ref
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10,

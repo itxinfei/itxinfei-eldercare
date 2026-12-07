@@ -333,7 +333,7 @@ const tableRef = ref()
 // 基本信息
 const disabled = ref(true) // 是否只读
 const active = ref(0) // 当前tab选中的值
-const tabBar = ref(null) // tabref
+const tabBar = ref<any>(null) // tabref
 
 // 表单数据
 const formData = ref<Object | any>({})
@@ -503,7 +503,7 @@ const getBaseData = () => {
   return [obj]
 }
 const familyUserData = ref<Object | any>(getBaseData())
-const editableRowKeys = ref([])
+const editableRowKeys = ref<any[]>([])
 const isAddData = ref(false)
 const editMap = {}
 // 资料上传
@@ -534,7 +534,7 @@ onMounted(() => {
       url2: props.baseData.retreat.url2,
       url3: props.baseData.retreat.url3
     }
-    const arr = []
+    const arr: any[] = []
 
     props.baseData.retreat.memberElderDtos.forEach((ele) => {
       // 把数据处理下付给data，用来回显页面数据

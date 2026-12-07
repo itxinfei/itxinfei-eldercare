@@ -83,11 +83,11 @@ const title = ref('') // 弹窗标题
 const dialogDeleteVisible = ref(false) // 控制删除弹层显示隐藏
 const dialogVisible = ref(false) // 禁用弹窗
 const typeId = ref('') // 设置删除id
-const typeStatus = ref(null) // 禁用启用
+const typeStatus = ref<number | null>(null) // 禁用启用
 const operateText = ref('护理项目') // 要操作的内容提示
 const statusText = ref('') // 启用禁用提示
 const total = ref(0) // 总条数
-const formRef = ref(null)
+const formRef = ref<any>(null)
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10,

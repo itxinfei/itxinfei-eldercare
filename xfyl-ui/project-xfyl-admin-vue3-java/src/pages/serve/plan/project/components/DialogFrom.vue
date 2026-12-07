@@ -165,7 +165,7 @@ const formData = ref<Object | any>({
   orderNo: 1
 })
 const autoUpload = ref(true) // 是否在选择文件后自动发起请求上传文件
-const photoFile = ref([]) // 绑定上传的文件
+const photoFile = ref<any[]>([]) // 绑定上传的文件
 const sizeLimit = ref({
   size: 2,
   unit: 'MB',

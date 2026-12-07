@@ -4,9 +4,9 @@ export const hasRole = {
   install: (app: any) => {
     app.directive('hasRole', {
       mounted(el: any, binding: any) {
-        const roles = []
+        const roles: any[] = []
         const routeStore = useUserStore()
-        routeStore.routeNewButton.forEach((ele) => {
+        ;(routeStore.routeNewButton as any[]).forEach((ele: any) => {
           roles.push(ele.name)
         })
         const value = binding.value
