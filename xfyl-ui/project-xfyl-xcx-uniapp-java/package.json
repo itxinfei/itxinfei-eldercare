@@ -4,7 +4,7 @@
   "description": "心飞养老家属端小程序（HBuilderX + uni-app Vue3）",
   "private": true,
   "engines": {
-    "node": "24.16.0"
+    "node": ">=24.16.0"
   },
   "scripts": {
     "dev:h5": "uni",
