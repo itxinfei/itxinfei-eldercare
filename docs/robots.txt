@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://itxinfei-xfyl.pages.dev/sitemap-index.xml
