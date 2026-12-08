@@ -1,8 +1,34 @@
 # Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /xfyl/，CF 站点根无前缀）
 # 顺序敏感：以下两条必须在其他规则之前，首条命中即生效。
-/xfyl        /xfyl/        301
-
 /xfyl/       /            200
+
+/xfyl        /xfyl/      301
 /xfyl/*      /:splat       200
 
 
+
+
+# ---- 内部资料（不对外发布，误投时兜底）----
+/关键路径待确认项说明.md    /index.html   302
+/接口文档生成规范.md    /index.html   302
+/市场对标与需求评估分析报告.md    /index.html   302
+/需求决策评审表.md    /index.html   302
+/需求落地方案_合规与竞品差距.md    /index.html   302
+/需求文档_v1.1_导读.md    /index.html   302
+/需求文档_v1.1.md    /index.html   302
+/需求文档.md    /index.html   302
+/需求文档细化规格与缺口清单.md    /index.html   302
+/验收标准_AC两族_草稿.md    /index.html   302
+/养老项目功能需求分析报告.md    /index.html   302
+/业务口径待签字清单.md    /index.html   302
+/业务口径确认单.md    /index.html   302
+/约束治理_A_编号体系与权威源.md    /index.html   302
+/约束治理_B_约束收敛.md    /index.html   302
+/约束治理_C_业务规则门禁.md    /index.html   302
+/运营配置中心_代码骨架.md    /index.html   302
+/运营配置中心_后端设计.md    /index.html   302
+/运营配置中心_DESIGN.md    /index.html   302
+/运营配置中心_UI设计.md    /index.html   302
+/AC占位替换可行性核查.md    /index.html   302
+/SRS细节完备性标准_v1.0.1.md    /index.html   302
+/UI规范基线_v1.0.md    /index.html   302
