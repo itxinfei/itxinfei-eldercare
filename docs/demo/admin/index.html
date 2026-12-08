@@ -7,82 +7,10 @@
 <meta name="description" content="心飞养老管理后台演示：在院老人、护理计划、巡查与告警。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../assets/demo.css">
-<style id="demo-login-gate-style">
-  .demo-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.14);-webkit-backdrop-filter:blur(2px) saturate(104%);backdrop-filter:blur(2px) saturate(104%);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .demo-gate.is-boot{background:#f5f7fb;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .demo-gate-card{width:100%;max-width:368px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 24px;box-shadow:0 24px 60px rgba(8,14,24,.30),0 2px 6px rgba(8,14,24,.10);box-sizing:border-box}
-  .demo-gate-brand{display:flex;align-items:center;gap:10px;color:var(--demo-brand);font-weight:700;font-size:15px}
-  .demo-gate-brand i{display:inline-flex;width:32px;height:32px;border-radius:9px;background:var(--demo-brand);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:11px;letter-spacing:.02em}
-  .demo-gate h1{margin:18px 0 6px;font-size:21px;line-height:1.32;color:#0f172a}
-  .demo-gate p{margin:0;color:#64748b;font-size:13px;line-height:1.7}
-  .demo-gate .field{display:block;margin-top:14px}
-  .demo-gate .field span{display:block;font-size:12px;color:#475569;margin-bottom:6px}
-  .demo-gate input{width:100%;box-sizing:border-box;height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:0 12px;font-size:15px;color:#0f172a;background:#fff}
-  .demo-gate input:focus{outline:2px solid var(--demo-brand);outline-offset:1px;border-color:var(--demo-brand)}
-  .demo-gate button{width:100%;height:44px;margin-top:18px;border:0;border-radius:9px;background:var(--demo-brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
-  .demo-gate button:active{transform:scale(.985)}
-  .demo-gate .err{min-height:18px;margin-top:8px;color:#dc2626;font-size:12px}
-  .demo-gate .note{margin-top:12px;color:#94a3b8;font-size:12px;line-height:1.7}
-
-  @media (max-width:480px){.demo-gate{padding:12px 12px 0;align-items:flex-end}.demo-gate-card{margin:0;max-height:calc(100vh - 24px);overflow-y:auto;padding:20px 18px 16px}}
-</style>
+<script src="../assets/gate/demo-gate.js" data-demo-project="xfyl" data-demo-title="心飞养老" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞"></script>
 </head>
 <body>
 <div id="app"></div>
 <script id="demo-data" type="application/json">{"mode":"admin","project":"xfyl","name":"心飞养老","glyph":"CARE","brand":"#6B8E4E","subtitle":"养老院管理 · 演示","module":"运营中心","updated":"数据截至 12-02 11:20","menu":["工作台","老人档案","护理计划","告警中心"],"views":[{"title":"工作台","sub":"阳光家园院区 · 86 位在院老人","kpis":[{"label":"在院老人","value":"86","unit":"位","delta":"本月新入住 4 位","tone":"up"},{"label":"今日巡查","value":"42","unit":"次","delta":"完成率 93%","tone":"up"},{"label":"未处理告警","value":"3","unit":"条","delta":"2 条需回访","tone":"down"},{"label":"床位使用率","value":"92","unit":"%","delta":"空床 7 张"}],"chart":{"title":"近 7 日巡查完成率","note":"单位：%","bars":[{"l":"周一","v":94},{"l":"周二","v":96},{"l":"周三","v":91},{"l":"周四","v":97},{"l":"周五","v":95},{"l":"周六","v":88},{"l":"周日","v":93}]},"lines":{"title":"今日待办","note":"4 项","items":[{"title":"血压异常回访","meta":"302 房 陈桂芳 · 158/96","time":"20 分钟前"},{"title":"用药提醒","meta":"午间 11:30 · 18 位老人","time":"10 分钟后"},{"title":"家属探视登记","meta":"今日预约 6 组","time":"13:00 起"},{"title":"护理记录补录","meta":"夜班 2 条待补","time":"昨天"}]},"table":{"title":"重点老人","note":"按护理等级排序","cols":["姓名","房间","年龄","护理等级","责任护理员","状态"],"rows":[["陈桂芳","302","82",{"t":"特护","tone":"warn"},"李秀兰",{"t":"血压偏高","tone":"warn"}],["王建国","205","79",{"t":"一级","tone":"brand"},"张春梅",{"t":"平稳","tone":"ok"}],["刘玉兰","108","88",{"t":"特护","tone":"warn"},"李秀兰",{"t":"平稳","tone":"ok"}],["赵德海","401","75",{"t":"二级","tone":"mute"},"周慧",{"t":"平稳","tone":"ok"}],["孙秀英","306","84",{"t":"一级","tone":"brand"},"张春梅",{"t":"血糖偏高","tone":"warn"}],["周国强","210","71",{"t":"二级","tone":"mute"},"周慧",{"t":"平稳","tone":"ok"}]]}},{"title":"老人档案","sub":"86 份在院档案 · 支持按房间检索","kpis":[{"label":"在院","value":"86","unit":"位"},{"label":"特护","value":"12","unit":"位"},{"label":"本月新入住","value":"4","unit":"位"},{"label":"合同将到期","value":"6","unit":"份","delta":"30 天内","tone":"warn"}],"table":{"title":"档案列表","note":"按入住时间","cols":["姓名","性别","年龄","房间","入住时间","护理等级"],"rows":[["陈桂芳","女","82","302","2024-03-12",{"t":"特护","tone":"warn"}],["王建国","男","79","205","2024-06-08",{"t":"一级","tone":"brand"}],["刘玉兰","女","88","108","2023-11-20",{"t":"特护","tone":"warn"}],["赵德海","男","75","401","2025-01-16",{"t":"二级","tone":"mute"}],["孙秀英","女","84","306","2024-09-02",{"t":"一级","tone":"brand"}],["周国强","男","71","210","2025-04-22",{"t":"二级","tone":"mute"}],["吴淑珍","女","90","103","2023-08-14",{"t":"特护","tone":"warn"}]]}},{"title":"护理计划","sub":"本周 86 份计划 · 执行中 79","kpis":[{"label":"执行中","value":"79","unit":"份"},{"label":"已完成","value":"64","unit":"份","delta":"完成率 81%","tone":"up"},{"label":"待调整","value":"7","unit":"份"},{"label":"护工在岗","value":"18","unit":"人"}],"table":{"title":"护理任务","note":"今日","cols":["老人","护理项目","计划时间","执行人","状态"],"rows":[["陈桂芳","血压监测","08:00 / 14:00","李秀兰",{"t":"已完成","tone":"ok"}],["王建国","协助进餐","11:30","张春梅",{"t":"待执行","tone":"warn"}],["刘玉兰","翻身拍背","每 2 小时","李秀兰",{"t":"进行中","tone":"brand"}],["赵德海","康复训练","15:00","周慧",{"t":"待执行","tone":"warn"}],["孙秀英","血糖监测","07:00 / 19:00","张春梅",{"t":"已完成","tone":"ok"}],["周国强","陪同散步","16:30","周慧",{"t":"待执行","tone":"warn"}]]}},{"title":"告警中心","sub":"近 24 小时 · 12 条告警","kpis":[{"label":"未处理","value":"3","unit":"条","delta":"最长 26 分钟","tone":"down"},{"label":"已处理","value":"9","unit":"条"},{"label":"跌倒告警","value":"1","unit":"条","delta":"已确认无碍","tone":"up"},{"label":"健康异常","value":"5","unit":"条"}],"table":{"title":"告警明细","note":"最近 6 条","cols":["时间","类型","老人","房间","处理人","状态"],"rows":[["11:26","血压偏高","陈桂芳","302","李秀兰",{"t":"待回访","tone":"warn"}],["11:02","血糖偏高","孙秀英","306","张春梅",{"t":"待回访","tone":"warn"}],["10:38","跌倒告警","刘玉兰","108","周慧",{"t":"已确认","tone":"ok"}],["09:44","长时间未活动","赵德海","401","周慧",{"t":"已处理","tone":"ok"}],["08:20","离床未归","吴淑珍","103","李秀兰",{"t":"已处理","tone":"ok"}],["07:58","用药漏服","王建国","205","张春梅",{"t":"已补服","tone":"ok"}]]}}]}</script>
-<div class="demo-gate is-boot" id="demo-login-gate" style="--demo-brand:#6B8E4E">
-  <div class="demo-gate-card">
-    <div class="demo-gate-brand"><i>CARE</i>心飞养老 · 管理后台</div>
-    <h1>登录演示环境</h1>
-    <p>演示站需要先登录，账号密码已预填，直接点「立即登录」进入。</p>
-    <label class="field"><span>账号</span><input id="demo-gate-user" value="admin" autocomplete="username"></label>
-    <label class="field"><span>密码</span><input id="demo-gate-pass" type="password" value="123456" autocomplete="current-password"></label>
-    <button id="demo-gate-btn" type="button">立即登录</button>
-    <div class="err" id="demo-gate-err"></div>
-    <p class="note">演示环境 · 心飞软件；数据全部本地虚构，不写入任何后端。</p>
-  </div>
-</div>
-<script>
-(function () {
-  var KEY = 'xfyl:admin:authed';
-  var gate = document.getElementById('demo-login-gate');
-  function load() {
-    if (document.getElementById('demo-app-js')) return;
-    var s = document.createElement('script');
-    s.id = 'demo-app-js';
-    s.src = '../assets/demo.js';
-    document.body.appendChild(s);
-  }
-  function login() {
-    var u = document.getElementById('demo-gate-user').value.trim();
-    var p = document.getElementById('demo-gate-pass').value;
-    if (u === 'admin' && p === '123456') {
-      sessionStorage.setItem(KEY, '1');
-      gate.style.display = 'none';
-      load();
-      return;
-    }
-    document.getElementById('demo-gate-err').textContent = '账号或密码不对，演示账号 admin / 123456';
-  }
-  document.getElementById('demo-gate-btn').addEventListener('click', login);
-  gate.addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
-  load();
-  if (sessionStorage.getItem(KEY) === '1') { gate.style.display = 'none'; }
-})();
-</script>
-<script>
-(function () {
-  var gate = document.getElementById('demo-login-gate');
-  if (!gate) return;
-  var start = Date.now();
-  var timer = setInterval(function () {
-    var app = document.getElementById('app');
-    if ((app && app.childElementCount > 0) || Date.now() - start > 4000) {
-      clearInterval(timer);
-      gate.classList.remove('is-boot');
-    }
-  }, 60);
-})();
-</script>
-
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
 </body></html>
