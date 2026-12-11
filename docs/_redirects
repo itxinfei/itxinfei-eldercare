@@ -1,3 +1,9 @@
+
+# 仓库改名后的新前缀（GitHub Pages 原生路径），CF 侧重写到根
+/itxinfei-eldercare/       /            200
+
+/itxinfei-eldercare        /itxinfei-eldercare/      301
+/itxinfei-eldercare/*      /:splat       200
 # Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /xfyl/，CF 站点根无前缀）
 # 顺序敏感：以下两条必须在其他规则之前，首条命中即生效。
 /xfyl/       /            200
