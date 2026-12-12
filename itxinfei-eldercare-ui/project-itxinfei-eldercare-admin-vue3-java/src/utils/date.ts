@@ -195,7 +195,7 @@ export const formatDate = function (date) {
 
 // 根据基准日期，获取长度为dayLenth的日期数组
 export const setDate = function (date, step = 7) {
-  const weekData = []
+  const weekData: ReturnType<typeof formatDate>[] = []
   const week = date.getDay() - 0 // 0是从周日至周六；1是从周一至周日
   date = getDateByDate(date, week * -1)
   for (let i = 0; i < step; i++) {

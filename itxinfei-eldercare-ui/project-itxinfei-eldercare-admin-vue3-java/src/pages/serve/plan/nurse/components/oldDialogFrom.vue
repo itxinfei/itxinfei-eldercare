@@ -166,10 +166,10 @@ const emit: Function = defineEmits([
   'selectChange'
 ])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 const formData = ref<Object | any>({}) // 表单数据
-const title = ref() // 弹窗标题
+const title = ref<any>() // 弹窗标题
 const asyncLoading = ref('loading-custom')
 const projectBaseData = ref<any[]>([]) // 护理项目列表
 const isAddData = ref(false)

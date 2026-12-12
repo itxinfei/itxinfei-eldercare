@@ -92,7 +92,7 @@ const props = defineProps({
 
 // ------定义变量------
 // 表单数据
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formData = ref<Object | any>({})
 const approveStatus = ref<any[]>([])
 const labelText = ref('审批意见')

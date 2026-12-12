@@ -104,11 +104,11 @@ const props = defineProps({
   }
 })
 const resetType = ref('empty')
-const form = ref()
+const form = ref<any>()
 const emit: Function = defineEmits(['handleClose', 'fetchData'])
 const formVisible = ref(false)
 const formData = ref(props.data)
-const title = ref()
+const title = ref<any>()
 
 const onSubmit = (result: ValidateResultContext<FormData>) => {
   if (result.validateResult === true) {

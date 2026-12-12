@@ -63,7 +63,7 @@ import { getMenuList } from '@/api/permission'
 // 组件
 import NoData from '@/components/noData/index.vue'
 
-const listData = ref()
+const listData = ref<any>()
 
 const emit = defineEmits([
   'fetchData',

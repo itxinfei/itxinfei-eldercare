@@ -328,8 +328,8 @@ const props = defineProps({
 // ------定义变量------
 // 触发父级事件
 const emit = defineEmits(['getInfoActive', 'setFamily', 'setIsSave'])
-const form = ref() // 表单
-const tableRef = ref()
+const form = ref<any>() // 表单
+const tableRef = ref<any>()
 // 基本信息
 const disabled = ref(true) // 是否只读
 const active = ref(0) // 当前tab选中的值

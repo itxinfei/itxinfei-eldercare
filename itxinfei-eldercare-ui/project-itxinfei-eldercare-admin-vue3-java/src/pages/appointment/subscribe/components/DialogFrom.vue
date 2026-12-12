@@ -64,13 +64,13 @@ const props = defineProps({
 // 触发父级事件
 const emit: Function = defineEmits(['handleClose', 'handleSubmit'])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 // 表单数据
 const formData = ref<Object | any>({
   pickDate: new Date()
 })
-const pickDate = ref()
+const pickDate = ref<any>()
 // 表单校验
 const rules = {
   pickDate: [
@@ -98,7 +98,7 @@ watch(
 // 提交表单
 const onSubmit = (result: ValidateResultContext<FormData>) => {
   if (result.validateResult === true) {
-    let time = null
+    let time: number | null = null
     // 把时间转为时间戳
     if (pickDate.value === undefined) {
       time = new Date(formData.value.pickDate).getTime()

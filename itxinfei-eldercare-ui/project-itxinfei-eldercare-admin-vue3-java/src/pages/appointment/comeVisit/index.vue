@@ -58,13 +58,13 @@ import SearchFormBox from './components/SearchForm.vue'
 // 搜索框表单
 import DialogFrom from './components/DialogFrom.vue'
 // ------定义变量------
-const listData = ref([]) // 列表数据
-const listOldManData = ref([]) // 老人数据
+const listData = ref<any[]>([]) // 列表数据
+const listOldManData = ref<any[]>([]) // 老人数据
 const dataLoading = ref(false) // 加载中
 const dialogVisible = ref(false) // 弹层显示隐藏
 const total = ref(0) // 总条数
-const formRef = ref(null)
-const tabBar = ref(null)
+const formRef = ref<any>(null)
+const tabBar = ref<any>(null)
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10, // 每页要显示的数量
@@ -107,7 +107,7 @@ const handleSubmit = async (val) => {
     MessagePlugin.success('添加成功')
     getList()
     handleClose()
-    formRef.value.handleClear()
+    formRef.value!.handleClear()
   } else {
     MessagePlugin.error(res.msg)
   }
@@ -124,7 +124,7 @@ const handleSearch = (time) => {
 // 重置，清空搜索框
 const handleReset = () => {
   // 重置页码
-  tabBar.value.currentId = 0
+  tabBar.value!.currentId = 0
   pagination.value = {
     pageSize: 10,
     pageNum: 1

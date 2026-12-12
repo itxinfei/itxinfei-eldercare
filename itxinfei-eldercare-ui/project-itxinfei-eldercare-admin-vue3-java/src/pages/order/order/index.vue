@@ -65,12 +65,12 @@ import Cancel from './components/Cancel.vue'
 // 退款弹层
 import Refund from './components/Refund.vue'
 // ------定义变量------
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
 const visibleCancel = ref(false) // 取消弹层
 const visibleRefund = ref(false) // 退款弹层
-const orderId = ref() // 订单id
+const orderId = ref<any>() // 订单id
 const cancel = ref<any>(null) // 取消弹层 ref
 const refund = ref<any>(null) // 退款弹层ref
 const isChick = ref(false) // 是否触发了提交按钮

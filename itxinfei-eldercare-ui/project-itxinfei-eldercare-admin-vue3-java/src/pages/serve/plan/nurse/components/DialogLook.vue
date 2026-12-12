@@ -82,12 +82,12 @@ const emit: Function = defineEmits([
   'selectChange'
 ])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 const formData = ref<Object | any>({}) // 表单数据
 const tableRef = ref(null)
 
-const editableRowKeys = ref([])
+const editableRowKeys = ref<any[]>([])
 // 保存变化过的行信息
 const FROMCOLUMNS = computed(() => {
   return [

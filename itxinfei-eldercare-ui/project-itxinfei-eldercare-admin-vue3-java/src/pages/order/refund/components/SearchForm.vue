@@ -83,9 +83,9 @@ const emit: Function = defineEmits([
   'handleClear',
   'setRefundNo'
 ])
-const form = ref(null)
-const timeData = ref([]) // 时间选择
-const operationData = ref([])
+const form = ref<any>(null)
+const timeData = ref<any[]>([]) // 时间选择
+const operationData = ref<any[]>([])
 onMounted(() => {
   operationData.value = [...operationStatus]
   operationData.value.splice(0, 1)
@@ -94,7 +94,7 @@ onMounted(() => {
 // 重置表单
 const handleReset = () => {
   timeData.value = []
-  form.value.reset()
+  form.value!.reset()
   emit('handleReset')
 }
 // 搜索表单

@@ -123,7 +123,7 @@ const sort = ref({
   sortBy: 'serviceCallNumber'
 })
 // 表格数据
-const data: any = ref([])
+const data: any = ref<any[]>([])
 // 行的key
 const filterValue = ref({
   status: ''

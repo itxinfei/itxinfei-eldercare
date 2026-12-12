@@ -30,11 +30,11 @@ function filterPermissionsRouters(
 
 export const usePermissionStore = defineStore('permission', {
   state: () => ({
-    whiteListRouters: ['/login'],
-    routers: [], // 静态路由
-    dynamic: [], // 动态路由
-    removeRoutes: [],
-    childrenRoutes: [] // 左侧子菜单路由
+    whiteListRouters: ['/login'] as string[],
+    routers: [] as RouteRecordRaw[], // 静态路由
+    dynamic: [] as RouteRecordRaw[], // 动态路由
+    removeRoutes: [] as RouteRecordRaw[],
+    childrenRoutes: [] as RouteRecordRaw[] // 左侧子菜单路由
   }),
   actions: {
     // 用于style风格中的tooMany当页面刷新时， 左侧菜单数据保存,并且将路由的二级路由带parent字段的整合到parent对应的二级路由中作为三级路由

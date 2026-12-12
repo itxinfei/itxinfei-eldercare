@@ -199,11 +199,11 @@ const formData = ref({
 })
 const cacheFromData = ref({})
 const pageTitle = ref('')
-const form = ref()
+const form = ref<any>()
 const options = reactive({
   arr: []
 })
-const iconList = ref()
+const iconList = ref<any>()
 // 生命周期
 onMounted(() => {
   iconList.value = manifest

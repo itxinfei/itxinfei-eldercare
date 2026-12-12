@@ -79,7 +79,7 @@ const prodDisabledVisible = ref(false) // 生产环境禁用操作弹窗
 const route = useRoute()
 const url = ref('')
 const currrentData = ref({} as any)
-const dialogForm = ref(null)
+const dialogForm = ref<any>(null)
 
 // 分页
 const pagination = ref({
@@ -167,7 +167,7 @@ const disableDeptData = async () => {
           `${currrentData.value.dataState === '0' ? '禁用' : '启用'}成功`
         )
         fetchData()
-        dialogForm.value.fetchData()
+        dialogForm.value!.fetchData()
       }
     })
     .catch((err) => {
@@ -217,7 +217,7 @@ const delDeptData = async () => {
         MessagePlugin.success('删除成功')
         dataLoading.value = false
         fetchData()
-        dialogForm.value.fetchData()
+        dialogForm.value!.fetchData()
       }
     })
     .catch(() => {

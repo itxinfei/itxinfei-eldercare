@@ -27,7 +27,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
-const confirmBody = ref()
+const confirmBody = ref<any>()
 const confirmVisible = ref(false)
 
 // 接收父组件传递的值

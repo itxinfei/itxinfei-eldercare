@@ -274,7 +274,7 @@ onMounted(() => {
     reviewInfo2.value = data.retreat.reviewInfo2
   }
 })
-const form = ref() // 表单
+const form = ref<any>() // 表单
 // TODO 暂时保留
 // const downType = ref('application/pdf')
 // // 合同下载文件

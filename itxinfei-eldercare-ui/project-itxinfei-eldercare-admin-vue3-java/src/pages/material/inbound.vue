@@ -397,7 +397,7 @@ const submitQuality = async () => {
     return
   }
   try {
-    await qualityCheckInbound(qualityForm.id, {
+    await qualityCheckInbound(qualityForm.id!, {
       qualityResult: qualityForm.qualityResult,
       remark: qualityForm.remark || undefined
     })

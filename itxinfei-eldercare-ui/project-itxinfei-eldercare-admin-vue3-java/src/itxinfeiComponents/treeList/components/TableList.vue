@@ -140,7 +140,7 @@ const sort = ref({
   // 按照服务调用次数进行排序
   sortBy: 'serviceCallNumber'
 }) // 排序
-const data: any = ref([])
+const data: any = ref<any[]>([])
 // 分页
 const pagination: any = ref({
   defaultPageSize: 10,

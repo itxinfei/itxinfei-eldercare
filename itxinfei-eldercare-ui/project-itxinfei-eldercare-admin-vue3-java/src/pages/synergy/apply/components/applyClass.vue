@@ -65,7 +65,7 @@ const props = defineProps({
 const emit: Function = defineEmits(['handleClose'])
 const router = useRouter() // 获取全局
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 const userStore = useUserStore()
 // 表单数据

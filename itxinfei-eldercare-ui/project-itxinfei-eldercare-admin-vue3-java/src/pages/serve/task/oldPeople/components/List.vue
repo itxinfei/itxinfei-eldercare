@@ -75,11 +75,13 @@ import NoData from '@/components/noData/index.vue' // 无数据提示组件
 defineProps({
   //  基础列表数据
   baseData: {
-    type: Array<Object | any>
+    type: Array<Object | any>,
+    default: () => []
   },
   // 楼层数据
   floorData: {
-    type: Array<Object | any>
+    type: Array<Object | any>,
+    default: () => []
   },
   routeType: {
     type: String,

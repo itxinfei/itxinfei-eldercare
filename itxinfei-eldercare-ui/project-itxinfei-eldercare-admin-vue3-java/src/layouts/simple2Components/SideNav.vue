@@ -54,7 +54,7 @@
       /> -->
       <topMenuContent
         class="sideNav"
-        :nav-data="permissionStore.childrenRoutes"
+        :nav-data="(permissionStore.childrenRoutes as any)"
         is-child-routes
         :left="true"
       />
@@ -129,10 +129,10 @@ const active = computed(() => {
 })
 // 展开的菜单
 const defaultExpanded = computed(() => {
-  const defaultExpanded = []
+  const defaultExpanded: string[] = []
   // 将三级路由全部遍历添加到数组中并返回，确保点击三级对应的二级路由下拉不会收起
   permissionStore.routers.forEach((item) => {
-    item.children.forEach((item1) => {
+    item.children?.forEach((item1: any) => {
       if (item1.parent) {
         defaultExpanded.push(`${item.path}/${item1.path}`)
       }

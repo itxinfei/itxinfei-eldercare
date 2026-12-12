@@ -190,11 +190,11 @@ const props = defineProps({
 // ------定义变量------
 // 触发父级事件
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const mak = ref(false) // 控制input上下箭头
 const readonly = ref(false) // 是否只读
 const dialogVisible = ref(false) // 老人选择弹窗
-const listOldManData = ref([]) // 获取所有老人
+const listOldManData = ref<any[]>([]) // 获取所有老人
 const pagination = ref<Object | any>({
   pageSize: 5,
   pageNum: 1 // 默认当前页

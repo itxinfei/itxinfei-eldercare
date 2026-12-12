@@ -45,7 +45,7 @@ import SearchFormBox from './components/SearchForm.vue'
 // 表单
 import DialogFrom from './components/DialogFrom.vue'
 // ------定义变量------
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
 const visible = ref(false) // 账单弹层

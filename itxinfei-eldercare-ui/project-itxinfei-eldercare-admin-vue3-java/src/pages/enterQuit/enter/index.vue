@@ -38,7 +38,7 @@ import TableList from './components/TableList.vue'
 import SearchFormBox from './components/SearchForm.vue'
 // ------定义变量------
 const userStore = useUserStore()
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
 const router = useRouter() // 获取全局router

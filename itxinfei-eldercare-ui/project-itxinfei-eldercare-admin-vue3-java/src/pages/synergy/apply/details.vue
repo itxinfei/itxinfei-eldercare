@@ -397,7 +397,7 @@ import { getOldManList } from '@/api/oldMan'
 const route = useRoute() // 获取局部
 const router = useRouter() // 获取全局
 const defaultCurrent = ref(0) // step 当前的选择
-const oldManData = ref([]) // 所有老人的数据
+const oldManData = ref<any[]>([]) // 所有老人的数据
 const applyForm = ref<any>(null) // 申请表单的ref
 const rightApply = ref<any>(null) // 第二部，申请审批
 const contract = ref<any>(null) // 合同ref

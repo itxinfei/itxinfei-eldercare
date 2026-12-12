@@ -123,7 +123,7 @@ const handleChange = (val) => {
   }
   type.value = ''
 }
-const currentData = ref()
+const currentData = ref<any>()
 const getRowId = (params) => {
   type.value = ''
   menuPmParams.id = params.id

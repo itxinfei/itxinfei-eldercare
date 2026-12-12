@@ -108,7 +108,7 @@ const formData = ref({
   dataState: ''
 })
 const pageTitle = ref('')
-const form = ref()
+const form = ref<any>()
 // 生命周期
 onMounted(() => {
   // cacheFromData.value = { ...formData.value }

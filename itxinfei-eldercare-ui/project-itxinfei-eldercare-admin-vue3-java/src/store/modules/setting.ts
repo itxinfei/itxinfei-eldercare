@@ -14,6 +14,7 @@ const state = {
 // TState是state的类型
 export type TState = typeof state
 // 设置主题风格
+// 修改点：显式 state 类型泛型，规避 pinia 4.1.0 + persistedstate 4.7.1 下对象形式 persist 的重载推断失败
 export const useSettingStore = defineStore('setting', {
   state: () => state,
   getters: {
@@ -86,7 +87,8 @@ export const useSettingStore = defineStore('setting', {
     }
   },
   persist: {
-    paths: [...keys(STYLE_CONFIG), 'colorList', 'chartColors']
+    // 修改点：插件 v4 将 paths 改为 pick（v3→v4 breaking change），语义不变
+    pick: [...keys(STYLE_CONFIG), 'colorList', 'chartColors']
   }
 })
 

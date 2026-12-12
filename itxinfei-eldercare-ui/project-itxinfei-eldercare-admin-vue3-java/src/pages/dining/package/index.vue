@@ -94,8 +94,8 @@ import {
 } from '@/api/dining'
 
 // ------定义变量------
-const listData = ref([])
-const dishList = ref([])
+const listData = ref<any[]>([])
+const dishList = ref<any[]>([])
 const dataLoading = ref(false)
 const saving = ref(false)
 const dialogVisible = ref(false)

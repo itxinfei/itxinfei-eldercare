@@ -68,7 +68,7 @@ import SearchFormBox from './components/SearchForm.vue'
 // 选择申请类别
 import ApplyClass from './components/applyClass.vue'
 // ------定义变量------
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
 const dialogVisible = ref(false) // 控制操作弹层显示隐藏
@@ -77,7 +77,7 @@ const operateText = ref('') // 要操作的内容提示
 const visible = ref(false) // 申请类别弹层
 // 修改点：applyObj 实际承载对象（val），原 ref('') 推断为 string 导致 .type/.code 访问报 TS2339，桥接 any
 const applyObj = ref<any>('') // 申请id
-const tabBar = ref(null) // tab ref
+const tabBar = ref<any>(null) // tab ref
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10,
@@ -115,7 +115,7 @@ const handleReset = () => {
     pageSize: 10,
     pageNum: 1
   }
-  tabBar.value.currentId = 0
+  tabBar.value!.currentId = 0
   getList()
 }
 // tab筛选需要重新定义状态

@@ -53,14 +53,14 @@ import SearchFormBox from './components/SearchForm.vue'
 // 表单
 import DialogFrom from './components/DialogFrom.vue'
 // ------定义变量------
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
 const visible = ref(false) // 账单弹层
 const disposeId = ref('')
-const activeIndex = ref(null)
-const formRef = ref(null) // 处理结果ref
-const tabBar = ref(null) // tab 切换
+const activeIndex = ref<any>(null)
+const formRef = ref<any>(null) // 处理结果ref
+const tabBar = ref<any>(null) // tab 切换
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10,
@@ -94,7 +94,7 @@ const handleSub = async (val) => {
   if (res.code === 200) {
     MessagePlugin.success('操作成功')
     handleClose()
-    formRef.value.handleClear()
+    formRef.value!.handleClear()
     getList()
   }
 }
@@ -110,7 +110,7 @@ const handleSearch = (time) => {
 // 重置，清空搜索框
 const handleReset = () => {
   // 重置页码
-  tabBar.value.currentId = 0
+  tabBar.value!.currentId = 0
   pagination.value = {
     pageSize: 10,
     pageNum: 1,

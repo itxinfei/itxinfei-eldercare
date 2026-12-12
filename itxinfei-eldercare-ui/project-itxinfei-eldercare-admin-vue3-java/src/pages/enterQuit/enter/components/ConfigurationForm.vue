@@ -198,7 +198,7 @@ const props = defineProps({
 // 触发父级事件
 const emit: Function = defineEmits(['getVallidate', 'getNewCostTime'])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const router = useRouter() // 获取全局
 const route = useRoute() // 获取局部
 // 表单数据

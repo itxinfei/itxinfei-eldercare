@@ -63,7 +63,7 @@ import TableList from './components/TableList.vue'
 import DialogFrom from './components/DialogFrom.vue'
 // ------定义变量------
 const visible = ref(false) // 新增，编辑弹窗
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const formBaseData = ref({}) // 弹窗表单内容
 const title = ref('') // 弹窗标题

@@ -82,10 +82,10 @@ const emit: Function = defineEmits([
   'handleReset',
   'handleClear'
 ])
-const form = ref(null)
+const form = ref<any>(null)
 // 重置表单
 const handleReset = () => {
-  form.value.reset()
+  form.value!.reset()
   emit('handleReset')
 }
 // 搜索表单

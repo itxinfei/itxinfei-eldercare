@@ -131,7 +131,7 @@ const props = defineProps({
   }
 })
 const dialogDisableVisible = ref(false) // 控制禁用/启用弹层显示隐藏
-const listData = ref() // 角色列表
+const listData = ref<any>() // 角色列表
 const total = ref(0) // 分页总数
 const dataLoading = ref(false)
 const deleteText = ref('角色') // 删除的内容
@@ -201,7 +201,7 @@ const searchHandle = () => {
 
 // 打开删除确认按钮
 const delId = ref(NaN)
-const actInd = ref() // 暂存当前打开的Key 主要删除的是否是当前选中项
+const actInd = ref<any>() // 暂存当前打开的Key 主要删除的是否是当前选中项
 const delHandle = (row: { id: number; dataState: String }, index) => {
   if (row.dataState === '0') {
     MessagePlugin.error('启用状态下不可删除')

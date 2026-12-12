@@ -132,7 +132,7 @@ import defaultAvatar from '@/assets/test-img/pic-touxiang.png'
 const userStore = useUserStore()
 // 修改点：原 ref({}) 推断为 Ref<{}>，访问子字段报 TS2339，桥接 any
 const formData = ref<any>({})
-const form = ref(null) // 表单
+const form = ref<any>(null) // 表单
 const autoUpload = ref(true) // 是否在选择文件后自动发起请求上传文件
 // 修改点：桥接 any，避免子字段类型推断失败
 const sizeLimit = ref<any>({
@@ -156,7 +156,7 @@ const files = ref<any[]>([
     url: defaultAvatar
   }
 ])
-const uploadRef1 = ref() // 上传图片
+const uploadRef1 = ref<any>() // 上传图片
 // 移除图片时将图片设置为默认图片
 const remove = () => {
   file.value = files.value
@@ -181,7 +181,7 @@ const updatepersonalData = () => {
     return true
   }
 
-  form.value.validate().then(async (valid) => {
+  form.value!.validate().then(async (valid) => {
     if (valid === true) {
       isChick.value = true
       const parent = {

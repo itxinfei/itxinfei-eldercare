@@ -255,7 +255,7 @@ const rules = computed(() => {
   return { ...rulesForm, ...rulesFormLocalTion }
 })
 // 弹窗标题
-const title = ref()
+const title = ref<any>()
 // 监听器，监听父级传递的visible值，控制弹窗显示隐藏
 watch(
   () => props.visible,

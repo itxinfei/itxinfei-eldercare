@@ -59,7 +59,7 @@ import { COLUMNS } from '../constants' // 表格列
 import { getDeptList } from '@/api/permission'
 
 const expandOnRowClick = ref(false)
-const expandedRowKeys = ref([])
+const expandedRowKeys = ref<any[]>([])
 
 const props = defineProps({
   rowData: {
@@ -78,7 +78,7 @@ const emit = defineEmits([
 ])
 
 const dataLoading = ref(false)
-const listData = ref([])
+const listData = ref<any[]>([])
 // 获取列表数据
 const fetchDeptData = async (deptId: string) => {
   dataLoading.value = true

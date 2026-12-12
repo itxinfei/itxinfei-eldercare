@@ -77,8 +77,8 @@ const visible = ref(false) // 用来控制弹层显示隐藏
 const fixedTopAndBottomRows = ref(false)
 const pageNume = ref(1) // 当前页
 const showPageTip = ref(false) // 数据到底了提示
-const asyncLoading = ref('loading-custom')
-const listData = ref([])
+const asyncLoading = ref<string | null>('loading-custom')
+const listData = ref<any[]>([])
 const pages = ref(0) // 总页数
 const pagination = ref<Object | any>({
   pageSize: 10,

@@ -133,7 +133,7 @@ const props = defineProps({
 // 触发父级事件
 const emit: Function = defineEmits(['handleClose', 'handleSubmit'])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 // 表单数据
 const formData = ref<Object | any>({

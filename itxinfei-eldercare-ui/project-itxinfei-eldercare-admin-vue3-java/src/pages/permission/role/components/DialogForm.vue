@@ -95,7 +95,7 @@ const formData = ref({
   dataState: ''
 })
 const pageTitle = ref('')
-const form = ref()
+const form = ref<any>()
 
 // 数据提交
 const onSubmit = (result: ValidateResultContext<FormData>) => {

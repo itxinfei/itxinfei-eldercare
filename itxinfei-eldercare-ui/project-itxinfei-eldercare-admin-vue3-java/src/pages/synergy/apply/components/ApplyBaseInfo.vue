@@ -260,7 +260,7 @@ onMounted(() => {
     photoFile.value[0].url = data.refundVoucherUrl
   }
 })
-const form = ref() // 表单
+const form = ref<any>() // 表单
 // TODO 暂时保留
 // const downType = ref('application/pdf') // pdf格式
 // // 合同下载文件

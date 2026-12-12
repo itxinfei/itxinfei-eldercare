@@ -89,7 +89,7 @@ import DialogLook from './components/DialogLook.vue'
 import SearchFormBox from './components/SearchForm.vue'
 // ------定义变量------
 const visible = ref(false) // 新增，编辑弹窗
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const formBaseData = ref({}) // 弹窗表单内容
 const title = ref('') // 弹窗标题
@@ -100,7 +100,7 @@ const typeStatus = ref<number | null>(null) // 禁用启用
 const operateText = ref('护理计划') // 要操作的内容提示
 const statusText = ref('') // 启用禁用提示
 const total = ref(0) // 总条数
-const projectData = ref([]) // 护理计划数据
+const projectData = ref<any[]>([]) // 护理计划数据
 const formRef = ref<any>(null)
 const lookVisible = ref(false)
 // 分页

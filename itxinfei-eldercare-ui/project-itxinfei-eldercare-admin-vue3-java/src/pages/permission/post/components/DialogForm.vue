@@ -110,7 +110,7 @@ const formData = ref({
   remark: '',
   dataState: ''
 })
-const form = ref()
+const form = ref<any>()
 
 // 数据提交
 const onSubmit = (result: ValidateResultContext<FormData>) => {

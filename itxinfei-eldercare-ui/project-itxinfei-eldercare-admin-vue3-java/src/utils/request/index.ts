@@ -195,7 +195,7 @@ const transform: AxiosTransform = {
 
     config.retryCount += 1
 
-    const backoff = new Promise((resolve) => {
+    const backoff = new Promise<any>((resolve) => {
       setTimeout(() => {
         resolve(config)
       }, config.requestOptions.retry.delay || 1)

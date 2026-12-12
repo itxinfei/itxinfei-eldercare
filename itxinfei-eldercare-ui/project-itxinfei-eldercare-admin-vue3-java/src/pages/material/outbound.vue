@@ -388,7 +388,7 @@ const submitApprove = async () => {
     return
   }
   try {
-    await approveOutbound(approveForm.id, {
+    await approveOutbound(approveForm.id ?? '', {
       pass: approveForm.pass,
       rejectReason: approveForm.pass ? undefined : approveForm.rejectReason
     })

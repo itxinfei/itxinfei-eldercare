@@ -73,9 +73,8 @@ watch(
   () => route.path,
   () => {
     appendNewRoute()
-    document
-      .querySelector(`.${prefix}-layout`)
-      .scrollTo({ top: 0, behavior: 'smooth' })
+    const layoutEl = document.querySelector(`.${prefix}-layout`)
+    layoutEl?.scrollTo({ top: 0, behavior: 'smooth' })
   }
 )
 </script>

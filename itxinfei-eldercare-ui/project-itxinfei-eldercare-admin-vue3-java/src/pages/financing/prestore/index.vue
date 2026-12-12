@@ -49,12 +49,12 @@ import TableList from './components/TableList.vue'
 import SearchFormBox from './components/SearchForm.vue'
 // ------定义变量------
 const visible = ref(false) // 充值弹层
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
-const formRef = ref(null) // 上传充值凭证ref
+const formRef = ref<any>(null) // 上传充值凭证ref
 const billId = ref('') // 业务系统订单号
-const oldManData = ref([]) // 老人数据
+const oldManData = ref<any[]>([]) // 老人数据
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10,
@@ -90,7 +90,7 @@ const handleSub = async (val) => {
     MessagePlugin.success('充值成功')
     getList()
     handleClose()
-    formRef.value.handleClear()
+    formRef.value!.handleClear()
   } else {
     MessagePlugin.error(res.msg)
   }

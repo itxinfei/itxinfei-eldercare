@@ -258,7 +258,7 @@ const props = defineProps({
 })
 // ------定义变量------
 // 触发父级事件
-const form = ref() // 表单
+const form = ref<any>() // 表单
 // 表单数据
 const formData = ref<Object | any>({})
 const userStore = useUserStore()

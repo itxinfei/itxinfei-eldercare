@@ -112,7 +112,7 @@ watch(props, (val) => {
 })
 // ------定义变量------
 // 表格数据
-const data: any = ref([])
+const data: any = ref<any[]>([])
 // 行的key
 const rowKey = 'index'
 // 禁用

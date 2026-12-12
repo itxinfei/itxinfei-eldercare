@@ -48,7 +48,7 @@ import tableList from './components/TableList.vue' // 表格
 import Delete from '@/components/OperateDialog/index.vue' // 删除弹层
 
 const visible = ref(false) // 新增，编辑弹窗
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false)
 const DialogFormdata = ref({}) // 弹窗表单内容
 const dialogDeleteVisible = ref(false) // 控制删除弹层显示隐藏

@@ -48,7 +48,7 @@ export const allRoutes = [...defaultRouterList, ...asyncRouterList]
 
 // 过滤一个铺平的路由数组
 export const getRoutesExpanded = () => {
-  const expandedRoutes = []
+  const expandedRoutes: string[] = []
 
   allRoutes.forEach((item) => {
     if (item.meta && item.meta.expanded) {

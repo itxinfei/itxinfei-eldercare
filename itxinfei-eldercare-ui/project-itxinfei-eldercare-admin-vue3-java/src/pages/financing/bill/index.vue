@@ -84,14 +84,14 @@ import CancelFrom from './components/CancelFrom.vue'
 const visible = ref(false) // 支付弹层
 const billVisible = ref(false) // 生成订单
 const cancelVisible = ref(false) // 取消弹层
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
 const billId = ref('') // 业务系统订单号
 const formRef = ref<any>(null) // 上传支付凭证ref
 const billFormRef = ref<any>(null) // 生成账单ref
 const cancelFormRef = ref<any>(null) // 取消ref
-const oldManData = ref([]) // 老人数据
+const oldManData = ref<any[]>([]) // 老人数据
 const isCheck = ref(false) // 是否可以触发确认按钮
 const tabBar = ref<any>(null) // tab ref
 // 分页

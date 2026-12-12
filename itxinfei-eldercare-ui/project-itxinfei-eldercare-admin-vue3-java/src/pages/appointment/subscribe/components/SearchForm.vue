@@ -87,12 +87,12 @@ const emit: Function = defineEmits([
   'handleReset',
   'handleClear'
 ])
-const form = ref(null) // 定义表单的ref
-const timeData = ref([]) // 时间选择
+const form = ref<any>(null) // 定义表单的ref
+const timeData = ref<any[]>([]) // 时间选择
 // 重置表单
 const handleReset = () => {
   timeData.value = []
-  form.value.reset()
+  form.value!.reset()
   emit('handleReset')
 }
 // 搜索表单

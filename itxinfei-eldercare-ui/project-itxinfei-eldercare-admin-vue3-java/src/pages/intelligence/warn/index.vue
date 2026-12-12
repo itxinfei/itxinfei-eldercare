@@ -59,16 +59,16 @@ import TableList from './components/TableList.vue'
 import SearchFormBox from './components/SearchForm.vue'
 // ------定义变量------
 const visible = ref(false) // 新增，编辑弹窗
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const dialogDeleteVisible = ref(false) // 控制删除弹层显示隐藏
 const dialogVisible = ref(false) // 禁用弹窗
 const ruleId = ref('') // 设置删除id
-const typeStatus = ref(null) // 禁用启用
+const typeStatus = ref<any>(null) // 禁用启用
 const operateText = ref('规则') // 要操作的内容提示
 const statusText = ref('') // 启用禁用提示
 const total = ref(0) // 总条数
-const productData = ref([]) // 产品数据
+const productData = ref<any[]>([]) // 产品数据
 const productPagination = ref<Object | any>({
   pageSize: 100,
   currentPage: 1 // 默认当前页

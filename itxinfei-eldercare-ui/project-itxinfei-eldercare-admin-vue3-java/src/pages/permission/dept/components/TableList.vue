@@ -88,7 +88,7 @@ import Table from './Table.vue'
 
 const expandIcon = ref(true)
 const expandOnRowClick = ref(false)
-const expandedRowKeys = ref([])
+const expandedRowKeys = ref<any[]>([])
 
 // 展开列表
 const rehandleExpandChange = (value) => {
@@ -132,7 +132,7 @@ const sort = ref({
   sortBy: 'serviceCallNumber'
 })
 // 表格数据
-const data: any = ref([])
+const data: any = ref<any[]>([])
 // 分页
 const pagination: any = ref({
   defaultPageSize: 10,

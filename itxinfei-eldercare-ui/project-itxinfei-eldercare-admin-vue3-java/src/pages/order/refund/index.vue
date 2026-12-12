@@ -57,11 +57,11 @@ import DialogFrom from './components/DialogFrom.vue'
 // ------定义变量------
 const visible = ref(false) // 新增，编辑弹窗
 const formRef = ref(null)
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const baseData = ref({}) // 退款详情
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
-const refundId = ref() // 退款id
+const refundId = ref<any>() // 退款id
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10,

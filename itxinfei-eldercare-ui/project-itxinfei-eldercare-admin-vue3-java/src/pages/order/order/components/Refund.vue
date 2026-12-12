@@ -64,7 +64,7 @@ const props = defineProps({
 // 触发父级事件
 const emit: Function = defineEmits(['handleClose', 'handleSubmit'])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 const maxLength = ref(100) // 字数限制
 // 表单数据

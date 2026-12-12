@@ -117,7 +117,7 @@ const emit = defineEmits([
 // 全部数据条数
 const total = ref(0)
 // 选中的行
-const expandedRowKeys = ref([])
+const expandedRowKeys = ref<any[]>([])
 // 图标
 const expandIcon = ref(true)
 // 监听器赋值
@@ -134,7 +134,7 @@ const sort = ref({
   // 按照服务调用次数进行排序
   sortBy: 'serviceCallNumber'
 }) // 排序
-const data: any = ref([])
+const data: any = ref<any[]>([])
 // 分页
 const pagination: any = ref({
   defaultPageSize: 10,

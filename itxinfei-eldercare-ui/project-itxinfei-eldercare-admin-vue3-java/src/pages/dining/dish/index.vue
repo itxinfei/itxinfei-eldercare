@@ -87,7 +87,7 @@ import { MessagePlugin } from 'tdesign-vue-next'
 import { getDishPage, dishInsert, dishUpdate, dishDelete, dishDetail } from '@/api/dining'
 
 // ------定义变量------
-const listData = ref([])
+const listData = ref<any[]>([])
 const dataLoading = ref(false)
 const saving = ref(false)
 const dialogVisible = ref(false)

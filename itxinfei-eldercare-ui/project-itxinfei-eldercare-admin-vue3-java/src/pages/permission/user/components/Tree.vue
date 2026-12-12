@@ -134,11 +134,11 @@ watch(
 )
 // 筛选数据
 const filterText = ref('')
-const handleFilterByText = ref(null) // 过滤数据
+const handleFilterByText = ref<any>(null) // 过滤数据
 // 触发父组件方法
 const emit = defineEmits(['getTreeData'])
 // 当前选中得值
-const TreeValue = ref([])
+const TreeValue = ref<any[]>([])
 const actived = ref(['100001000000000']) // 默认选中的值
 // 默认展开的节点
 const expanded = ref(['100001000000000'])

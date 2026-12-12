@@ -6,7 +6,7 @@
     :theme="settingStore.displayMode"
     :layout="settingStore.layout"
     :is-fixed="settingStore.isHeaderFixed"
-    :menu="headerMenu"
+    :menu="(headerMenu as any)"
   />
 </template>
 

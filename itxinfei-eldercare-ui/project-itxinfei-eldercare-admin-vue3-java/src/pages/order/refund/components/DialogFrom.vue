@@ -143,7 +143,7 @@ const emit: Function = defineEmits([
   'handleAdd',
   'handleEditForm'
 ])
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 // 监听器，监听父级传递的visible值，控制弹窗显示隐藏
 watch(

@@ -110,10 +110,10 @@ const props = defineProps({
 })
 // ------定义变量------
 const emit = defineEmits(['handleCloseDialog', 'getCurrent', 'handleSearch']) // 子组件获取父组件事件传值
-const regTable = ref() // 定义表格ref
-const ruleForm = ref(null) // 定义表单ref
+const regTable = ref<any>() // 定义表格ref
+const ruleForm = ref<any>(null) // 定义表单ref
 const visible = ref(false) // 用来控制弹层显示隐藏
-const time = ref([])
+const time = ref<any[]>([])
 const timeValue = ref(0)
 const typeValue = ref(0) // 时间筛选索引
 // 行的key
@@ -125,7 +125,7 @@ watch(props, (val) => {
 // ------定义方法------
 // 关闭弹层
 const handleClose = () => {
-  ruleForm.value.reset() // 清除表单
+  ruleForm.value!.reset() // 清除表单
   timeValue.value = 0
   typeValue.value = 0
   time.value = []

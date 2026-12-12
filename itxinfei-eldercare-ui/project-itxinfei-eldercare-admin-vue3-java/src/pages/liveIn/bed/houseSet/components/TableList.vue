@@ -112,7 +112,7 @@ watch(props, () => {
   dataLoading.value = false
 })
 // 表格数据
-const data: any = ref([])
+const data: any = ref<any[]>([])
 // 加载状态
 const dataLoading = ref(true)
 

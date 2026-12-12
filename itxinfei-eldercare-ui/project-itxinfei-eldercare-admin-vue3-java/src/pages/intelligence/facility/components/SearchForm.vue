@@ -55,11 +55,11 @@ const emit: Function = defineEmits([
   'handleReset',
   'handleClear'
 ])
-const form = ref(null)
-const timeData = ref([]) // 时间选择
+const form = ref<any>(null)
+const timeData = ref<any[]>([]) // 时间选择
 // 重置表单
 const handleReset = () => {
-  form.value.reset()
+  form.value!.reset()
   timeData.value = []
   emit('handleReset')
 }

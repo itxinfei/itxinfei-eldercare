@@ -92,7 +92,7 @@ const showPsw = ref(false)
 const router = useRouter()
 const route = useRoute()
 const checkbox = ref(false)
-const userBase = ref(JSON.parse(localStorage.getItem('userdata')))
+const userBase = ref(JSON.parse(localStorage.getItem('userdata') ?? '{}'))
 onMounted(() => {
   if (userBase.value) {
     checkbox.value = userBase.value.checkbox

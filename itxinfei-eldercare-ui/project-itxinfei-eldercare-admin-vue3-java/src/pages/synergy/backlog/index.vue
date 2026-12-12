@@ -42,10 +42,10 @@ import TableList from './components/TableList.vue'
 // 搜索框表单
 import SearchFormBox from './components/SearchForm.vue'
 // ------定义变量------
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const total = ref(0) // 总条数
-const tabBar = ref(null) // tab ref
+const tabBar = ref<any>(null) // tab ref
 // 分页
 const pagination = ref<Object | any>({
   pageSize: 10,
@@ -88,7 +88,7 @@ const handleReset = () => {
     isHandle: 0
     // isHandle: pagination.value.isHandle
   }
-  tabBar.value.currentId = 0
+  tabBar.value!.currentId = 0
   getList()
 }
 

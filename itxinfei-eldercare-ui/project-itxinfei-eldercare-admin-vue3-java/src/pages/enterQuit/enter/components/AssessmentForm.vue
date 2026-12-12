@@ -71,15 +71,15 @@ const props = defineProps({
 // ------定义变量------
 // 触发父级事件
 const emit = defineEmits(['getInfoActive', 'setFamily'])
-const assessmentForm2 = ref() // 表单
-const assessmentForm3 = ref() // 表单
+const assessmentForm2 = ref<any>() // 表单
+const assessmentForm3 = ref<any>() // 表单
 const active = ref(0) // 当前tab选中的值
-const tabBar = ref(null) // tabref
+const tabBar = ref<any>(null) // tabref
 // 表单数据
 const formData = ref<Object | any>({})
 const userStore = useUserStore()
 // 健康评估
-const assessmentForm1 = ref(null) // 健康评估ref
+const assessmentForm1 = ref<any>(null) // 健康评估ref
 // -----定义方法------
 watch(props, (val) => {
   if (val.isSave) {
@@ -87,7 +87,7 @@ watch(props, (val) => {
     formData.value = obj
     if (val.infoActive > 0) {
       active.value = val.infoActive
-      tabBar.value.currentId = active.value
+      tabBar.value!.currentId = active.value
     }
   }
 })

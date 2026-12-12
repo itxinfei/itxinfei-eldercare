@@ -102,7 +102,7 @@ const route = useRoute()
 const url = ref('')
 const currrentData = ref({} as any)
 const btnList = ref<any>(null)
-const isClickBtnDisable = ref()
+const isClickBtnDisable = ref<any>()
 
 // 搜索框表单
 const searchForm = {
@@ -124,7 +124,7 @@ onMounted(() => {
   fetchData()
 })
 
-const resourceNoLeft = ref()
+const resourceNoLeft = ref<any>()
 // 处理左侧点击获取右侧菜单数据
 const activeHandle = (val) => {
   resourceNoLeft.value = val

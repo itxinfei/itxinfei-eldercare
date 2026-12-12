@@ -162,8 +162,8 @@ const tabActive = ref(0)
 // 修改点：days 为当月天数（number），原 ref([]) 推断为 any[] 导致赋值/比较报 TS2322/TS2365，改为 number
 const days = ref(0)
 const chartColors = computed(() => store.chartColors)
-const startDate = ref()
-const endDate = ref()
+const startDate = ref<any>()
+const endDate = ref<any>()
 
 let monitorContainer: HTMLElement // 收益情况
 let enterContainer: HTMLElement // 入退情况

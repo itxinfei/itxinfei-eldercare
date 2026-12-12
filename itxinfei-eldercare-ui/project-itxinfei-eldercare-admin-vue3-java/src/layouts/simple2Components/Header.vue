@@ -174,7 +174,7 @@ const visible = ref(false)
 const visibleOperate = ref(false)
 const operateTitle = ref('') // 操作弹层标题
 const operateText = ref('') // 要操作的内容提示
-const pwd = ref(null)
+const pwd = ref<any>(null)
 // 修改点：使用初始密码登录时，强制弹出修改密码弹窗，避免长期使用弱初始口令
 onMounted(() => {
   if (userStore.userInfo?.needResetPwd) {
@@ -245,7 +245,7 @@ const handleClose = () => {
 }
 // 确认修改
 const handleOperate = async () => {
-  const val = pwd.value.formData
+  const val = pwd.value!.formData
   const parent = {
     pw: val.newPassword,
     oldPw: val.oldPassword
@@ -255,7 +255,7 @@ const handleOperate = async () => {
     MessagePlugin.success('操作成功')
     handleOperateClose()
     handleClose()
-    pwd.value.handleClear()
+    pwd.value!.handleClear()
     router.push({
       path: '/login',
       query: {

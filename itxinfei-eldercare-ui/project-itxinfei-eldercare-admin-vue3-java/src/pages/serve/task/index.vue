@@ -93,7 +93,7 @@ import SearchFormBox from './components/SearchForm.vue'
 // ------定义变量------
 const dialogVisibleExecute = ref(false) // 执行弹窗
 const visible = ref(false) // 取消弹窗
-const listData = ref([]) // 列表数据
+const listData = ref<any[]>([]) // 列表数据
 const dataLoading = ref(false) // 加载中
 const formBaseData = ref({}) // 弹窗表单内容
 const title = ref('填写取消原因') // 弹窗标题
@@ -103,7 +103,7 @@ const typeId = ref('') // 设置删除id
 const typeStatus = ref<number | null>(null) // 禁用启用
 const statusText = ref('') // 启用禁用提示
 const total = ref(0) // 总条数
-const nursProjectData = ref([]) // 护理计划数据
+const nursProjectData = ref<any[]>([]) // 护理计划数据
 const formRef = ref<any>(null)
 const taskId = ref(null) // 护理任务ID
 const timeData = ref('')

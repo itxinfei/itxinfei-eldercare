@@ -120,7 +120,7 @@ const resizeTime = ref(1)
 const chartColors = computed(() => store.chartColors)
 
 // stokeCharts
-let stokeContainer: HTMLElement
+let stokeContainer: HTMLElement | null
 let stokeChart: echarts.ECharts
 const renderStokeChart = () => {
   if (!stokeContainer) {

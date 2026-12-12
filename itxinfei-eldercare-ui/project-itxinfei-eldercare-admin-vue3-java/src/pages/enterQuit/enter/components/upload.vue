@@ -69,7 +69,7 @@ const props = defineProps({
   }
 })
 // ------定义变量------
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const autoUpload = ref(true) // 是否在选择文件后自动发起请求上传文件
 const uploadFile1 = ref<any[]>([]) // 绑定上传的文件
 const uploadFile2 = ref<any[]>([]) // 绑定上传的文件

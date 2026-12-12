@@ -238,7 +238,7 @@ async function handleSend() {
       }
     )
     // 流式完成后回填来源信息（会话内最近一条回答）
-    const res: any = await getBiAnswerList(currentSessionId.value)
+    const res: any = await getBiAnswerList(currentSessionId.value ?? 0)
     const latest = (res?.data || []).slice(-1)[0]
     if (latest) {
       const last = messages.value[messages.value.length - 1]

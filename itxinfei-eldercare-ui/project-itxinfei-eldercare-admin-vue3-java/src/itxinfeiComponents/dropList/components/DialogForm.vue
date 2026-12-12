@@ -60,7 +60,7 @@ import { validateNum, validateText } from '@/utils/validate'
 // 重置
 const resetType = ref('empty')
 // 表单内容
-const form = ref()
+const form = ref<any>()
 const props = defineProps({
   visible: {
     type: Boolean,
@@ -87,7 +87,7 @@ const formData = ref({
   description: ''
 })
 // 表单标题
-const title = ref()
+const title = ref<any>()
 // 提交表单
 const onSubmit = (result: ValidateResultContext<FormData>) => {
   if (result.validateResult === true) {

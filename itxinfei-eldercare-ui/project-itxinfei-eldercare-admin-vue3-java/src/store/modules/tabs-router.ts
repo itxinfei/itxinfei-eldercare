@@ -51,18 +51,18 @@ export const useTabsRouterStore = defineStore('tabsRouter', {
     subtractCurrentTabRouter(newRoute: TRouterInfo) {
       const { routeIdx } = newRoute
       this.tabRouterList = this.tabRouterList
-        .slice(0, routeIdx)
-        .concat(this.tabRouterList.slice(routeIdx + 1))
+        .slice(0, routeIdx!)
+        .concat(this.tabRouterList.slice(routeIdx! + 1))
     },
     // 处理关闭右侧
     subtractTabRouterBehind(newRoute: TRouterInfo) {
       const { routeIdx } = newRoute
-      this.tabRouterList = this.tabRouterList.slice(0, routeIdx + 1)
+      this.tabRouterList = this.tabRouterList.slice(0, routeIdx! + 1)
     },
     // 处理关闭左侧
     subtractTabRouterAhead(newRoute: TRouterInfo) {
       const { routeIdx } = newRoute
-      this.tabRouterList = homeRoute.concat(this.tabRouterList.slice(routeIdx))
+      this.tabRouterList = homeRoute.concat(this.tabRouterList.slice(routeIdx!))
     },
     // 处理关闭其他
     subtractTabRouterOther(newRoute: TRouterInfo) {
@@ -70,7 +70,7 @@ export const useTabsRouterStore = defineStore('tabsRouter', {
       this.tabRouterList =
         routeIdx === 0
           ? homeRoute
-          : homeRoute.concat([this.tabRouterList?.[routeIdx]])
+          : homeRoute.concat([this.tabRouterList?.[routeIdx!]])
     },
     removeTabRouterList() {
       this.tabRouterList = []

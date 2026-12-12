@@ -104,10 +104,10 @@ const dialogResetPasswordVisible = ref(false) // 控制重置密码成功弹窗
 const deleteText = ref('用户') // 删除的内容
 const currrentData = ref({} as any)
 const dialogData = ref([] as any) // 传给新增编辑弹窗的部门数据
-const dialog = ref(null)
+const dialog = ref<any>(null)
 const confirmText = ref('确定启用')
 // 获取树列表数据
-const treeData = ref()
+const treeData = ref<any>()
 // 分页
 type paginationTp = {
   pageNum: number
@@ -138,8 +138,8 @@ const handleRestPassword = (val) => {
     })
   //
 }
-const userData = ref()
-const deptId = ref()
+const userData = ref<any>()
+const deptId = ref<any>()
 // 获取用户列表数据
 const getTableData = async (val?: Array<string>) => {
   dataLoading.value = true
@@ -205,7 +205,7 @@ const addUserDeta = async (params?: any, flag?: Boolean) => {
     if (res.code === 200) {
       MessagePlugin.success(`${title.value}成功！`)
       handleClose()
-      dialog.value.onClickCloseBtn()
+      dialog.value!.onClickCloseBtn()
       if (flag) getTableData()
     }
   })
@@ -291,11 +291,11 @@ const handleClose = () => {
   dialogDeleteVisible.value = false // 关闭删除弹层
   dialogDisableVisible.value = false
   dialogResetPasswordVisible.value = false
-  dialog.value.onClickCloseBtn()
+  dialog.value!.onClickCloseBtn()
 }
 
 // 点击删除
-const delUserId = ref()
+const delUserId = ref<any>()
 const handleClickDelete = (row: { id: number; dataState: String }) => {
   if (row.dataState === '0') {
     MessagePlugin.error('启用状态下不可删除')

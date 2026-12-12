@@ -129,12 +129,12 @@ const props = defineProps({
 // 触发父级事件
 const emit: Function = defineEmits(['handleClose', 'handleSub'])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 // 表单数据
 const formData = ref<Object | any>({})
 const autoUpload = ref(true) // 是否在选择文件后自动发起请求上传文件
-const photoFile = ref([]) // 绑定上传的文件
+const photoFile = ref<any[]>([]) // 绑定上传的文件
 const sizeLimit = ref({
   size: 2,
   unit: 'MB',

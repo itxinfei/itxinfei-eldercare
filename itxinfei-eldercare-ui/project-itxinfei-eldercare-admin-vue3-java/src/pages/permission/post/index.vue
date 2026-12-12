@@ -97,8 +97,8 @@ const prodDisabledVisible = ref(false) // 生产环境禁用操作弹窗
 const route = useRoute()
 const url = ref('')
 // 获取树列表数据
-const treeData = ref()
-const diaLogTreeData = ref()
+const treeData = ref<any>()
+const diaLogTreeData = ref<any>()
 const currrentData = ref({} as any)
 const activeDeptno = ref('')
 

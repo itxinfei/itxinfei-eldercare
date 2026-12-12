@@ -154,8 +154,8 @@ const formData = ref({
   remark: ''
 })
 const pageTitle = ref('')
-const form = ref()
-const options = ref([])
+const form = ref<any>()
+const options = ref<any[]>([])
 // 修改点：原 ref([]) 推断为 any[]，实际 res.data 为对象/分页结构，放宽 any 消除 TS2740
 const userData = ref<any>([]) // 用户列表数据
 // 生命周期

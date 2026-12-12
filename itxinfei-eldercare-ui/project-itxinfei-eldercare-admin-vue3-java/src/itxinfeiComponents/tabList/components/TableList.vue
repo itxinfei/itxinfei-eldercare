@@ -156,7 +156,7 @@ const sort = ref({
   sortBy: 'serviceCallNumber'
 }) // 排序
 // 表格数据
-const data: any = ref([])
+const data: any = ref<any[]>([])
 // 分页器数据
 const pagination: any = ref({
   defaultPageSize: 10,

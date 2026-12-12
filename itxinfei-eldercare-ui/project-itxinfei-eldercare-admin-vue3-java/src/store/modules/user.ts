@@ -6,9 +6,8 @@ const InitUserInfo = {
   roles: []
 }
 
-export const useUserStore = defineStore('user', {
-  state: () => ({
-    unusualFloorId: [],
+const userState = () => ({
+    unusualFloorId: [] as any[],
     floorId: '',
     token: '', // 默认token不走权限
     userInfo: { ...InitUserInfo } as any,
@@ -26,7 +25,9 @@ export const useUserStore = defineStore('user', {
     isShowTab3: false,
     // 修改点：token 前端过期时间戳（与后端 3 天 TTL 对齐），用于请求拦截器兜底校验
     tokenExpireAt: 0
-  }),
+  })
+export const useUserStore = defineStore('user', {
+  state: () => userState(),
   getters: {
     roles: (state) => {
       return state.userInfo?.roles
@@ -38,7 +39,7 @@ export const useUserStore = defineStore('user', {
       this.unusualFloorId = this.unusualFloorId.filter((item) => item !== data)
     },
     setUnusualFloorId(data: any) {
-      const arr = []
+      const arr: any[] = []
       arr.push(data)
       this.unusualFloorId = [...arr]
     },
@@ -104,7 +105,8 @@ export const useUserStore = defineStore('user', {
     }
   },
   persist: {
-    afterRestore: (ctx) => {
+    // 修改点：插件 v4 将 afterRestore 改名为 afterHydrate（v3→v4 breaking change）
+    afterHydrate: (ctx) => {
       // 修改点：恢复持久化状态时校验 token 前端过期时间，过期则重置（清除磁盘上的 token），
       // 避免用户直接篡改 localStorage 中的 tokenExpireAt 绕过软过期、或 token 已过期仍被自动加载。
       const expireAt = ctx.store.tokenExpireAt

@@ -178,9 +178,9 @@ onMounted(() => {
   // getdeptList()
 })
 // 岗位下拉
-const postsList = ref([])
+const postsList = ref<any[]>([])
 // 角色下拉
-const rolesList = ref([])
+const rolesList = ref<any[]>([])
 
 // 获取岗位下拉数据
 const getPostsList = async (val) => {
@@ -207,9 +207,9 @@ const getrolesList = () => {
 }
 
 // 表头
-const pageTitle = ref()
+const pageTitle = ref<any>()
 // 表单
-const form = ref()
+const form = ref<any>()
 // 提交表单
 const onSubmit = (result: ValidateResultContext<FormData>) => {
   if (result.validateResult === true) {

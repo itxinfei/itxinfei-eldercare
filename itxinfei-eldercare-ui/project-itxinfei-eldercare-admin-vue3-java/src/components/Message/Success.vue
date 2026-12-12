@@ -30,7 +30,7 @@ const props = defineProps({
 watch(props, () => {
   confirmVisible.value = props.confirmVisible
 })
-const data = ref([])
+const data = ref<any[]>([])
 
 const pagination = ref({
   defaultPageSize: 10,

@@ -157,7 +157,7 @@ const emit: Function = defineEmits([
   'handleEdit'
 ])
 const resetType = ref('empty') // 重置表单
-const form = ref() // 表单
+const form = ref<any>() // 表单
 const formVisible = ref(false) // 弹窗
 // 表单数据
 const formData = ref<Object | any>({
@@ -250,7 +250,7 @@ const rules = {
   ]
 }
 // 弹窗标题
-const title = ref()
+const title = ref<any>()
 // 监听器，监听父级传递的visible值，控制弹窗显示隐藏
 watch(
   () => props.visible,
