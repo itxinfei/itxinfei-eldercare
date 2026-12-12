@@ -12,17 +12,17 @@
     </parent>
 
     <groupId>com.itxinfei</groupId>
-    <artifactId>xfyl</artifactId>
+    <artifactId>itxinfei-eldercare</artifactId>
     <packaging>pom</packaging>
     <version>1.0.1</version>
     <description>智慧养老项目--心飞养老</description>
     <modules>
-        <module>xfyl-common</module>
-        <module>xfyl-framework</module>
-        <module>xfyl-pay</module>
-        <module>xfyl-security</module>
-        <module>xfyl-service</module>
-        <module>xfyl-web</module>
+        <module>itxinfei-eldercare-common</module>
+        <module>itxinfei-eldercare-framework</module>
+        <module>itxinfei-eldercare-pay</module>
+        <module>itxinfei-eldercare-security</module>
+        <module>itxinfei-eldercare-service</module>
+        <module>itxinfei-eldercare-web</module>
     </modules>
     <properties>
         <skipTests>true</skipTests>
@@ -49,13 +49,13 @@
         <oshi.version>7.7.3</oshi.version>
         <!--jwt版本-->
         <jwt.version>4.4.0</jwt.version>
-        <!--JWT 库口径（手册 §2.1）：xfyl 定版 com.auth0:java-jwt（下方 jwt.version）；
-            jjwt 0.13.0 只定给 xfim/xftt。xfyl 已全量迁移到 java-jwt（JwtUtil 及调用方），不再依赖 jjwt-->
+        <!--JWT 库口径（手册 §2.1）：itxinfei-eldercare 定版 com.auth0:java-jwt（下方 jwt.version）；
+            jjwt 0.13.0 只定给 xfim/xftt。itxinfei-eldercare 已全量迁移到 java-jwt（JwtUtil 及调用方），不再依赖 jjwt-->
         <!-- Jackson 2.x：Boot4 默认只引 Jackson 3（tools.jackson.*），
              spring-web 7 的 Jackson2ObjectMapperBuilder / WebMvcConfig 仍是 2.x API，需并存的 2.x 线版本 -->
         <jackson2.version>2.21.8</jackson2.version>
         <aliyun.sdk.oss>3.17.4</aliyun.sdk.oss>
-        <xfyl.version>1.0.0</xfyl.version>
+        <itxinfei-eldercare.version>1.0.0</itxinfei-eldercare.version>
         <!--微信支付-->
         <wechatpay.version>0.4.7</wechatpay.version>
         <!-- Redisson 4.x（major bump，适配 spring-data-redis 3.x / Boot4） -->
@@ -220,7 +220,7 @@
                 <version>3.5.3</version>
             </dependency>
             <!--JWT-->
-            <!--JWT：手册 §2.1 xfyl 定版 java-jwt 4.4.0；原 jjwt 0.11.5 三件套已随 JwtUtil 迁移移除-->
+            <!--JWT：手册 §2.1 itxinfei-eldercare 定版 java-jwt 4.4.0；原 jjwt 0.11.5 三件套已随 JwtUtil 迁移移除-->
             <dependency>
                 <groupId>com.auth0</groupId>
                 <artifactId>java-jwt</artifactId>
@@ -228,27 +228,27 @@
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfyl-common</artifactId>
+                <artifactId>itxinfei-eldercare-common</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfyl-framework</artifactId>
+                <artifactId>itxinfei-eldercare-framework</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfyl-service</artifactId>
+                <artifactId>itxinfei-eldercare-service</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfyl-pay</artifactId>
+                <artifactId>itxinfei-eldercare-pay</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>xfyl-security</artifactId>
+                <artifactId>itxinfei-eldercare-security</artifactId>
                 <version>${retirement.version}</version>
             </dependency>
             <!-- mysql驱动依赖（坐标已迁移，驱动类为 com.mysql.cj.jdbc.Driver） -->
@@ -342,7 +342,7 @@
                     <skipTests>${skipTests}</skipTests>
                     <!-- 解决测试中文乱码-->
                     <forkMode>once</forkMode>
-                    <!-- JDK17+ 模块化：Redisson 等反射访问 java.base 需显式 opens（否则 xfyl-web 集成测试上下文加载失败） -->
+                    <!-- JDK17+ 模块化：Redisson 等反射访问 java.base 需显式 opens（否则 itxinfei-eldercare-web 集成测试上下文加载失败） -->
                     <argLine>-Dfile.encoding=UTF-8 --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.math=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.time=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED</argLine>
                 </configuration>
             </plugin>

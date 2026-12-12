@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.ConsentAuditMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.ConsentAudit">
+        <id column="id" property="id"/>
+        <result column="consent_id" property="consentId"/>
+        <result column="action" property="action"/>
+        <result column="operator" property="operator"/>
+        <result column="operate_time" property="operateTime"/>
+        <result column="reason" property="reason"/>
+        <result column="before_status" property="beforeStatus"/>
+        <result column="after_status" property="afterStatus"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, consent_id, action, operator, operate_time, reason, before_status, after_status, create_time
+    </sql>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.ConsentAudit" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consent_audit_suggested
+        (consent_id, action, operator, operate_time, reason, before_status, after_status, create_time)
+        VALUES
+        (#{consentId}, #{action}, #{operator}, #{operateTime}, #{reason}, #{beforeStatus}, #{afterStatus}, NOW())
+    </insert>
+
+    <select id="selectByConsentId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM consent_audit_suggested
+        WHERE consent_id = #{consentId}
+        ORDER BY operate_time ASC, id ASC
+    </select>
+
+</mapper>

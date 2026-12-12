@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.OutboundMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.Outbound">
+        <id column="id" property="id"/>
+        <result column="outbound_no" property="outboundNo"/>
+        <result column="warehouse_id" property="warehouseId"/>
+        <result column="location_id" property="locationId"/>
+        <result column="department" property="department"/>
+        <result column="recipient" property="recipient"/>
+        <result column="usage_purpose" property="usagePurpose"/>
+        <result column="status" property="status"/>
+        <result column="approver" property="approver"/>
+        <result column="approve_time" property="approveTime"/>
+        <result column="reject_reason" property="rejectReason"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="remark" property="remark"/>
+        <result column="warehouse_name" property="warehouseName"/>
+        <result column="location_code" property="locationCode"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        o.id, o.outbound_no, o.warehouse_id, o.location_id, o.department, o.recipient,
+        o.usage_purpose, o.status, o.approver, o.approve_time, o.reject_reason, o.del_flag,
+        o.create_by, o.create_time, o.update_by, o.update_time, o.remark,
+        w.warehouse_name, l.location_code
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            o.del_flag = '0'
+            <if test="outboundNo != null and outboundNo != ''">AND o.outbound_no LIKE CONCAT('%', #{outboundNo}, '%')</if>
+            <if test="warehouseId != null">AND o.warehouse_id = #{warehouseId}</if>
+            <if test="locationId != null">AND o.location_id = #{locationId}</if>
+            <if test="status != null">AND o.status = #{status}</if>
+            <if test="department != null and department != ''">AND o.department LIKE CONCAT('%', #{department}, '%')</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM outbound_suggested o
+        LEFT JOIN warehouse_suggested w ON w.id = o.warehouse_id
+        LEFT JOIN location_suggested l ON l.id = o.location_id
+        <include refid="Query_Where"/>
+        ORDER BY o.id DESC
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM outbound_suggested o
+        LEFT JOIN warehouse_suggested w ON w.id = o.warehouse_id
+        LEFT JOIN location_suggested l ON l.id = o.location_id
+        <include refid="Query_Where"/>
+        ORDER BY o.id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM outbound_suggested o
+        LEFT JOIN warehouse_suggested w ON w.id = o.warehouse_id
+        LEFT JOIN location_suggested l ON l.id = o.location_id
+        WHERE o.id = #{id} AND o.del_flag = '0'
+    </select>
+
+    <resultMap id="ItemResultMap" type="com.itxinfei.eldercare.entity.OutboundItem">
+        <id column="id" property="id"/>
+        <result column="outbound_id" property="outboundId"/>
+        <result column="material_id" property="materialId"/>
+        <result column="quantity" property="quantity"/>
+        <result column="material_code" property="materialCode"/>
+        <result column="material_name" property="materialName"/>
+    </resultMap>
+
+    <select id="selectItemsByOutboundId" resultMap="ItemResultMap">
+        SELECT t.id, t.outbound_id, t.material_id, t.quantity,
+               m.material_code, m.material_name
+        FROM outbound_item_suggested t
+        LEFT JOIN material_suggested m ON m.id = t.material_id
+        WHERE t.outbound_id = #{outboundId}
+        ORDER BY t.id
+    </select>
+
+    <insert id="insertMaster" parameterType="com.itxinfei.eldercare.entity.Outbound" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO outbound_suggested
+        (outbound_no, warehouse_id, location_id, department, recipient, usage_purpose,
+         status, del_flag, create_by, create_time, update_by, update_time, remark)
+        VALUES
+        (#{outboundNo}, #{warehouseId}, #{locationId}, #{department}, #{recipient}, #{usagePurpose},
+         0, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
+    </insert>
+
+    <insert id="insertItem" parameterType="com.itxinfei.eldercare.entity.OutboundItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO outbound_item_suggested
+        (outbound_id, material_id, quantity)
+        VALUES
+        (#{outboundId}, #{materialId}, #{quantity})
+    </insert>
+
+    <update id="updateApprove">
+        UPDATE outbound_suggested
+        SET status = #{status},
+            approver = #{approver},
+            approve_time = #{approveTime},
+            reject_reason = #{rejectReason},
+            update_by = #{updateBy},
+            update_time = NOW()
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <!-- 释放 uk_outbound_no：单号追加 #DEL{id} 后缀，保证删除后可重建 -->
+    <update id="deleteByIds">
+        UPDATE outbound_suggested
+        SET del_flag = '2', outbound_no = CONCAT(outbound_no, '#DEL', id), update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </update>
+
+</mapper>

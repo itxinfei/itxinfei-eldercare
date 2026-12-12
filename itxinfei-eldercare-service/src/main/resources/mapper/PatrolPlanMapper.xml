@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.PatrolPlanMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.PatrolPlan">
+        <id column="id" property="id"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="elder_name" property="elderName"/>
+        <result column="bed_number" property="bedNumber"/>
+        <result column="shift_date" property="shiftDate"/>
+        <result column="shift_code" property="shiftCode"/>
+        <result column="shift_id" property="shiftId"/>
+        <result column="duty_staff_name" property="dutyStaffName"/>
+        <result column="level_name" property="levelName"/>
+        <result column="patrol_time" property="patrolTime"/>
+        <result column="interval_hours" property="intervalHours"/>
+        <result column="night_required" property="nightRequired"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, elder_id, elder_name, bed_number, shift_date, shift_code, shift_id, duty_staff_name,
+        level_name, patrol_time, interval_hours, night_required, status, remark, del_flag,
+        create_by, create_time, update_by, update_time
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (elder_name LIKE CONCAT('%', #{keyword}, '%') OR bed_number LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="elderId != null">AND elder_id = #{elderId}</if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+            <if test="shiftCode != null and shiftCode != ''">AND shift_code = #{shiftCode}</if>
+            <if test="shiftDateStart != null">AND shift_date &gt;= #{shiftDateStart}</if>
+            <if test="shiftDateEnd != null">AND shift_date &lt;= #{shiftDateEnd}</if>
+            AND del_flag = '0'
+        </where>
+    </sql>
+
+    <!-- 幂等：uk_elder_date_time 命中时不做任何变更（计划不覆盖已有状态） -->
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.PatrolPlan" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO patrol_plan_suggested
+        (elder_id, elder_name, bed_number, shift_date, shift_code, shift_id, duty_staff_name,
+         level_name, patrol_time, interval_hours, night_required, status, remark,
+         create_by, create_time, update_by, update_time)
+        VALUES
+        (#{elderId}, #{elderName}, #{bedNumber}, #{shiftDate}, #{shiftCode}, #{shiftId}, #{dutyStaffName},
+         #{levelName}, #{patrolTime}, #{intervalHours}, #{nightRequired}, #{status}, #{remark},
+         #{createBy}, NOW(), #{updateBy}, NOW())
+        ON DUPLICATE KEY UPDATE id = id
+    </insert>
+
+    <select id="countByUk" resultType="int">
+        SELECT COUNT(1)
+        FROM patrol_plan_suggested
+        WHERE elder_id = #{elderId}
+          AND shift_date = #{shiftDate}
+          AND patrol_time = #{patrolTime}
+          AND del_flag = '0'
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM patrol_plan_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM patrol_plan_suggested
+        <include refid="Query_Where"/>
+        ORDER BY shift_date DESC, patrol_time ASC, id ASC
+    </select>
+
+    <!-- 在住老人口径：status 1启用 / 4入住中（待业务确认）；elder 表无 del_flag 列 -->
+    <select id="selectActiveElders" resultMap="BaseResultMap">
+        SELECT id AS elder_id, name AS elder_name, bed_number
+        FROM elder
+        WHERE status IN (1, 4)
+        ORDER BY id
+    </select>
+
+    <!-- 当天同班次已发布排班的第一个，作为责任护理员快照来源；无则返回 null -->
+    <select id="selectDuty" resultType="java.util.LinkedHashMap">
+        SELECT s.id AS shift_id, st.name AS staff_name
+        FROM shift_suggested s
+        LEFT JOIN staff_suggested st ON st.id = s.staff_id
+        WHERE s.shift_date = #{shiftDate}
+          AND s.shift_code = #{shiftCode}
+          AND s.status = '1'
+        ORDER BY s.id
+        LIMIT 1
+    </select>
+
+    <select id="selectPendingOverdue" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM patrol_plan_suggested
+        WHERE status = '0'
+          AND patrol_time &lt; #{now}
+          <if test="shiftDate != null">AND shift_date = #{shiftDate}</if>
+          AND del_flag = '0'
+        ORDER BY patrol_time
+    </select>
+
+    <update id="markOverdue">
+        UPDATE patrol_plan_suggested
+        SET status = '2', update_time = NOW()
+        WHERE id = #{id} AND status = '0' AND del_flag = '0'
+    </update>
+
+    <update id="markExecuted">
+        UPDATE patrol_plan_suggested
+        SET status = '1', update_time = NOW()
+        WHERE id = #{id} AND status IN ('0', '2') AND del_flag = '0'
+    </update>
+
+    <update id="markHandled">
+        UPDATE patrol_plan_suggested
+        SET status = '3', update_time = NOW()
+        WHERE id = #{id} AND status = '2' AND del_flag = '0'
+    </update>
+
+</mapper>

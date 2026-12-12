@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.IncidentSuggestedMapper">
+
+    <resultMap id="VoResultMap" type="com.itxinfei.eldercare.vo.IncidentVo">
+        <id column="id" property="id"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="elder_name" property="elderName"/>
+        <result column="incident_type" property="incidentType"/>
+        <result column="severity" property="severity"/>
+        <result column="occur_time" property="occurTime"/>
+        <result column="location" property="location"/>
+        <result column="description" property="description"/>
+        <result column="evidence_urls" property="evidenceUrls"/>
+        <result column="status" property="status"/>
+        <result column="reporter_id" property="reporterId"/>
+        <result column="reporter_name" property="reporterName"/>
+        <result column="close_time" property="closeTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <resultMap id="EntityResultMap" type="com.itxinfei.eldercare.entity.IncidentSuggested">
+        <id column="id" property="id"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="incident_type" property="incidentType"/>
+        <result column="severity" property="severity"/>
+        <result column="occur_time" property="occurTime"/>
+        <result column="location" property="location"/>
+        <result column="description" property="description"/>
+        <result column="evidence_urls" property="evidenceUrls"/>
+        <result column="status" property="status"/>
+        <result column="reporter_id" property="reporterId"/>
+        <result column="close_time" property="closeTime"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="elderId != null">AND i.elder_id = #{elderId}</if>
+            <if test="incidentType != null and incidentType != ''">AND i.incident_type = #{incidentType}</if>
+            <if test="severity != null and severity != ''">AND i.severity = #{severity}</if>
+            <if test="status != null and status != ''">AND i.status = #{status}</if>
+            <if test="keyword != null and keyword != ''">AND (e.name LIKE CONCAT('%', #{keyword}, '%') OR i.location LIKE CONCAT('%', #{keyword}, '%'))</if>
+            <if test="occurStart != null">AND i.occur_time &gt;= #{occurStart}</if>
+            <if test="occurEnd != null">AND i.occur_time &lt;= #{occurEnd}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="VoResultMap">
+        SELECT i.id, i.elder_id, e.name AS elder_name,
+               DATE_FORMAT(i.occur_time, '%Y-%m-%d %H:%i:%s') AS occur_time,
+               i.incident_type, i.severity, i.location, i.description, i.evidence_urls,
+               i.status, i.reporter_id, u.real_name AS reporter_name,
+               DATE_FORMAT(i.close_time, '%Y-%m-%d %H:%i:%s') AS close_time,
+               i.remark,
+               DATE_FORMAT(i.create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+        FROM incident_suggested i
+        LEFT JOIN elder e ON e.id = i.elder_id
+        LEFT JOIN sys_user u ON u.id = i.reporter_id
+        <include refid="Query_Where"/>
+        ORDER BY i.occur_time DESC, i.id DESC
+    </select>
+
+    <select id="selectById" resultMap="VoResultMap">
+        SELECT i.id, i.elder_id, e.name AS elder_name,
+               DATE_FORMAT(i.occur_time, '%Y-%m-%d %H:%i:%s') AS occur_time,
+               i.incident_type, i.severity, i.location, i.description, i.evidence_urls,
+               i.status, i.reporter_id, u.real_name AS reporter_name,
+               DATE_FORMAT(i.close_time, '%Y-%m-%d %H:%i:%s') AS close_time,
+               i.remark,
+               DATE_FORMAT(i.create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+        FROM incident_suggested i
+        LEFT JOIN elder e ON e.id = i.elder_id
+        LEFT JOIN sys_user u ON u.id = i.reporter_id
+        WHERE i.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.IncidentSuggested" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO incident_suggested
+        (elder_id, incident_type, severity, occur_time, location, description, evidence_urls,
+         status, reporter_id, close_time, remark, create_by, create_time, update_by, update_time)
+        VALUES
+        (#{elderId}, #{incidentType}, #{severity}, #{occurTime}, #{location}, #{description}, #{evidenceUrls},
+         #{status}, #{reporterId}, #{closeTime}, #{remark}, #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <update id="update" parameterType="com.itxinfei.eldercare.entity.IncidentSuggested">
+        UPDATE incident_suggested
+        <set>
+            <if test="elderId != null">elder_id = #{elderId},</if>
+            <if test="incidentType != null">incident_type = #{incidentType},</if>
+            <if test="severity != null">severity = #{severity},</if>
+            <if test="occurTime != null">occur_time = #{occurTime},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="evidenceUrls != null">evidence_urls = #{evidenceUrls},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_by = #{updateBy}, update_time = NOW()
+        </set>
+        WHERE id = #{id} AND status = '0'
+    </update>
+
+    <delete id="deleteByIds">
+        DELETE FROM incident_suggested WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+
+    <update id="updateStatus">
+        UPDATE incident_suggested SET status = #{to}, update_time = NOW()
+        WHERE id = #{id} AND status = #{from}
+    </update>
+
+    <update id="updateCloseTime">
+        UPDATE incident_suggested SET status = '4', close_time = NOW(), update_time = NOW()
+        WHERE id = #{id} AND status = #{from}
+    </update>
+</mapper>

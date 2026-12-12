@@ -1,0 +1,125 @@
+package com.itxinfei.eldercare.controller;
+
+
+import com.itxinfei.eldercare.base.ResponseResult;
+import com.itxinfei.eldercare.dto.ResourceDto;
+import com.itxinfei.eldercare.service.ResourceService;
+import com.itxinfei.eldercare.vo.MenuVo;
+import com.itxinfei.eldercare.vo.ResourceVo;
+import com.itxinfei.eldercare.vo.TreeVo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * 资源前端控制器
+ */
+@Slf4j
+@Api(tags = "资源管理")
+@RestController
+@RequestMapping("/resource")
+public class ResourceController {
+
+    @Autowired
+    ResourceService resourceService;
+
+    /**
+     * @param resourceDto 资源Vo对象
+     * @return ResourceVo
+     *  保存资源
+     */
+    @PutMapping
+    @ApiOperation(value = "资源添加", notes = "资源添加")
+    @ApiImplicitParam(name = "resourceDto", value = "资源DTO对象", required = true, dataType = "ResourceDto")
+    public ResponseResult<ResourceVo> createResource(@RequestBody ResourceDto resourceDto) {
+        return ResponseResult.success(resourceService.createResource(resourceDto));
+    }
+
+    /**
+     * @param resourceDto 资源DTO对象
+     * @return Boolean 是否修改成功
+     *  修改资源
+     */
+    @PatchMapping
+    @ApiOperation(value = "资源修改", notes = "资源修改")
+    @ApiImplicitParam(name = "resourceDto", value = "资源DTO对象", required = true, dataType = "ResourceDto")
+    public ResponseResult<Boolean> updateResource(@RequestBody ResourceDto resourceDto) {
+        return ResponseResult.success(resourceService.updateResource(resourceDto));
+    }
+
+    /**
+     * 删除菜单
+     */
+    @ApiOperation("删除菜单")
+    @DeleteMapping("/{menuId}")
+    public ResponseResult remove(@PathVariable("menuId") String menuId) {
+        return ResponseResult.success(resourceService.deleteMenuById(menuId));
+    }
+
+    /***
+     *  多条件查询资源列表
+     * @param resourceDto 资源Vo对象
+     * @return List<ResourceVo>
+     */
+    @PostMapping("/list")
+    @ApiOperation(value = "资源列表", notes = "资源列表")
+    @ApiImplicitParam(name = "resourceDto", value = "资源DTO对象", required = true, dataType = "ResourceDto")
+    public ResponseResult<List<ResourceVo>> resourceList(@RequestBody ResourceDto resourceDto) {
+        List<ResourceVo> resourceVoList = resourceService.findResourceList(resourceDto);
+        return ResponseResult.success(resourceVoList);
+    }
+
+    /**
+     * @param resourceDto 资源对象
+     * @return
+     *  资源树形
+     */
+    @PostMapping("/tree")
+    @ApiOperation(value = "资源树形", notes = "资源树形")
+    @ApiImplicitParam(name = "resourceDto", value = "资源DTO对象", required = true, dataType = "ResourceDto")
+    public ResponseResult<TreeVo> resourceTreeVo(@RequestBody ResourceDto resourceDto) {
+        TreeVo treeVo = resourceService.resourceTreeVo(resourceDto);
+        return ResponseResult.success(treeVo);
+    }
+
+    /**
+     * @return
+     *  左侧菜单
+     */
+    @GetMapping("/menus")
+    @ApiOperation(value = "左侧菜单", notes = "左侧菜单")
+    public ResponseResult<List<MenuVo>> menus() {
+        List<MenuVo> menus = resourceService.menus();
+        return ResponseResult.success(menus);
+    }
+
+    /**
+     * @return
+     *  按钮列表
+     */
+    // 修改点：前端调用的是 /resource/myButten/（带尾斜杠），Spring 6+ 默认不做尾斜杠匹配，
+    // 原单一路径会落到静态资源处理器并抛 NoResourceFoundException（500）。这里同时兼容带/不带尾斜杠两种写法。
+    @GetMapping({"/myButten", "/myButten/"})
+    @ApiOperation(value = "我的按钮列表", notes = "我的按钮列表")
+    public ResponseResult<List<MenuVo>> buttons() {
+        List<MenuVo> menus = resourceService.buttons();
+        return ResponseResult.success(menus);
+    }
+
+    /**
+     * 启用禁用资源
+     * @param resourceDto 资源DTO
+     * @return
+     */
+    @PostMapping("enable")
+    @ApiOperation(value = "启用禁用资源", notes = "启用禁用资源")
+    public ResponseResult<Boolean> enableResource(@RequestBody ResourceDto resourceDto) {
+        return ResponseResult.success(resourceService.enableResource(resourceDto));
+    }
+
+}

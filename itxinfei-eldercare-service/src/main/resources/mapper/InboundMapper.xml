@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.InboundMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.Inbound">
+        <id column="id" property="id"/>
+        <result column="inbound_no" property="inboundNo"/>
+        <result column="warehouse_id" property="warehouseId"/>
+        <result column="location_id" property="locationId"/>
+        <result column="supplier_id" property="supplierId"/>
+        <result column="status" property="status"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="quality_remark" property="qualityRemark"/>
+        <result column="quality_time" property="qualityTime"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="remark" property="remark"/>
+        <result column="warehouse_name" property="warehouseName"/>
+        <result column="location_code" property="locationCode"/>
+        <result column="supplier_name" property="supplierName"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        i.id, i.inbound_no, i.warehouse_id, i.location_id, i.supplier_id, i.status,
+        i.total_amount, i.quality_remark, i.quality_time, i.del_flag,
+        i.create_by, i.create_time, i.update_by, i.update_time, i.remark,
+        w.warehouse_name, l.location_code, s.supplier_name
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            i.del_flag = '0'
+            <if test="inboundNo != null and inboundNo != ''">AND i.inbound_no LIKE CONCAT('%', #{inboundNo}, '%')</if>
+            <if test="warehouseId != null">AND i.warehouse_id = #{warehouseId}</if>
+            <if test="locationId != null">AND i.location_id = #{locationId}</if>
+            <if test="supplierId != null">AND i.supplier_id = #{supplierId}</if>
+            <if test="status != null">AND i.status = #{status}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inbound_suggested i
+        LEFT JOIN warehouse_suggested w ON w.id = i.warehouse_id
+        LEFT JOIN location_suggested l ON l.id = i.location_id
+        LEFT JOIN supplier_suggested s ON s.id = i.supplier_id
+        <include refid="Query_Where"/>
+        ORDER BY i.id DESC
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inbound_suggested i
+        LEFT JOIN warehouse_suggested w ON w.id = i.warehouse_id
+        LEFT JOIN location_suggested l ON l.id = i.location_id
+        LEFT JOIN supplier_suggested s ON s.id = i.supplier_id
+        <include refid="Query_Where"/>
+        ORDER BY i.id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inbound_suggested i
+        LEFT JOIN warehouse_suggested w ON w.id = i.warehouse_id
+        LEFT JOIN location_suggested l ON l.id = i.location_id
+        LEFT JOIN supplier_suggested s ON s.id = i.supplier_id
+        WHERE i.id = #{id} AND i.del_flag = '0'
+    </select>
+
+    <resultMap id="ItemResultMap" type="com.itxinfei.eldercare.entity.InboundItem">
+        <id column="id" property="id"/>
+        <result column="inbound_id" property="inboundId"/>
+        <result column="material_id" property="materialId"/>
+        <result column="quantity" property="quantity"/>
+        <result column="unit_price" property="unitPrice"/>
+        <result column="amount" property="amount"/>
+        <result column="material_code" property="materialCode"/>
+        <result column="material_name" property="materialName"/>
+    </resultMap>
+
+    <select id="selectItemsByInboundId" resultMap="ItemResultMap">
+        SELECT t.id, t.inbound_id, t.material_id, t.quantity, t.unit_price, t.amount,
+               m.material_code, m.material_name
+        FROM inbound_item_suggested t
+        LEFT JOIN material_suggested m ON m.id = t.material_id
+        WHERE t.inbound_id = #{inboundId}
+        ORDER BY t.id
+    </select>
+
+    <insert id="insertMaster" parameterType="com.itxinfei.eldercare.entity.Inbound" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO inbound_suggested
+        (inbound_no, warehouse_id, location_id, supplier_id, status, total_amount,
+         quality_remark, del_flag, create_by, create_time, update_by, update_time, remark)
+        VALUES
+        (#{inboundNo}, #{warehouseId}, #{locationId}, #{supplierId}, 0, 0,
+         #{qualityRemark}, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
+    </insert>
+
+    <insert id="insertItem" parameterType="com.itxinfei.eldercare.entity.InboundItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO inbound_item_suggested
+        (inbound_id, material_id, quantity, unit_price, amount)
+        VALUES
+        (#{inboundId}, #{materialId}, #{quantity}, #{unitPrice}, #{amount})
+    </insert>
+
+    <update id="updateQuality">
+        UPDATE inbound_suggested
+        SET status = #{status},
+            quality_remark = #{qualityRemark},
+            quality_time = #{qualityTime},
+            update_by = #{updateBy},
+            update_time = NOW()
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <update id="updateTotalAmount">
+        UPDATE inbound_suggested
+        SET total_amount = #{totalAmount}, update_time = NOW()
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <!-- 释放 uk_inbound_no：单号追加 #DEL{id} 后缀，保证删除后可重建 -->
+    <update id="deleteByIds">
+        UPDATE inbound_suggested
+        SET del_flag = '2', inbound_no = CONCAT(inbound_no, '#DEL', id), update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </update>
+
+</mapper>

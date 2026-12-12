@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.ContractTemplateMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.ContractTemplate">
+        <id column="id" property="id"/>
+        <result column="template_name" property="templateName"/>
+        <result column="template_code" property="templateCode"/>
+        <result column="content_text" property="contentText"/>
+        <result column="file_url" property="fileUrl"/>
+        <result column="variables" property="variables"/>
+        <result column="version" property="version"/>
+        <result column="status" property="status"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, template_name, template_code, content_text, file_url, variables,
+        version, status, del_flag, create_by, create_time, update_by, update_time, remark
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            del_flag = '0'
+            <if test="templateName != null and templateName != ''">AND template_name LIKE CONCAT('%', #{templateName}, '%')</if>
+            <if test="templateCode != null and templateCode != ''">AND template_code LIKE CONCAT('%', #{templateCode}, '%')</if>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM contract_template_suggested
+        <include refid="Query_Where"/>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM contract_template_suggested
+        <include refid="Query_Where"/>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectEnabledList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM contract_template_suggested
+        WHERE del_flag = '0' AND status = 1
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM contract_template_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <!-- 判重只看未删除记录，否则逻辑删除后的同名编码会被误判为「已存在」 -->
+    <select id="countByCode" resultType="int">
+        SELECT COUNT(1) FROM contract_template_suggested
+        WHERE del_flag = '0' AND template_code = #{templateCode}
+        <if test="id != null">AND id != #{id}</if>
+    </select>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.ContractTemplate" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO contract_template_suggested
+        (template_name, template_code, content_text, file_url, variables, version, status,
+         del_flag, create_by, create_time, update_by, update_time, remark)
+        VALUES
+        (#{templateName}, #{templateCode}, #{contentText}, #{fileUrl}, #{variables},
+         #{version}, #{status}, '0', #{createBy}, NOW(), #{updateBy}, NOW(), #{remark})
+    </insert>
+
+    <update id="updateById" parameterType="com.itxinfei.eldercare.entity.ContractTemplate">
+        UPDATE contract_template_suggested
+        <set>
+            <if test="templateName != null">template_name = #{templateName},</if>
+            <if test="templateCode != null">template_code = #{templateCode},</if>
+            <if test="contentText != null">content_text = #{contentText},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="variables != null">variables = #{variables},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_by = #{updateBy}, update_time = NOW()
+        </set>
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <update id="updateStatus">
+        UPDATE contract_template_suggested
+        SET status = #{status},
+            version = #{version},
+            update_by = #{updateBy},
+            update_time = NOW()
+        WHERE id = #{id} AND del_flag = '0'
+    </update>
+
+    <!-- 释放 uk_template_code：编码追加 #DEL{id} 后缀，保证删除后可重建 -->
+    <update id="deleteByIds">
+        UPDATE contract_template_suggested
+        SET del_flag = '2', template_code = CONCAT(template_code, '#DEL', id), update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </update>
+
+</mapper>

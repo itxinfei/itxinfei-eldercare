@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.IncidentAccountabilitySuggestedMapper">
+
+    <resultMap id="VoResultMap" type="com.itxinfei.eldercare.vo.AccountabilityVo">
+        <id column="id" property="id"/>
+        <result column="incident_id" property="incidentId"/>
+        <result column="liable_party_type" property="liablePartyType"/>
+        <result column="liable_party_id" property="liablePartyId"/>
+        <result column="accountability" property="accountability"/>
+        <result column="closed_loop_status" property="closedLoopStatus"/>
+        <result column="closer_id" property="closerId"/>
+        <result column="closer_name" property="closerName"/>
+        <result column="close_time" property="closeTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.IncidentAccountabilitySuggested" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO incident_accountability_suggested
+        (incident_id, liable_party_type, liable_party_id, accountability,
+         closed_loop_status, closer_id, close_time, remark,
+         create_by, create_time, update_by, update_time)
+        VALUES
+        (#{incidentId}, #{liablePartyType}, #{liablePartyId}, #{accountability},
+         #{closedLoopStatus}, #{closerId}, #{closeTime}, #{remark},
+         #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <select id="selectByIncidentId" resultMap="VoResultMap">
+        SELECT a.id, a.incident_id, a.liable_party_type, a.liable_party_id, a.accountability,
+               a.closed_loop_status, a.closer_id, u.real_name AS closer_name,
+               DATE_FORMAT(a.close_time, '%Y-%m-%d %H:%i:%s') AS close_time,
+               a.remark,
+               DATE_FORMAT(a.create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+        FROM incident_accountability_suggested a
+        LEFT JOIN sys_user u ON u.id = a.closer_id
+        WHERE a.incident_id = #{incidentId}
+    </select>
+
+    <update id="updateLoopStatus">
+        UPDATE incident_accountability_suggested
+        SET closed_loop_status = '2', closer_id = #{closerId}, close_time = NOW(), update_time = NOW()
+        WHERE id = #{id} AND closed_loop_status = #{from}
+    </update>
+    <update id="updateToProcessing">
+        UPDATE incident_accountability_suggested
+        SET closed_loop_status = '1', update_time = NOW()
+        WHERE id = #{id} AND closed_loop_status = #{from}
+    </update>
+    <delete id="deleteByIncidentIds">
+        DELETE FROM incident_accountability_suggested WHERE incident_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+</mapper>

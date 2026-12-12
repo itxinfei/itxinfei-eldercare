@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.PatrolRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.PatrolRecord">
+        <id column="id" property="id"/>
+        <result column="plan_id" property="planId"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="operator_id" property="operatorId"/>
+        <result column="operator_name" property="operatorName"/>
+        <result column="execute_time" property="executeTime"/>
+        <result column="evidence" property="evidence"/>
+        <result column="retention_years" property="retentionYears"/>
+        <result column="remark" property="remark"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 追加写：留痕不改不删（F10-1） -->
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.PatrolRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO patrol_record_suggested
+        (plan_id, elder_id, operator_id, operator_name, execute_time, evidence, retention_years, remark,
+         create_by, create_time, update_by, update_time)
+        VALUES
+        (#{planId}, #{elderId}, #{operatorId}, #{operatorName}, #{executeTime}, #{evidence}, #{retentionYears}, #{remark},
+         #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <select id="selectByPlanId" resultMap="BaseResultMap">
+        SELECT id, plan_id, elder_id, operator_id, operator_name,
+               DATE_FORMAT(execute_time, '%Y-%m-%d %H:%i:%s') AS execute_time,
+               evidence, retention_years, remark, del_flag,
+               create_by, DATE_FORMAT(create_time, '%Y-%m-%d %H:%i:%s') AS create_time,
+               update_by, DATE_FORMAT(update_time, '%Y-%m-%d %H:%i:%s') AS update_time
+        FROM patrol_record_suggested
+        WHERE plan_id = #{planId} AND del_flag = '0'
+        ORDER BY execute_time ASC, id ASC
+    </select>
+
+</mapper>

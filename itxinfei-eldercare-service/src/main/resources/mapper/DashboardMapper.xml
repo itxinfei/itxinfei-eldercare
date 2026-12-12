@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.DashboardMapper">
+
+    <!-- 按小时聚合收益金额（当日交易，成功状态） -->
+    <select id="selectIncomeByHour" resultType="java.util.Map">
+        SELECT HOUR(t.create_time) AS hour, COALESCE(SUM(t.trading_amount), 0) AS amount
+        FROM trading t
+        WHERE t.create_time &gt;= #{start}
+          AND t.create_time &lt; #{end}
+          AND t.trading_state = 1006
+        GROUP BY HOUR(t.create_time)
+    </select>
+
+    <!-- 按天聚合收益金额（周/月维度） -->
+    <select id="selectIncomeByDay" resultType="java.util.Map">
+        SELECT DAY(t.create_time) AS day, WEEKDAY(t.create_time) AS weekday,
+               COALESCE(SUM(t.trading_amount), 0) AS amount
+        FROM trading t
+        WHERE t.create_time &gt;= #{start}
+          AND t.create_time &lt; #{end}
+          AND t.trading_state = 1006
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(t.create_time), WEEKDAY(t.create_time)
+    </select>
+
+    <!-- 按小时聚合退款金额（当日，仅成功退款） -->
+    <select id="selectRefundByHour" resultType="java.util.Map">
+        SELECT HOUR(r.create_time) AS hour, COALESCE(SUM(r.refund_amount), 0) AS amount
+        FROM refund_record r
+        WHERE r.create_time &gt;= #{start}
+          AND r.create_time &lt; #{end}
+          AND r.refund_status = 2
+        GROUP BY HOUR(r.create_time)
+    </select>
+
+    <!-- 按天聚合退款金额（周/月维度，仅成功退款） -->
+    <select id="selectRefundByDay" resultType="java.util.Map">
+        SELECT DAY(r.create_time) AS day, WEEKDAY(r.create_time) AS weekday,
+               COALESCE(SUM(r.refund_amount), 0) AS amount
+        FROM refund_record r
+        WHERE r.create_time &gt;= #{start}
+          AND r.create_time &lt; #{end}
+          AND r.refund_status = 2
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(r.create_time), WEEKDAY(r.create_time)
+    </select>
+
+    <!-- 按小时统计入住申请数（当日，排除已关闭申请） -->
+    <select id="selectCheckInByHour" resultType="java.util.Map">
+        SELECT HOUR(c.create_time) AS hour, COUNT(1) AS cnt
+        FROM check_in c
+        WHERE c.create_time &gt;= #{start}
+          AND c.create_time &lt; #{end}
+          AND c.status != 3
+        GROUP BY HOUR(c.create_time)
+    </select>
+
+    <!-- 按天统计入住申请数（周/月维度，排除已关闭申请） -->
+    <select id="selectCheckInByDay" resultType="java.util.Map">
+        SELECT DAY(c.create_time) AS day, WEEKDAY(c.create_time) AS weekday, COUNT(1) AS cnt
+        FROM check_in c
+        WHERE c.create_time &gt;= #{start}
+          AND c.create_time &lt; #{end}
+          AND c.status != 3
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(c.create_time), WEEKDAY(c.create_time)
+    </select>
+
+    <!-- 按小时统计退住申请数（当日，排除已关闭申请） -->
+    <select id="selectRetreatByHour" resultType="java.util.Map">
+        SELECT HOUR(r.create_time) AS hour, COUNT(1) AS cnt
+        FROM retreat r
+        WHERE r.create_time &gt;= #{start}
+          AND r.create_time &lt; #{end}
+          AND r.status != 3
+        GROUP BY HOUR(r.create_time)
+    </select>
+
+    <!-- 按天统计退住申请数（周/月维度，排除已关闭申请） -->
+    <select id="selectRetreatByDay" resultType="java.util.Map">
+        SELECT DAY(r.create_time) AS day, WEEKDAY(r.create_time) AS weekday, COUNT(1) AS cnt
+        FROM retreat r
+        WHERE r.create_time &gt;= #{start}
+          AND r.create_time &lt; #{end}
+          AND r.status != 3
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(r.create_time), WEEKDAY(r.create_time)
+    </select>
+
+    <!-- 按小时统计服务任务数（当日） -->
+    <select id="selectTaskByHour" resultType="java.util.Map">
+        SELECT HOUR(t.create_time) AS hour, COUNT(1) AS cnt
+        FROM nursing_task t
+        WHERE t.create_time &gt;= #{start}
+          AND t.create_time &lt; #{end}
+        GROUP BY HOUR(t.create_time)
+    </select>
+
+    <!-- 按天统计服务任务数（周/月维度） -->
+    <select id="selectTaskByDay" resultType="java.util.Map">
+        SELECT DAY(t.create_time) AS day, WEEKDAY(t.create_time) AS weekday, COUNT(1) AS cnt
+        FROM nursing_task t
+        WHERE t.create_time &gt;= #{start}
+          AND t.create_time &lt; #{end}
+        /*周/月窗内 DAY 与 WEEKDAY 一一对应，补入 GROUP BY 满足 only_full_group_by，聚合粒度不变*/
+        GROUP BY DAY(t.create_time), WEEKDAY(t.create_time)
+    </select>
+
+</mapper>

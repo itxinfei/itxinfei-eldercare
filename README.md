@@ -2,27 +2,27 @@
   <img src="docs/brand/banner.png" alt="心飞养老 · XINFEI ELDERCARE" width="100%"/>
 </p>
 
-<h1 align="center">心飞养老院智慧管理系统 · xfyl</h1>
+<h1 align="center">心飞养老院智慧管理系统 · itxinfei-eldercare</h1>
 
 <h4 align="center">从长者入住到退住的完整业务系统 —— 院方用后台，家属用小程序</h4>
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/xfyl/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/xfyl/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/xfyl/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
+  <a href="https://itxinfei.github.io/itxinfei-eldercare/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
 </p>
 
 <p align="center">
   <b>Cloudflare</b>　
-  <a href="https://itxinfei-xfyl.pages.dev/xfyl/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfyl.pages.dev/xfyl/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfyl.pages.dev/xfyl/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
+  <a href="https://itxinfei-xfyl.pages.dev/itxinfei-eldercare/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfyl.pages.dev/itxinfei-eldercare/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfyl.pages.dev/itxinfei-eldercare/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
 </p>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/xfyl/stargazers"><img src="https://gitee.com/itxinfei/xfyl/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/xfyl/members"><img src="https://gitee.com/itxinfei/xfyl/badge/fork.svg?theme=gvp" alt="fork"></a>
+  <a href="https://gitee.com/itxinfei/eldercare/stargazers"><img src="https://gitee.com/itxinfei/eldercare/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/eldercare/members"><img src="https://gitee.com/itxinfei/eldercare/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/business-elderly%20care-important.svg" alt="business">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="license">
 </p>
@@ -44,7 +44,7 @@
   <a href="#三技术栈">技术栈</a> ·
   <a href="#五快速开始">快速开始</a> ·
   <a href="#七安全">安全</a> ·
-  <a href="https://gitee.com/itxinfei/xfyl/releases">版本发布</a>
+  <a href="https://gitee.com/itxinfei/eldercare/releases">版本发布</a>
 </p>
 
 ---
@@ -111,51 +111,51 @@ MySQL 版本这条不是建议，是硬门槛。用 5.7 建库会在导入 SQL �
 
 ## 五、快速开始
 
-前后端同仓：后端 Maven 多模块，前端在 `xfyl-ui/`。
+前后端同仓：后端 Maven 多模块，前端在 `itxinfei-eldercare-ui/`。
 
 1. 拉代码，复制配置模板
 2. 填配置，打包
 3. 起后端，再起前端
 
 ```bash
-git clone https://gitee.com/itxinfei/xfyl.git
-cd xfyl
+git clone https://gitee.com/itxinfei/eldercare.git
+cd itxinfei-eldercare
 
 # 配置文件不入库，只有脱敏模板
-cp xfyl-web/src/main/resources/application-example.yml \
-   xfyl-web/src/main/resources/application.yml
+cp itxinfei-eldercare-web/src/main/resources/application-example.yml \
+   itxinfei-eldercare-web/src/main/resources/application.yml
 
 mvn clean package -DskipTests
-java -jar xfyl-web/target/xfyl-web.jar
+java -jar itxinfei-eldercare-web/target/itxinfei-eldercare-web.jar
 ```
 
-`application.yml` 里要填：数据源、Redis、JWT 密钥（`xfyl.framework.jwt.base64-encoded-secret-key`）、阿里云 OSS 与 IoT、微信小程序 appId/appSecret。能走环境变量就别写明文。
+`application.yml` 里要填：数据源、Redis、JWT 密钥（`itxinfei-eldercare.framework.jwt.base64-encoded-secret-key`）、阿里云 OSS 与 IoT、微信小程序 appId/appSecret。能走环境变量就别写明文。
 
 后端端口 `9995`，接口文档 `http://localhost:9995/swagger-ui/index.html`。
 
 前端：
 
 ```bash
-cd xfyl-ui/project-xfyl-admin-vue3-java
+cd itxinfei-eldercare-ui/project-itxinfei-eldercare-admin-vue3-java
 npm install
 npm run dev
 ```
 
-家属端小程序在 `xfyl-ui/project-xfyl-xcx-uniapp-java/`，用 HBuilderX 打开，「发行 → 微信小程序」，产物在 `mp-weixin`。
+家属端小程序在 `itxinfei-eldercare-ui/project-itxinfei-eldercare-xcx-uniapp-java/`，用 HBuilderX 打开，「发行 → 微信小程序」，产物在 `mp-weixin`。
 
-生产部署（MySQL 建库、Redis、xxl-job-admin、Docker 编排、Nginx、小程序发布）见仓库根的[部署文档.md](./部署文档.md)。库名 `xfyl-auth` 带连字符，建库语句里记得加反引号。
+生产部署（MySQL 建库、Redis、xxl-job-admin、Docker 编排、Nginx、小程序发布）见仓库根的[部署文档.md](./部署文档.md)。库名 `itxinfei-eldercare-auth` 带连字符，建库语句里记得加反引号。
 
 ## 六、工程结构
 
 ```
-xfyl/
-├── xfyl-common      统一响应、基类、异常体系、工具类
-├── xfyl-framework   配置、拦截器、OSS / Swagger / MyBatis 集成
-├── xfyl-security    权限认证、JWT
-├── xfyl-pay         微信扫码支付
-├── xfyl-service     业务逻辑与 MyBatis 映射
-├── xfyl-web         RESTful 接口与启动入口
-└── xfyl-ui          管理后台（Vue3）+ 家属端（UniApp）
+itxinfei-eldercare/
+├── itxinfei-eldercare-common      统一响应、基类、异常体系、工具类
+├── itxinfei-eldercare-framework   配置、拦截器、OSS / Swagger / MyBatis 集成
+├── itxinfei-eldercare-security    权限认证、JWT
+├── itxinfei-eldercare-pay         微信扫码支付
+├── itxinfei-eldercare-service     业务逻辑与 MyBatis 映射
+├── itxinfei-eldercare-web         RESTful 接口与启动入口
+└── itxinfei-eldercare-ui          管理后台（Vue3）+ 家属端（UniApp）
 ```
 
 ## 七、安全

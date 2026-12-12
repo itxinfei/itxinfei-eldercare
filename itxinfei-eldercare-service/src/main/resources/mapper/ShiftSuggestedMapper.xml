@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.ShiftSuggestedMapper">
+
+    <resultMap id="VoResultMap" type="com.itxinfei.eldercare.vo.ShiftVo">
+        <id column="id" property="id"/>
+        <result column="staff_id" property="staffId"/>
+        <result column="staff_name" property="staffName"/>
+        <result column="shift_date" property="shiftDate"/>
+        <result column="shift_code" property="shiftCode"/>
+        <result column="dept_no" property="deptNo"/>
+        <result column="dept_name" property="deptName"/>
+        <result column="status" property="status"/>
+        <result column="publish_time" property="publishTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <resultMap id="EntityResultMap" type="com.itxinfei.eldercare.entity.ShiftSuggested">
+        <id column="id" property="id"/>
+        <result column="staff_id" property="staffId"/>
+        <result column="shift_date" property="shiftDate"/>
+        <result column="shift_code" property="shiftCode"/>
+        <result column="dept_no" property="deptNo"/>
+        <result column="status" property="status"/>
+        <result column="publish_time" property="publishTime"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">AND st.name LIKE CONCAT('%', #{keyword}, '%')</if>
+            <if test="staffId != null">AND s.staff_id = #{staffId}</if>
+            <if test="status != null and status != ''">AND s.status = #{status}</if>
+            <if test="deptNo != null and deptNo != ''">AND s.dept_no = #{deptNo}</if>
+            <if test="shiftDateStart != null">AND s.shift_date &gt;= #{shiftDateStart}</if>
+            <if test="shiftDateEnd != null">AND s.shift_date &lt;= #{shiftDateEnd}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="VoResultMap">
+        SELECT s.id, s.staff_id, st.name AS staff_name,
+               DATE_FORMAT(s.shift_date, '%Y-%m-%d') AS shift_date,
+               s.shift_code, s.dept_no, d.dept_name AS dept_name, s.status,
+               DATE_FORMAT(s.publish_time, '%Y-%m-%d %H:%i:%s') AS publish_time,
+               s.remark,
+               DATE_FORMAT(s.create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+        FROM shift_suggested s
+        LEFT JOIN staff_suggested st ON st.id = s.staff_id
+        LEFT JOIN sys_dept d ON d.dept_no = s.dept_no AND d.data_state = '0'
+        <include refid="Query_Where"/>
+        ORDER BY s.shift_date DESC, s.id DESC
+    </select>
+
+    <select id="selectById" resultMap="VoResultMap">
+        SELECT s.id, s.staff_id, st.name AS staff_name,
+               DATE_FORMAT(s.shift_date, '%Y-%m-%d') AS shift_date,
+               s.shift_code, s.dept_no, d.dept_name AS dept_name, s.status,
+               DATE_FORMAT(s.publish_time, '%Y-%m-%d %H:%i:%s') AS publish_time,
+               s.remark,
+               DATE_FORMAT(s.create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+        FROM shift_suggested s
+        LEFT JOIN staff_suggested st ON st.id = s.staff_id
+        LEFT JOIN sys_dept d ON d.dept_no = s.dept_no AND d.data_state = '0'
+        WHERE s.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.ShiftSuggested" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO shift_suggested
+        (staff_id, shift_date, shift_code, dept_no, status, publish_time, remark,
+         create_by, create_time, update_by, update_time)
+        VALUES
+        (#{staffId}, #{shiftDate}, #{shiftCode}, #{deptNo}, #{status}, #{publishTime}, #{remark},
+         #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <update id="update" parameterType="com.itxinfei.eldercare.entity.ShiftSuggested">
+        UPDATE shift_suggested
+        <set>
+            <if test="staffId != null">staff_id = #{staffId},</if>
+            <if test="shiftDate != null">shift_date = #{shiftDate},</if>
+            <if test="shiftCode != null">shift_code = #{shiftCode},</if>
+            <if test="deptNo != null">dept_no = #{deptNo},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_by = #{updateBy}, update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteByIds">
+        DELETE FROM shift_suggested WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </delete>
+
+    <select id="selectByStaffAndDate" resultMap="EntityResultMap">
+        SELECT id, staff_id, shift_date, shift_code, dept_no, status, publish_time, remark
+        FROM shift_suggested
+        WHERE staff_id = #{staffId} AND shift_date = #{shiftDate}
+        LIMIT 1
+    </select>
+
+    <update id="updateStatus">
+        UPDATE shift_suggested
+        SET status = #{toStatus},
+            publish_time = CASE WHEN #{toStatus} = '1' THEN NOW() ELSE publish_time END,
+            update_time = NOW()
+        WHERE id = #{id} AND status = #{fromStatus}
+    </update>
+
+</mapper>

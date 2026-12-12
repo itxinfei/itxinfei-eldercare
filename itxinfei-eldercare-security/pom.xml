@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>itxinfei-eldercare</artifactId>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.1</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>itxinfei-eldercare-security</artifactId>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.itxinfei</groupId>
+            <artifactId>itxinfei-eldercare-framework</artifactId>
+        </dependency>
+        <!-- Boot 4 已移除 spring-boot-starter-aop（最高仅 3.5.3）。
+             DataScopeAspect 需要 @Aspect/@Before 等，直接依赖底层库（版本由 Boot BOM 管理）：
+             spring-aop 提供代理核心，aspectjweaver 提供 AspectJ 注解与织入 -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-aop</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

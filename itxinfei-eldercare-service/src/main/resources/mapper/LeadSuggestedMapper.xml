@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.LeadSuggestedMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.LeadSuggested">
+        <id column="id" property="id"/>
+        <result column="lead_no" property="leadNo"/>
+        <result column="lead_name" property="leadName"/>
+        <result column="phone" property="phone"/>
+        <result column="source" property="source"/>
+        <result column="stage" property="stage"/>
+        <result column="owner_id" property="ownerId"/>
+        <result column="owner_name" property="ownerName"/>
+        <result column="last_follow_time" property="lastFollowTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, lead_no, lead_name, phone, source, stage, owner_id, owner_name, last_follow_time,
+        remark, create_by, create_time, update_by, update_time
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (lead_name LIKE CONCAT('%', #{keyword}, '%') OR lead_no LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="source != null and source != ''">AND source = #{source}</if>
+            <if test="stage != null">AND stage = #{stage}</if>
+            <if test="ownerId != null">AND owner_id = #{ownerId}</if>
+            <if test="startTime != null">AND create_time &gt;= #{startTime}</if>
+            <if test="endTime != null">AND create_time &lt;= #{endTime}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM lead_suggested
+        <include refid="Query_Where"/>
+        ORDER BY create_time DESC, id DESC
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM lead_suggested
+        <include refid="Query_Where"/>
+        ORDER BY create_time DESC, id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM lead_suggested WHERE id = #{id}
+    </select>
+
+    <!-- 同手机号未关闭线索（查重提示；excludeId 用于编辑场景排除自身） -->
+    <select id="selectActiveByPhone" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM lead_suggested
+        WHERE phone = #{phone} AND stage != 5
+        <if test="excludeId != null">AND id != #{excludeId}</if>
+        ORDER BY id DESC
+        LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.LeadSuggested" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO lead_suggested
+        (lead_no, lead_name, phone, source, stage, owner_id, owner_name, last_follow_time,
+         remark, create_by, create_time, update_by, update_time)
+        VALUES
+        (#{leadNo}, #{leadName}, #{phone}, #{source}, #{stage}, #{ownerId}, #{ownerName}, #{lastFollowTime},
+         #{remark}, #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <update id="updateStage">
+        UPDATE lead_suggested
+        SET stage = #{stage}, update_by = #{updateBy}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateLastFollow">
+        UPDATE lead_suggested
+        SET last_follow_time = #{lastFollowTime}, update_by = #{updateBy}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 可预定线索：阶段 2 意向 / 3 到访（F03-1 P2） -->
+    <select id="selectBookable" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM lead_suggested
+        WHERE stage IN (2, 3)
+        ORDER BY create_time DESC, id DESC
+    </select>
+
+    <select id="selectStageCounts" resultType="java.util.Map">
+        SELECT stage, COUNT(*) AS count
+        FROM lead_suggested
+        GROUP BY stage
+    </select>
+
+</mapper>

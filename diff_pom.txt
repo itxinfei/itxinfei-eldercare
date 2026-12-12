@@ -2,14 +2,14 @@ commit 6ba1ed4a960e52456449f98ab8b254292cca8c98
 Author: 候朝品 <2437493203@qq.com>
 Date:   Mon Nov 9 10:19:59 2026 +0000
 
-    update xfyl-common/pom.xml.
+    update itxinfei-eldercare-common/pom.xml.
     
     Signed-off-by: 候朝品 <2437493203@qq.com>
 
-diff --git a/xfyl-common/pom.xml b/xfyl-common/pom.xml
+diff --git a/itxinfei-eldercare-common/pom.xml b/itxinfei-eldercare-common/pom.xml
 index d93f6970..c22f4fc6 100644
---- a/xfyl-common/pom.xml
-+++ b/xfyl-common/pom.xml
+--- a/itxinfei-eldercare-common/pom.xml
++++ b/itxinfei-eldercare-common/pom.xml
 @@ -16,6 +16,12 @@
          <dependency>
              <groupId>com.github.pagehelper</groupId>

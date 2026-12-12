@@ -1,7 +1,7 @@
 [INFO] Scanning for projects...
 [INFO] 
-[INFO] -------------------------< com.itxinfei.xfyl:xfyl-web >--------------------------
-[INFO] Building xfyl-web 1.0.1
+[INFO] -------------------------< com.itxinfei.eldercare:itxinfei-eldercare-web >--------------------------
+[INFO] Building itxinfei-eldercare-web 1.0.1
 [INFO]   from pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 Downloading from huawei-public: https://repo.huaweicloud.com/repository/maven/com/aliyun/tea/maven-metadata.xml
@@ -41,9 +41,9 @@ Downloading from aliyun-central: https://maven.aliyun.com/repository/public/com/
 Downloaded from central-official: https://repo1.maven.org/maven2/com/aliyun/tea-rpc-util/maven-metadata.xml (485 B at 1.8 kB/s)
 Progress (1): 486 B                   Downloaded from aliyun-central: https://maven.aliyun.com/repository/public/com/aliyun/tea-rpc-util/maven-metadata.xml (486 B at 18 kB/s)
 [INFO] 
-[INFO] --- dependency:3.7.0:tree (default-cli) @ xfyl-web ---
-[INFO] com.itxinfei.xfyl:xfyl-web:jar:1.0.1
-[INFO] +- com.itxinfei.xfyl:xfyl-service:jar:1.0.1:compile
+[INFO] --- dependency:3.7.0:tree (default-cli) @ itxinfei-eldercare-web ---
+[INFO] com.itxinfei.eldercare:itxinfei-eldercare-web:jar:1.0.1
+[INFO] +- com.itxinfei.eldercare:itxinfei-eldercare-service:jar:1.0.1:compile
 [INFO] |  +- org.activiti:activiti-spring-boot-starter:jar:7.10.0:compile
 [INFO] |  |  +- org.activiti:activiti-spring-app-process:jar:7.10.0:compile
 [INFO] |  |  |  \- org.activiti:activiti-spring-application:jar:7.10.0:compile
@@ -140,7 +140,7 @@ Progress (1): 486 B                   Downloaded from aliyun-central: https://
 [INFO] |  |     +- org.glassfish.jaxb:txw2:jar:2.3.9:compile
 [INFO] |  |     +- com.sun.istack:istack-commons-runtime:jar:3.0.12:compile
 [INFO] |  |     \- com.sun.activation:jakarta.activation:jar:1.2.2:runtime
-[INFO] |  +- com.itxinfei.xfyl:xfyl-common:jar:1.0.1:compile
+[INFO] |  +- com.itxinfei.eldercare:itxinfei-eldercare-common:jar:1.0.1:compile
 [INFO] |  |  +- com.github.pagehelper:pagehelper:jar:5.2.0:compile
 [INFO] |  |  +- cn.hutool:hutool-all:jar:5.8.35:compile
 [INFO] |  |  +- org.projectlombok:lombok:jar:1.18.48:compile
@@ -226,7 +226,7 @@ Progress (1): 486 B                   Downloaded from aliyun-central: https://
 [INFO] |  |  \- org.springframework.boot:spring-boot-starter-security:jar:2.7.18:compile
 [INFO] |  |     +- org.springframework.security:spring-security-config:jar:5.7.11:compile
 [INFO] |  |     \- org.springframework.security:spring-security-web:jar:5.7.11:compile
-[INFO] |  +- com.itxinfei.xfyl:xfyl-framework:jar:1.0.1:compile
+[INFO] |  +- com.itxinfei.eldercare:itxinfei-eldercare-framework:jar:1.0.1:compile
 [INFO] |  |  +- com.mysql:mysql-connector-j:jar:8.0.33:compile
 [INFO] |  |  |  \- com.google.protobuf:protobuf-java:jar:3.21.9:compile
 [INFO] |  |  +- org.springframework.boot:spring-boot-starter-test:jar:2.7.18:compile
@@ -282,10 +282,10 @@ Progress (1): 486 B                   Downloaded from aliyun-central: https://
 [INFO] |  |  |  \- org.apache.groovy:groovy:jar:4.0.21:compile
 [INFO] |  |  \- org.springframework.boot:spring-boot-starter-cache:jar:2.7.18:compile
 [INFO] |  |     \- org.springframework:spring-context-support:jar:5.3.31:compile
-[INFO] |  +- com.itxinfei.xfyl:xfyl-security:jar:1.0.1:compile
+[INFO] |  +- com.itxinfei.eldercare:itxinfei-eldercare-security:jar:1.0.1:compile
 [INFO] |  |  \- org.springframework.boot:spring-boot-starter-aop:jar:2.7.18:compile
 [INFO] |  |     \- org.aspectj:aspectjweaver:jar:1.9.7:compile
-[INFO] |  +- com.itxinfei.xfyl:xfyl-pay:jar:1.0.1:compile
+[INFO] |  +- com.itxinfei.eldercare:itxinfei-eldercare-pay:jar:1.0.1:compile
 [INFO] |  |  \- com.github.wechatpay-apiv3:wechatpay-apache-httpclient:jar:0.4.7:compile
 [INFO] |  |     \- org.apache.httpcomponents:httpmime:jar:4.5.14:runtime
 [INFO] |  +- org.apache.qpid:qpid-jms-client:jar:0.57.0:compile

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.MealExecuteRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.MealExecuteRecord">
+        <id column="id" property="id"/>
+        <result column="plan_id" property="planId"/>
+        <result column="item_id" property="itemId"/>
+        <result column="execute_date" property="executeDate"/>
+        <result column="meal_time" property="mealTime"/>
+        <result column="meal_time_name" property="mealTimeName"/>
+        <result column="actual" property="actual"/>
+        <result column="abnormal" property="abnormal"/>
+        <result column="abnormal_desc" property="abnormalDesc"/>
+        <result column="sample_retention" property="sampleRetention"/>
+        <result column="evidence" property="evidence"/>
+        <result column="operator_id" property="operatorId"/>
+        <result column="operator_name" property="operatorName"/>
+        <result column="execute_time" property="executeTime"/>
+        <result column="remark" property="remark"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, plan_id, item_id, execute_date, meal_time, meal_time_name, actual, abnormal,
+        abnormal_desc, sample_retention, evidence, operator_id, operator_name, execute_time,
+        remark, del_flag, create_by, create_time, update_by, update_time
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (actual LIKE CONCAT('%', #{keyword}, '%') OR abnormal_desc LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="abnormal != null and abnormal != ''">AND abnormal = #{abnormal}</if>
+            <if test="dateFrom != null">AND execute_date &gt;= #{dateFrom}</if>
+            <if test="dateTo != null">AND execute_date &lt;= #{dateTo}</if>
+            AND del_flag = '0'
+        </where>
+    </sql>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.MealExecuteRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO meal_execute_record_suggested
+        (plan_id, item_id, execute_date, meal_time, meal_time_name, actual, abnormal,
+         abnormal_desc, sample_retention, evidence, operator_id, operator_name, execute_time,
+         remark, create_by, create_time, update_by, update_time)
+        VALUES
+        (#{planId}, #{itemId}, #{executeDate}, #{mealTime}, #{mealTimeName}, #{actual}, #{abnormal},
+         #{abnormalDesc}, #{sampleRetention}, #{evidence}, #{operatorId}, #{operatorName}, #{executeTime},
+         #{remark}, #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM meal_execute_record_suggested
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM meal_execute_record_suggested
+        <include refid="Query_Where"/>
+        ORDER BY execute_date DESC, id DESC
+    </select>
+
+    <select id="countByPlanId" resultType="int">
+        SELECT COUNT(1) FROM meal_execute_record_suggested
+        WHERE plan_id = #{planId} AND del_flag = '0'
+    </select>
+
+</mapper>

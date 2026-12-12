@@ -1,6 +1,6 @@
-# 心飞养老（xfyl）设计语言基线
+# 心飞养老（itxinfei-eldercare）设计语言基线
 
-> 真源：本文件是 `xfyl-ui` 全部前端的唯一设计口径。语义令牌只在 `tokens.less` 落地，字面色板只在 `theme/default.less` 定义，页面只准 `var()` 引用。
+> 真源：本文件是 `itxinfei-eldercare-ui` 全部前端的唯一设计口径。语义令牌只在 `tokens.less` 落地，字面色板只在 `theme/default.less` 定义，页面只准 `var()` 引用。
 >
 > 修订顺序：先改本文件 → 再改 `theme/default.less`（字面色）→ 再改 `style/tokens.less`（语义映射）→ 再改页面。
 
@@ -8,13 +8,13 @@
 
 | 项 | 值 |
 |---|---|
-| 管理端工程 | `xfyl-ui/project-xfyl-admin-vue3-java` |
+| 管理端工程 | `itxinfei-eldercare-ui/project-itxinfei-eldercare-admin-vue3-java` |
 | 框架 | Vue ^3.5.46 + TDesign Vue Next ^1.21.0 + Pinia ^2.2.6 + Vite ^8.4.1 + TS ^6.0.3 |
 | 语义令牌 | `src/style/tokens.less`（唯一语义命名来源） |
 | 字面色板 | `src/style/theme/default.less` |
 | 组件库桥接 | `src/style/theme/lib-bridge.less` |
 | 全局入口 | `src/style/index.less` |
-| 移动端 | `xfyl-ui/project-xfyl-xcx-uniapp-java`（uni-app，共用同一套语义命名） |
+| 移动端 | `itxinfei-eldercare-ui/project-itxinfei-eldercare-xcx-uniapp-java`（uni-app，共用同一套语义命名） |
 
 ## 2. 品牌色
 

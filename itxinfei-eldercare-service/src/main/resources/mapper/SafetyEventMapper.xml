@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.SafetyEventMapper">
+
+    <resultMap id="BaseResultMap" type="com.itxinfei.eldercare.entity.SafetyEvent">
+        <id column="id" property="id"/>
+        <result column="event_no" property="eventNo"/>
+        <result column="device_id" property="deviceId"/>
+        <result column="device_name" property="deviceName"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="elder_name" property="elderName"/>
+        <result column="event_type" property="eventType"/>
+        <result column="dedup_subject" property="dedupSubject"/>
+        <result column="level" property="level"/>
+        <result column="status" property="status"/>
+        <result column="snapshot_url" property="snapshotUrl"/>
+        <result column="notify_time" property="notifyTime"/>
+        <result column="notify_status" property="notifyStatus"/>
+        <result column="occur_time" property="occurTime"/>
+        <result column="resolve_time" property="resolveTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, event_no, device_id, device_name, elder_id, elder_name, event_type, dedup_subject,
+        level, status, snapshot_url, notify_time, notify_status, occur_time, resolve_time,
+        remark, create_time, update_time
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="eventType != null and eventType != ''">AND event_type = #{eventType}</if>
+            <if test="level != null and level != ''">AND level = #{level}</if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+            <if test="deviceId != null">AND device_id = #{deviceId}</if>
+            <if test="elderId != null">AND elder_id = #{elderId}</if>
+            <if test="elderName != null and elderName != ''">AND elder_name LIKE CONCAT('%', #{elderName}, '%')</if>
+            <if test="startTime != null">AND occur_time &gt;= #{startTime}</if>
+            <if test="endTime != null">AND occur_time &lt;= #{endTime}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM safety_event_suggested
+        <include refid="Query_Where"/>
+        ORDER BY occur_time DESC, id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM safety_event_suggested
+        WHERE id = #{id}
+    </select>
+
+    <!-- 去重窗口内最近一条：同主体 + 同类型 + occur_time > since -->
+    <select id="selectLatestDedup" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/> FROM safety_event_suggested
+        WHERE dedup_subject = #{dedupSubject}
+          AND event_type = #{eventType}
+          AND occur_time &gt; #{since}
+        ORDER BY occur_time DESC, id DESC
+        LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.SafetyEvent" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO safety_event_suggested
+        (event_no, device_id, device_name, elder_id, elder_name, event_type, dedup_subject,
+         level, status, snapshot_url, notify_time, notify_status, occur_time, resolve_time,
+         remark, create_time, update_time)
+        VALUES
+        (#{eventNo}, #{deviceId}, #{deviceName}, #{elderId}, #{elderName}, #{eventType}, #{dedupSubject},
+         #{level}, #{status}, #{snapshotUrl}, #{notifyTime}, #{notifyStatus}, #{occurTime}, #{resolveTime},
+         #{remark}, NOW(), NOW())
+    </insert>
+
+    <!-- 处置状态更新；resolveTime 传 null 时保留原解除时刻（转人场景） -->
+    <update id="updateStatus">
+        UPDATE safety_event_suggested
+        SET status = #{status},
+            resolve_time = COALESCE(#{resolveTime}, resolve_time),
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

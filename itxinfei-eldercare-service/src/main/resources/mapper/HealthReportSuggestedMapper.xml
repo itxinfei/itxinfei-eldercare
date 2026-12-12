@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itxinfei.eldercare.mapper.HealthReportSuggestedMapper">
+
+    <resultMap id="VoResultMap" type="com.itxinfei.eldercare.vo.HealthReportVo">
+        <id column="id" property="id"/>
+        <result column="report_no" property="reportNo"/>
+        <result column="assessment_id" property="assessmentId"/>
+        <result column="assessment_no" property="assessmentNo"/>
+        <result column="template_id" property="templateId"/>
+        <result column="elder_id" property="elderId"/>
+        <result column="elder_name" property="elderName"/>
+        <result column="doctor_id" property="doctorId"/>
+        <result column="doctor_name" property="doctorName"/>
+        <result column="content" property="content"/>
+        <result column="status" property="status"/>
+        <result column="version" property="version"/>
+        <result column="fail_reason" property="failReason"/>
+        <result column="sign_time" property="signTime"/>
+        <result column="model" property="model"/>
+        <result column="elapsed_ms" property="elapsedMs"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="Vo_Columns">
+        r.id, r.report_no, r.assessment_id, a.assessment_no, r.template_id,
+        r.elder_id, e.name AS elder_name,
+        r.doctor_id, COALESCE(doc.nick_name, doc.real_name) AS doctor_name,
+        r.content, r.status, r.version, r.fail_reason,
+        DATE_FORMAT(r.sign_time, '%Y-%m-%d %H:%i:%s') AS sign_time,
+        r.model, r.elapsed_ms,
+        DATE_FORMAT(r.create_time, '%Y-%m-%d %H:%i:%s') AS create_time
+    </sql>
+
+    <sql id="From_Join">
+        FROM health_report_suggested r
+        LEFT JOIN health_assessment_suggested a ON a.id = r.assessment_id
+        LEFT JOIN elder e ON e.id = r.elder_id
+        LEFT JOIN sys_user doc ON doc.id = r.doctor_id AND (doc.is_delete = 0 OR doc.is_delete IS NULL)
+    </sql>
+
+    <sql id="Query_Where">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (r.report_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR e.name LIKE CONCAT('%', #{keyword}, '%')
+                     OR a.assessment_no LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="reportStatus != null and reportStatus != ''">AND r.status = #{reportStatus}</if>
+            <if test="startTime != null">AND r.create_time &gt;= #{startTime}</if>
+            <if test="endTime != null">AND r.create_time &lt;= #{endTime}</if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultMap="VoResultMap">
+        SELECT <include refid="Vo_Columns"/>
+        <include refid="From_Join"/>
+        <include refid="Query_Where"/>
+        ORDER BY r.create_time DESC, r.id DESC
+    </select>
+
+    <select id="selectById" resultMap="VoResultMap">
+        SELECT <include refid="Vo_Columns"/>
+        <include refid="From_Join"/>
+        WHERE r.id = #{id}
+    </select>
+
+    <select id="selectByAssessmentAndTemplate" resultMap="VoResultMap">
+        SELECT <include refid="Vo_Columns"/>
+        <include refid="From_Join"/>
+        WHERE r.assessment_id = #{assessmentId} AND r.template_id = #{templateId}
+        LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="com.itxinfei.eldercare.entity.HealthReportSuggested"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO health_report_suggested
+            (report_no, assessment_id, template_id, elder_id, doctor_id, content, status, version,
+             fail_reason, sign_time, model, prompt_template_id, elapsed_ms, remark,
+             create_by, create_time, update_by, update_time)
+        VALUES
+            (#{reportNo}, #{assessmentId}, #{templateId}, #{elderId}, #{doctorId}, #{content},
+             #{status}, #{version}, #{failReason}, #{signTime}, #{model}, #{promptTemplateId},
+             #{elapsedMs}, #{remark}, #{createBy}, NOW(), #{updateBy}, NOW())
+    </insert>
+
+    <update id="update" parameterType="com.itxinfei.eldercare.entity.HealthReportSuggested">
+        UPDATE health_report_suggested
+        <set>
+            <if test="reportNo != null and reportNo != ''">report_no = #{reportNo},</if>
+            <if test="assessmentId != null">assessment_id = #{assessmentId},</if>
+            <if test="templateId != null and templateId != ''">template_id = #{templateId},</if>
+            <if test="elderId != null">elder_id = #{elderId},</if>
+            <if test="doctorId != null">doctor_id = #{doctorId},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="failReason != null">fail_reason = #{failReason},</if>
+            <if test="signTime != null">sign_time = #{signTime},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="promptTemplateId != null">prompt_template_id = #{promptTemplateId},</if>
+            <if test="elapsedMs != null">elapsed_ms = #{elapsedMs},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_by = #{updateBy}, update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="sign">
+        UPDATE health_report_suggested
+        SET status = '2', doctor_id = #{doctorId}, sign_time = NOW(), update_time = NOW()
+        WHERE id = #{id} AND status = '1'
+    </update>
+
+    <delete id="deleteByIds">
+        DELETE FROM health_report_suggested WHERE id IN
+        <foreach collection="ids" item="item" open="(" separator="," close=")">#{item}</foreach>
+    </delete>
+
+</mapper>
