@@ -15,9 +15,9 @@
 
 <p align="center">
   <b>Cloudflare</b>　
-  <a href="https://itxinfei-xfyl.pages.dev/itxinfei-eldercare/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfyl.pages.dev/itxinfei-eldercare/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfyl.pages.dev/itxinfei-eldercare/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
+  <a href="https://itxinfei-eldercare.pages.dev/itxinfei-eldercare/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-eldercare.pages.dev/itxinfei-eldercare/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-eldercare.pages.dev/itxinfei-eldercare/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
 </p>
 
 <p align="center">
