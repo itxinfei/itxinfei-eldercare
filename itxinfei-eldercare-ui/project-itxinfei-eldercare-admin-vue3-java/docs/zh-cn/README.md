@@ -44,7 +44,7 @@
 │   │   │   ├──switchBar              - tab切换
 │   │   │   ├──switchBarindex         - 首页tab切换
 │   │   │   ├──switchBartop           - 线条tab
-│   ├── xfylComponents                - 组件包：常用，但是原有组件库实现不了，因此进行了二次开发
+│   ├── itxinfeiComponents                - 组件包：常用，但是原有组件库实现不了，因此进行了二次开发
 │   │   ├──AddInput                   - 动态添加input组件
 │   │   ├──CardListCollapse           - 折叠列表
 │   │   ├──CardListSort               - 带排序的列表
@@ -87,7 +87,7 @@
 │   │   │   ├──step                   - 分步表单页
 │   │   ├──login                      - 普通tab登录页
 │   │   ├──login2                     - 左右布局登录页
-│   │   ├──module                     - 组件包调用入口页，调用的组件都在(xfylComponents文件加中)
+│   │   ├──module                     - 组件包调用入口页，调用的组件都在(itxinfeiComponents文件加中)
 │   │   ├──user                       - 个人中心
 │   │   ├──list                       - 列表页
 │   │   │   ├──base                   - 基础列表页
@@ -186,7 +186,7 @@ npm run build
 
 缺省页共5个，包含服务器出错页、网络异常页、网络断开页、访问页面不存在、无权限页，位于page下的default文件夹
 
-组件共11个，包含列表（可排序）、列表（可展开1）、列表（可展开2）、列表（带Tab）、列表（树状）、弹窗（带列表）、弹窗（带Tab）、弹窗（带表单）、禁用提示、动态增加数据、穿梭框。展示位于page文件夹下的module文件夹，具体每个组件源代码位于src下的xfylComponents文件夹下。
+组件共11个，包含列表（可排序）、列表（可展开1）、列表（可展开2）、列表（带Tab）、列表（树状）、弹窗（带列表）、弹窗（带Tab）、弹窗（带表单）、禁用提示、动态增加数据、穿梭框。展示位于page文件夹下的module文件夹，具体每个组件源代码位于src下的itxinfeiComponents文件夹下。
 
 ### 关于如何使用框架进行修改使用
 
