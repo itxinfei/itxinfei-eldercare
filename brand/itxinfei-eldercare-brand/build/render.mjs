@@ -4,11 +4,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
-const require = createRequire('D:/MyCode/xfyl/brand/.tools/');
+const require = createRequire('D:/MyCode/itxinfei-eldercare/brand/.tools/');
 const sharp = require('sharp');
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)); // build/
-const BRAND = path.resolve(ROOT, '..');                    // xfyl-brand/
+const BRAND = path.resolve(ROOT, '..');                    // itxinfei-eldercare-brand/
 const OUT = path.join(BRAND, 'out');
 const uiIcons = (await import('./icons-ui.js')).default;
 const appIcons = (await import('./icons-app.js')).default;
@@ -89,7 +89,7 @@ for (const [file, [icon, size, color]] of Object.entries(appTargets)) {
   await png(svgWrap(allIcons[icon]), size, size, path.join(OUT, 'png', 'app', file), { color });
 }
 // logo / 头像 / 吉祥物（App）
-const mark = fs.readFileSync(path.join(BRAND, 'logo', 'xfyl-logo-mark.svg'), 'utf8');
+const mark = fs.readFileSync(path.join(BRAND, 'logo', 'itxinfei-eldercare-logo-mark.svg'), 'utf8');
 await png(mark, 174, 174, path.join(OUT, 'png', 'app', 'logo.png'));
 await png(mark, 152, 152, path.join(OUT, 'png', 'app', 'pic-tp.png'));
 await png(mark, 170, 170, path.join(OUT, 'png', 'app', 'noSecondMenu-menu-headPic.png'));
@@ -104,11 +104,11 @@ for (const [name, body] of Object.entries({ ...adminIcons, ...uiIcons })) {
 }
 
 // ---------- 5. Logo PNG 套件 ----------
-const logoMark = fs.readFileSync(path.join(BRAND, 'logo', 'xfyl-logo-mark.svg'), 'utf8');
-const logoH = fs.readFileSync(path.join(BRAND, 'logo', 'xfyl-logo-horizontal.svg'), 'utf8');
-const logoS = fs.readFileSync(path.join(BRAND, 'logo', 'xfyl-logo-stacked.svg'), 'utf8');
-const logoW = fs.readFileSync(path.join(BRAND, 'logo', 'xfyl-logo-white.svg'), 'utf8');
-const logoM = fs.readFileSync(path.join(BRAND, 'logo', 'xfyl-logo-mono.svg'), 'utf8');
+const logoMark = fs.readFileSync(path.join(BRAND, 'logo', 'itxinfei-eldercare-logo-mark.svg'), 'utf8');
+const logoH = fs.readFileSync(path.join(BRAND, 'logo', 'itxinfei-eldercare-logo-horizontal.svg'), 'utf8');
+const logoS = fs.readFileSync(path.join(BRAND, 'logo', 'itxinfei-eldercare-logo-stacked.svg'), 'utf8');
+const logoW = fs.readFileSync(path.join(BRAND, 'logo', 'itxinfei-eldercare-logo-white.svg'), 'utf8');
+const logoM = fs.readFileSync(path.join(BRAND, 'logo', 'itxinfei-eldercare-logo-mono.svg'), 'utf8');
 const LOGO_OUT = path.join(OUT, 'png', 'logo');
 fs.mkdirSync(LOGO_OUT, { recursive: true });
 fs.mkdirSync(path.join(OUT, 'bg'), { recursive: true });
