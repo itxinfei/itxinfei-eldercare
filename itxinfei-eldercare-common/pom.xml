@@ -11,6 +11,19 @@
 
     <artifactId>itxinfei-eldercare-common</artifactId>
 
+    <build>
+        <plugins>
+            <!-- 公共库无启动类，跳过 Boot repackage -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
     <dependencies>
         <!--分页：核心 jar（PageInterceptor 由 MybatisConfig 手动注册，版本由根 pom 纳管 6.1.1）-->
         <dependency>

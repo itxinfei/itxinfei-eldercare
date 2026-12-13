@@ -112,4 +112,17 @@
     <!-- Flowable 依赖在 Maven Central，不再需要 activiti-releases 专用仓库；
          maven-compiler-plugin 由根 pom 统一配置（release=25 + proc=full），本模块不再覆盖 -->
 
+    <build>
+        <plugins>
+            <!-- 业务库无启动类，跳过 Boot repackage -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>
