@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/eldercare/stargazers"><img src="https://gitee.com/itxinfei/eldercare/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/eldercare/members"><img src="https://gitee.com/itxinfei/eldercare/badge/fork.svg?theme=gvp" alt="fork"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-eldercare/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-eldercare/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-eldercare/members"><img src="https://gitee.com/itxinfei/itxinfei-eldercare/badge/fork.svg?theme=gvp" alt="fork"></a>
   <img src="https://img.shields.io/badge/business-elderly%20care-important.svg" alt="business">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="license">
 </p>
@@ -44,7 +44,7 @@
   <a href="#三技术栈">技术栈</a> ·
   <a href="#五快速开始">快速开始</a> ·
   <a href="#七安全">安全</a> ·
-  <a href="https://gitee.com/itxinfei/eldercare/releases">版本发布</a>
+  <a href="https://gitee.com/itxinfei/itxinfei-eldercare/releases">版本发布</a>
 </p>
 
 ---
@@ -118,7 +118,7 @@ MySQL 版本这条不是建议，是硬门槛。用 5.7 建库会在导入 SQL �
 3. 起后端，再起前端
 
 ```bash
-git clone https://gitee.com/itxinfei/eldercare.git
+git clone https://gitee.com/itxinfei/itxinfei-eldercare.git
 cd itxinfei-eldercare
 
 # 配置文件不入库，只有脱敏模板
