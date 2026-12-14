@@ -121,7 +121,7 @@ itxinfei-eldercare:
       title: 心飞养老智慧管理系统
       description: 心飞养老
       contact-name: 心飞养老
-      contact-url: https://gitee.com/itxinfei/eldercare
+      contact-url: https://gitee.com/itxinfei/itxinfei-eldercare
       contact-email: contact@example.com
     jwt:
       # 修改点：JWT 密钥通过环境变量注入，禁止硬编码
