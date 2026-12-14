@@ -30,7 +30,8 @@ JDK 25 (bytecode target 25), Maven 3.6+ with access to the Flowable repository, 
 
 ## License
 
-GNU AGPL-3.0 — see [LICENSE](LICENSE).
+This project is dual-licensed. It is free under the GNU AGPL-3.0 (see [LICENSE](LICENSE)) for use, modification and distribution, including commercial use; if you provide the software as a network service, you must release the corresponding modified source code under AGPL-3.0 Section 13. Closed-source commercial use requires a commercial license — see [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
+
 ## Contact
 
 Questions, bug reports, cooperation and commercial licensing — reach me directly:
