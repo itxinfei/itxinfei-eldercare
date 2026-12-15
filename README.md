@@ -183,6 +183,34 @@ itxinfei-eldercare/
 - **不要把含真实密钥的配置贴到 Issue 或 PR**
 - **若密钥曾误入仓库** —— 去阿里云 RAM、微信公众平台轮换，并清理 Git 历史
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-01.png" alt="管理后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-02.png" alt="管理后台 · 老人档案" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 老人档案</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-03.png" alt="管理后台 · 护理计划" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 护理计划</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-04.png" alt="管理后台 · 告警中心" width="100%">
+</div>
+
+<p align="center"><sub>管理后台 · 告警中心</sub></p>
+
 ## 边界与限制
 
 - 在线演示为 mock 数据，不请求真实后端；阿里云 IoT、微信支付、文件存储等需真实账号与密钥，仓库不含凭据。
