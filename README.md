@@ -15,9 +15,9 @@
 
 <p align="center">
   <b>Cloudflare</b>　
-  <a href="https://itxinfei-eldercare.pages.dev/itxinfei-eldercare/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-eldercare.pages.dev/itxinfei-eldercare/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-eldercare.pages.dev/itxinfei-eldercare/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
+  <a href="https://itxinfei-eldercare.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-eldercare.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-eldercare.pages.dev/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
 </p>
 
 <p align="center">
@@ -56,6 +56,16 @@
 从长者入住到退住的完整业务系统：管理后台给院方员工用，家属端在小程序里看老人、缴费、下单服务。
 
 两端共用一套接口，权限模型不同：后台能改数据，家属端只能看自己的。
+
+## 60 秒看懂：痛点 → 系统怎么解
+
+| 你关心的 | 心飞养老怎么解 |
+| --- | --- |
+| 入住、护理、费用、健康数据分散，院方重复录入 | 一套后台串起来访、入退住、护理、账单与数据看板 |
+| 家属问老人情况要打电话找护士 | 家属端小程序自助查档案、账单、下单服务、请假 |
+| 请假/外出/退住审批流程常变 | 用 Flowable 工作流引擎，改配置不改代码 |
+| 老人健康异常发现不及时 | 对接阿里云 IoT，健康数据记录 + 异常提醒 |
+| 后台与家属端权限混在一起有风险 | 两端共用接口但权限模型分离，家属端只见自己的数据 |
 
 ## 二、两端
 <p align="center">
@@ -96,6 +106,14 @@
 | 前端 | Vue 3 + TypeScript + Vite + TDesign；小程序用 UniApp |
 
 工作流引擎选 Flowable 而不是自己写状态机，是因为请假、外出、退住这些流程会改——院方换个审批层级，改配置比改代码便宜。
+
+## 关键数字
+
+以下数字来自本 README 技术栈表与功能描述，可核对（结构/版本统计，非压测数据）：
+
+- **2** 端：院方管理后台（Vue 3 + TDesign）+ 家属端小程序（UniApp）
+- 核心能力 **6** 类：来访接待、入退住、护理派单、费用账单、审批流、健康监测
+- 后端基线 **Spring Boot 4.0.10 / JDK 25**，集成 **10+** 个组件（Redis、Flowable、XXL-JOB、阿里云 OSS/IoT、微信支付等）
 
 ## 四、环境要求
 
@@ -164,6 +182,13 @@ itxinfei-eldercare/
 - **克隆后自行建配置** —— 填自己的密钥，不要复用任何示例值
 - **不要把含真实密钥的配置贴到 Issue 或 PR**
 - **若密钥曾误入仓库** —— 去阿里云 RAM、微信公众平台轮换，并清理 Git 历史
+
+## 边界与限制
+
+- 在线演示为 mock 数据，不请求真实后端；阿里云 IoT、微信支付、文件存储等需真实账号与密钥，仓库不含凭据。
+- 未附压测报告与性能数字；上文数字是结构与版本统计，不是性能数据。
+- 界面截图当前以功能架构图为主，未收录真实系统 UI 截图，不把架构图当作界面截图。
+- 项目用于学习与二次开发参考，生产部署前需自行完成安全审计与合规评估。
 
 ## 八、开源协议
 
