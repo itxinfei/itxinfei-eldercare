@@ -12,11 +12,8 @@
     <artifactId>itxinfei-eldercare-pay</artifactId>
 
     <dependencies>
-        <dependency>
-            <groupId>com.github.wechatpay-apiv3</groupId>
-            <artifactId>wechatpay-apache-httpclient</artifactId>
-        </dependency>
-
+        <!-- 支付渠道 SDK 已移除：本模块经 TradeCenterClient（hutool HTTP）调支付中心 /inner/* 接口，
+             定版支付 SDK 为 WxJava（接入点在 xfjz-trade），本模块不直连渠道 SDK -->
         <dependency>
             <groupId>com.itxinfei</groupId>
             <artifactId>itxinfei-eldercare-framework</artifactId>

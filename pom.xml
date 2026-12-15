@@ -55,8 +55,6 @@
         <jackson2.version>2.21.8</jackson2.version>
         <aliyun.sdk.oss>3.17.4</aliyun.sdk.oss>
         <itxinfei-eldercare.version>1.0.0</itxinfei-eldercare.version>
-        <!--微信支付-->
-        <wechatpay.version>0.4.7</wechatpay.version>
         <!-- Redisson 4.x（major bump，适配 spring-data-redis 3.x / Boot4） -->
         <redisson.version>4.8.0</redisson.version>
         <xxl-job.version>3.5.0</xxl-job.version>
@@ -141,11 +139,6 @@
                 <groupId>com.alibaba</groupId>
                 <artifactId>fastjson</artifactId>
                 <version>${fastjson.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.github.wechatpay-apiv3</groupId>
-                <artifactId>wechatpay-apache-httpclient</artifactId>
-                <version>${wechatpay.version}</version>
             </dependency>
             <!--hutool工具包-->
             <dependency>
