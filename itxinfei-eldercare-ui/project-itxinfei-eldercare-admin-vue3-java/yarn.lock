@@ -631,35 +631,35 @@
   dependencies:
     "@rolldown/pluginutils" "^1.1.1"
 
-"@volar/language-core@2.4.32":
-  version "2.4.32"
-  resolved "https://registry.npmmirror.com/@volar/language-core/-/language-core-2.4.32.tgz"
-  integrity sha512-Jsd5/I3vFwAEYCdlITJXPgWF5ZRDhRqGkgs27itCp9lE5ZBA4YaE+Q9w9gM8YUJhJUXR9jygXhhcWQ525fwuaw==
+"@volar/language-core@2.4.30":
+  version "2.4.30"
+  resolved "https://registry.npmmirror.com/@volar/language-core/-/language-core-2.4.30.tgz"
+  integrity sha512-73fjwEV8wat6aOZ6U/y/hqtE30ocrIWECg67b0txGczOMNw+MffLmvJ5fnFfN9drVUEYZzLdaNo6VAy6G6avMw==
   dependencies:
-    "@volar/source-map" "2.4.32"
+    "@volar/source-map" "2.4.30"
 
-"@volar/language-service@2.4.32":
-  version "2.4.32"
-  resolved "https://registry.npmmirror.com/@volar/language-service/-/language-service-2.4.32.tgz"
-  integrity sha512-8rHrkFj+/WX0jE+hecqYafnso2WXO0DADnoi3+GrNb6vN10k7le4GDnLJSG1JYm8VZTEhnFJBlao2CTCyLj6MQ==
+"@volar/language-service@2.4.30":
+  version "2.4.30"
+  resolved "https://registry.npmmirror.com/@volar/language-service/-/language-service-2.4.30.tgz"
+  integrity sha512-w/xDsASiqC71ggCOm7sTDXDNk/l72XEptodeRC68tgZ0e5QM4hM3zAqBGC7mBctvhrpYwKfMG+t9xcUo2hEFtA==
   dependencies:
-    "@volar/language-core" "2.4.32"
+    "@volar/language-core" "2.4.30"
     vscode-languageserver-protocol "^3.17.5"
     vscode-languageserver-textdocument "^1.0.11"
     vscode-uri "^3.0.8"
 
-"@volar/source-map@2.4.32":
-  version "2.4.32"
-  resolved "https://registry.npmmirror.com/@volar/source-map/-/source-map-2.4.32.tgz"
-  integrity sha512-RtDBL6WaJZC2k2H1ivuaqlaya+7jJ3XYU7xM4gjlD6gy0CyjmSUyyjllBCrOD9KdRPxKyVE9yeL6m9dZLKPY+A==
+"@volar/source-map@2.4.30":
+  version "2.4.30"
+  resolved "https://registry.npmmirror.com/@volar/source-map/-/source-map-2.4.30.tgz"
+  integrity sha512-zym1ob/KwDDyN+0jGVtxwbxJSRRnUvv5HspCtz3yEfVVdCG4/dzxJktMGPAgemqRuVs81O0o/y0q3qOUErR8kg==
 
-"@volar/typescript@2.4.32":
-  version "2.4.32"
-  resolved "https://registry.npmmirror.com/@volar/typescript/-/typescript-2.4.32.tgz"
-  integrity sha512-8VpCMsGqLoI0Gr5YsrkKP0cmbq5pRQLtaGIxmMZammrMKvs/DPtvFWjhimkS7RpynhKMY1aV2fgLftA5nHBvqQ==
+"@volar/typescript@2.4.30":
+  version "2.4.30"
+  resolved "https://registry.npmmirror.com/@volar/typescript/-/typescript-2.4.30.tgz"
+  integrity sha512-/DgA5tgYFPfrLFuSjIMXMGHk1LQv2+P8eny6+BhGNzFJELWIW7UZlc56ZLIRFhLsPpMfIFxM8/HvOPBggrjTZg==
   dependencies:
-    "@volar/language-core" "2.4.32"
-    "@volar/language-service" "2.4.32"
+    "@volar/language-core" "2.4.30"
+    "@volar/language-service" "2.4.30"
     path-browserify "^1.0.1"
     vscode-uri "^3.0.8"
 
@@ -811,12 +811,12 @@
   resolved "https://registry.npmmirror.com/@vue/devtools-shared/-/devtools-shared-8.2.1.tgz"
   integrity sha512-Fkac7lUdGReh6pVOi3AYPRGe82LQqRmAfThW7RRligOAP0ZA/Z1z9XLHDM9dv34pV2HRc79DK8uKPeG2fLnA/g==
 
-"@vue/language-core@3.4.0":
-  version "3.4.0"
-  resolved "https://registry.npmmirror.com/@vue/language-core/-/language-core-3.4.0.tgz"
-  integrity sha512-YeJWp6IbRr2LdTW8HFLaTEFGD5PZMYqlh3bQuYowlP77+2QOaqFub4xQR/NbHLHL6ENxIR7Tg69Z6KnMRw1E6g==
+"@vue/language-core@3.3.14":
+  version "3.3.14"
+  resolved "https://registry.npmmirror.com/@vue/language-core/-/language-core-3.3.14.tgz"
+  integrity sha512-kRB+3hHg0c+BdD1XLAvwjVMQd5pC05zijSlPDRI3ERvC/s04JlRs5upy2KjeMg/9m9oD5zuMVh9yVvkKfZqoJg==
   dependencies:
-    "@volar/language-core" "2.4.32"
+    "@volar/language-core" "2.4.30"
     "@vue/compiler-dom" "^3.5.0"
     "@vue/shared" "^3.5.0"
     alien-signals "^3.2.1"
@@ -2853,13 +2853,13 @@ vue-router@5.6.0:
     unplugin "^3.7.0"
     unplugin-utils "^0.3.2"
 
-vue-tsc@^3.4.0:
-  version "3.4.0"
-  resolved "https://registry.npmmirror.com/vue-tsc/-/vue-tsc-3.4.0.tgz"
-  integrity sha512-+EsoxXjDGdxBo6eyzG9toRnnQSvVp8FaIzg7VNBEvtm20svPsNi5/GB7pajGx3OHHj6fZfVog0XxEBc8t3WKxQ==
+vue-tsc@3.3.14:
+  version "3.3.14"
+  resolved "https://registry.npmmirror.com/vue-tsc/-/vue-tsc-3.3.14.tgz"
+  integrity sha512-URAu2H9AuMZMg9GCgnqbaHHHd8pBZRAwNV2e2yYS8VDsoTVXHiOSo663OS6DkEvauQ2yixn5TPFJ9WV9QIspkA==
   dependencies:
-    "@volar/typescript" "2.4.32"
-    "@vue/language-core" "3.4.0"
+    "@volar/typescript" "2.4.30"
+    "@vue/language-core" "3.3.14"
 
 "vue@^2.7.0 || ^3.2.25", vue@^3.0.0, "vue@^3.2.25 || ^3.6.0-rc.15", vue@^3.5.11, "vue@^3.5.34 || ^3.6.0-0 || ^4.0.0", vue@>=3.1.0, vue@>=3.2.13, vue@3.5.46:
   version "3.5.46"
