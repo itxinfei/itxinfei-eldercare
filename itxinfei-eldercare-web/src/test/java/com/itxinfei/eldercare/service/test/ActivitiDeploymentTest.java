@@ -11,6 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  */
 @SpringBootTest
 public class ActivitiDeploymentTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ActivitiDeploymentTest.class);
 
     @Autowired
     private RepositoryService repositoryService;
@@ -25,8 +26,8 @@ public class ActivitiDeploymentTest {
                 .name("checkIn")
                 .deploy();
         //部署流程
-        System.out.println(deployment.getId());
-        System.out.println(deployment.getName());
+        log.info("{}", deployment.getId());
+        log.info("{}", deployment.getName());
     }
 
     @Test
@@ -39,8 +40,8 @@ public class ActivitiDeploymentTest {
                 .name("retreat")
                 .deploy();
         //部署流程
-        System.out.println(deployment.getId());
-        System.out.println(deployment.getName());
+        log.info("{}", deployment.getId());
+        log.info("{}", deployment.getName());
     }
 
     @Test
@@ -53,7 +54,7 @@ public class ActivitiDeploymentTest {
                 .name("leave")
                 .deploy();
         //部署流程
-        System.out.println(deployment.getId());
-        System.out.println(deployment.getName());
+        log.info("{}", deployment.getId());
+        log.info("{}", deployment.getName());
     }
 }

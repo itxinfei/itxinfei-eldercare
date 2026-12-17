@@ -14,6 +14,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  */
 @SpringBootTest
 public class IoTDeviceTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(IoTDeviceTest.class);
 
 
     @Autowired
@@ -39,6 +40,6 @@ public class IoTDeviceTest {
         QueryProductListResponse queryProductListResponse = client.queryProductList(queryProductListRequest);
 
         //打印数据
-        System.out.println(JSON.toJSONString(queryProductListResponse.getBody().getData()));
+        log.info("{}", JSON.toJSONString(queryProductListResponse.getBody().getData()));
     }
 }
