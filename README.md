@@ -1,42 +1,48 @@
+<p align="center"><img src="docs/brand/banner.png" alt="心飞养老 · ITXINFEI ELDERCARE" width="100%"/></p>
+
+<h1 align="center">心飞养老</h1>
+
 <p align="center">
-  <img src="docs/brand/banner.png" alt="心飞养老 · XINFEI ELDERCARE" width="100%"/>
+  <b>从长者入住到退住的完整智慧养老管理系统：院方用后台，家属用小程序，照护人员用移动端</b><br/>
+  后端 Spring Boot 4.0.10 / JDK 25，管理后台 Vue 3 + TDesign，家属端与照护端为 UniApp；自有代码以 AGPL-3.0 双许可发布
 </p>
-
-<h1 align="center">心飞养老院智慧管理系统 · itxinfei-eldercare</h1>
-
-<h4 align="center">从长者入住到退住的完整业务系统 —— 院方用后台，家属用小程序</h4>
 
 <p align="center">
   <b>GitHub Pages</b>　
   <a href="https://itxinfei.github.io/itxinfei-eldercare/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
+  <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/family/"><b>👨‍👩‍👧 家属端</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/staff/"><b>🩺 照护端</b></a>
 </p>
 
 <p align="center">
   <b>Cloudflare</b>　
   <a href="https://itxinfei-eldercare.pages.dev/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-eldercare.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-eldercare.pages.dev/demo/family/"><b>👨‍👩‍👧 家属端</b></a>
+  <a href="https://itxinfei-eldercare.pages.dev/demo/family/"><b>👨‍👩‍👧 家属端</b></a> ·
+  <a href="https://itxinfei-eldercare.pages.dev/demo/staff/"><b>🩺 照护端</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-eldercare" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-eldercare" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-eldercare/releases">版本发布</a>
 </p>
 
 <p align="center">
   <a href="https://gitee.com/itxinfei/itxinfei-eldercare/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-eldercare/badge/star.svg?theme=gvp" alt="star"></a>
   <a href="https://gitee.com/itxinfei/itxinfei-eldercare/members"><img src="https://gitee.com/itxinfei/itxinfei-eldercare/badge/fork.svg?theme=gvp" alt="fork"></a>
-  <img src="https://img.shields.io/badge/business-elderly%20care-important.svg" alt="business">
-  <img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="license">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Java-25-ED8B00.svg?logo=openjdk&logoColor=white" alt="Java">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot">
-  <img src="https://img.shields.io/badge/MySQL-8.4.13-4479A1.svg?logo=mysql&logoColor=white" alt="MySQL">
-  <img src="https://img.shields.io/badge/Vue-3-42b883.svg?logo=vue.js&logoColor=white" alt="Vue3">
-  <img src="https://img.shields.io/badge/TDesign-UI-0052D9.svg" alt="TDesign">
-  <img src="https://img.shields.io/badge/Flowable-7.2.0-2B6CB0.svg" alt="Flowable">
-  <img src="https://img.shields.io/badge/Redis-8.10.3-DC382D.svg?logo=redis&logoColor=white" alt="Redis">
-  <img src="https://img.shields.io/badge/UniApp-app-2B9939.svg" alt="UniApp">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License AGPL-3.0"/>
 </p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填。完整后端需按「快速开始」本地部署（后端端口 9995）；家属端与照护端为 UniApp 小程序/H5。GitHub Pages 为备用镜像。</sub></p>
 
 <p align="center">
   <a href="#一这是什么">这是什么</a> ·
