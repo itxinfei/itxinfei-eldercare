@@ -187,3 +187,6 @@ dist-demo/
 !/docs/brand-mark.png
 !/docs/favicon.ico
 !/docs/404.html
+# 商业交付文档需入库（2026-12-18）
+!/docs/paid/
+!/docs/paid/**
