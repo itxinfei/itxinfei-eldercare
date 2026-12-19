@@ -46,7 +46,7 @@ import java.util.Set;
  * 次数与每日最少次数不一致时以 intervalHours 为准并告警（配置可后台改，见 FR-3.21）。
  * 频次默认值来源：GB 48013 公开转载全文 7.1.3（v1.1-56 已核，官方原件待复核），建议值待 Q-233/Q-240。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

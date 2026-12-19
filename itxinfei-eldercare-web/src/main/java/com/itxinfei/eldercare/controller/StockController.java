@@ -15,7 +15,7 @@ import java.util.Map;
 /**
  * 库存查询 Controller（FR-3.19.03 / 14.5.89；实时读 stock_suggested，口径待 Q-171）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/stock")

@@ -37,7 +37,7 @@ import java.util.function.Consumer;
  * （超管不限 / 非超管按可见用户集合过滤归属人列）→ LLM 生成回答（失败降级模板）
  * → 落库 bi_answer_suggested。全程只读聚合，不执行任意 SQL。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

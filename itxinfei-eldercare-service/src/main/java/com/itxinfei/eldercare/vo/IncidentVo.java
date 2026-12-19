@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 /**
  * 事故列表/明细 VO（14.5.98）。日期统一 String 输出。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("事故VO")

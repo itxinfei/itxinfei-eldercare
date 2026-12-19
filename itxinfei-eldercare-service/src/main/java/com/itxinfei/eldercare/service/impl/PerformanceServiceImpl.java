@@ -33,7 +33,7 @@ import java.util.regex.Pattern;
  * 总分 = Σ(指标分×权重)；权重取 hr.performance.weights、阈值取
  * hr.performance.grade.thresholds，未配置时用代码默认值（建议值待 Q-201）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Service
 public class PerformanceServiceImpl implements PerformanceService {

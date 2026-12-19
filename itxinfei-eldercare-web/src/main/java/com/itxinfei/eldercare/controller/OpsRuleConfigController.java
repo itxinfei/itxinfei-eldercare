@@ -20,7 +20,7 @@ import java.util.List;
  * 运营规则配置 Controller（14.5.112 / FR-3.21.03）
  * 权限码建议：ops:rule:list / query / add / edit / remove（项目当前用拦截器鉴权，未启用方法级注解）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/ops/rule")

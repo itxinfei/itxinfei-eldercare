@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 与 FR-3.25 事故整改表并存但互不混用：本表由隐患核查命中自动生成，来源单一、口径独立；
  * 后续做统一视图时再合并展示，避免一类事物两套口径。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

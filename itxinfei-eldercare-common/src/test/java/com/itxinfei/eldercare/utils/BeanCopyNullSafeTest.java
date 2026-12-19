@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * （ignoreNullValue=true）覆盖非空字段。本测试固化「忽略 null 值、保留原有值」的性质，
  * 防止回归把未传字段清零。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("Bean 拷贝忽略 null 值")
 class BeanCopyNullSafeTest {

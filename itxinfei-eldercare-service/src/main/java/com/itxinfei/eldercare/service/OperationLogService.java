@@ -6,7 +6,7 @@ import com.itxinfei.eldercare.entity.OperationLog;
 /**
  * 操作日志 Service（FR-3.22.01，追加只读）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface OperationLogService {
 

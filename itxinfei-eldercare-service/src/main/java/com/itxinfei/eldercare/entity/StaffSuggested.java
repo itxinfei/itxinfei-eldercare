@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * 口径（2026-11-25 拍板）：独立员工档案，user_id 可选绑定 sys_user；
  * dept_no/team_no 复用 sys_dept.dept_no；手机号/身份证列表脱敏、详情明文。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

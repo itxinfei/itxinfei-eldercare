@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 配餐计划明细 Mapper（14.5.125 / FR-3.30.10）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface MealPlanItemMapper {

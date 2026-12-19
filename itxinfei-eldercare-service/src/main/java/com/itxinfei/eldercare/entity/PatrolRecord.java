@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * <p>
  * 口径：追加写，不改不删（F10-1「留痕追加写，不可改」）；证据附件留存期来自规则 patrol.retentionYears。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

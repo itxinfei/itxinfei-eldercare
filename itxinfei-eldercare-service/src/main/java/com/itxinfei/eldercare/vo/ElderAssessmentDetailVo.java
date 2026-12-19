@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * 能力评估详情 VO（14.5 FR-3.30.01 / FR-3.30.02：主表 + 维度取值 + 版本快照）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

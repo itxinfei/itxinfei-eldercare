@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotBlank;
 /**
  * 系统参数入参（14.5.91）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "系统参数入参")

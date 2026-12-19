@@ -16,7 +16,7 @@ import java.util.Map;
  * （仅当该床位无「有效预定」——status∈(0,1) 且未过期——时才写入），
  * 确认/取消/过期均为条件更新（CAS）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface BedReservationSuggestedMapper {

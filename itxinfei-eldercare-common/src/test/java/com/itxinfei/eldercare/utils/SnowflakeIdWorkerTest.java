@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   <li>系统时钟回拨时 nextId 抛 RuntimeException。</li>
  * </ol>
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("SnowflakeIdWorker 雪花ID生成")
 class SnowflakeIdWorkerTest {

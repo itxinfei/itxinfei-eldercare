@@ -10,7 +10,7 @@ import java.util.Arrays;
  * <p>用途逐项独立、不得打包默认勾选；每个用途绑定一份最小必要字段集快照。
  * 字段集为 v1.1-48 F15-REC 推荐值，待法务确认（Q-211）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public enum ConsentPurpose {
 

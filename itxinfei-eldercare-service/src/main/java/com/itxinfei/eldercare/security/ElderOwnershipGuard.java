@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
  * 各 C 端接口在使用 elderId 之前必须调用，从而把归属校验从「各处零散、易漏」
  * 收敛为「单一可信入口」。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Component

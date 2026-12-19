@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * AI 健康报告 Mapper（14.5 FR-3.26.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface HealthReportSuggestedMapper {

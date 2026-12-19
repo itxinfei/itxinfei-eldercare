@@ -23,7 +23,7 @@ import java.util.Map;
  * 配置 JSON 损坏 → 记 error 并回退默认（保证计划可生成，不因一处配置写错整体停摆）。
  * 默认值均为建议值，待业务确认（Q-233），官方原件待复核。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Component

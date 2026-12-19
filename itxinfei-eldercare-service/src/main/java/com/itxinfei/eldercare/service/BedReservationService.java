@@ -15,7 +15,7 @@ import java.util.List;
  * 口径为规划级建议值（Q-189/Q-190 待确认）：不改写 bed.status，预定占用
  * 仅以本表有效记录表达；「已转化」本期预留，由 FR-3.04 入住流程回填。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface BedReservationService {
 

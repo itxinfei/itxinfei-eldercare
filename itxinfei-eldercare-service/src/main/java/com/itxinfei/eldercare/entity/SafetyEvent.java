@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * 分级映射、去重窗口、接收类型均走 rule_config_suggested（Q-235 待确认）。
  * 原始记录不可删除（F12），仅通过状态置为 INVALID 作废。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "SafetyEvent对象", description = "安全监测事件")

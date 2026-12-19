@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  *   <li>另对自由文本中的 11 位手机号、18 位身份证做正则兜底打码。</li>
  * </ul>
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public final class MaskUtil {
 

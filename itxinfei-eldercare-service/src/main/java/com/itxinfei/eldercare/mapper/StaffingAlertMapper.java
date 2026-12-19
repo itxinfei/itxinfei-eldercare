@@ -10,7 +10,7 @@ import java.time.LocalDate;
 /**
  * 配比缺口预警 Mapper（14.5.119 / FR-3.30.05）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface StaffingAlertMapper {

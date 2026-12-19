@@ -15,7 +15,7 @@ import jakarta.annotation.Resource;
  * 处理口径：status∈(0待确认,1已预定) 且 expire_time &lt; NOW() → 4 已过期并释放占用。
  * 保留天数来自规则 marketing.reservation.keepDays（默认 3，待 Q-190 确认）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Component

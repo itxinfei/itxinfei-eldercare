@@ -14,7 +14,7 @@ import java.lang.annotation.Target;
  * 口径拍板：同步写入 + try-catch 隔离（日志失败不阻断主业务），敏感字段脱敏。
  * 其余（记录范围/留存期/防篡改/权限）为建议值，待业务确认 Q-177/Q-178。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Documented
 @Target(ElementType.METHOD)

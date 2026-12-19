@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("退款凭证DTO")

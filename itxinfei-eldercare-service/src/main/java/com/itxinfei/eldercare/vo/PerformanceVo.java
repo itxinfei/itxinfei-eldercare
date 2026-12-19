@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 /**
  * 绩效展示对象。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("绩效展示")

@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 注意：方法名为 isOverthreshold，但 GE 的实际语义是「阈值不低于实测值」，测试按当前实现固化，
  * 若业务期望「实测值超阈值」应在实现层统一修正，测试作为回归护栏。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("OperatorEnum 阈值运算符")
 class OperatorEnumTest {

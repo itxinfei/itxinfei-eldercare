@@ -27,7 +27,7 @@ import static org.mockito.Mockito.when;
  * <p>固化 14.5.112 F12：窗口值来自运营配置中心（reservation.cancel.window），
  * 默认 TODAY，支持 7D / 30D，未知值回退 TODAY。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("预约取消次数统计窗口")

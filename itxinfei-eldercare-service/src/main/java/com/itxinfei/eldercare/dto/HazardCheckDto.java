@@ -14,7 +14,7 @@ import java.time.LocalDate;
  * 周期起始日不传默认取今日；周期长度按要素 {@code check_cycle_days} 推算。
  * 同要素同周期重复提交由后端唯一键前置判定拒绝（q3_a）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("隐患核查提交入参")

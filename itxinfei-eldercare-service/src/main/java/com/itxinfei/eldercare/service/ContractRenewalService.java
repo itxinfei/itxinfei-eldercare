@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * 合同续签服务（FR-3.20.02 / 14.5.95，建议值待 Q-184/Q-185/Q-186）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface ContractRenewalService {
 

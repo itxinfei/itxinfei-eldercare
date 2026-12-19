@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
  * 库存台账（FR-3.19.02 / 14.5.88，表 stock_suggested）
  * 粒度：material_id + location_id（建议值待 Q-169）；FR-3.19.03 实时查询数据源。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "库存台账")

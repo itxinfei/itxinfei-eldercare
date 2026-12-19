@@ -28,7 +28,7 @@ import java.util.List;
  * 权限：GET /lead/** 查询（含详情明文手机号）；POST/PUT /lead/** 写操作。
  * 导出走操作日志留痕（口径建议值待 Q-188）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/lead")

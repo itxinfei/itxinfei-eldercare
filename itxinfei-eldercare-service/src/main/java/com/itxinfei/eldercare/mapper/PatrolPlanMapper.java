@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * 分级巡查计划 Mapper（14.5.123 / FR-3.30.06）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface PatrolPlanMapper {

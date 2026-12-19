@@ -10,7 +10,7 @@ import lombok.Getter;
  * 状态机：待联动 --生成建议--> 已建议 --确认--> 已确认 --标记告知--> 已告知。
  * 状态位仅表示联动链进度，不落既有护理计划表；「已告知」只置位不真发消息。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Getter
 @ApiModel(description = "评估结论联动状态")

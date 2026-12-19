@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 供应商 Mapper（FR-3.19.01）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface SupplierMapper {

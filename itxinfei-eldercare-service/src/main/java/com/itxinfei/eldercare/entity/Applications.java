@@ -6,7 +6,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
-* @author itxinfei-eldercare
+* @author itxinfei
 */
 @Data
 public class Applications implements Serializable {

@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 线索跟进入参（14.5.96 / FR-3.23.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("线索跟进入参")

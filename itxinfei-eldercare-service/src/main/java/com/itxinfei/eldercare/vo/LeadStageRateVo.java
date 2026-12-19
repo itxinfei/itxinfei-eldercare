@@ -9,7 +9,7 @@ import lombok.Data;
  * <p>
  * 公式 C = N(i+1) / N(i)（建议值，待 Q-190）；分母为 0 时 rate 返回 null。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("相邻阶段转化率项")

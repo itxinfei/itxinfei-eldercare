@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface ActFlowCommService {
 

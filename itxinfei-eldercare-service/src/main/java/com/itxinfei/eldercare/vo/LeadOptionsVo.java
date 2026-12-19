@@ -12,7 +12,7 @@ import java.util.List;
  * 来源于 rule_config_suggested：marketing.lead.sourceOptions /
  * marketing.lead.tagOptions，可后台修改；页面允许自由录入新标签。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("线索字典选项")

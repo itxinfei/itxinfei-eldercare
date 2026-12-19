@@ -35,7 +35,7 @@ import java.util.Map;
  * 等级键缺失视为映射未配置，拒绝生成并告警（F08）。默认模板为建议值，待业务确认
  * （Q-232 计划项 / Q-233 巡查频次）。</p>
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

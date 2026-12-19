@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 退款状态枚举
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  * @version 1.0
  */
 public enum RefundStatusEnum {

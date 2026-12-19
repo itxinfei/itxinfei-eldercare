@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * 入库单（FR-3.19.02 / 14.5.88，表 inbound_suggested）
  * 状态机：0 待质检 / 1 质检通过 / 2 质检驳回（建议值待 Q-168）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 请求人的ip
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public class ClientIpUtil {
 

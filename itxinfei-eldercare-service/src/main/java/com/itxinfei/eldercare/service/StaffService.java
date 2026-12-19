@@ -8,7 +8,7 @@ import com.itxinfei.eldercare.vo.StaffVo;
 /**
  * 员工档案 Service（14.5.100 / FR-3.24.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface StaffService {
 

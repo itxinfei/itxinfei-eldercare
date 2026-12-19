@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
  * <p>
  * 提交时点写入全量 JSON 快照，仅追加：不提供修改与删除接口。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

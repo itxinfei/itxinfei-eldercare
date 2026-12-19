@@ -9,7 +9,7 @@ import java.io.Serializable;
 /**
  * BI 回答 VO（14.5 FR-3.26.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "BI 回答")

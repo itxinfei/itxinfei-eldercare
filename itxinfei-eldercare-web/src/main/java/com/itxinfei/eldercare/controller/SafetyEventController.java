@@ -22,7 +22,7 @@ import jakarta.annotation.Resource;
  * 上报端点 POST /report 面向 IoT 平台/模拟端点；当前需携带有效令牌
  * （正式设备接入的鉴权方式待 Q-235 一并定义），硬件识别不在本期。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/safety-event")

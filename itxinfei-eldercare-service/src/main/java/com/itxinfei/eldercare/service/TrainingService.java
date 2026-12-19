@@ -11,7 +11,7 @@ import com.itxinfei.eldercare.vo.TrainingRecordVo;
 /**
  * 培训 Service（14.5.101 / FR-3.24.02）：培训计划 + 参训记录。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface TrainingService {
 

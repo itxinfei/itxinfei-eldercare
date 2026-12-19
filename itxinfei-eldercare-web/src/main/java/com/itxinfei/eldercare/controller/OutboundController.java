@@ -16,7 +16,7 @@ import java.util.Map;
 /**
  * 出库单 Controller（FR-3.19.02 / 14.5.88；状态机 0 待审批 / 1 已出库 / 2 已驳回，建议值待 Q-168）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/outbound")

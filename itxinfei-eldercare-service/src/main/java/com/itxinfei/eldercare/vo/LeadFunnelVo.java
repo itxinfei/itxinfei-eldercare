@@ -12,7 +12,7 @@ import java.util.List;
  * 公式为建议值（Q-190 由下游卡登记）：N_stage(i) 按当前 stage 逐层统计；
  * C = N(i+1)/N(i)；整体转化率 = 已转化 / 全部线索；分母为 0 时不计算（返回 null）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("营销漏斗统计")

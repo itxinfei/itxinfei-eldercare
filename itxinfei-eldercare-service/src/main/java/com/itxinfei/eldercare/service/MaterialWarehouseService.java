@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 仓库 / 库位服务（FR-3.19.02 / 14.5.88，建议值待 Q-168 / Q-169）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface MaterialWarehouseService {
 

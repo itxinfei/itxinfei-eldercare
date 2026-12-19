@@ -3,7 +3,7 @@ package com.itxinfei.eldercare.service;
 import com.itxinfei.eldercare.vo.RecoreVo;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface AccraditationRecordService {
 

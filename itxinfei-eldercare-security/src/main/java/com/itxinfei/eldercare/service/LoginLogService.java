@@ -6,7 +6,7 @@ import com.itxinfei.eldercare.entity.LoginLog;
 /**
  * 登录日志 Service（FR-3.22.02，追加只读）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface LoginLogService {
 

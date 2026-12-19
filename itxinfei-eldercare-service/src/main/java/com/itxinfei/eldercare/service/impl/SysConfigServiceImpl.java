@@ -18,7 +18,7 @@ import jakarta.annotation.Resource;
 /**
  * 系统参数 ServiceImpl（14.5.91）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

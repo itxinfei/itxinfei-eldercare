@@ -3,7 +3,7 @@ package com.itxinfei.eldercare.test;
 import java.util.Date;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public class AppMainTest {
 private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AppMainTest.class);

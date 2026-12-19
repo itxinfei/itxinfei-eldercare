@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * 2 入住申请中，Q-112 未闭合），预定占用仅以本表 status∈(0,1) 且未过期的
  * 记录表达；可预定条件＝床位存在且 bed_status=0。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

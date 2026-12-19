@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 /**
  * 重大事故隐患要素视图（14.5.124 / FR-3.30.07）。时间字段统一 yyyy-MM-dd HH:mm:ss。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("重大事故隐患要素")

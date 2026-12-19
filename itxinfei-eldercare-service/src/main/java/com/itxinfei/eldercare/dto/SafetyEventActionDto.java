@@ -10,7 +10,7 @@ import lombok.Data;
  * action=1 转人（handler/handlerRole）；action=2 解除（result 必填，须有解除依据）；
  * action=3 标记误报作废（result 必填，误报依据，反馈阈值调优 Q-235）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "SafetyEventActionDto", description = "安全事件处置表单")

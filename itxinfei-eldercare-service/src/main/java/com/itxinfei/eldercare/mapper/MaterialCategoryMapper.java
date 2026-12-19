@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 物资分类 Mapper（FR-3.19.01）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface MaterialCategoryMapper {

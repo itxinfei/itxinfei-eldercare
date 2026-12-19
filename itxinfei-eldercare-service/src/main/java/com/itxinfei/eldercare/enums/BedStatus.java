@@ -10,7 +10,7 @@ import io.swagger.annotations.ApiModelProperty;
  * 本次保留 2=预定中，新增 3=待打扫，差异登记在 docs/sql/fr327_bed_clean.sql 头注释，
  * 如业务确认统一为竞品三态须另立变更同步切换入住链路。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @ApiModel(description = "床位状态枚举")
 public enum BedStatus {

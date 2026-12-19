@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 系统参数 Mapper
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface SysConfigMapper {

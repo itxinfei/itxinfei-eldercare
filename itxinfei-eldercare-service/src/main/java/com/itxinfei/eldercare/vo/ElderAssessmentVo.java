@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 /**
  * 能力评估列表项 VO（14.5 FR-3.30.01 / FR-3.30.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "能力评估列表项")

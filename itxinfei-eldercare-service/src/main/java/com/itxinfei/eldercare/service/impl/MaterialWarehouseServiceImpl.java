@@ -18,7 +18,7 @@ import java.util.List;
 /**
  * 仓库 / 库位服务实现（FR-3.19.02）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Service
 public class MaterialWarehouseServiceImpl implements MaterialWarehouseService {

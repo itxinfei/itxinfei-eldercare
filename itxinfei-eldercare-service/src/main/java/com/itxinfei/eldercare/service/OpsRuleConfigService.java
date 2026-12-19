@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 运营规则配置 Service（14.5.112 / FR-3.21.03）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface OpsRuleConfigService {
 

@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * 合同续签单 Mapper（FR-3.20.02）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface ContractRenewalMapper {

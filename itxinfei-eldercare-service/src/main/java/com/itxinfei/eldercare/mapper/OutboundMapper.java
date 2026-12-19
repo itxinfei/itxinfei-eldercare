@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * 出库单 Mapper（FR-3.19.02）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface OutboundMapper {

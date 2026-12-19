@@ -9,7 +9,7 @@ import java.io.Serializable;
 /**
  * 排班展示对象。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("排班展示")

@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * 入库 / 出库 / 库存查询服务（FR-3.19.02 / FR-3.19.03，建议值待 Q-168 / Q-171）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface MaterialStockService {
 

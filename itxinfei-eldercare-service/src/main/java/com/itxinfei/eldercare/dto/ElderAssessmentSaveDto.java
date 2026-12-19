@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 能力评估保存入参（新增草稿 / 修改草稿共用，14.5 FR-3.30.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "能力评估保存入参")

@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 周配餐计划 Mapper（14.5.125 / FR-3.30.10）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface MealPlanMapper {

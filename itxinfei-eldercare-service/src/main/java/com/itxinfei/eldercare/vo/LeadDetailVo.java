@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 线索详情（14.5.96 / FR-3.23.01）：基本信息（手机号明文）+ 咨询/跟进记录。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("线索详情")

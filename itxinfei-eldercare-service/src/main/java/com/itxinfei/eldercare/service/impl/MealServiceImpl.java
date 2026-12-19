@@ -45,7 +45,7 @@ import java.util.stream.Collectors;
  * q3_a 计划必须先发布（status=1）才可登记执行，登记后进入执行中（2）。
  * 边界：不涉及 FR-3.10 点餐下单。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

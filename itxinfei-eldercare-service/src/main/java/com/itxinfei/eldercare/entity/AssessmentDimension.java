@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
  * 维度清单来自字典 assessment_dimension，分值域取规则 assessment.dimensionScoreRange；
  * 国标编码仅预留字段，待 Q-234。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

@@ -19,7 +19,7 @@ import java.util.List;
  * <p>
  * 口径为规划级建议值，待业务确认 Q-187/Q-188/Q-189/Q-190。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface LeadService {
 

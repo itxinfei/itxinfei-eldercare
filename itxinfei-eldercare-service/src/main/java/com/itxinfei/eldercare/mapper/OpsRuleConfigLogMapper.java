@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 配置变更审计 Mapper
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface OpsRuleConfigLogMapper {

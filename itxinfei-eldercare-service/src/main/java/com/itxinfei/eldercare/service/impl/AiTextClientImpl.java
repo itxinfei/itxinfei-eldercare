@@ -28,7 +28,7 @@ import java.util.function.Consumer;
  * 调用通义千问 OpenAI 兼容接口；否则 available()=false，由业务侧降级本地模板。
  * 流式走 JDK HttpClient 读取 SSE（data: {...}），逐片段回调。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

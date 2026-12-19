@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 /**
  * 配餐执行记录 VO（14.5.125 / FR-3.30.10）。列表额外带计划快照，避免逐行回查。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("配餐执行记录")

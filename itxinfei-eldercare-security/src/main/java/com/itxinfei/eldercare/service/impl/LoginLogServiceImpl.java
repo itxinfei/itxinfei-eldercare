@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletRequest;
  *
  * <p>写入失败仅告警、不抛出，避免影响登录/登出主流程（口径拍板 sync_safe）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Service
 public class LoginLogServiceImpl implements LoginLogService {

@@ -7,7 +7,7 @@ import java.util.*;
 
 /**
  * StringUtils
- * @author itxinfei-eldercare
+ * @author itxinfei
  **/
 public class StringUtils extends org.apache.commons.lang3.StringUtils {
     /**

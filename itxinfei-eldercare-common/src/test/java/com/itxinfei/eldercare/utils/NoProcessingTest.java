@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *
  * <p>该类纯字符串运算、不依赖 Spring/Redis，适合作为单测固化行为，防止编号生成回归。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("NoProcessing 层级编号处理")
 class NoProcessingTest {

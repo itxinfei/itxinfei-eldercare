@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  * 埋点：LoginServiceImpl 登录成功/失败与登出，try-catch 隔离，失败原因不含明文口令。
  * 追加只读：无 del_flag，不提供删除/修改入口。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "登录日志")

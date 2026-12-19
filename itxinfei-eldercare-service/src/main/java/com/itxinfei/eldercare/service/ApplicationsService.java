@@ -10,7 +10,7 @@ import com.itxinfei.eldercare.vo.ApplicationsVo;
 * applications Service 接口
 * </p>
 *
-* @author itxinfei-eldercare
+* @author itxinfei
 */
 public interface ApplicationsService {
 

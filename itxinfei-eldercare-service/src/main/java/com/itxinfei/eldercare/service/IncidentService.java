@@ -11,7 +11,7 @@ import com.itxinfei.eldercare.vo.IncidentVo;
 /**
  * 事故管理 Service（14.5.98 / FR-3.25.01 + 14.5.99 / FR-3.25.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface IncidentService {
 

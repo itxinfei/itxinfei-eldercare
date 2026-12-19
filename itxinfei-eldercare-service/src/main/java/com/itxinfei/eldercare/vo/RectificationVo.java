@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 整改措施 VO（14.5.99）。overdue 为列表计算值：today > dueDate 且未完成。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("整改措施VO")

@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * 周配餐计划 VO（14.5.125 / FR-3.30.10）。分页与详情统一经本 VO 输出，保证时间口径一致。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("周配餐计划")

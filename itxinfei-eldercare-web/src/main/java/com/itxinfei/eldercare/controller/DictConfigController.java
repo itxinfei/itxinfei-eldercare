@@ -21,7 +21,7 @@ import java.util.List;
  * 权限码建议：dict:type:list/add/edit/remove、dict:data:list/add/edit/remove
  * （项目当前用拦截器鉴权，未启用方法级注解）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/dict")

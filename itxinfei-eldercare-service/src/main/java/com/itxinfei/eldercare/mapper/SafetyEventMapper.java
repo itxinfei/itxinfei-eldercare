@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 安全监测事件 Mapper（14.5.115 / FR-3.30.04）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface SafetyEventMapper {

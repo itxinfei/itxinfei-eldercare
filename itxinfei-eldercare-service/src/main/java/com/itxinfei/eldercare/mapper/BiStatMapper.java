@@ -12,7 +12,7 @@ import java.util.Map;
  * 仅聚合预定义只读指标域，不支持任意 SQL；数据范围统一按「归属人集合」过滤：
  * 超管（unlimited=true）不限；否则传入同部门/自定义/本人可见的用户 id 集合。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface BiStatMapper {

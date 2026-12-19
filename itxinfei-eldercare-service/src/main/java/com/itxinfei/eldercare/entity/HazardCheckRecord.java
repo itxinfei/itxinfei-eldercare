@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
  * 幂等（q3_a）：同一要素同一周期起始日只允许一次核查，重复提交直接拒绝。
  * 红线：hit_level 仅作提示，不输出「自动判定合规」结论。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

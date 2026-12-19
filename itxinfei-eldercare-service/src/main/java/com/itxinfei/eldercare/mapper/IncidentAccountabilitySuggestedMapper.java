@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 事故责任认定 Mapper（14.5.99 / FR-3.25.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface IncidentAccountabilitySuggestedMapper {

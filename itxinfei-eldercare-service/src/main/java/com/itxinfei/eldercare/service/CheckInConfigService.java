@@ -8,7 +8,7 @@ import com.itxinfei.eldercare.entity.CheckInConfig;
 * check_in_config Service 接口
 * </p>
 *
-* @author itxinfei-eldercare
+* @author itxinfei
 */
 public interface CheckInConfigService {
 

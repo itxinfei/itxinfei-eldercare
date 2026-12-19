@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * 分页与详情统一走本 VO：实体直出时 BaseEntity 的 createTime/updateTime 会退回 ISO，
  * 与全站 {@code yyyy-MM-dd HH:mm:ss} 口径不一致。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("重大事故隐患核查记录")

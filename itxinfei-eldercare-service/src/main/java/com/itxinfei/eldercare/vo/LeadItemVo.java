@@ -13,7 +13,7 @@ import java.util.List;
  * phone 按调用场景脱敏（列表/导出）或明文（详情，需 GET /lead/** 权限），
  * 口径为建议值待 Q-188。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("线索列表项")

@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 /**
  * 事故处理留痕实体（14.5.98 / FR-3.25.01）。独立留痕，不复用审批流。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

@@ -7,7 +7,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 public class RetreatDto {

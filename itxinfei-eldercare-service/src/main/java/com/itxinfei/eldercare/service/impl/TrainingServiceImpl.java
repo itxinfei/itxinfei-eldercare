@@ -27,7 +27,7 @@ import java.util.Map;
 /**
  * 培训 ServiceImpl（14.5.101 / FR-3.24.02）：培训计划 + 参训记录。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Service
 public class TrainingServiceImpl implements TrainingService {

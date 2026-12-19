@@ -23,7 +23,7 @@ import java.util.List;
 /**
  * 物资主数据服务实现（FR-3.19.01）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

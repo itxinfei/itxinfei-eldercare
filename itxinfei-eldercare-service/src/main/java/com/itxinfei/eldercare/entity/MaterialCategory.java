@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
  *
  * <p>口径：v1.1-20 F06/F07 建议值（待业务确认 Q-166）；分类支持两级，parent_id=0 表示一级。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

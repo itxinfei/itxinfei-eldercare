@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 口径：建议表 bed_clean_record_suggested（规划级，待 Q-210 确认）。
  * 记录两类事件：1=进入待打扫（退住结算触发）、2=清洁完成（保洁/护理员确认）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

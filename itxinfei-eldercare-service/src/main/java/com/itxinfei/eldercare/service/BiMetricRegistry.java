@@ -22,7 +22,7 @@ import java.util.Map;
  * 不支持任意 SQL；可用域白名单来自规则中心 bi.metric.whitelist（后台可改），
  * 未配置时按内置六域兜底。所有统计口径在代码与规则备注中标注「待业务确认」。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Component

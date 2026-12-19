@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 漏斗阶段计数项（14.5.96 / FR-3.23.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("漏斗阶段计数项")

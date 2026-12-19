@@ -39,7 +39,7 @@ import java.time.LocalDate;
  * 接口按需求 F03 建议口径归并到 /patrol 前缀：计划分页/详情/生成、执行留痕、逾期明细分页/扫描/处理。
  * 本卡不新增鉴权，复用 FR-3.01；逾期通知按拍板 q2_a 只做记录与待办可见，不发外部消息。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Api(tags = "安全巡查")

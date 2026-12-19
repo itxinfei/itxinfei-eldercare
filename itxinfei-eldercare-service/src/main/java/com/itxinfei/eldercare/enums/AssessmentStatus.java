@@ -9,7 +9,7 @@ import lombok.Getter;
  * <p>
  * 状态机：草稿 --提交--> 已提交 --确认--> 已确认 --复评--> 已复评；历史版本只读。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Getter
 @ApiModel(description = "能力评估状态")

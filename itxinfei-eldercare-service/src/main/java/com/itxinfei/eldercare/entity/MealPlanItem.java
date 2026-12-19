@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
  * <p>
  * 同一计划下同一餐次唯一；生成时按配置 meal.mealTimes + meal.dishSuggestions 铺建议值，之后可人工改。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

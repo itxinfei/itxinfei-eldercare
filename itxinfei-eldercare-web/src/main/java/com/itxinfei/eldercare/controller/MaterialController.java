@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * 物资档案 Controller（FR-3.19.01 / 14.5.87）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/material")

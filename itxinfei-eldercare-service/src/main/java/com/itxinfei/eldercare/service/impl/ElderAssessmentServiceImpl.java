@@ -53,7 +53,7 @@ import java.util.stream.Collectors;
  * - 历史版本只读：不提供已提交/已确认评估的修改入口，修改一律新建版本；
  * - 复评到期按 due_date 实时计算逾期，调度任务仅兜底置 overdue_flag。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

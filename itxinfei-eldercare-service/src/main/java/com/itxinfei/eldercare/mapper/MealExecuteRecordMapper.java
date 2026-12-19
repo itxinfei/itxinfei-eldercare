@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 配餐执行记录 Mapper（14.5.125 / FR-3.30.10）。追加写，不改不删。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface MealExecuteRecordMapper {

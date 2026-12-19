@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  * 口径（2026-11-27 拍板 q2_a）：逾期只做记录 + 前端待办角标，不发外部消息；
  * overdue_time 即「发现时间」，作为待办可见时间。同一计划只保留一条（uk_plan），扫描幂等去重。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

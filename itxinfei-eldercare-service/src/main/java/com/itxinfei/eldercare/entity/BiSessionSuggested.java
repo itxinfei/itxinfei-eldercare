@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * <p>
  * 口径：建议表 bi_session_suggested（规划级，待 Q-202/Q-207 确认）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

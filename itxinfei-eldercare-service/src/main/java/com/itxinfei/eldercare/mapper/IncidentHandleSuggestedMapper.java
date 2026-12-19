@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 事故处理留痕 Mapper（14.5.98 / FR-3.25.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface IncidentHandleSuggestedMapper {

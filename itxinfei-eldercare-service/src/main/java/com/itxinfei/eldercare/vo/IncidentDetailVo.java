@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 事故详情聚合 VO（14.5.98 + 14.5.99）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("事故详情VO")

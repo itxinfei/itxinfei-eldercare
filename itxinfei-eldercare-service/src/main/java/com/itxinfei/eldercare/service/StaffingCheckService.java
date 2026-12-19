@@ -13,7 +13,7 @@ import java.util.List;
  * <p>
  * 校验逻辑独立成服务，便于 FR-3.24.01 排班落地后在保存链路中复用。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface StaffingCheckService {
 

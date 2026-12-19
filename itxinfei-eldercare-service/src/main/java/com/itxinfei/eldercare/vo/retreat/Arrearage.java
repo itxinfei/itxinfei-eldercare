@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 
 /**
  * 欠款 月度欠费
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "欠款(月度欠费)")

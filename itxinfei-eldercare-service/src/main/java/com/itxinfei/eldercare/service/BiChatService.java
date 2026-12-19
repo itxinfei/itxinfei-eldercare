@@ -13,7 +13,7 @@ import java.util.function.Consumer;
 /**
  * 对话式 BI 服务（14.5 FR-3.26.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface BiChatService {
 

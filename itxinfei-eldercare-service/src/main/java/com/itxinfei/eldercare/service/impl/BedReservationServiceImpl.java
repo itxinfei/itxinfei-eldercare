@@ -35,7 +35,7 @@ import java.util.Map;
 /**
  * 床位预定服务实现（14.5.97 / FR-3.23.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

@@ -8,7 +8,7 @@ import com.itxinfei.eldercare.vo.HealthAssessmentVo;
 /**
  * 健康评估记录服务（14.5 FR-3.26.02：AI 健康报告的上游输入）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface HealthAssessmentService {
 

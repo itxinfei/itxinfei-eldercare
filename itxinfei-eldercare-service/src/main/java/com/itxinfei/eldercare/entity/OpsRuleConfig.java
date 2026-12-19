@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 /**
  * 运营规则配置（表 rule_config_suggested，14.5.112 / FR-3.21.03）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

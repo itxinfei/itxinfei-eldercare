@@ -36,7 +36,7 @@ import jakarta.annotation.Resource;
  * 接口归并到 /hazard 前缀：要素库分页/详情/保存、核查提交、记录分页/详情、整改填报与销项。
  * 本卡不新增鉴权，复用 FR-3.01；系统只留痕 + 提示，不输出「自动判定合规」结论。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Api(tags = "隐患判定")

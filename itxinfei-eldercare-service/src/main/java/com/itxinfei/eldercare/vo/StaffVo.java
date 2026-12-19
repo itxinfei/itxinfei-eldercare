@@ -9,7 +9,7 @@ import java.io.Serializable;
 /**
  * 员工档案展示对象（列表脱敏由 Service 处理，详情明文）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("员工档案展示")

@@ -39,7 +39,7 @@ import java.util.List;
  * <p>
  * 维度清单/分值域/复评周期来自运营配置中心；历史版本只读，修改走新建版本。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Api(tags = "能力评估")

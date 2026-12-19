@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
  * 先子集后扩展：首批 12 条种子（管理类 + 失能相关 + 1 条直接判定），全部后台可配、可停用，
  * 后续按 GB 48014—2026 官方清单补（Q-233 取证暂停）。系统只留痕，不自动判定物理合规。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

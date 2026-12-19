@@ -3,7 +3,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @ApiModel(description = "账单类型枚举")
 public enum BillType {

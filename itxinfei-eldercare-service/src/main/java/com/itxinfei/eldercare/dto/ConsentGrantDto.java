@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
  * <p>授权主体（subjectType / subjectId）不由前端传入，由服务端按当前登录态解析：
  * 家属端登录 → family（会员 id，须已绑定该老人）；管理端登录 → admin（代操作留痕）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

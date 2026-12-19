@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
  * 接口每改变一次事件阶段（通知/转人/解除）均新增一行，
  * from_status/to_status 必须入表；只追加，不修改不删除。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "SafetyEventHandle对象", description = "安全监测事件处置轨迹")

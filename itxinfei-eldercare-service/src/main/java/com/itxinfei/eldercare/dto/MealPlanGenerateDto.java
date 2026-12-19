@@ -14,7 +14,7 @@ import java.util.List;
  * <p>
  * levelNames 不传 = 取全部在住等级；传了则只处理指定等级。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("周配餐计划生成入参")

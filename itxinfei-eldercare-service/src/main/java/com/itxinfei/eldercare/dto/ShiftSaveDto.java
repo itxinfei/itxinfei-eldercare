@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 排班入参（14.5.100 / FR-3.24.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("排班入参")

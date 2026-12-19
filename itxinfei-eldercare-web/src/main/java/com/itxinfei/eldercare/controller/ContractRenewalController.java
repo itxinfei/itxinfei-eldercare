@@ -17,7 +17,7 @@ import java.util.Map;
  * 合同续签 Controller（FR-3.20.02 / 14.5.95，建议值待 Q-184/Q-185/Q-186）
  * 口径拍板：不动 contract 表；支持定时任务 + 立即扫描双触发。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/contractRenewal")

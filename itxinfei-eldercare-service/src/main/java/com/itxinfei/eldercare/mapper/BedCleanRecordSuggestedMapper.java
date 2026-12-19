@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Mapper;
 /**
  * 床位清洁交接留痕 Mapper（14.5 FR-3.27.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface BedCleanRecordSuggestedMapper {

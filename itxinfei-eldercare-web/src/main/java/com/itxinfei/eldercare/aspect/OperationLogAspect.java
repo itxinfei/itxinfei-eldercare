@@ -37,7 +37,7 @@ import java.time.LocalDateTime;
  * 记录内容：操作人（登录态）、模块/动作（注解声明）、目标主键（入参或返回实体 id）、
  * 入参/返回值 JSON 快照（脱敏后，截断）、结果 0 成功/1 失败、请求 URI/方法/IP/UA。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Aspect
 @Component

@@ -32,7 +32,7 @@ import java.time.Duration;
  * 报告须由已完成评估生成；支持非流式与 SSE 流式；签署走 CAS。
  * 接口资源仅登记 GET/POST/PUT，删除与重新生成统一走 PUT。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Api(tags = "AI健康报告")

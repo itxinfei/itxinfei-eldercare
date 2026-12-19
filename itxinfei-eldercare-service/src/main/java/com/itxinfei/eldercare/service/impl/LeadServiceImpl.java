@@ -51,7 +51,7 @@ import java.util.stream.Collectors;
  * marketing.lead.sourceOptions），可后台修改；页面允许自由录入新标签。
  * 手机号列表脱敏、详情明文、导出脱敏（口径建议值待 Q-188）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

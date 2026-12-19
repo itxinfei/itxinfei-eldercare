@@ -16,7 +16,7 @@ import java.time.LocalDate;
  * <p>
  * 口径：建议表 health_assessment_suggested（规划级，待 Q-205 确认量表结构）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

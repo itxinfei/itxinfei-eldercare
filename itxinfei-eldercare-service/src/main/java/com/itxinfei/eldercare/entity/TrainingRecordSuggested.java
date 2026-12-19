@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
  * 同一计划同一员工只登记一次（唯一键 uk_plan_staff(plan_id, staff_id)）；
  * 参训状态取字典 hr_attendance（JOIN 参加 / ABSENT 缺席）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 巡查计划生成结果（FR-3.30.06）。用于回执「生成了多少、跳过多少、有哪些告警」。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("巡查计划生成结果")

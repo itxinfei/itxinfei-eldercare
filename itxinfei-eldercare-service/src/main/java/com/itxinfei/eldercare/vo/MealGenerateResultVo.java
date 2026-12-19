@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 周配餐计划生成结果（14.5.125 / FR-3.30.10）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("周配餐计划生成结果")

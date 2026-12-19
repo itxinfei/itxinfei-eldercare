@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 床位预定列表项（14.5.97 / FR-3.23.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("床位预定列表项")

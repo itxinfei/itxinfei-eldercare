@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 既有 0–50 自定义总分口径保留（total_score + CareGrade 反算），
  * 结构化维度取值见 {@link AssessmentDimension}，国标映射待 Q-234（national_code 预留）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

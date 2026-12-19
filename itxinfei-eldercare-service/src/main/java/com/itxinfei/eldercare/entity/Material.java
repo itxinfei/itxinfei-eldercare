@@ -14,7 +14,7 @@ import java.math.BigDecimal;
  * <p>口径：v1.1-20 F05/F06/F07/F10/F11 建议值（待业务确认 Q-166/Q-171）；
  * 物资编码唯一；safety_stock 为 FR-3.19.03 低库存预警阈值（低于等于进入预警）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

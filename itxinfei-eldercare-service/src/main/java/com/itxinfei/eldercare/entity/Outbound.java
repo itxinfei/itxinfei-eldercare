@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  * 出库单（FR-3.19.02 / 14.5.88，表 outbound_suggested）
  * 状态机：0 待审批 / 1 已出库 / 2 已驳回（建议值待 Q-168）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

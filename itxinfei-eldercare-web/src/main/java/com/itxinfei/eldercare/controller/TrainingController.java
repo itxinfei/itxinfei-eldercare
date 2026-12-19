@@ -20,7 +20,7 @@ import jakarta.annotation.Resource;
 /**
  * 培训 Controller（14.5.101 / FR-3.24.02）：计划 + 参训记录。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/training")

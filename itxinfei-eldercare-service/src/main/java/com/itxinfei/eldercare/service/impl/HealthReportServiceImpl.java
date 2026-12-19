@@ -27,7 +27,7 @@ import java.util.function.Consumer;
 /**
  * AI 健康报告服务实现（FR-3.26.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

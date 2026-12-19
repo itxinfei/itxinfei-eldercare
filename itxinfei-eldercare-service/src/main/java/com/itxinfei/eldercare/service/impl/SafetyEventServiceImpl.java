@@ -33,7 +33,7 @@ import java.util.List;
  * 运行规则走 rule_config_suggested：safety.event.dedupMinutes（默认 30）、
  * safety.event.levelMapping、safety.event.enabledTypes；均可后台修改，建议值待 Q-235。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 重大事故隐患整改销项工单 Mapper（14.5.124 / FR-3.30.07）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface HazardRectifyMapper {

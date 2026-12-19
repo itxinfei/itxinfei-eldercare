@@ -9,7 +9,7 @@ import java.time.LocalDate;
 /**
  * 巡查计划生成入参（14.5.123 / FR-3.30.06）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("巡查计划生成入参")

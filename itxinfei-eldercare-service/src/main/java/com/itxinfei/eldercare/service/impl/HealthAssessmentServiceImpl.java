@@ -24,7 +24,7 @@ import java.util.List;
  * 规则：同一老人 + 同一日期 + 同一量表仅允许一条（uk_elder_date_scale）；
  * 评估人默认取当前登录用户；状态默认 0 草稿，可置 1 已完成（只有已完成可生成报告）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

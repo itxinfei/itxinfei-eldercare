@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 该模块的测试需要完整 Spring 上下文与数据库，无法在单测中直接调用，
  * 因此此处以等价算法固化「修复后应满足的性质」。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("护理任务时间计算")
 class NursingTaskTimeCalcTest {

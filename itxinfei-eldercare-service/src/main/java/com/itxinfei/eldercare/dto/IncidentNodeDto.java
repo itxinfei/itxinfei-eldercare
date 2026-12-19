@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 事故节点推进入参（14.5.98 / FR-3.25.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("事故处理意见入参")

@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
  * 边界：本卡只管后厨配餐与执行留痕，FR-3.10 家属点餐下单不在本卡。
  * 红线：营养数值不写死，一律取运营配置快照（待 Q-233）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 * balance Service 接口
 * </p>
 *
-* @author itxinfei-eldercare
+* @author itxinfei
 */
 public interface BalanceService {
 

@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * 能力评估服务（14.5 FR-3.30.01 / FR-3.30.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface ElderAssessmentService {
 

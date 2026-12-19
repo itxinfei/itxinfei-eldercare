@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 /**
  * 复评计划列表项 VO（14.5 FR-3.30.02；逾期标记实时计算）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "复评计划")

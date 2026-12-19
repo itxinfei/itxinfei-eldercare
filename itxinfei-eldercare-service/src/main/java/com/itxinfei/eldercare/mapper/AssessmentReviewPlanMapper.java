@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 复评计划 Mapper（14.5 FR-3.30.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface AssessmentReviewPlanMapper {

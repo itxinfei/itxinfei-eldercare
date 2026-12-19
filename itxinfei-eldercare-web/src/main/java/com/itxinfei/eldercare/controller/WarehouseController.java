@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * 仓库 Controller（FR-3.19.02 / 14.5.88）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/warehouse")

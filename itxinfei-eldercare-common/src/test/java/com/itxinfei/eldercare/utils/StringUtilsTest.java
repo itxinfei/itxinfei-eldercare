@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>该类方法多为静态、无外部依赖，适合单测固化边界行为（null 安全、负数索引裁剪、
  * 集合/字符串空判断等），防止工具方法在重构时回归。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("StringUtils 工具方法")
 class StringUtilsTest {

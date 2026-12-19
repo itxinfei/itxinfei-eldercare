@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 评估结论联动建议 Mapper（14.5 FR-3.30.03）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface AssessmentLinkMapper {

@@ -14,7 +14,7 @@ import java.time.LocalDate;
  * 建议值待业务确认（Q-184/Q-185/Q-186）：状态 0 待确认 / 1 已确认 / 2 已关闭；
  * 按用户拍板：不动现有 contract 表，仅生成续签单 + 文本快照。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

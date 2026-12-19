@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * 登记前置（q3_a）：计划必须已发布（status=1）才允许登记；异常登记要求填写异常说明。
  * 边界：不涉及 FR-3.10 点餐下单。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

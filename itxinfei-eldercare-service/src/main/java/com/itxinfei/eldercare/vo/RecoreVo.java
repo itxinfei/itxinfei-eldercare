@@ -3,7 +3,7 @@ package com.itxinfei.eldercare.vo;
 import lombok.Data;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 public class RecoreVo {

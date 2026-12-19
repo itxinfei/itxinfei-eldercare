@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 配备校验结果 VO（14.5.119 / FR-3.30.05）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "StaffingCheckVo", description = "配备校验结果")

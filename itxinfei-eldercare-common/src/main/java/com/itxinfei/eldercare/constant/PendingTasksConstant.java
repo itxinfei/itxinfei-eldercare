@@ -1,7 +1,7 @@
 package com.itxinfei.eldercare.constant;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public class PendingTasksConstant {
 

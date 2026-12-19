@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
  * （每名护理员可负责老人数上限，比例 1:N）；初始参考默认值待 Q-231 书面确认。
  * 系统只做校验留痕，不替代排班决策。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "StaffingAlert对象", description = "配比缺口预警")

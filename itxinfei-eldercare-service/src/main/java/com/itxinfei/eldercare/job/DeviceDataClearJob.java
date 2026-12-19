@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 /**
  * 设备上报数据清理任务
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Component

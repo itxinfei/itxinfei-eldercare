@@ -11,7 +11,7 @@ import org.apache.ibatis.annotations.Update;
 import java.util.List;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface RetreatMapper {

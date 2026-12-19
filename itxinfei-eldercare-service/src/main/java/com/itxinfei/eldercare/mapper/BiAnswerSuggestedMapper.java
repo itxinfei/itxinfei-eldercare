@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * BI 回答 Mapper（14.5 FR-3.26.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface BiAnswerSuggestedMapper {

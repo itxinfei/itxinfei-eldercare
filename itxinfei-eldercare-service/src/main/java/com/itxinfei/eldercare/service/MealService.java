@@ -18,7 +18,7 @@ import java.util.List;
  * 边界：本卡只做后厨配餐计划与执行留痕；FR-3.10 家属点餐下单不在本卡。
  * 红线：不写死营养数值，类别映射/营养目标/餐次/建议菜品全部走运营配置（FR-3.21）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface MealService {
 

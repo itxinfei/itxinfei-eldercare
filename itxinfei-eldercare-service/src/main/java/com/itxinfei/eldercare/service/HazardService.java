@@ -14,7 +14,7 @@ import com.itxinfei.eldercare.vo.HazardElementVo;
  * <p>
  * 红线：系统只留痕 + 提示，不输出「自动判定合规」结论，不替代监管执法（落地方案 §3）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface HazardService {
 

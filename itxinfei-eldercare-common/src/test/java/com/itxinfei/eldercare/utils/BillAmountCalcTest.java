@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>固化退住清算 / 月度账单分摊 / 应退计算等易错公式，防止金额逻辑回归。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("BillAmountCalc 账单金额计算")
 class BillAmountCalcTest {

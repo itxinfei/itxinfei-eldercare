@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * <p>
  * 确认评估时按复评周期生成；逾期优先按 due_date 实时计算，调度扫描仅兜底置 overdue_flag。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

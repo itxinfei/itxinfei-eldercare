@@ -11,7 +11,7 @@ import java.util.List;
  * 职责：结论 → 护理计划建议、等级 → 分级巡查频次映射、告知状态位；
  * 只出建议与留痕，不写既有护理计划表（不替代 3.16 / 不改 3.05）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface AssessmentLinkService {
 

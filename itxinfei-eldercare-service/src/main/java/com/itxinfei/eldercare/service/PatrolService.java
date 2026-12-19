@@ -18,7 +18,7 @@ import java.time.LocalDate;
  * 口径：计划绑老人（q1_a）；逾期只记录 + 待办可见，不发外部消息（q2_a）；
  * 频次走 FR-3.21 配置并与 FR-3.30.03 共用 {@link PatrolFreqConfig}（q3_a）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface PatrolService {
 

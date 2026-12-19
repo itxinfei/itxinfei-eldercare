@@ -14,7 +14,7 @@ import java.time.LocalDate;
  * <p>
  * 状态取字典 hr_training_status（PLAN 计划中 / FINISHED 已结束），为建议值待 Q-199。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

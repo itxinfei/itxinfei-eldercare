@@ -23,7 +23,7 @@ import java.util.List;
  * 家属端入口见 {@code CustomerConsentController}（/customer/consent）。
  * 叠加在现有鉴权与归属校验之上，不改动 FR-3.01 登录 / RBAC。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/consent")

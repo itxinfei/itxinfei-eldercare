@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  *   <li>过期 token 解析返回 null / 抛“登录已过期”。</li>
  * </ol>
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("JwtUtil 认证工具")
 class JwtUtilTest {

@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * <p>口径：v1.1-48 F15-REC 推荐值（待法务拍板）。状态机 0 未授权 / 1 已同意 / 2 已撤回 / 3 已过期。
  * 按「主体 + 老人 + 用途」唯一，重新授权在原行上更新版本与状态，历史迁移写 consent_audit_suggested。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

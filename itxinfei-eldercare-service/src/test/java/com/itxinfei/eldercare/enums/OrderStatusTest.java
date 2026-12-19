@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  *
  * <p>固化 code → 枚举的映射正确性（防新增/调整状态时漏改 LOOKUP），以及未知 code 返回 null 的容错。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("OrderStatus 订单状态枚举")
 class OrderStatusTest {

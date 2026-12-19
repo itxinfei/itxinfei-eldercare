@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
  * <p>generateCode / generateCode2 依赖 Redis 自增保证唯一性，使用 Mockito mock RedisTemplate，
  * 固化「前缀 + yyyyMMddHHmmss + 自增序号」的编码格式，以及 expire=0 时默认兜底为 5 秒的行为。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("CodeUtil 编码生成")
 @ExtendWith(MockitoExtension.class)

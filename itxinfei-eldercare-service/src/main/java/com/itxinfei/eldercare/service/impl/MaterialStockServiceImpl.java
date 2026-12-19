@@ -36,7 +36,7 @@ import java.util.concurrent.ThreadLocalRandom;
 /**
  * 入库 / 出库 / 库存查询服务实现（FR-3.19.02 / FR-3.19.03）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Service
 public class MaterialStockServiceImpl implements MaterialStockService {

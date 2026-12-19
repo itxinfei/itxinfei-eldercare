@@ -17,7 +17,7 @@ import jakarta.annotation.Resource;
 /**
  * 排班 Controller（14.5.100 / FR-3.24.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/shift")

@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotBlank;
 /**
  * 运营规则配置入参
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "运营规则配置入参")

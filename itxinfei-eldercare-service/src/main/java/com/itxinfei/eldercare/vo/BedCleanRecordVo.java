@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 /**
  * 床位清洁交接留痕视图（14.5 FR-3.27.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "床位清洁交接留痕")

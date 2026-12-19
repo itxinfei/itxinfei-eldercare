@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
  * 合同模板（FR-3.20.01 / 14.5.94，表 contract_template_suggested）
  * 建议值待业务确认（Q-181/Q-182）：状态 0 草稿 / 1 启用 / 2 停用
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

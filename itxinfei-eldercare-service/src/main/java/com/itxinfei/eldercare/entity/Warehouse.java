@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 /**
  * 仓库（FR-3.19.02 / 14.5.88，表 warehouse_suggested，建议值待 Q-168）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

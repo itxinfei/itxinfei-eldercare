@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <p>仅追加只读：不提供新增/修改/删除接口（防篡改口径，Q-178 待确认）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/operation-log")

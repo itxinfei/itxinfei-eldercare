@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 分级巡查逾期清单 Mapper（14.5.123 / FR-3.30.06）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface PatrolOverdueMapper {

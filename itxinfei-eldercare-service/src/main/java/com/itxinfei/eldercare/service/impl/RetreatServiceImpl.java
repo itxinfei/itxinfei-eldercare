@@ -40,7 +40,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Service
 public class RetreatServiceImpl implements RetreatService {

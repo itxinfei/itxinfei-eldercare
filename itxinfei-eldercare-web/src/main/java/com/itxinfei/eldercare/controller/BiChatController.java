@@ -36,7 +36,7 @@ import java.util.List;
  * 只读预定义指标域聚合 + LLM 生成回答（无 key 降级本地模板并标注来源）；
  * 支持 SSE 流式输出（stream=1）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Api(tags = "对话式BI")

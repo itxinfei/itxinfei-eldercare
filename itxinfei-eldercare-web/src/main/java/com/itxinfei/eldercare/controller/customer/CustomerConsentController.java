@@ -19,7 +19,7 @@ import java.util.List;
  * <p>由 {@code UserInterceptor} 校验小程序登录态并解析会员身份；
  * 授权主体固定为 family（会员 id），且必须已绑定该老人（ElderOwnershipGuard 归属校验）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/customer/consent")

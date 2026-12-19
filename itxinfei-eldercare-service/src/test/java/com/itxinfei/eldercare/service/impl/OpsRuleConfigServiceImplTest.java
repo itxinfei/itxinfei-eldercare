@@ -22,7 +22,7 @@ import static org.mockito.Mockito.when;
  * <p>固化 14.5.112 F12「配置优先 + 默认兜底」：命中解析、缓存命中、未配置 / 停用 / 字段缺失 /
  * 解析失败一律返回代码默认值，不抛异常。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("运营规则配置读取（配置优先 + 默认兜底）")

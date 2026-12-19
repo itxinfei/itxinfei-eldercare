@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
  * 标签字典 marketing.lead.tagOptions 可后台修改，同时允许自由录入；
  * (lead_id, tag) 唯一约束防重。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

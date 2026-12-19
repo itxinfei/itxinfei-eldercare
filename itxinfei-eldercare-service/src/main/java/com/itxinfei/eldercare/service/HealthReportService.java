@@ -13,7 +13,7 @@ import java.util.function.Consumer;
  * 报告须由「已完成」的健康评估生成；同一评估+模板幂等（默认复用既有报告，
  * forceRegenerate 才重新生成并版本 +1）；须医生人工复核签署后生效。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface HealthReportService {
 

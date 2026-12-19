@@ -13,7 +13,7 @@ import java.util.List;
  * 口径（2026-11-25 拍板）：items 非空时按规则 hr.performance.weights 加权计算总分；
  * items 为空时允许直接填 score（手工总分），权重/阈值待 Q-201。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("绩效入参")

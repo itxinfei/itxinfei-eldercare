@@ -1,7 +1,7 @@
 package com.itxinfei.eldercare.enums;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public enum OperatorEnum {
     GE{

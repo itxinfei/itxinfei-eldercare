@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 合同模板服务（FR-3.20.01 / 14.5.94，建议值待 Q-181/Q-182）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface ContractTemplateService {
 

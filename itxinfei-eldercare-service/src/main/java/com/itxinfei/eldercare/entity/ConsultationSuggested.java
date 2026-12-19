@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
  * 表 consultation_suggested：登记咨询与后续跟进共用本表，
  * 以 recordType 区分（CONSULT / FOLLOW_UP）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

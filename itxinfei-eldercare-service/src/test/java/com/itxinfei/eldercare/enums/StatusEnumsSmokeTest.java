@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * <p>覆盖：{@link BillStatus}、{@link BedStatus}、{@link ReservationStatus}、{@link BillType}、
  * {@link AssessmentStatus}、{@link AssessmentType}。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @DisplayName("常量枚举冒烟测试")
 class StatusEnumsSmokeTest {

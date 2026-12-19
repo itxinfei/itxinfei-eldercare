@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * 不绑老人则「分级巡查」无法执行；同时关联当天同班次已发布排班（shift_id 可空，无排班仍生成）。
  * 状态机（F07-1）：0 待执行 / 1 已执行 / 2 逾期 / 3 已处理。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

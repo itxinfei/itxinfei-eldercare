@@ -9,7 +9,7 @@ import java.io.Serializable;
 /**
  * BI 指标域展示 VO（14.5 FR-3.26.01；白名单内可用域）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "BI 指标域")

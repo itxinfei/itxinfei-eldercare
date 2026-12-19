@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 库存台账 Mapper（FR-3.19.02 / FR-3.19.03）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface StockMapper {

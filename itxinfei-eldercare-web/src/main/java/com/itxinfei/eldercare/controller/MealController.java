@@ -38,7 +38,7 @@ import java.util.List;
  * 接口归并到 /meal 前缀：计划分页/详情/生成/发布/明细保存、执行登记、执行记录分页/详情。
  * 边界：不涉及 FR-3.10 点餐下单；本卡不新增鉴权，复用 FR-3.01。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Api(tags = "膳食配餐")

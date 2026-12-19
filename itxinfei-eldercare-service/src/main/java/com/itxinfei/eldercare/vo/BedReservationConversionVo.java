@@ -11,7 +11,7 @@ import lombok.Data;
  * 本期「已转化」仅预留（FR-3.04 入住流程回填），有效预定数暂按
  * 全部已提交预定（含待确认/已预定/已取消/已过期）计，分母为 0 时返回 null。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("床位预定转化统计")

@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 public class RetreatReqDto extends BaseEntity {

@@ -11,7 +11,7 @@ import java.time.LocalDate;
 /**
  * 隐患整改措施填报入参（14.5.124 / FR-3.30.07）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("隐患整改措施填报入参")

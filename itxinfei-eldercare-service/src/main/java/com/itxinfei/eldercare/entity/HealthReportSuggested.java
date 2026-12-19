@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 口径：建议表 health_report_suggested（规划级，待 Q-207 确认）。
  * 须人工复核后签署生效；不自动修改护理计划。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

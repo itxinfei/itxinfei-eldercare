@@ -13,7 +13,7 @@ import jakarta.annotation.Resource;
  * <p>
  * cron 由 xxl-job-admin 配置；与手动接口 POST /patrol/overdue/scan 同逻辑（幂等去重）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Component

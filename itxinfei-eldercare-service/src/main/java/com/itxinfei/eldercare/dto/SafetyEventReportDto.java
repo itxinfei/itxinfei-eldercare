@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  * <p>
  * 由 IoT 平台或模拟端点调用；eventType 必填，occurTime 缺省取服务端当前时刻。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "SafetyEventReportDto", description = "安全事件上报表单")

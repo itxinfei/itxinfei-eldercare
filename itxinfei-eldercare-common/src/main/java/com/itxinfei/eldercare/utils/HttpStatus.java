@@ -2,7 +2,7 @@ package com.itxinfei.eldercare.utils;
 
 /**
  * HttpStatus
- * @author itxinfei-eldercare
+ * @author itxinfei
  **/
 public class HttpStatus {
     /**

@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 排班 Mapper（14.5.100 / FR-3.24.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface ShiftSuggestedMapper {

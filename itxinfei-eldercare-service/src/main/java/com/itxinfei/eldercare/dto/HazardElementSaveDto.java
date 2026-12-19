@@ -9,7 +9,7 @@ import lombok.Data;
  * <p>
  * id 为空走新增，非空走修改（仅允许改可配字段，element_code 一经创建不可改，避免与历史核查记录脱节）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("隐患要素保存入参")

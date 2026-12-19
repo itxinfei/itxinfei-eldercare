@@ -4,7 +4,7 @@ import com.itxinfei.eldercare.entity.Applications;
 import lombok.Data;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 public class ApplicationsVo extends Applications {

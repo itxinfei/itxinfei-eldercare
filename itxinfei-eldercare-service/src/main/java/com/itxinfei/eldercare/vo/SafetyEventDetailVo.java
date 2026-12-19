@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 安全事件详情 VO（事件 + 处置轨迹）（14.5.115 / FR-3.30.04）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "SafetyEventDetailVo", description = "安全事件详情")

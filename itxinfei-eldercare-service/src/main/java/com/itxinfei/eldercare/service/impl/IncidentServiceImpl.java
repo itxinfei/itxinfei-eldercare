@@ -45,7 +45,7 @@ import java.util.stream.Collectors;
  * <p>
  * 流程五节点 CAS 推进；责任认定仅对已结案事故开放；系统只留痕，不产出判定结论。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Service
 public class IncidentServiceImpl implements IncidentService {

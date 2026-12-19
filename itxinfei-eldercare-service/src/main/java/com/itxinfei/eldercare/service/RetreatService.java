@@ -7,7 +7,7 @@ import com.itxinfei.eldercare.entity.Retreat;
 import com.itxinfei.eldercare.vo.retreat.TasVo;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface RetreatService {
     /**

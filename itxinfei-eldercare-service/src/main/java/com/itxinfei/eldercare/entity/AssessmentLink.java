@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * - 同一评估重算时旧记录 {@code activeFlag} 置 0 保留历史，不静默覆盖；
  * - 「已告知」只置状态位与授权校验结果，不真发消息（发送动作留后续）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

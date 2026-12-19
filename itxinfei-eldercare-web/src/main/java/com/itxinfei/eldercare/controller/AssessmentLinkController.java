@@ -29,7 +29,7 @@ import java.util.List;
  * POST /assessment/{id}/notify；另补 POST /{id}/link-confirm（状态机确认）与
  * POST /{id}/link-rebuild（手动重算）。本卡不新增鉴权，复用 FR-3.01。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Api(tags = "评估结论联动")

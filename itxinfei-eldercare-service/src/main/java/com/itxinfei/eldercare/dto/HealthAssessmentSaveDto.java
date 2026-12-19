@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 健康评估记录保存请求（14.5 FR-3.26.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "健康评估记录保存请求")

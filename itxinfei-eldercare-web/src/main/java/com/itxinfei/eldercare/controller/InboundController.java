@@ -16,7 +16,7 @@ import java.util.Map;
 /**
  * 入库单 Controller（FR-3.19.02 / 14.5.88；状态机 0 待质检 / 1 质检通过 / 2 质检驳回，建议值待 Q-168）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/inbound")

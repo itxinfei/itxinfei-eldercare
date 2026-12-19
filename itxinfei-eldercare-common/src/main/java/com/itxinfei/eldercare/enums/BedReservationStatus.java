@@ -8,7 +8,7 @@ import lombok.Getter;
  * 状态枚举为**建议值**（Q-189 待业务确认）。其中「已转化」本期仅预留，
  * 由未来入住流程（FR-3.04.04）回填，本系统不产生该状态的写入入口。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Getter
 public enum BedReservationStatus {

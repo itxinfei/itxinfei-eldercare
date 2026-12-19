@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * 流程五节点 已登记→已上报→处置中→待结案→已结案，CAS 推进、非法跃迁拒绝；
  * 同一老人同一时间同一类型只登记一次。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

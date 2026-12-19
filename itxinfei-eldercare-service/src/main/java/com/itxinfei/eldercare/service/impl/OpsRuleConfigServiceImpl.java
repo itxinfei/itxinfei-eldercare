@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit;
  * 运营规则配置 ServiceImpl（14.5.112 / 14.5.113）
  * 即时生效：写后清 Redis；变更同事务写审计（FR-3.21.05）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

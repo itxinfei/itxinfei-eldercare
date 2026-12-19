@@ -26,7 +26,7 @@ import jakarta.annotation.Resource;
  * <p>
  * 清洁确认：仅「待打扫(3)」可 CAS 恢复「空闲(0)」；操作人取管理端登录用户。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Api(tags = "床位清洁")

@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 操作日志 Mapper（FR-3.22.01，追加只读）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface OperationLogMapper {

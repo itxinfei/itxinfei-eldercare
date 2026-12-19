@@ -22,7 +22,7 @@ import java.util.List;
 /**
  * 数据字典 ServiceImpl（14.5.90）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

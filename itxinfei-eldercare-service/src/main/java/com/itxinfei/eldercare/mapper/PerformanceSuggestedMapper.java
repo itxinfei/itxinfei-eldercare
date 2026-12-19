@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 绩效 Mapper（14.5.101 / FR-3.24.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface PerformanceSuggestedMapper {

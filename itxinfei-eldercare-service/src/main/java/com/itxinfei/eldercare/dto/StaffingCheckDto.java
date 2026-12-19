@@ -10,7 +10,7 @@ import lombok.Data;
  * careLevel 支持两种写法：等级 code（ABLE/MILD/MODERATE/MODERATE_SEVERE/SEVERE）
  * 或 nursing_level.name（能力完好/轻度失能/中度失能/中重度失能/重度失能）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "StaffingCheckDto", description = "配备校验表单")

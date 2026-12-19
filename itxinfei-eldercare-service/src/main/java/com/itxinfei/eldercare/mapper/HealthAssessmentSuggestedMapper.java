@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * 健康评估记录 Mapper（14.5 FR-3.26.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface HealthAssessmentSuggestedMapper {

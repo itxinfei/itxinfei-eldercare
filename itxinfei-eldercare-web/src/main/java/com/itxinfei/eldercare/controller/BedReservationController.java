@@ -22,7 +22,7 @@ import java.util.List;
  * <p>
  * 不改写 bed.status；同一床位保留期内仅允许一笔有效预定（并发由条件插入保证）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/bed-reservation")

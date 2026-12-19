@@ -14,7 +14,7 @@ import java.util.Map;
  * cron 由 xxl-job-admin 配置；同时支持「立即扫描」接口手动触发。
  * advanceDays 后台字典可配（dict_type=contract_renewal_config）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Component

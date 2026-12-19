@@ -22,7 +22,7 @@ import java.util.List;
  * 阈值维护入口在「运营配置中心 > 运营规则」（rule_config_suggested，
  * staffing.threshold.{等级}）；此处只读取与展示，数值均可在后台修改（待 Q-231 书面确认）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("/staffing")

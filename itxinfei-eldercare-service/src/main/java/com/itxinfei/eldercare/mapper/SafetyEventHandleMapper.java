@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 安全事件处置轨迹 Mapper（14.5.115 / FR-3.30.04 F14）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface SafetyEventHandleMapper {

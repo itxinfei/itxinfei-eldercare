@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 重大事故隐患要素库 Mapper（14.5.124 / FR-3.30.07）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface HazardElementMapper {

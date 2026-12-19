@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 安全事件上报结果 VO（14.5.115 / FR-3.30.04 F14 幂等）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(value = "SafetyEventReportVo", description = "安全事件上报结果")

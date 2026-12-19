@@ -33,7 +33,7 @@ import java.util.regex.Pattern;
  * 触发：定时任务扫描 + 「立即扫描」接口手动触发；advanceDays 默认 30、后台字典可改。
  * 建议值待业务确认（Q-184/Q-185/Q-186）：状态机、续签日期推算、幂等策略。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

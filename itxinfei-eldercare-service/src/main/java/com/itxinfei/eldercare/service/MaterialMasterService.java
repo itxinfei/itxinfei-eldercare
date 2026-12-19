@@ -14,7 +14,7 @@ import java.util.List;
  * <p>口径：v1.1-20 建议值（待业务确认 Q-166）；物资编码与供应商名称唯一（DB 唯一索引兜底 +
  * 新增前显式校验）；状态 0 停用 / 1 启用。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface MaterialMasterService {
 

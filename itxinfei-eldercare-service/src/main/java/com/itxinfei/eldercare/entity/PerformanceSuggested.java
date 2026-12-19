@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  * rule_config_suggested.hr.performance.weights；评级阈值走
  * hr.performance.grade.thresholds（默认 A≥90/B≥80/C≥70/D&lt;70，待 Q-201）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

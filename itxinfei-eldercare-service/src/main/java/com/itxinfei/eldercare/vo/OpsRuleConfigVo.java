@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
  * 运营规则配置出参
  * 说明：表内不存默认值；未配置时运行期走各业务代码的默认实现（14.5.112 F12）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel(description = "运营规则配置出参")

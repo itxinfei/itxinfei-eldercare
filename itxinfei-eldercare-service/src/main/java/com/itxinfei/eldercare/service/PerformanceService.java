@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * 绩效 Service（14.5.101 / FR-3.24.02）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface PerformanceService {
 

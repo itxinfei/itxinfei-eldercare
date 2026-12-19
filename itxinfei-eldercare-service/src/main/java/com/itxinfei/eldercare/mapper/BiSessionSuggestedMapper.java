@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * BI 会话 Mapper（14.5 FR-3.26.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface BiSessionSuggestedMapper {

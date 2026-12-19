@@ -13,7 +13,7 @@ import java.time.LocalDate;
  * <p>
  * 守卫（q3_a）：计划必须已发布；abnormal=1 时异常说明必填。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("配餐执行登记入参")

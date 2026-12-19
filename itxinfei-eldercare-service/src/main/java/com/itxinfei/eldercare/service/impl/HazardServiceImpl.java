@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
  * 拍板口径（2026-11-27）：q1_a 先子集后扩展；q2_a 独立整改工单表；q3_a 同要素同周期重复提交拒绝。
  * 红线：只留痕 + 提示，不输出「自动判定合规」结论。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Slf4j
 @Service

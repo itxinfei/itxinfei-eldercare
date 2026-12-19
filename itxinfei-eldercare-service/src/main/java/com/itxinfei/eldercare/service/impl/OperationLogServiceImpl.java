@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 /**
  * 操作日志 ServiceImpl（FR-3.22.01）
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Service
 public class OperationLogServiceImpl implements OperationLogService {

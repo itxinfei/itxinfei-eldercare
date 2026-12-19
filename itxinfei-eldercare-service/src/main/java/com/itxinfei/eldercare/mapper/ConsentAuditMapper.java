@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 健康数据单独同意授权留痕 Mapper（14.5.106 / FR-3.28.01）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface ConsentAuditMapper {

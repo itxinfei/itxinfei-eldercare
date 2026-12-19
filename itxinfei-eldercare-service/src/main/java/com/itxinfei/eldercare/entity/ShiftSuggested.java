@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * （唯一键 uk_staff_date(staff_id, shift_date)）；班次取字典 hr_shift；
  * 状态 0 草稿 / 1 已发布 / 2 已撤回（建议值待 Q-197）。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

@@ -2,7 +2,7 @@ package com.itxinfei.eldercare.constant;
 
 /**
  * Constants
- * @author itxinfei-eldercare
+ * @author itxinfei
  **/
 public class Constants {
     /**

@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 字典类型 Mapper
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Mapper
 public interface DictTypeMapper {

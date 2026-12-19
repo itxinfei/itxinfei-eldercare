@@ -7,7 +7,7 @@ import com.itxinfei.eldercare.vo.retreat.TasVo;
 import java.time.LocalDateTime;
 
 /**
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface CheckInService extends ActFlowCustomService {
     /**

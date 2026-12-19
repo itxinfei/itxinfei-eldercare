@@ -9,7 +9,7 @@ import java.util.function.Consumer;
  * 未配置 / 调用失败时 available()=false 或抛异常，由调用方降级为本地模板生成，
  * 保证无外部凭证环境下功能仍可联调。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 public interface AiTextClient {
 

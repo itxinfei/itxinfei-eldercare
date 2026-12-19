@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * 分级巡查计划视图（14.5.123 / FR-3.30.06）。字段与实体同名以便 BeanUtil 拷贝，详情另带执行留痕。
  *
- * @author itxinfei-eldercare
+ * @author itxinfei
  */
 @Data
 @ApiModel("分级巡查计划")
