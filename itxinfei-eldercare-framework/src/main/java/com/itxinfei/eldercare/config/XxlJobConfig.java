@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  *
- * @author xuxueli 2017-04-28
+ * @author itxinfei
  */
 @Configuration
 public class XxlJobConfig {
