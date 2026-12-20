@@ -249,6 +249,8 @@ npm run build      # 生产构建（vue-tsc --noEmit && vite build）
 
 ---
 
+- [接口文档生成规范.md](docs/接口文档生成规范.md)
+
 ## 边界
 
 诚实说清楚，免得你踩坑：
