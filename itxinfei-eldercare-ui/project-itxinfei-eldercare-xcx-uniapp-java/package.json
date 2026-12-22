@@ -13,6 +13,6 @@
     "build:mp-weixin": "uni build -p mp-weixin"
   },
   "dependencies": {
-    "date-fns": "^2.30.0"
+    "date-fns": "2.30.0"
   }
 }
