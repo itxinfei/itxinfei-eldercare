@@ -74,6 +74,12 @@
 /images/*
   Cache-Control: public, max-age=604800
 
+# 首屏拼图（160 KB，文件名不带哈希，改图后需手动清缓存）
+/itxinfei-eldercare/itxinfei-eldercare-hero.jpg
+  Cache-Control: public, max-age=604800
+/itxinfei-eldercare-hero.jpg
+  Cache-Control: public, max-age=604800
+
 # HTML 保持短缓存，发版即生效
 /itxinfei-eldercare/*.html
   Cache-Control: public, max-age=0, must-revalidate
