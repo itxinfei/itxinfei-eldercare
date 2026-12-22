@@ -116,3 +116,7 @@
 /demo/assets/gate/*.jpg
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
+
+# 站内需求与评审文档：不做 SEO 索引（文件保留，站内链接不断）
+/*.md
+  X-Robots-Tag: noindex
