@@ -27,7 +27,7 @@ import java.time.LocalDateTime;
 /**
  * 微信交易基础类（支付中心版）。
  * <p>
- * 渠道 SDK、商户证书、验签、回调全部下沉到支付中心（xfjz-trade），
+ * 渠道 SDK、商户证书、验签、回调全部下沉到支付中心（itxinfei-housekeeping-trade），
  * 本类只负责：参数校验、调用支付中心、维护本地交易/退款台账。
  */
 @Service

@@ -4,7 +4,7 @@ import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * 支付中心（xfjz-trade）连接配置。
+ * 支付中心（itxinfei-housekeeping-trade）连接配置。
  * <p>
  * 业务项目不再自行对接微信/支付宝渠道，统一调用支付中心下单、退款、查单，
  * 渠道证书、验签、回调、退款回调全部由支付中心维护。
