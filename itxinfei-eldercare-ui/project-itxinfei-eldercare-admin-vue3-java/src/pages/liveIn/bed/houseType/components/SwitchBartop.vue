@@ -92,7 +92,7 @@ defineExpose({
   padding-top: 20px;
   padding-right: 80px;
   .sw-box {
-    font-family: PingFangSC-Semibold, sans-serif;
+    font-family: 'Noto Sans SC', PingFangSC-Semibold, sans-serif;
     font-weight: 400;
     font-size: 16px;
     color: var(--color-black);

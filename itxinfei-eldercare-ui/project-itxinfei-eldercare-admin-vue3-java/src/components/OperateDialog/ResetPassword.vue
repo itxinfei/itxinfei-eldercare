@@ -64,7 +64,7 @@ const handleClose = () => {
   display: flex;
   align-items: center;
   .default-header {
-    font-family: PingFangSC-SNaNpxibold;
+    font-family: 'Noto Sans SC', PingFangSC-SNaNpxibold;
     font-weight: 600;
     font-size: 16px;
     color: var(--color-black);

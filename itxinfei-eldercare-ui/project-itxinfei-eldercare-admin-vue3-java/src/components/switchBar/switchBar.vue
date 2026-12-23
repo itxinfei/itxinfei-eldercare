@@ -40,7 +40,7 @@ defineExpose({
 <style lang="less" scoped>
 // tab栏
 .sw-box {
-  font-family: PingFangSC-SNaNpxibold;
+  font-family: 'Noto Sans SC', PingFangSC-SNaNpxibold;
   font-weight: 400;
   font-size: 16px;
   color: var(--color-bk3);

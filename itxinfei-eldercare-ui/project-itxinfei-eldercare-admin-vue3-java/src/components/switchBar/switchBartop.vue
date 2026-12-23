@@ -47,7 +47,7 @@ defineExpose({
   padding-top: 20px;
   padding-right: 80px;
   .sw-box {
-    font-family: PingFangSC-SNaNpxibold;
+    font-family: 'Noto Sans SC', PingFangSC-SNaNpxibold;
     font-weight: 400;
     font-size: 16px;
     color: var(--color-black);
