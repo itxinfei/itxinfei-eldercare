@@ -5,7 +5,7 @@
  Source Server Type    : MySQL
  Source Server Version : 80041 (8.0.41)
  Source Host           : localhost:3306
- Source Schema         : xfyl-auth
+ Source Schema         : itxinfei-eldercare
 
  Target Server Type    : MySQL
  Target Server Version : 80041 (8.0.41)
@@ -954,7 +954,7 @@ CREATE TABLE `floor`  (
 
 -- ----------------------------
 -- Table structure for leave
--- 补入说明（2026-11-09）：请假表原仅由 xfyl-service/src/main/resources/sql/leave.sql 单独创建，
+-- 补入说明（2026-11-09）：请假表原仅由 itxinfei-eldercare-service/src/main/resources/sql/leave.sql 单独创建，
 -- 未纳入主库全量 DDL；本次随需求文档 v1.1 定稿补入，字段与该脚本保持一致。
 -- `leave` 为 MySQL 保留字，表名必须反引号包裹；
 -- 使用 CREATE TABLE IF NOT EXISTS 而非 DROP + CREATE，保证脚本可重复执行且不覆盖已有数据。
