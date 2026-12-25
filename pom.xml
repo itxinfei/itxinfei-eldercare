@@ -61,7 +61,7 @@
         <!--orika 拷贝工具 -->
         <orika-core.version>1.5.4</orika-core.version>
         <!--Flowable 工作流（替代 Activiti 7.10.0，jakarta 命名空间，BPMN 兼容 activiti: 前缀） -->
-        <flowable.version>7.2.0</flowable.version>
+        <flowable.version>8.0.0</flowable.version>
         <!--springdoc-openapi（替代 knife4j 3.0.3 springfox，适配 Boot4） -->
         <springdoc.version>3.2.1</springdoc.version>
         <!--qpid-jms（阿里云 IoT AMQP，2.x 起 jakarta.jms） -->
