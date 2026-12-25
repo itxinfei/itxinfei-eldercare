@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-eldercare/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/admin/"><b>🖥 院方后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/family/"><b>👨‍👩‍👧 家属端演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-eldercare/demo/staff/"><b>🩺 照护端演示</b></a>
+  <a href="https://itxinfei-eldercare.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-eldercare.pages.dev/demo/admin/"><b>🖥 院方后台演示</b></a> ·
+  <a href="https://itxinfei-eldercare.pages.dev/demo/family/"><b>👨‍👩‍👧 家属端演示</b></a> ·
+  <a href="https://itxinfei-eldercare.pages.dev/demo/staff/"><b>🩺 照护端演示</b></a>
 </p>
 
 <p align="center">
