@@ -74,7 +74,7 @@
         <swagger-annotations.version>1.6.14</swagger-annotations.version>
         <!--阿里云 IoT SDK -->
         <aliyun-iot.version>3.0.8</aliyun-iot.version>
-        <aliyun-tea-openapi.version>0.2.2</aliyun-tea-openapi.version>
+        <aliyun-tea-openapi.version>0.3.22</aliyun-tea-openapi.version>
             <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
             <httpcore5.version>5.4.3</httpcore5.version>
             <httpclient5.version>5.6.3</httpclient5.version>
