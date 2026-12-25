@@ -52,7 +52,7 @@
             jjwt 0.13.0 只定给 itxinfei-im / itxinfei-news。itxinfei-eldercare 已全量迁移到 java-jwt（JwtUtil 及调用方），不再依赖 jjwt-->
         <!-- Jackson 2.x：Boot4 默认只引 Jackson 3（tools.jackson.*），
              spring-web 7 的 Jackson2ObjectMapperBuilder / WebMvcConfig 仍是 2.x API，需并存的 2.x 线版本 -->
-        <jackson2.version>2.21.8</jackson2.version>
+        <jackson2.version>2.23.1</jackson2.version>
         <aliyun.sdk.oss>3.17.4</aliyun.sdk.oss>
         <itxinfei-eldercare.version>1.0.0</itxinfei-eldercare.version>
         <!-- Redisson 4.x（major bump，适配 spring-data-redis 3.x / Boot4） -->
