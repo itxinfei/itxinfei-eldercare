@@ -80,7 +80,7 @@
             <httpclient5.version>5.6.3</httpclient5.version>
             <snappy-java.version>1.1.10.9</snappy-java.version>
             <commons-compress.version>1.28.0</commons-compress.version>
-            <poi.version>6.0.0</poi.version>
+            <poi.version>6.0.1</poi.version>
             <minio.version>8.6.0</minio.version>
             <commons-io.version>2.22.0</commons-io.version>
             <commons-beanutils.version>1.11.0</commons-beanutils.version>
