@@ -150,6 +150,99 @@
 - **防 N+1 规范样例**：BalanceServiceImpl.selectDepositByEldersAndStatus 的"distinct 主键 → 单批量查 → toMap 内存装配"作为后续列表开发的标准范式写入本批说明。
 验证：JDK17 + 专属 settings.xml 离线 `mvn clean install -DskipTests` 全量 6 模块（common/framework/pay/security/service/web）BUILD SUCCESS | AI
 
+## v1.0.3（2026-12-25）
+
+### 新增
+
+- feat(analytics): 官网接入 Cloudflare Web Analytics 双轨埋点
+- feat(demo): 演示站统一扫码门禁与登录图形验证码
+- feat: 演示站补真实登录页，访问码弹窗浮在登录页之上
+- feat: 官网迁移 v9 Astro 母版
+- feat: 演示站首屏改为登录页，未通关前不展示后台（访问码 itxinfei）
+- feat: 演示站首屏统一为公众号口令登录门禁（口令 itxinfei）
+- feat(demo): 演示端统一先登录（admin/123456）
+- feat: 演示页扫码识别后定位对应单据并高亮
+- feat: 演示页统一支持扫码取景（有扫码入口即开摄像头）
+- feat: 补齐全套品牌物料（logo/favicon/og/小程序/UI兜底）
+- feat: 配备校验重复校验幂等（同班次同等级未处理预警不重复生成）
+- feat: FR-3.30.10 机构膳食营养配餐（计划生成/明细维护/发布/执行留痕）
+- feat: 重大事故隐患判定 FR-3.30.07 要素库/核查记录/整改销项闭环
+- feat: 分级巡查 FR-3.30.06 计划生成/执行留痕/逾期扫描闭环
+- feat: FR-3.30.03 评估结论联动（建议生成/确认/重算/告知状态位与留痕）
+- feat: FR-3.30 能力评估台账与复评计划前后端闭环
+- feat: FR-3.27 床位四态与清洁留痕、房位示意图
+- feat(FR-3.20): 合同模板与到期续签闭环（模板发布校验/扫描幂等/确认关闭）
+- feat(FR-3.19.02/03): 物资出入库与库存台账闭环
+- feat(FR-3.19.01): 物资主数据（分类两级/供应商/物资档案）后端+前端+菜单
+- …… 另 4 条
+
+### 修复
+
+- fix(analytics): 修复 GitHub Pages 云统计信标未加载
+- fix(pay): 移除死支付 SDK 依赖（支付定版硬约束整改）
+- fix: 修复公共模块被 Boot repackage 导致的构建失败
+- fix: 补历史遗留缺失的组件样式入口（构建曾因此失败），组件样式已自带或走 TDesign 默认
+- fix: 修复 build 门禁预存损坏（124 个 TS 错误清零）：ref 泛型标注、store persist v4 API 迁移（afterRestore→afterHydrate、paths→pick）、permission store 路由类型、组件 props 默认值
+- fix: vue-router 4.5.0 升 5.6.0、pinia 2.2.6 升 4.1.0、persistedstate 升 4.7.1 对齐冻结表基线（peer 冲突随 vue-router 5 一并解）
+- fix(docs): 官网页图片资源改名对齐 itxinfei-* 引用，修复首屏与 og 图 404
+- fix(naming): 补齐 META-INF 自动配置注册文件与残留引用中的旧包名
+- fix(site): 站点基路径由 /xfyl/ 改为 /itxinfei-eldercare/，修复改名后 GitHub Pages 样式丢载
+- fix: 门禁脚本与二维码改短缓存，避免改版后老访客拿旧版
+- fix: 门禁 SDK 缺省按演示登录页骨架渲染，杜绝后台先渲染再盖遮罩
+- fix: 首页首屏图 src 与 srcset 同步站点前缀，消除 GitHub Pages 裂图
+- fix: 内部资料补 302 兜底并规范重定向前缀顺序
+- fix: 访问码弹窗一律水平居中，取消演示登录页下的左偏布局
+- fix: 演示站门禁改为浮在演示页上的轻模糊弹层
+- fix(docs): 补 CF 路径前缀映射，修复演示入口落首页
+- fix(build): 修正 POM 中过期的 Boot 4.1 描述；xfyl 的 Redisson 适配模块改为 spring-data-redis 4.0 对应的 -40
+- fix(build): 根 POM 改为继承官方 spring-boot-starter-parent 4.0.10，移除对本地私有父 POM 的依赖
+- fix: 演示页数据快照时间改为浏览器本地时间动态显示
+- fix: 分享卡片标题与分享图绝对化，演示壳防溢出
+- …… 另 25 条
+
+### 性能
+
+- perf: 门禁二维码改为内联 data URI，去掉独立图片请求并加一次失败重试
+- perf(docs): 补 Cloudflare 响应头长缓存规则
+
+### 文档与维护
+
+- docs: 官网与演示链接切换到 Cloudflare Pages
+- chore: 补齐开源协作基建（CODEOWNERS / dependabot / 行为准则）
+- docs(readme): 开头点明克隆后跑不起来是正常的，避免重复提问
+- build: 加 .mvn/jvm.config 抑制 lombok 在 JDK25 的 Unsafe 弃用告警
+- test: 冒烟测试期望值按 Boot 4.0.10 classpath 实测校准
+- chore: 删除历史调试残留（deps-before-web.txt / diff_pom.txt）
+- style: 字体栈统一 Noto Sans SC 优先，清理商业字体声明
+- style: 全站字体改用免费可商用的思源黑体（Noto Sans SC），清除商业字体声明
+- docs: 全量 SQL dump 头与注释里的 xfyl 旧代号改 itxinfei-eldercare
+- docs(eldercare): 演示站品牌色统一为暖木棕，重截后台四视图
+- docs(eldercare): 官网文案与配色重构，改为养老机构院长视角
+- docs: 同步官网最新构建产物
+- chore: 同步 lockfile（依赖去 ^/~ 钉版后）
+- chore: 同步 admin-vue3 lockfile（TDesign 钉版 1.20.11）
+- chore: 前端依赖去 ^/~，钉精确版本
+- refactor: 清理旧代号，支付模块引用与依赖注释统一现名
+- chore: 清理冗余 pnpm/yarn 锁文件统一为 package-lock，补 xcx-uniapp 缺失锁文件
+- chore(security): SCA 依赖版本对齐（httpcore5 5.4.3 / httpclient5 5.6.3 / commons-compress 1.28.0 / poi 6.0.0 / minio 8.6.0 / guava 33.7.2-jre / commons-io 2.22.0 / commons-beanutils 1.11.0 / commons-collections 3.2.2 / httpclient 4.5.14）+ 明文凭据改环境变量注入
+- docs: 补 .github issue/PR 模板（+pr）
+- docs: README 补接口与部署文档入口
+- …… 另 114 条
+
+### 其它
+
+- 首屏图改 assets 引用，生成真响应式 srcset（手机 160KB 降到 5KB WebP）
+- 清理 _headers 17 条重复 URL，规则 56→39 条，行为不变
+- 家属端演示卡片扩到9张（三餐/活动/血糖体征/费用账单/探视预约），站内md加noindex
+- 演示后台视图扩到10个（含入住/健康/账目/退住/告警/探视/排班），首屏图与截图同步
+- 演示站补齐到 3 端并统一官网页脚，官网演示矩阵同步
+- 统一 jdbc 库名分隔符为下划线
+- FR-3.26 对话式BI + 健康评估报告：指标域白名单路由/流式SSE/留痕，评估CRUD+报告幂等生成与签署
+- FR-3.25 事故管理 P1：登记→上报→处置→复核→结案 + 责任追踪与整改闭环
+- FR-3.24 员工人事 P0：员工档案/排班/绩效/培训建议落地
+- FR-3.23 营销获客 P0：意向客户漏斗 + 床位预定落地
+
+
 ## 全量验证（用户指令"全部都要验证"）
 用户对全部已修复批次做完整验证。结论如下：
 
