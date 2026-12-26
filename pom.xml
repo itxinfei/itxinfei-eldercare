@@ -53,7 +53,8 @@
         <!-- Jackson 2.x：Boot4 默认只引 Jackson 3（tools.jackson.*），
              spring-web 7 的 Jackson2ObjectMapperBuilder / WebMvcConfig 仍是 2.x API，需并存的 2.x 线版本 -->
         <jackson2.version>2.21.8</jackson2.version>
-        <aliyun.sdk.oss>3.17.4</aliyun.sdk.oss>
+        <!-- 拉齐 mall-pro 的 3.18.5（原 3.17.4） -->
+        <aliyun.sdk.oss>3.18.5</aliyun.sdk.oss>
         <itxinfei-eldercare.version>1.0.0</itxinfei-eldercare.version>
         <!-- Redisson 4.x（major bump，适配 spring-data-redis 3.x / Boot4） -->
         <redisson.version>4.8.0</redisson.version>
