@@ -5,7 +5,7 @@ import lombok.Data;
 
 /**
  * BaseException
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  **/
 @Data
 public class BaseException extends RuntimeException {

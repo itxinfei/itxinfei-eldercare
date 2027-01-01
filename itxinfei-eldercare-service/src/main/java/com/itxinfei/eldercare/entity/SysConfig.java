@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 /**
  * 系统参数（表 config_suggested，14.5.91 / FR-3.21.02）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

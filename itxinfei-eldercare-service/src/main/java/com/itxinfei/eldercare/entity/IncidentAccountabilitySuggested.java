@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  * <p>
  * 口径：仅对已结案事故开放；系统只留痕，不产出责任判定结论、不联动人事处分。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

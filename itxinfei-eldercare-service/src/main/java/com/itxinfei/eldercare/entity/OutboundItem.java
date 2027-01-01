@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 出库单明细（FR-3.19.02 / 14.5.88，表 outbound_item_suggested）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "出库单明细")

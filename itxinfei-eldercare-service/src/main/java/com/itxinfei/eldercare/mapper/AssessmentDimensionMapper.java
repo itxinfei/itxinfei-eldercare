@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 能力评估维度取值 Mapper（14.5 FR-3.30.01）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface AssessmentDimensionMapper {

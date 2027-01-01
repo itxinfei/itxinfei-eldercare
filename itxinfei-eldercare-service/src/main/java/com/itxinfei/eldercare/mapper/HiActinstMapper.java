@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Update;
 
 /**
  * 活动信息表
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface HiActinstMapper {

@@ -10,7 +10,7 @@ import com.itxinfei.eldercare.vo.SafetyEventReportVo;
 /**
  * 安全监测事件 Service（14.5.115 / FR-3.30.04）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface SafetyEventService {
 

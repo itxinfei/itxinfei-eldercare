@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotBlank;
 /**
  * 运营规则配置入参
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "运营规则配置入参")

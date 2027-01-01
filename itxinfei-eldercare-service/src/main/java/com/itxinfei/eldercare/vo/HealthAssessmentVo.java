@@ -9,7 +9,7 @@ import java.io.Serializable;
 /**
  * 健康评估记录 VO（14.5 FR-3.26.02）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "健康评估记录")

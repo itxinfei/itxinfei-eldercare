@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 床位预定入参（14.5.97 / FR-3.23.02，字段均为建议值待 Q-189/Q-190）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("床位预定入参")

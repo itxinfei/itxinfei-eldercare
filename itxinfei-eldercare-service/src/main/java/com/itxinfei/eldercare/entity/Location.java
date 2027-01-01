@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 /**
  * 库位（FR-3.19.02 / 14.5.88，表 location_suggested，编码规则待 Q-169）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * LoginVO
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(value = "登录对象")

@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  *   <li>两套 ThreadLocal 互不影响，避免越权/用户串号。</li>
  * </ol>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @DisplayName("UserThreadLocal 线程变量")
 class UserThreadLocalTest {

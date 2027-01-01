@@ -22,7 +22,7 @@ import java.util.List;
 /**
  * 数据字典 ServiceImpl（14.5.90）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Service

@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 健康数据单独同意授权记录 Mapper（14.5.106 / FR-3.28.01）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface ConsentRecordMapper {

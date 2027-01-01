@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 责任认定入参（14.5.99 / FR-3.25.02）。建议值待 Q-194/Q-195。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("责任认定入参")

@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @SpringBootTest
 public class ActivitiDeploymentTest {

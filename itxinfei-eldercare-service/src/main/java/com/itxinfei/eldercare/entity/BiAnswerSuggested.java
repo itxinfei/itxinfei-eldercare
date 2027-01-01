@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
  * <p>
  * 口径：建议表 bi_answer_suggested（规划级，待 Q-202/Q-207 确认）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

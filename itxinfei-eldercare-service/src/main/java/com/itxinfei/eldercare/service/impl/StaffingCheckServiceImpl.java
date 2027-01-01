@@ -36,7 +36,7 @@ import java.util.stream.Collectors;
  * 阈值读取自 rule_config_suggested（staffing.threshold.{code}），代码不写死任何比例数值；
  * 初始参考默认值待 Q-231 书面确认。系统只留痕预警，不替代排班决策。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Service

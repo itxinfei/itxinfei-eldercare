@@ -23,7 +23,7 @@ import java.util.List;
 /**
  * 物资主数据服务实现（FR-3.19.01）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Slf4j
 @Service

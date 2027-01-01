@@ -10,7 +10,7 @@ import java.math.BigDecimal;
  * 入库单明细（FR-3.19.02 / 14.5.88，表 inbound_item_suggested）
  * 成本快照：amount = quantity × unitPrice（建议值待 Q-168）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "入库单明细")

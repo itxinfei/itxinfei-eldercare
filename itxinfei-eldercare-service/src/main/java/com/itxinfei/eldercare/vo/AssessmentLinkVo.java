@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 /**
  * 评估结论联动建议展示（14.5 FR-3.30.03）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "评估结论联动建议")

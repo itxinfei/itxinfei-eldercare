@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 运营规则配置 Mapper
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface OpsRuleConfigMapper {

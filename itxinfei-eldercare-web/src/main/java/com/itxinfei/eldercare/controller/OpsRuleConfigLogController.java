@@ -14,7 +14,7 @@ import jakarta.annotation.Resource;
  * 配置变更审计 Controller（14.5.113 / FR-3.21.04）
  * 只读：不提供新增/修改/删除接口；权限码建议 ops:log:list。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController
 @RequestMapping("/ops/log")

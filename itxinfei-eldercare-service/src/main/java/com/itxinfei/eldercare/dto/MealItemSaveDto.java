@@ -12,7 +12,7 @@ import java.util.List;
  * <p>
  * 做法：按 (planId, mealTime) 全量覆盖——先逻辑删除旧明细再插入新明细，保证同餐次唯一。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("配餐计划明细保存入参")

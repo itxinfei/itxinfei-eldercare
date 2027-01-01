@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 能力评估版本快照 Mapper（14.5 FR-3.30.02，只读追加）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface AssessmentVersionMapper {

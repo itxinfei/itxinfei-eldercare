@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  * 配置变更审计（表 rule_config_log，14.5.113 / FR-3.21.04）
  * 只追加，不更新、不删除。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "配置变更审计")

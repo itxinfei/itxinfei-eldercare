@@ -17,7 +17,7 @@ import jakarta.validation.Valid;
  * 系统参数 Controller（14.5.91 / FR-3.21.02）
  * 权限码建议：sys:config:list/add/edit/remove（项目当前用拦截器鉴权，未启用方法级注解）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @RestController
 @RequestMapping("/config")

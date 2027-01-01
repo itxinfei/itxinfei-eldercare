@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 责任认定 VO（14.5.99），含关联整改措施。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("责任认定VO")

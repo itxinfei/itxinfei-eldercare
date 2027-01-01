@@ -3,7 +3,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @ApiModel(description = "账单状态枚举")
 public enum BillStatus {

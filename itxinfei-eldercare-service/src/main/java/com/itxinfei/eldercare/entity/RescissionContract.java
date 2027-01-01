@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 * rescission_contract 实体类
 * </p>
 *
-* @author itxinfei
+* @author itxinfei（心飞为你飞）
 */
 @Data
 @ApiModel(description = "解除协议")

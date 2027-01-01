@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 咨询 / 跟进记录 Mapper（14.5.96 / FR-3.23.01）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface ConsultationSuggestedMapper {

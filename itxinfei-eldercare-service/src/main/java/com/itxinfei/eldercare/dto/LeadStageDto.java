@@ -9,7 +9,7 @@ import lombok.Data;
  * <p>
  * 目标阶段取值 0～5，合法性由 LeadStage#canTransitTo 校验（建议值待 Q-188）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("线索阶段变更入参")

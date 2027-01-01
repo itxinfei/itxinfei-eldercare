@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 库存统计维度行（FR-3.19.03 / 14.5.89；统计维度建议值待 Q-171）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "库存统计维度行")

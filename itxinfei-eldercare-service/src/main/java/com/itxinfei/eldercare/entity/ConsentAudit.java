@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  *
  * <p>授权 / 撤回 / 重新授权追加写，不改不删，用于合规审计（不可抵赖）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

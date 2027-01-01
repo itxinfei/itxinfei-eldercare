@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * 意向客户线索 Mapper（14.5.96 / FR-3.23.01）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface LeadSuggestedMapper {

@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 合同模板 Mapper（FR-3.20.01）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface ContractTemplateMapper {

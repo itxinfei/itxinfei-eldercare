@@ -12,7 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service
 public class ApplicationsServiceImpl implements ApplicationsService {

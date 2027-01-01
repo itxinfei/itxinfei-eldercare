@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  * <p>
  * 表 lead_suggested：字段与漏斗阶段枚举为建议值（Q-188 待确认）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

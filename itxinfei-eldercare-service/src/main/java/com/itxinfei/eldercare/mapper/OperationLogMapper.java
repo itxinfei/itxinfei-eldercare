@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Param;
 /**
  * 操作日志 Mapper（FR-3.22.01，追加只读）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface OperationLogMapper {

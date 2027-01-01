@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 数据字典 Service（14.5.90 / FR-3.21.01）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface DictConfigService {
 

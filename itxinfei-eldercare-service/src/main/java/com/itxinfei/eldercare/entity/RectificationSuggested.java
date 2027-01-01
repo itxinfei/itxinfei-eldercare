@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * <p>
  * 口径：一条事故可对应多条整改措施；超期由列表按 due_date 计算标记，不写死时限。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @EqualsAndHashCode(callSuper = true)

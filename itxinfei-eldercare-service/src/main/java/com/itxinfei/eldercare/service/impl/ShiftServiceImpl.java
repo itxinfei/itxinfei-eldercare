@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  * <p>
  * 同一员工同一日期只能排一个班：新增/改期前做冲突校验，并发由唯一键兜底。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service
 public class ShiftServiceImpl implements ShiftService {

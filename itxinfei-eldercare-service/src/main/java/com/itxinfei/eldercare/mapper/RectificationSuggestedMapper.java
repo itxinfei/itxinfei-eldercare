@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 事故整改措施 Mapper（14.5.99 / FR-3.25.02）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface RectificationSuggestedMapper {

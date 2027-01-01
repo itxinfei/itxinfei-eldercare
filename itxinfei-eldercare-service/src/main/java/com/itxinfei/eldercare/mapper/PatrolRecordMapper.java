@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 分级巡查执行留痕 Mapper（14.5.123 / FR-3.30.06）。追加写，无更新删除。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface PatrolRecordMapper {

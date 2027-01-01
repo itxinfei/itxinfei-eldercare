@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * 交易单状态枚举
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  */
 public enum TradingStateEnum {

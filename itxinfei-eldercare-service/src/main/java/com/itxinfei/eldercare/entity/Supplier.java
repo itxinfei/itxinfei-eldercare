@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
  *
  * <p>口径：v1.1-20 F05/F06/F07 建议值（待业务确认 Q-166）；供应商名称唯一。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @EqualsAndHashCode(callSuper = true)
 @Data

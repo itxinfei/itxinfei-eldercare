@@ -14,7 +14,7 @@ import java.time.temporal.ChronoUnit;
  *
  * <p>使用方式：各 Service 在金额计算处直接调用本工具，替代原先内联的重复计算片段。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public final class BillAmountCalc {
 

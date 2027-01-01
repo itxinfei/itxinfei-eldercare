@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * BI 提问请求（14.5 FR-3.26.01）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "BI 提问请求")

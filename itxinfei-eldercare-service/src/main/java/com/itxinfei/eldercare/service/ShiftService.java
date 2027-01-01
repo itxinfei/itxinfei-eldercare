@@ -8,7 +8,7 @@ import com.itxinfei.eldercare.vo.ShiftVo;
 /**
  * 排班 Service（14.5.100 / FR-3.24.01）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface ShiftService {
 

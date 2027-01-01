@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 配备阈值条目 VO（14.5.119 / FR-3.30.05；页面展示当前配置与来源）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(value = "StaffingThresholdVo", description = "配备阈值条目")

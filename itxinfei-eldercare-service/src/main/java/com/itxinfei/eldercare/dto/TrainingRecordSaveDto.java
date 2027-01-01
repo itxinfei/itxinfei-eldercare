@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 培训记录入参（14.5.101 / FR-3.24.02）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("培训记录入参")

@@ -22,7 +22,7 @@ import jakarta.validation.Valid;
 * applications 控制器实现
 * </p>
 *
-* @author itxinfei
+* @author itxinfei（心飞为你飞）
 */
 @RestController
 @RequestMapping("/applications")

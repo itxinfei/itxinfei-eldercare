@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 员工档案入参（14.5.100 / FR-3.24.01，字段均为建议值待 Q-197）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("员工档案入参")

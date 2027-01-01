@@ -10,7 +10,7 @@ import java.time.LocalDate;
 /**
  * 能力评估主表 Mapper（14.5 FR-3.30.01 / FR-3.30.02）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface ElderAssessmentMapper {

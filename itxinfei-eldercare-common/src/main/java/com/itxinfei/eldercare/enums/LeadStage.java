@@ -10,7 +10,7 @@ import lombok.Getter;
  * {@link #canTransitTo(LeadStage)} 限定的边前进，禁止回退与跳级
  * （如 0 → 4 直接拒绝，见 F14-1 否定断言）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Getter
 public enum LeadStage {

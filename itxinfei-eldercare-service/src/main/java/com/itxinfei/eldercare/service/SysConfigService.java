@@ -7,7 +7,7 @@ import com.itxinfei.eldercare.entity.SysConfig;
 /**
  * 系统参数 Service（14.5.91 / FR-3.21.02）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface SysConfigService {
 

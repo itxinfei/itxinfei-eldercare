@@ -19,7 +19,7 @@ import java.util.function.Function;
 /**
  * 分页结果包装
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @ApiModel(value = "分页数据消息体", description = "分页数据统一对象")
 public class PageResponse<T> implements Serializable {

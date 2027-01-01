@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 巡查执行留痕入参（14.5.123 / FR-3.30.06）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("巡查执行留痕入参")

@@ -12,7 +12,7 @@ import java.util.List;
  *
  * <p>口径：v1.1-48 F15-REC 推荐值（待法务拍板）。叠加在现有归属校验之上，不改动 FR-3.01 鉴权。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface ConsentService {
 

@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 事故处理留痕 VO（14.5.98）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel("事故处理留痕VO")

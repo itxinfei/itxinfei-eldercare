@@ -7,7 +7,7 @@ import lombok.Getter;
 /**
  * 能力评估类型（14.5 FR-3.30.02；与字典 assessment_type 对应）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Getter
 @ApiModel(description = "能力评估类型")

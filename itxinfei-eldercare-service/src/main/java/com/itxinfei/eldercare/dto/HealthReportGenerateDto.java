@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * AI 健康报告生成请求（14.5 FR-3.26.02）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "AI 健康报告生成请求")

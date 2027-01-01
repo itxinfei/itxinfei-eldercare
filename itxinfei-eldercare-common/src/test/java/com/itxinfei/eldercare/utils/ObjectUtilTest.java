@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>固化「任一相等即返回 true、空列表返回 false、null 安全」的边界行为，防止误判。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @DisplayName("ObjectUtil 扩展工具")
 class ObjectUtilTest {

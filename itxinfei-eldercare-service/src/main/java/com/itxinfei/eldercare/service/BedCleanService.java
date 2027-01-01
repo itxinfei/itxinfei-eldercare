@@ -7,7 +7,7 @@ import com.itxinfei.eldercare.vo.BedCleanRecordVo;
 /**
  * 床位清洁交接留痕服务（14.5 FR-3.27.01）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public interface BedCleanService {
 

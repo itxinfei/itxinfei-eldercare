@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * 仓库 Mapper（FR-3.19.02）
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Mapper
 public interface WarehouseMapper {

@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 维度配置项 VO（FR-3.30.01 前端渲染用：维度清单来自字典，分值域来自规则）。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @ApiModel(description = "能力评估维度配置")
