@@ -7,4 +7,8 @@ Copyright 2026 itxinfei（心飞为你飞）
 
 本项目包含源自 中州养老 的代码 / 设计元素。该部分原始著作权归原作者所有，许可以其上游发布时附带的许可证为准（原始许可尚待核实）；本仓 LICENSE 仅覆盖我方改写与新增部分，不构成对上游代码的再许可。
 
+图标素材：
+
+itxinfei-eldercare-ui/project-itxinfei-eldercare-admin-vue3-java/src/style/iconFont/ 下的离线生成包（iconfont.css / ttf / woff / woff2 / iconfontjson.js）来自阿里 iconfont 平台项目 #3862374。图标的来源与可商用范围以 iconfont.cn 平台条款及所选图标作者授权为准，本仓未对图标做再设计，使用时应遵守平台的相关要求。
+
 本 NOTICE 仅出于归属声明目的而提供，不替代、也不修改任何第三方的许可条款。
