@@ -251,7 +251,7 @@ npm run build      # 生产构建（vue-tsc --noEmit && vite build）
 | 商业交付方案 | [在线查看方案](docs/paid/商业交付方案-eldercare.md) · [Word 版](docs/paid/商业交付方案-eldercare.docx) |
 | 开源 / 商业许可 | [`LICENSE`](LICENSE)（AGPL-3.0）· [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) |
 | 贡献 / 安全 / 变更 / 设计 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) · [`DESIGN.md`](DESIGN.md) |
-| 公众号二维码 | [`wechat-qr.jpg`](wechat-qr.jpg) |
+| 个人主页二维码 | [`wechat-qr.jpg`](wechat-qr.jpg) |
 | 官网部署工作流 | [`.github/workflows/deploy-cf-pages.yml`](.github/workflows/deploy-cf-pages.yml) |
 | 英文 README | [`README.en.md`](README.en.md) |
 
@@ -296,9 +296,9 @@ npm run build      # 生产构建（vue-tsc --noEmit && vite build）
 
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
-- 微信公众号：心飞为你飞（扫码关注）
+- 个人主页：[https://itxinfei.github.io](https://itxinfei.github.io)（扫码访问）
 
-<p align="center"><img src="wechat-qr.jpg" alt="心飞为你飞 公众号二维码" width="150"/></p>
+<p align="center"><img src="wechat-qr.jpg" alt="心飞为你飞 个人主页二维码" width="150"/></p>
 
 - Gitee：[gitee.com/itxinfei/itxinfei-eldercare](https://gitee.com/itxinfei/itxinfei-eldercare)
 - GitHub：[github.com/itxinfei/itxinfei-eldercare](https://github.com/itxinfei/itxinfei-eldercare)
