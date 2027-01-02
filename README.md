@@ -1,3 +1,5 @@
+> 说明：本文含内网环境地址，仅作演示 / 联调参考。
+
 <p align="center"><img src="docs/brand/banner.png" alt="心飞养老 · ITXINFEI ELDERCARE" width="100%"/></p>
 
 <h1 align="center">心飞养老 · 智慧养老管理系统</h1>
