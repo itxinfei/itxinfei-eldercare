@@ -9,13 +9,6 @@
   6 个 Maven 模块、787 个 Java 文件、84 个 Controller、管理后台 287 个 Vue 页面；Spring Boot 4.0.10 + JDK 25 + Flowable 7.2.0
 </p>
 
-<p align="center">
-  <b>GitHub Pages</b>　
-  <a href="https://itxinfei-eldercare.pages.dev/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-eldercare.pages.dev/demo/admin/"><b>🖥 院方后台演示</b></a> ·
-  <a href="https://itxinfei-eldercare.pages.dev/demo/family/"><b>👨‍👩‍👧 家属端演示</b></a> ·
-  <a href="https://itxinfei-eldercare.pages.dev/demo/staff/"><b>🩺 照护端演示</b></a>
-</p>
 
 <p align="center">
   <b>Cloudflare</b>　
